@@ -1,0 +1,10 @@
+# Public, reviewed files only
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/docs/
+/docs/*
+!/docs/zh-CN.md
+!/docs/en.md
+
