@@ -161,6 +161,10 @@ def dispatch(q):
                 if dest.execute('PRAGMA quick_check').fetchone()!=('ok',):
                     raise ValueError('SQLite 校验失败')
             return True
+        if action=='discard_changes':
+            from hio4_core import discard_changes
+            restored=discard_changes(db,q.get('revision'),q.get('checkpoint'))
+            return dict(name=restored['project']['name'],revision=restored['project']['revision'])
         if action == 'check_saved':
             if db.execute('PRAGMA quick_check').fetchone()!=('ok',):
                 raise ValueError('SQLite 校验失败')
@@ -295,6 +299,15 @@ def dispatch(q):
             before, after = calculate_numbers(s), calculate_numbers(draft)
             return {'state': draft, 'changes': [{'uuid': k, 'before': before.get(k), 'after': after.get(k)}
                      for k in sorted(set(before) | set(after)) if before.get(k) != after.get(k)]}
+        if action == 'preview' and any('_sourceChange' in m for m in q['state']['models']):
+            # Use the same ordering and deduplication rules as the actual edit.
+            draft=save(db,q['state'],'web_model',q['revision'],preview=True)
+            before,after=calculate_numbers(s),calculate_numbers(draft)
+            moving={m['model_uid'] for m in q['state']['models'] if '_sourceChange' in m}
+            overflow={f['family_uid'] for f in draft['families'] if f.get('origin_overflow')}
+            return {'originOverflow':any(m['model_uid'] in moving and m['family_uid'] in overflow for m in draft['models']),
+                    'changes':[{'uuid':k,'before':before.get(k),'after':after.get(k)}
+                               for k in sorted(set(before)|set(after)) if before.get(k)!=after.get(k)]}
         if action == 'preview':
             from hio4_family_sync import normalize_family_bases, sync_base_families
             from hio4_variant_names import sync_variant_names

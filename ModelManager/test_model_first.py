@@ -3,6 +3,12 @@ from test_scan_relations import fixture,Path,tempfile,os,open_db,initialize,load
 
 
 def check(work):
+    from hio4_designation import normalize_labels
+    titles=['B1 bis重型坦克','B1“半人马座”轮式突击炮','A109CM武装直升机','A129武装直升机',
+            'F9F舰载战斗机','F2H舰载战斗机','SU-122-54自行火炮']
+    labels=dict(models=[dict(name_zh=z) for z in titles+['F16战斗机','B1轰炸机','Su27战斗机']])
+    normalize_labels(normalize_labels(labels))
+    assert [m['name_zh'] for m in labels['models']]==titles+['F-16战斗机','B-1轰炸机','Su-27战斗机']
     os.environ['HIO4_STUDIO_DATA']=str(work)
     root=work/'source'
     fixture(root)

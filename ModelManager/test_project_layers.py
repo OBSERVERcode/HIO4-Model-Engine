@@ -33,6 +33,8 @@ def check(root):
         assert model['reality_role']=='fighter' and model['host_unmapped'] and not model['route_uid']
         assert can_classify(model) and not can_bind(model) and not can_classify({'route_uid':'game'})
         for m in draft['state']['models']:m.update(import_selected=m is model,author='Fixture')
+        fact={'countries':['美国'],'model':'Fixture'}
+        model.update(reality_fact=fact,year_proof='test',year_reference='source',first_service_year=1940)
         draft=run('save',draft['revision'],state=draft['state'])
         def draft_hash():
             return db.execute("SELECT sha256 FROM project_layers WHERE scope='preparation' AND layer='model_catalog'").fetchone()[0]
@@ -58,6 +60,7 @@ def check(root):
             assert m['model_uid']==uid and m['reality_role']=='fighter' and bool(m['route_uid'])==mapped
             assert bool(m.get('host_unmapped'))!=mapped
             assert s['project']['custom_future_field']=={'new':True}
+            assert m['reality_fact']==fact and m['first_service_year']==1940
             c=read_layer(db,'state','model_catalog')
             assert 'route_uid' not in c['models'][uid] and 'routes' not in c
             assert 'role_links' in read_layer(db,'state','host_links')['project']
@@ -107,7 +110,9 @@ def check(root):
             assert roles_by_id(load(db)['project'])['fighter']['major']==before['major']
         finally:ROLES['fighter']=before
         with db:db.execute("UPDATE project_layers SET version=99 WHERE layer='host_links' AND scope='state'")
-        assert read_layer(db,'state','model_catalog')['models'][uid]['reality_role']=='fighter'
+        identity=read_layer(db,'state','model_catalog')['models'][uid]
+        assert identity['reality_role']=='fighter'
+        assert identity['reality_fact']==fact and identity['year_reference']=='source' and identity['year_proof']=='test'
         try:load(db)
         except ValueError as exc:assert 'host_links' in str(exc)
         else:raise AssertionError('newer mapping version accepted')

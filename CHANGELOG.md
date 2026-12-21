@@ -6,7 +6,12 @@
 
 ## English release notes
 
-**Manager revision 128** adds a static infantry preview for the right-hand weapon. Independent exports with host symbol isolation enabled update references to avoid collisions with host declarations and meshes. **Plugin revision 31** is unchanged. No plugin reinstall is needed for this update.
+**Manager revision 133** includes the following changes since revision 128. **Plugin revision 31** is unchanged. No plugin reinstall is needed.
+
+- Edit the source country of one model or a whole family without changing recipients. The picker keeps the search field, country comparison and scope controls visible while the list scrolls.
+- Confirm removal of a model or family, undo edits and review unsaved projects individually on exit.
+- View development countries and reference years when available. Preserve spelling for designations such as F9F and A109CM in bilingual catalogs.
+- Use UTT infantry tiers 0–8 and check rifle animation references during independent exports. Previously saved tiers stay in place.
 
 HIO4 Model Manager Pro and HIO4 Model Plugin share this release. Authors can map one catalog to different technology trees, rank model families automatically and export native or enhanced mods. The plugin reads enabled works in load order. The last eligible work sets the default for a matching country, item and role. Without the plugin, native model pools remain available.
 
@@ -14,7 +19,12 @@ Use the complete repository for source development. If Windows downloads are pro
 
 ## 中文发布说明
 
-**管理器 128**　步兵支持右手武器静态预览。启用宿主同名资源隔离的独立项目会处理冲突的声明与网格，重写对应引用。换手、背枪和射击仍需在游戏内验证。
+**管理器 133**　自 128 以来的变更如下。
+
+- 支持单独修改一个型号或整族的来源国家，保留使用国家设置。国家列表独立滚动，顶部对照新旧国家，修复国别代码与名称重叠。
+- 清除型号和删除家族前需确认。标签显示未保存状态，退出时可逐项保存、放弃或取消。
+- 有资料时显示研制国和参考年份。双语型号保留 F9F、A109CM 等编号的原有拼写。
+- UTT 步兵装备支持第 0 至 8 档，保留已保存档位。独立导出检查步枪动作编号，静态持枪预览仍需结合游戏内动作验证。
 
 **插件引擎 31**　此次未变更，已安装该版本的玩家无需重新安装。
 

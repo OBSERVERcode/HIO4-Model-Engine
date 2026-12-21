@@ -2,6 +2,7 @@ import {t as uiText} from './i18n';
 import {PanelHistory,useProjectHistory,type Draft,type GamePoint} from './ProjectHistory';
 import {DisplayToggle} from './DisplayMode';
 import ViewSwitches from './ViewSwitches';
+import {activateCountry} from './CountryManager';
 import {SharingPanel,applyRecipients,recipients,sourceTag} from './CountrySharing';
 import {usageIndex,filterName} from './sharingFilters';
 import {SlotFields,CardFields,mergedCard,issue as cardIssue,type Jump} from './GameBinding';
@@ -18,6 +19,7 @@ import {variantNames} from './variantNames';
 import Preparation from './Preparation';
 import FieldHelp from './FieldHelp';
 import PathField from './PathField';
+import DeleteModelDialog,{type DeleteTarget} from './DeleteModelDialog';
 import DeleteScope from './DeleteScope';
 import ListPanel from './ListPanel';
 import {useNoticeState} from './Notices';
@@ -88,6 +90,12 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
  const bridge=useProjectBridge();
   const {language}=useContext(CountryLanguageContext);
   const [snap, setSnap] = useState<Snapshot | null>(null);
+  const [checkpoint,setCheckpoint]=useState<{revision:number;head?:number|null}>();
+  const [removal,setRemoval]=useState<DeleteTarget>();
+  const [closingEditor,setClosingEditor]=useState(false);
+  const position=(snapshot:Snapshot)=>({revision:snapshot.state.project.revision,head:snapshot.history?.undo});
+  const modified=!!(snap&&checkpoint&&snap.state.project.revision!==checkpoint.revision&&
+    (snap.history===undefined||checkpoint.head===undefined||snap.history.undo!==checkpoint.head));
 
   const [modSource,setModSource]=useState('');
   const [page, setPage] = useState<Page>(prepare?'preparation':'models');
@@ -112,7 +120,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
   const [jump,setJump]=useState<Jump>();
   const [selected, setSelected] = useState<string | null>(null);
   const [importPreview, setImportPreview] = useState<Row | null>(null);
-  const [pendingSave, setPendingSave] = useState<{ state: State; changes: Row[] } | null>(null);
+  const [pendingSave, setPendingSave] = useState<{ state: State; changes: Row[]; originOverflow?: boolean } | null>(null);
   const [beforeFamily, setBeforeFamily] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const {request,rename,fileAction,busy:workspaceBusy,newBatch,tabs,choose}=useSpace();
@@ -141,7 +149,11 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
     });
   }
   async function refresh() {
-    try { setSnap(await bridge<Snapshot>('load')); }
+    try {
+      const loaded=await bridge<Snapshot>('load');
+      setCheckpoint(old=>old??position(loaded));
+      setSnap(loaded);
+    }
     catch (error) {
       if (error instanceof Error && error.message.includes('项目不存在')) { setSnap(null); return; }
       throw error;
@@ -194,7 +206,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
 
   async function save(next: State, label: string) {
     const result = await bridge<Snapshot>('save', { state: next, revision: state!.project.revision, label });
-    setSnap(result); setEditor(null); setSelected(label==='web_model'?editor?.row.model_uid||null:null);  setNotice(uiText("已保存"));
+    setSnap(result); setEditor(null); setSelected(label==='web_model'?editor?.row.model_uid||null:null);  setNotice(t("已应用修改，按 Ctrl+S 保存项目。"));
     return result;
   }
   async function editorPayload(){
@@ -237,6 +249,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
         }
         if(!model.symbol_slug)model.symbol_slug=slug(model.name_en);
 
+        if(model._sourceChange)activateCountry(next,model._sourceChange.tag);
         applyRecipients(next,model);
         const index = next.models.findIndex(r => r.model_uid === model.model_uid);
         if (index >= 0) next.models[index] = model;
@@ -258,12 +271,21 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
         const existing=new Set(state.models.map(m=>m.model_uid));
         preview.changes=preview.changes?.filter((c:Row)=>existing.has(c.uuid));
       }
-      if (preview.changes?.length&&!promotingBase) { setPendingSave({ state: next, changes: preview.changes }); return; }
+      if (preview.originOverflow||(preview.changes?.length&&(!promotingBase||editor.row._sourceChange))) { setPendingSave({ state: next, changes: preview.changes,originOverflow:preview.originOverflow }); return; }
       return next;
   }
-  async function commitEditor(){
+  async function commitEditor(projectSave=false){
       if(!editor||!state)return false;
-      const finish=async(payload:State)=>{const result=await save(payload,`web_${editor.kind}`);if(editor.kind==='family'&&editor.fresh){
+      const finish=async(payload:State)=>{const result=await save(payload,`web_${editor.kind}`);
+        if(projectSave){setCheckpoint(position(result));setNotice(t("项目已保存"));}
+        if(editor.kind==='model'&&editor.row._sourceChange&&!usage){
+          const moved=result.state.models.find(m=>m.model_uid===editor.row.model_uid);
+          if(moved){
+            setCountry(sourceTag(result.state,moved));setMajor('all');setBranch('all');setSearch('');
+            setNavFilter('all');reveal(moved.model_uid);
+          }
+        }
+        if(editor.kind==='family'&&editor.fresh){
         const uid=payload.models.find(m=>m.family_uid===editor.row.family_uid&&m.is_base&&!m.deleted)?.model_uid;
         const base=result.state.models.find(m=>m.model_uid===uid&&!m.deleted);
         if(base){
@@ -294,9 +316,12 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
       if(editor&&!next)throw Error(t('请先确认编号变化并保存'));
       return {revision:state.project.revision,state:next};
     }
-    if(editor){
-      if(!await commitEditor())throw Error(t('请先确认编号变化并保存'));
-    }else await bridge('check_saved',{revision:state.project.revision});
+    if(editor&&(edited||pendingSave||editor.fresh)){
+      if(!await commitEditor(true))return false;
+    }else{
+      await bridge('check_saved',{revision:state.project.revision});
+      setCheckpoint(position(snap!));
+    }
     return true;
   });
   async function action(name: string, args: Row = {}) {
@@ -304,7 +329,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
     await run(name, async () => {
       const result = await bridge<Snapshot>(name, { revision: state.project.revision, ...args });
       setSnap(result);
-       setEditor(null); setNotice(uiText("操作已完成"));
+       setEditor(null); setNotice(name==='delete'?t("型号已移除。Ctrl+Z 撤销，Ctrl+S 保存项目。"):uiText("操作已完成"));
     });
   }
   async function importFile(file: File) {
@@ -332,6 +357,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
   }
   function updateEditor(field: string, value: unknown) { setPendingSave(null); setEditor(current => current && ({ ...current, row: { ...current.row, [field]: value } })); }
   function newModel(family: Row) {
+    if(edited||pendingSave){setError(t('请先保存或取消当前编辑'));return;}
     if (!state) return;
     const siblings = state.models.filter(m=>m.family_uid===family.family_uid);
     const template = siblings.find(m=>!m.deleted) || siblings[0] || {};
@@ -339,6 +365,18 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
     const model_uid=uid();
     const _deployments=game_tag?[{game_tag,model_uid,binding_uid:uid(),enabled:true}]:[];
     setEditor({ kind:'model', fresh:true, row:{ ...clone(template), game_card:{}, tech_choices:{}, original_registrations:[], linked_names:{}, independent_variant_name:false, model_uid, _deployments, cross_rules:[], family_uid:family.family_uid, name_en:'', name_zh:'', variant_suffix:'', symbol_slug:'', enabled:false, deleted:false, numbering_member:true, is_base:false, _game_tag:game_tag } });
+  }
+  function askRemoval(kind:DeleteTarget['kind'],row:Row){
+    if(!state||busy||removal)return;
+    if(edited||pendingSave){setError(t("请先保存或取消当前编辑"));return;}
+    setRemoval({kind,row,revision:state.project.revision});
+  }
+  function confirmRemoval(){
+    setRemoval(undefined);
+    if(!state||!removal||busy)return;
+    if(removal.revision!==state.project.revision){setError(t("项目修订已变化，请刷新后重试"));return;}
+    if(removal.kind==='family')void deleteFamily(removal.row);
+    else void action('delete',{uid:removal.row.model_uid});
   }
   async function deleteFamily(family: Row) {
     if (!state) return;
@@ -362,6 +400,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
   }
   const gameTarget=(id:string):Jump=>useTag?{uid:id,tag:useTag,slot:''}:returnSlot?.uid===id?returnSlot:{uid:id,tag:'',slot:''};
   function newFamily() {
+    if(edited||pendingSave){setError(t('请先保存或取消当前编辑'));return;}
     if (!state) return;
     const initial=branch==='all'||branch==='X'||branch==='unmapped'?'T':branch;
     const first=positionCatalogue(state,'reality').find(c=>c.code===initial)?.children[0];
@@ -417,7 +456,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
       });
     }
   });
-  return <PanelHistory.Provider value={reportPanel}><div className="shell" data-project-busy={!!busy} data-project-dirty={!!(edited||pendingSave)} data-has-content={!!state&&(state.models.length>0||state.project.revision>0)} onChangeCapture={e=>{
+  return <PanelHistory.Provider value={reportPanel}><div className="shell" data-project-busy={!!busy} data-project-revision={state?.project.revision} data-saved-revision={checkpoint?.revision} data-project-modified={modified} data-project-dirty={!!(edited||pendingSave||modified)} data-has-content={!!state&&(state.models.length>0||state.project.revision>0)} onChangeCapture={e=>{
     const panel=(e.target as HTMLElement).closest('.editor')?.querySelector<HTMLElement>('[data-panel-save]');
     if(panel&&!panel.hasAttribute('data-panel-edited'))panel.dataset.panelEdited='true';
   }}>
@@ -435,6 +474,18 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
           <path d="M5 1.5v5h6v-5M5 16.5v-6h8v6"/>
         </svg>
       } aria-label={t('保存项目')} title={t('保存项目')+' (Ctrl+S)'} disabled={!state||!!busy||workspaceBusy} onClick={()=>void fileAction(projectId,'save')}/>{!prepare&&history.toolbar}<DisplayToggle/><ProjectTabs disabled={!!busy}/></div>
+    {state&&removal&&<DeleteModelDialog target={removal} state={state} close={()=>setRemoval(undefined)} confirm={confirmRemoval}/>}
+    {closingEditor&&<Dialog open onOpenChange={(_,d)=>{if(!d.open)setClosingEditor(false)}}>
+      <DialogSurface className="dialog-compact" data-editor-prompt><DialogBody>
+        <DialogTitle>{t("保存当前编辑？")}</DialogTitle>
+        <DialogContent>{t("不保存将放弃此面板中尚未应用的修改。")}</DialogContent>
+        <DialogActions>
+          <Button appearance="primary" onClick={()=>{setClosingEditor(false);void saveEditor();}}>{t("保存")}</Button>
+          <Button onClick={()=>{setClosingEditor(false);setPendingSave(null);setEditor(null);}}>{t("不保存")}</Button>
+          <Button onClick={()=>setClosingEditor(false)}>{t("取消")}</Button>
+        </DialogActions>
+      </DialogBody></DialogSurface>
+    </Dialog>}
     {state&&adding&&<SavedModels revision={state.project.revision} close={()=>setAdding(false)} done={(s,n)=>{setAdding(false);setSnap(s);setEditor(null);setSearch('');setNotice('已添加 '+n+' 个型号');}}/>}
     {state&&seriesEdit&&<SeriesEditor state={state} series={seriesEdit} close={()=>setSeriesEdit(undefined)} save={async (draft,label)=>{
       const saved=await save(draft,label);
@@ -453,8 +504,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
         if(p!==page&&document.getElementById('session-'+projectId)?.querySelector('.gi[data-project-dirty=true]')){
           setError(uiText("请先保存配置或撤销未保存的修改"));return;
         }
-        if(page==='models'&&edited){setError(uiText("请先保存或取消当前修改"));return;}
-        if(p==='game'&&edited){setError(uiText("请先保存当前型号的修改"));return;}
+        if((edited||pendingSave)&&p!=='anotherBatch'){setError(uiText("请先保存或取消当前修改"));return;}
         if(p==='anotherBatch'){newBatch(projectId);return;}
         if(p==='preparation'){if(!prepare)newBatch(projectId);return;}
         if(prepare){
@@ -483,7 +533,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
         
         {!state ? (page === 'settings' ? <section><div className="pagehead"><Text size={700} weight="semibold">{t("设置")}</Text></div><div className="card"><InterfaceLanguageSettings/></div></section> : <section className="welcome"><div className="welcome-icon"><Box24Regular /></div><Text size={700} weight="semibold">{t("开始管理模型项目")}</Text><p>{t("新建空白项目，或复制已验证的海陆空样例作为独立工作副本。")}</p><div className="actions"><Button appearance="primary" icon={<Add24Regular />} disabled={!!busy} onClick={() => request({kind:'new',source:projectId})}>{t("新建项目")}</Button><Button icon={<FolderOpen24Regular />} disabled={!!busy} onClick={() => request({kind:'open',source:projectId})}>{t("打开 SQLite 副本")}</Button></div></section>) : <>
           {page === 'models' && <>
-            <div className="pagehead"><div><div className="management-heading"><Text size={700} weight="semibold">{t("模型管理")}</Text>{byRule?<span className="country-context">{filterName(branch,state.project.country_groups)}</span>:<span className="country-context"><CountryIdentity tag={country} project={state.project}/></span>}{!usage&&country!=='all'&&<DeleteScope label={t("移除当前国家")} state={state} scope={{kind:'country',id:state.countries.find(c=>c.source_tag===country)?.country_uid}} onSave={async next=>{await save(next,'移除模型国家');setCountry('all');setBranch('all');}}/>}</div><p>{state.project.utt_assignment_version===2?t('UTT 分类项目 · 等级为导入快照。可按国家、年份、型号或旧编号搜索。表格导出位于「Mod 导出」。'):state.project.registration_review==='UTT 1.1'?t('UTT 1.1 复核 · 等级和权重来自补丁快照。编辑保存在本项目，海军仅供复核。'):t("按来源、类别和家族浏览。点击具体型号在右侧编辑。")}</p></div><div className="actions">{selectedModel&&<Button data-to-match disabled={!!busy||edited} onClick={()=>{
+            <div className="pagehead"><div><div className="management-heading"><Text size={700} weight="semibold">{t("模型管理")}</Text>{byRule?<span className="country-context">{filterName(branch,state.project.country_groups)}</span>:<span className="country-context"><CountryIdentity tag={country} project={state.project}/></span>}{!usage&&country!=='all'&&<DeleteScope label={t("移除当前国家")} disabled={!!busy||edited||!!pendingSave} state={state} scope={{kind:'country',id:state.countries.find(c=>c.source_tag===country)?.country_uid}} onSave={async next=>{await save(next,'移除模型国家');setCountry('all');setBranch('all');}}/>}</div><p>{state.project.utt_assignment_version===2?t('UTT 分类项目 · 等级为导入快照。可按国家、年份、型号或旧编号搜索。表格导出位于「Mod 导出」。'):state.project.registration_review==='UTT 1.1'?t('UTT 1.1 复核 · 等级和权重来自补丁快照。编辑保存在本项目，海军仅供复核。'):t("按来源、类别和家族浏览。点击具体型号在右侧编辑。")}</p></div><div className="actions">{selectedModel&&<Button data-to-match disabled={!!busy||edited} onClick={()=>{
                setJump(gameTarget(selectedModel.model_uid));
                setEditor(null);setPage('game');
             }}>{uiText("查看匹配列表")}</Button>}<ModPicker state={state} save={async next=>{await save(next,'选择 Mod');}}/><Button onClick={()=>{newBatch(projectId);}}>{t("批量导入")}</Button>{!usage&&<Button data-add-saved disabled={!!busy||edited||!!pendingSave} onClick={()=>setAdding(true)}>{uiText("添加现有项目数据")}</Button>}{!usage&&<Button icon={<Add24Regular />} onClick={newFamily}>{t("添加基础型号")}</Button>}</div></div>
@@ -491,7 +541,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
             <ListPanel header={<div className="toolbar-row"><Input contentBefore={<Search24Regular />} placeholder={state.project.registration_review?t('搜索年份、定位、型号、实体或视觉等级'):t("搜索名称、编号、UUID、Entity")} value={search} onChange={(_, d) => setSearch(d.value)} className="search" />
              <ViewSwitches mode={modelView} usage={usage} position={changeView} countries={showCountries}/>
              <Text size={200}>{new Set(models.map(m=>m.model_uid)).size}{" "}{t("个单位")}</Text></div>}>
-            <ModelHierarchy editSeries={series=>{if(edited||pendingSave){setNotice(uiText("请先保存当前编辑"));return;}if(search){setNotice(uiText("请先清空搜索，再编辑完整系列"));return;}setSeriesEdit(series);}} visitSource={goToSource} usage={usage} users={users} reveal={returnSlot?.uid===selected||!!selected&&revealed===selected} view={modelView} key={`${modelView}/${country}/${branch}/${usage}/${revealed||""}`} snap={snap!} models={models} selected={selected} onSelect={setSelected} onEdit={row=>editModel(state.models.find(m=>m.model_uid===row.model_uid)!,usage&&!byRule?(useTag||users.get(row.model_uid)?.[0]?.game_tag||''):'')} onAdd={newModel} onFamilyEdit={f=>setEditor({kind:'family',row:clone(f)})} onFamilyDelete={deleteFamily} country={country} major={branch} search={search} /></ListPanel>
+            <ModelHierarchy editSeries={series=>{if(edited||pendingSave){setNotice(uiText("请先保存当前编辑"));return;}if(search){setNotice(uiText("请先清空搜索，再编辑完整系列"));return;}setSeriesEdit(series);}} visitSource={goToSource} usage={usage} users={users} reveal={returnSlot?.uid===selected||!!selected&&revealed===selected} view={modelView} key={`${modelView}/${country}/${branch}/${usage}/${revealed||""}`} snap={snap!} models={models} selected={selected} onSelect={id=>{if(!edited&&!pendingSave)setSelected(id);}} onEdit={row=>edited||pendingSave?setError(t('请先保存或取消当前编辑')):editModel(state.models.find(m=>m.model_uid===row.model_uid)!,usage&&!byRule?(useTag||users.get(row.model_uid)?.[0]?.game_tag||''):'')} onAdd={newModel} onFamilyEdit={f=>setEditor({kind:'family',row:clone(f)})} onFamilyDelete={family=>askRemoval('family',family)} country={country} major={branch} search={search} /></ListPanel>
           </>}
           {importing&&<Preparation path={modSource} setPath={setModSource}  main={snap!} onMerged={refresh} onState={setPreparedState} countryFilter={country} majorFilter={branch}/>}
           {page==='reality'&&<RealitySettings key={state.project.model_import?.host_kind} hostControls={<HostAdaptation compact key={state.project.revision} state={state} onSave={async next=>{await save(next,t('保存宿主装备适配'));setNavFilter('all');setCreatingPosition(false);setCreatingLink(false);}}/>} onOpen={()=>setCreatingPosition(false)} creating={creatingPosition||creatingLink} onCreate={()=>{setEditor(null);setCreatingLink(false);setCreatingPosition(true);}} filter={navFilter} state={state} onSave={async next=>{await save(next,'保存现实定位');}}/>}
@@ -551,9 +601,9 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
       {editor?.kind==='route'&&state&&<PositionLinkPanel defaults={snap?.chassis_preview} key={editor.row.route_uid} state={state} initial={editor.row} onSave={async next=>{await save(next,'编辑链路');}} onClose={()=>setEditor(null)}/>}
       {creatingLink&&state&&(page==='reality'||page==='library')&&<PositionLinkPanel defaults={snap?.chassis_preview} key={page} state={state} onSave={async next=>{await save(next,'保存链路');}} onClose={()=>setCreatingLink(false)}/>}
       {creatingPosition&&state&&(page==='reality'||page==='library')&&<PositionCreatePanel key={`${page}/${navFilter}`} state={state} mode={page==='reality'?'reality':'game'} filter={navFilter} onSave={async next=>{await save(next,'新增定位');}} onClose={()=>setCreatingPosition(false)}/>}
-      <div className={`editor-shell ${editor && editor.kind!=='route' ? 'is-open' : 'is-closed'}`}>{editor && editor.kind!=='route' && state && <SidebarResize editor/>}{editor && editor.kind!=='route' && state && <aside className="editor"><div className="editor-head"><div><strong>{editor.kind === 'settings' ? t("编辑项目设置") : `${t(editor.fresh ? "添加{0}" : "编辑{0}", { model: t("单位"), family: editor.fresh ? t("基础型号") : t("家族"), source: t("来源"), route: t("路线"), appearance: t("外观") }[editor.kind])}`}</strong><small>{t("修改完成后保存到项目数据库")}</small></div><Button className="editor-toggle" appearance="subtle" icon={<CloseEditorIcon/>} aria-label={t("关闭编辑")} onClick={() => setEditor(null)} /></div><div className="editor-scroll">
+      <div className={`editor-shell ${editor && editor.kind!=='route' ? 'is-open' : 'is-closed'}`}>{editor && editor.kind!=='route' && state && <SidebarResize editor/>}{editor && editor.kind!=='route' && state && <aside className="editor"><div className="editor-head"><div><strong>{editor.kind === 'settings' ? t("编辑项目设置") : `${t(editor.fresh ? "添加{0}" : "编辑{0}", { model: t("单位"), family: editor.fresh ? t("基础型号") : t("家族"), source: t("来源"), route: t("路线"), appearance: t("外观") }[editor.kind])}`}</strong><small>{t("修改完成后保存到项目数据库")}</small></div><Button className="editor-toggle" appearance="subtle" icon={<CloseEditorIcon/>} aria-label={t("关闭编辑")} onClick={()=>{if(edited||pendingSave)setClosingEditor(true);else setEditor(null);}} /></div><div className="editor-scroll">
         {editor.kind === 'model' && <>
-          <SharingPanel key={editor.row.model_uid+'-'+editor.row._recipient} state={state} model={editor.row} update={rows=>updateEditor('_deployments',rows)} updateGroups={groups=>updateEditor('_countryGroups',groups)} updateRules={rows=>updateEditor('cross_rules',rows)} source={()=>goToSource(state.models.find(m=>m.model_uid===editor.row.model_uid)!)}/>
+          <SharingPanel key={editor.row.model_uid+'-'+editor.row._recipient} state={state} model={editor.row} changeOrigin={value=>updateEditor('_sourceChange',value)} update={rows=>updateEditor('_deployments',rows)} updateGroups={groups=>updateEditor('_countryGroups',groups)} updateRules={rows=>updateEditor('cross_rules',rows)} source={()=>goToSource(state.models.find(m=>m.model_uid===editor.row.model_uid)!)}/>
           {!editor.row._recipient&&<>
           {!editor.fresh&&<details className="gi-library" open={returnSlot?.uid===editor.row.model_uid||undefined}>
             <summary>{uiText("游戏匹配 · 模型库共享设置")}</summary>
@@ -637,7 +687,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
           <HostSelection value={editor.row.model_import||importDefaults} onChange={patch => updateEditor('model_import', {...(editor.row.model_import||importDefaults),...patch})}/>
           <div className="uuid">{t("项目 UUID ·")}{" "}{editor.row.project_uid}</div>
         </>}
-      </div>{pendingSave && <div className="number-preview"><strong>{t("编号变化预览")}</strong>{pendingSave.changes.slice(0, 12).map(r => <div key={r.uuid}>{short(r.uuid)}：{r.before || t("无")} → {r.after || t("无")}</div>)}{pendingSave.changes.length > 12 && <small>{t("另有")}{" "}{pendingSave.changes.length - 12}{" "}{t("项变化")}</small>}</div>}<div className="editor-foot">{editor.kind==='model'&&!editor.fresh&&!editor.row._recipient&&<Button icon={<Delete24Regular />} disabled={!!busy} onClick={()=>{const tags=users.get(editor.row.model_uid)||[];if(tags.length>1&&!window.confirm('清除源型号会影响 '+tags.map(d=>d.game_tag).join('、')+'。确定清除吗？'))return;action('delete',{uid:editor.row.model_uid});}}>{t("清除型号")}</Button>}<Button onClick={() => { setEditor(null); setPendingSave(null); }}>{t("取消")}</Button><Button appearance="primary" icon={<Save24Regular />} disabled={!!busy} onClick={saveEditor}>{pendingSave ? t("确认编号变化并保存") : t("保存")}</Button></div></aside>}</div>
+      </div>{pendingSave && <div className="number-preview"><strong>{t("编号变化预览")}</strong>{pendingSave.originOverflow&&<div>{t("目标国家的编号段已满，迁入型号将暂不分配显示编号。")}</div>}{pendingSave.changes.slice(0, 12).map(r => <div key={r.uuid}>{short(r.uuid)}：{r.before || t("无")} → {r.after || t("无")}</div>)}{pendingSave.changes.length > 12 && <small>{t("另有")}{" "}{pendingSave.changes.length - 12}{" "}{t("项变化")}</small>}</div>}<div className="editor-foot">{editor.kind==='model'&&!editor.fresh&&!editor.row._recipient&&<Button icon={<Delete24Regular />} data-clear-model disabled={!!busy} onClick={()=>askRemoval('model',editor.row)}>{t("清除型号")}</Button>}<Button onClick={() => { setEditor(null); setPendingSave(null); }}>{t("取消")}</Button><Button appearance="primary" icon={<Save24Regular />} disabled={!!busy} onClick={saveEditor}>{pendingSave ? t("确认编号变化并保存") : t("保存")}</Button></div></aside>}</div>
     </div>
   </div></PanelHistory.Provider>;
 }

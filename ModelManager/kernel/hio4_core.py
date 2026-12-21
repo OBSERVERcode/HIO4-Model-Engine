@@ -161,6 +161,8 @@ def save(db: sqlite3.Connection, state: dict, action: str, expected_revision: in
     if before["project"]["revision"] != expected_revision:
         raise ValueError("项目修订已变化，请刷新并合并冲突")
     draft = copy.deepcopy(state)
+    from hio4_countries import apply_source_changes
+    apply_source_changes(draft)
     from hio4_game_install import apply_game_default
     apply_game_default(draft)
     # A previously linked workshop can be offline. Validate newly selected directories.
@@ -241,24 +243,38 @@ def history_heads(db: sqlite3.Connection) -> dict:
 
 def undo(db: sqlite3.Connection, revision=None, *, redo=False) -> dict:
     """Restore a committed snapshot without replaying imports, exports or UI actions."""
-    direction = 'redo' if redo else 'undo'
+    return _restore_history(db, revision, 'redo' if redo else 'undo')
+
+
+def discard_changes(db, revision, checkpoint):
+    # The next journal entry contains the exact on-disk state at the save point.
+    if type(checkpoint) is not int or type(revision) is not int or not 0 <= checkpoint < revision:
+        raise ValueError('无效的项目保存点')
+    return _restore_history(db, revision, 'discard', checkpoint)
+
+
+def _restore_history(db, revision, direction, checkpoint=None):
     with db:
         db.execute('BEGIN IMMEDIATE')
         raw = db.execute('SELECT payload FROM state WHERE id=1').fetchone()[0]
         current = project_layers.read(db,'state',raw)['project']
         if revision is not None and current['revision'] != revision:
             raise ValueError('项目修订已变化，请刷新后重试')
-        target = history_heads(db)[direction]
+        target = checkpoint+1 if checkpoint is not None else history_heads(db)[direction]
         if target is None:
-            raise ValueError('没有可重做的操作' if redo else '没有可撤销的操作')
-        column = 'after_json' if redo else 'before_json'
-        data = db.execute('SELECT '+column+' FROM changes WHERE revision=?',(target,)).fetchone()[0]
-        restored = storage_loads(data)
+            raise ValueError('没有可重做的操作' if direction=='redo' else '没有可撤销的操作')
+        column = 'after_json' if direction=='redo' else 'before_json'
+        row = db.execute('SELECT '+column+' FROM changes WHERE revision=?',(target,)).fetchone()
+        if not row:raise ValueError('未找到项目保存点，已保留当前内容')
+        restored = storage_loads(row[0])
+        if checkpoint is not None and restored['project']['revision']!=checkpoint:
+            raise ValueError('保存点修订不匹配，已保留当前内容')
         if restored['project']['project_uid'] != current['project_uid']:
             raise ValueError('历史记录与当前项目不匹配')
         rev = current['revision'] + 1
         restored['project']['revision'] = rev
-        restored['project']['output_dir']=current.get('output_dir','')
+        if checkpoint is None or current.get('recovery_copy'):
+            restored['project']['output_dir']=current.get('output_dir','')
         if current.get('recovery_copy'):
             restored['project']['recovery_copy']=True
             restored['project']['maintenance_output_dir']=current.get('maintenance_output_dir','')
@@ -267,7 +283,7 @@ def undo(db: sqlite3.Connection, revision=None, *, redo=False) -> dict:
         db.execute('UPDATE state SET payload=? WHERE id=1',(payload,))
         project_layers.publish(db,'state',payload)
         db.execute('INSERT INTO changes(revision,action,before_json,after_json) VALUES(?,?,?,?)',
-                   (rev,'@history/'+direction,raw,payload))
+                   (rev,'放弃未保存的项目更改' if direction=='discard' else '@history/'+direction,raw,payload))
     return restored
 
 

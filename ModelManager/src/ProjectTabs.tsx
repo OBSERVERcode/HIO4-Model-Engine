@@ -17,11 +17,15 @@ declare global {
 }
 type Tabs={fresh:string[];items:{id:string;name:string;kind?:'batch';origin?:string}[];active:string;open:string[]};
 type Batch={keep_position?:boolean;copy_assets?:boolean;state:Row;revision:number;preparation_revision:number};
+const sessionRoot=(id:string)=>document.getElementById('session-'+id);
+function dirty(id:string){
+ return !!sessionRoot(id)?.querySelector('[data-project-dirty="true"],[data-panel-edited="true"]');
+}
 type Request={kind:'recover'|'new'|'open'|'close';source:string};
 const Space=createContext<{
  markSaved:(id:string)=>Promise<void>;newBatch:(id:string,source?:Row)=>void;register:(key:string,handler:Handler)=>()=>void;
  fileAction:(id:string,op:Operation,closing?:boolean)=>Promise<void>;
- tabs:Tabs;busy:boolean;request:(r:Request)=>void;choose:(id:string)=>void;
+ tabs:Tabs;modified:string[];busy:boolean;request:(r:Request)=>void;choose:(id:string)=>void;
  importBatch:(source:string,batch:Batch)=>Promise<void>;rename:(id:string,name:string)=>void;close:(id:string)=>void;
 }>(null!);
 export const useSpace=()=>useContext(Space);
@@ -40,7 +44,7 @@ async function session<T=Tabs>(action='list',id?:string,token?:string):Promise<T
 }
 
 export function ProjectTabs({disabled}:{disabled:boolean}){
- const {tabs,busy,request,choose,close,fileAction}=useSpace();
+ const {tabs,modified,busy,request,choose,close,fileAction}=useSpace();
  const source=tabs.active;
  const current=useRef<HTMLDivElement>(null);
  const tablist=useRef<HTMLDivElement>(null);
@@ -68,10 +72,10 @@ export function ProjectTabs({disabled}:{disabled:boolean}){
     const active=id===source;
     return <Menu key={id} openOnContext><MenuTrigger disableButtonEnhancement>
     <div className={'project-tab'+(active?' active':'')} ref={active?current:null}>
-     <button type="button" role="tab" aria-selected={active} disabled={locked} title={name} onClick={()=>choose(id)}
+     <button type="button" role="tab" aria-selected={active} disabled={locked} title={modified.includes(id)?name+' · '+t('未保存'):name} onClick={()=>choose(id)}
       onKeyDown={e=>{if(!locked&&['ArrowLeft','ArrowRight'].includes(e.key)){
        e.preventDefault();choose(tabs.open[(i+(e.key==='ArrowLeft'?-1:1)+tabs.open.length)%tabs.open.length]);
-      }}}>{tabs.items.find(i=>i.id===id)?.kind==='batch'?<FolderArrowUp16Regular/>:<Box16Regular/>}<span>{title}</span>{suffix&&<span className="tab-copy">{suffix}</span>}</button>
+      }}}>{tabs.items.find(i=>i.id===id)?.kind==='batch'?<FolderArrowUp16Regular/>:<Box16Regular/>}<span>{title}</span>{modified.includes(id)&&<i className="unsaved-dot" aria-label={t('未保存')}/>}{suffix&&<span className="tab-copy">{suffix}</span>}</button>
      <button className="close-project" disabled={locked} title={t('关闭项目标签')} aria-label={t('关闭项目标签')+' '+name} onClick={()=>close(id)}><Dismiss16Regular/></button>
     </div></MenuTrigger>
     <MenuPopover><MenuList>
@@ -92,6 +96,22 @@ export function ProjectTabs({disabled}:{disabled:boolean}){
 export default function Workspace(props:{mode:string;onMode:(value:string)=>void}){
  const [tabs,setTabs]=useState<Tabs|null>(null);
  const [visited,setVisited]=useState<Record<string,boolean>>({});
+ const [reloads,reload]=useState<Record<string,number>>({});
+ const [modified,setModified]=useState<string[]>([]);
+ useLayoutEffect(()=>{
+   if(!tabs)return;
+   const update=()=>{const next=tabs.open.filter(changed);
+     setModified(old=>old.join()===next.join()?old:next);
+   };
+   const observer=new MutationObserver(update);
+   for(const id of tabs.open){
+     const root=sessionRoot(id);
+     if(root)observer.observe(root,{attributes:true,childList:true,subtree:true,
+       attributeFilter:['data-project-dirty','data-panel-edited','data-has-content']});
+   }
+   update();
+   return ()=>observer.disconnect();
+ },[tabs,visited,reloads]);
  type BackupList={verified:boolean;rows:{time:number;name:string;revision:number;error?:string;token:string}[]};
  const [backups,setBackups]=useState<BackupList>();
  const [dialog,setDialog]=useState<Request|null>(null);
@@ -107,7 +127,7 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  function changed(id:string){
    const node=document.getElementById('session-'+id);
    if(!node)return !!tabs?.fresh.includes(id);
-   return !!node?.querySelector('[data-project-dirty="true"],[data-panel-edited="true"]')||
+   return dirty(id)||
     !!(tabs?.fresh.includes(id)&&node?.querySelector('[data-has-content="true"]'));
  }
  async function exitClean(){
@@ -124,6 +144,7 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  useEffect(()=>window.projectQuit?.listen(()=>{
    if(!tabs){window.projectQuit?.accept();return;}
    if(lock.current||dialog?.kind==='close')return;
+   if(document.querySelector('[data-confirm-removal],[data-editor-prompt]'))return;
    const ids=tabs.open.filter(changed);
    if(tabs.open.some(id=>document.getElementById('session-'+id)?.querySelector('[data-project-busy="true"]'))){
      notify(t('请等待当前操作完成'),'error');return;
@@ -147,12 +168,16 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  useEffect(()=>{void run(()=>session());},[]);
  useEffect(()=>{
    function shortcut(e:KeyboardEvent){
+    if(e.defaultPrevented||e.isComposing)return;
     if(dialog?.kind==='close'&&!lock.current&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.repeat){
       if(e.key.toLowerCase()==='s'){e.preventDefault();saveClosing(dialog.source);}
       if(e.key.toLowerCase()==='n'){e.preventDefault();void discard(dialog.source);}
       return;
     }
     if(!tabs||!e.ctrlKey||e.altKey||lock.current||dialog||document.querySelector('[role=dialog]'))return;
+    if(e.key.toLowerCase()==='w'&&tabs.active&&!e.shiftKey){
+      e.preventDefault();if(!e.repeat)close(tabs.active);return;
+    }
     if(e.key.toLowerCase()==='s'&&tabs.active){
       e.preventDefault();void fileAction(tabs.active,e.shiftKey?'copy':'save');return;
     }
@@ -162,8 +187,12 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
      choose(tabs.open[(idx+(e.shiftKey?-1:1)+tabs.open.length)%tabs.open.length]);
     }
    }
+   function unload(e:BeforeUnloadEvent){
+     if(!window.projectQuit&&tabs?.open.some(changed)){e.preventDefault();e.returnValue=true;}
+   }
    window.addEventListener('keydown',shortcut);
-   return ()=>window.removeEventListener('keydown',shortcut);
+   window.addEventListener('beforeunload',unload);
+   return ()=>{window.removeEventListener('keydown',shortcut);window.removeEventListener('beforeunload',unload);};
  });
  if(!tabs)return error?<div role="alert">{error}</div>:<Spinner label={t('读取项目')}/>;
  const active=tabs.active;
@@ -218,7 +247,7 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
    if(quitQueue.current.length){
     quitQueue.current.shift();
     if(!quitQueue.current.length)await exitClean();
-    else request({kind:'close',source:quitQueue.current[0]});
+    else {setError('');setDialog({kind:'close',source:quitQueue.current[0]});}
     return;
    }
    if(!next)apply(await session('close',id));
@@ -252,7 +281,15 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  async function discard(id:string){
    if(lock.current)return;
    lock.current=true;setBusy(true);
-   try{await finishClose(id,true);}
+   try{
+     const shell=sessionRoot(id)?.querySelector<HTMLElement>('.shell[data-project-modified=true]');
+     if(shell&&!tabs!.fresh.includes(id)){
+       await bridge('discard_changes',{revision:Number(shell.dataset.projectRevision),checkpoint:Number(shell.dataset.savedRevision)},id);
+     }
+     // A later tab may cancel quitting. Never leave discarded drafts mounted.
+     if(quitQueue.current.length>1&&!tabs!.fresh.includes(id))reload(prev=>({...prev,[id]:(prev[id]||0)+1}));
+     await finishClose(id,true);
+   }
    catch(e){setError(e instanceof Error?e.message:String(e));}
    finally{lock.current=false;setBusy(false);}
  }
@@ -274,13 +311,13 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  const kind=dialog?.kind??(!tabs.open.length?'new':undefined);
  const start=kind==='open'||kind==='new';
  const cancel=()=>{quitQueue.current=[];setDialog(null);setError('');};
- return <Space.Provider value={{tabs,busy,markSaved:async id=>setTabs(await session('saved',id)),newBatch,request,choose,rename,close,importBatch,fileAction,register}}>
+ return <Space.Provider value={{tabs,modified,busy,markSaved:async id=>setTabs(await session('saved',id)),newBatch,request,choose,rename,close,importBatch,fileAction,register}}>
   {start&&<ProjectStart mode={kind} change={kind=>request({kind,source:active})} cancel={cancel}
     {...tabs} choose={choose} openLibrary={key=>void run(()=>bridge<Tabs>('open_library',{key}))} external={()=>file.current?.click()} create={create} busy={busy} error={error}/>}
   {tabs.open.filter(id=>id in visited).map(id=>
    <ProjectId.Provider key={id} value={id}><ProjectActive.Provider value={!start&&id===active}>
     <div id={'session-'+id} hidden={start||id!==active} style={{height:'100%'}}>
-     <App {...props} prepare={tabs.items.find(item=>item.id===id)?.kind==='batch'}/>
+     <App key={reloads[id]||0} {...props} prepare={tabs.items.find(item=>item.id===id)?.kind==='batch'}/>
     </div>
    </ProjectActive.Provider></ProjectId.Provider>)}
   <input hidden ref={file} type="file" accept=".sqlite,.db,.sqlite3" onChange={e=>{
@@ -293,7 +330,10 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
       {kind==='close'?<span className="prompt-heading"><Warning20Filled/>{t('是否保存文档？')}</span>:kind==='recover'?t('从备份恢复副本'):t('打开项目')}
     </DialogTitle>
     <DialogContent>
-     {dialog?.kind==='close'&&<>{t('是否保存对')} &quot;<strong style={{overflowWrap:'anywhere'}}>{tabs.items.find(i=>i.id===dialog.source)?.name}</strong>&quot; {t('的更改？')}</>}
+     {dialog?.kind==='close'&&<>{t('是否保存对')} &quot;<strong style={{overflowWrap:'anywhere'}}>{tabs.items.find(i=>i.id===dialog.source)?.name}</strong>&quot; {t('的更改？')}
+       {!tabs.fresh.includes(dialog.source)&&sessionRoot(dialog.source)?.querySelector('.shell[data-project-modified=true]')&&
+        <p>{t("不保存将撤回上次保存项目以来的所有修改，包括已确认的删除。")}</p>}
+       </>}
      {dialog?.kind==='recover'&&<>
       <p>{t('将在新标签中打开副本，保留当前项目和原备份。外部模型文件仍需原目录。')}</p>
       {backups&&!backups.verified&&<p role="alert">{t('当前项目无法读取，请核对备份名称和修订。')}</p>}

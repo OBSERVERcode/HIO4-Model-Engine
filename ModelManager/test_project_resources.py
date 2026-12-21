@@ -7,6 +7,29 @@ from project_recovery import digest
 from hio4_bindings import transition,sync_bindings
 
 class ProjectResources(unittest.TestCase):
+    def test_infantry_attack_uses_local_mesh_id(self):
+        from independent_assets import check_infantry_states
+        from hio4_source_scan import parse
+        from unittest.mock import Mock
+        graph=Mock()
+        body=parse('pdxmesh=body attach={name=rifle1 Right_Hand_node=gun} '
+                   'state={name=attack animation=charge_mg} state={name=attack animation=charge_rifle}')
+        mesh=parse('animation={id=charge_mg type=charge_rifle}')
+        graph.effective.side_effect=lambda kind,name:dict(nodes=body if kind=='entity' else mesh)
+        with self.assertRaisesRegex(ValueError,'attack → charge_rifle'):
+            check_infantry_states(graph,'soldier')
+        mesh.extend(parse('animation={id=charge_rifle type=rifle_clip}'))
+        check_infantry_states(graph,'soldier')
+
+    def test_utt_infantry_tiers_are_host_specific(self):
+        from hio4_tier_plan import catalog
+        self.assertEqual(len(catalog('vanilla')['infantry_equipment']['tiers']),4)
+        spec=catalog('utt')['infantry_equipment']
+        self.assertEqual(spec['sprite'],'infantry')
+        self.assertEqual([t['equipment'] for t in spec['tiers']],['infantry_equipment_'+str(i) for i in range(9)])
+        self.assertEqual([(t['technology'],t['parent']) for t in spec['tiers'][4:]],
+                         [('infantry_cw'+str(i),'infantry_equipment_'+str(i+2)) for i in range(1,6)])
+
     def test_isolate_typed_references(self):
         from independent_assets import isolate_block
         aliases={('pdxmesh','body'):'safe_body',('entity','gun'):'safe_gun',('animation','idle'):'safe_idle'}

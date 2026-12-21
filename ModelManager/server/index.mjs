@@ -83,7 +83,7 @@ export async function projectCopy(id,target,changes){
   if(!answer.ok)throw Error(answer.error);
 }
 
-const allowed = new Set(['check_saved','find_rt56','find_tech60','find_kr','find_utt', 'init', 'load', 'save', 'delete', 'delete_preview', 'undo', 'redo', 'preview', 'reorder_preview', 'scan', 'plugin_export', 'local_mod', 'match_utt_icons', 'import_preview', 'import', 'physical_import', 'scene_inspect', 'scene_save', 'scene_export', 'export', 'route_inspect', 'source_catalog', 'source_scan', 'source_resolve',  'asset_game_library', 'asset_scan', 'asset_detail', 'asset_export']);
+const allowed = new Set(['discard_changes','check_saved','find_rt56','find_tech60','find_kr','find_utt', 'init', 'load', 'save', 'delete', 'delete_preview', 'undo', 'redo', 'preview', 'reorder_preview', 'scan', 'plugin_export', 'local_mod', 'match_utt_icons', 'import_preview', 'import', 'physical_import', 'scene_inspect', 'scene_save', 'scene_export', 'export', 'route_inspect', 'source_catalog', 'source_scan', 'source_resolve',  'asset_game_library', 'asset_scan', 'asset_detail', 'asset_export']);
 
 allowed.add('sharing_options');
 allowed.add('project_resources');
@@ -362,6 +362,7 @@ const server = http.createServer(async (req, res) => {
         }
       }
       if(query.action==='init')tabs.register(dbPath,answer.result.state.project.name,true);
+      else if(query.action==='discard_changes')tabs.name(dbPath,answer.result.name);
       else if(answer.result?.state?.project && ['load','save','undo','redo'].includes(query.action))
         tabs.name(dbPath,answer.result.state.project.name);
     }

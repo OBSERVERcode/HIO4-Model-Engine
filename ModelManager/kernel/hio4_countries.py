@@ -4,6 +4,52 @@ import json
 import re
 from pathlib import Path
 
+def apply_source_changes(state):
+    """Consume editor drafts before numbering. Recipients and import evidence are independent."""
+    import copy
+    moves=[(m,m.pop('_sourceChange')) for m in state['models'] if '_sourceChange' in m]
+    if not moves:return
+    countries={c['source_tag']:c['country_uid'] for c in state['countries']}
+    families={f['family_uid']:f for f in state['families'] if not f.get('deleted')}
+    touched=set()
+    for m,change in moves:
+        fid=m['family_uid']
+        family=families.get(fid)
+        target=countries.get(change.get('tag'))
+        if not target or not family or m.get('deleted') or change.get('scope') not in ('model','family'):
+            raise ValueError('来源国家或型号家族无效')
+        if family['country_uid']==target:continue
+        if fid in touched:raise ValueError('请逐个保存同一家族的来源国家修改')
+        touched.add(fid)
+        others=[r for r in state['models'] if r is not m and r['family_uid']==fid and not r.get('deleted')]
+        if others and change['scope']=='model':
+            # Keep the old family and its name for the remaining variants, even when its base moves.
+            new_id=change.get('new_family_uid')
+            if not new_id or new_id in families:raise ValueError('新家族标识无效')
+            family=copy.deepcopy(family)
+            family.update(family_uid=new_id,origin_family_uid=new_id)
+            state['families'].append(family)
+            families[new_id]=family
+            m.update(family_uid=new_id,is_base=True)
+            for icon in state.get('icons',[]):
+                if icon.get('model_uid')==m['model_uid']:icon['family_uid']=new_id
+        family['country_uid']=target
+        peers=[f for f in families.values() if f is not family and f['country_uid']==target
+               and f['major_class']==family['major_class'] and f['subrange']==family['subrange']
+               and f.get('numbering_member',True)]
+        # As in saved_merge, plugin bindings use UUIDs when the legacy block is full.
+        if state['project'].get('export_mode')=='plugin' and (family.get('numbering_member',True) or family.pop('origin_overflow',False)):
+            from hio4_numbering import ranges
+            lo,hi=ranges(state).get(family['major_class'],{}).get(family['subrange'],(0,-1))
+            if hi>=lo:
+                family['numbering_member']=len(peers)<(hi-lo+1)//10
+                if not family['numbering_member']:family['origin_overflow']=True
+        family['sort_mode']=peers[0].get('sort_mode','auto') if peers else 'auto'
+        family.pop('manual_order',None)
+        if family['sort_mode']=='manual':
+            family['manual_order']=max(f.get('manual_order',10**9) for f in peers)+1
+
+
 def validate_country_catalog(before, after):
     official=json.loads((Path(__file__).resolve().parents[1]/'src/countryNames.json').read_text('utf-8'))
     seen=set()

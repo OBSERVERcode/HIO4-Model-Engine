@@ -6,7 +6,12 @@ Both tools share the `HIO4-Model-Engine` repository and the `v0.9.27` release. I
 
 ## Changes in this revision
 
-Manager revision 128 adds a static right-hand weapon preview for infantry. Independent projects with host resource isolation enabled can rename conflicting definitions and meshes and update their references. Test hand changes, weapons on the back and firing animations in game. Plugin revision 31 is unchanged. Players already using it can keep their installation.
+**Manager revision 133 · Plugin revision 31**. Players who already use plugin revision 31 can keep their installation.
+
+- **Edit a source country.** In a model’s details, select Edit next to the source country. Search by name or tag. Compare the original and selected countries above the scrolling list. For a family with several models, choose whether to split off this model or move the entire family. Apply the change and save the model. Recipient countries keep their settings.
+- **Save a project.** Removing a model or family requires confirmation. A dot on the tab marks unsaved changes. Press Ctrl+S to save the project. When closing multiple tabs, review each pending change before saving or discarding it.
+- **Check model details.** When supplied by the project, development countries and reference years appear as read-only data. The source country describes the model or paint scheme. Recipients specify who can use it in game.
+- **Review infantry.** UTT supports equipment tiers 0 through 8. Independent exports check rifle animation references. The right-hand weapon preview is static. Check hand changes, weapons on the back and firing animations in game.
 
 ## Authors
 

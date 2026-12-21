@@ -68,6 +68,21 @@ def isolate_block(code, aliases, paths):
     for start,end,value in reversed(edits):code=code[:start]+value+code[end:]
     return code
 
+def check_infantry_states(graph, entity):
+    """A resolved model can still request an absent *local* mesh animation ID."""
+    from hio4_source_scan import fields, scalar
+    body=graph.effective('entity',entity)['nodes']
+    if not any(isinstance(a,list) and (scalar(a,'name') or '').lower().startswith('rifle')
+               for a in fields(body,'attach')):return
+    name=scalar(body,'pdxmesh')
+    if not name:return
+    mesh=graph.effective('pdxmesh',name)['nodes']
+    ids={scalar(a,'id') for a in fields(mesh,'animation') if isinstance(a,list)}
+    missing=[(scalar(s,'name') or '?')+' → '+anim for s in fields(body,'state')
+             if isinstance(s,list) and (anim:=scalar(s,'animation')) and anim not in ids]
+    if missing:raise ValueError('步兵网格缺少动作编号 '+entity+' / '+name+' · '+' / '.join(missing))
+
+
 def stage(state,library,audit,patch):
     from cross_export import words
     from hio4_source_icons import resolve_designer_icon
@@ -222,6 +237,7 @@ def stage(state,library,audit,patch):
     for entity in sorted(entities):
         issues=reopened.resolve(dict(entity=entity),reference_only=True,include_declarations=False)['unresolved']
         if issues:raise ValueError('独立回读失败 '+entity+' · '+' / '.join(issues))
+        check_infantry_states(reopened,entity)
     for icon in icons:resolve_designer_icon(reopened,icon)
     manifest={p.relative_to(patch).as_posix():digest(p) for p in sorted(patch.rglob('*'))
               if p.is_file() and p.relative_to(patch).parts[0].lower() in ('gfx','interface','localisation','sound')}

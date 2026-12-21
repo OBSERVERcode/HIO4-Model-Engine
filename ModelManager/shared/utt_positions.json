@@ -1,4 +1,100 @@
 {
+  "infantry_equipment": {
+    "family": "infantry_equipment",
+    "sprite": "infantry",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "infantry_weapons",
+        "equipment": "infantry_equipment_0",
+        "base": "infantry_equipment_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "infantry_weapons1",
+        "equipment": "infantry_equipment_1",
+        "base": "infantry_equipment_1",
+        "parent": "infantry_equipment_0",
+        "level": "1",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_infantry_weapons",
+        "equipment": "infantry_equipment_2",
+        "base": "infantry_equipment_2",
+        "parent": "infantry_equipment_1",
+        "level": "2",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1942,
+        "technology": "advanced_infantry_weapons",
+        "equipment": "infantry_equipment_3",
+        "base": "infantry_equipment_3",
+        "parent": "infantry_equipment_2",
+        "level": "3",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1950,
+        "technology": "infantry_cw1",
+        "equipment": "infantry_equipment_4",
+        "base": "infantry_equipment_4",
+        "parent": "infantry_equipment_3",
+        "level": "4",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1960,
+        "technology": "infantry_cw2",
+        "equipment": "infantry_equipment_5",
+        "base": "infantry_equipment_5",
+        "parent": "infantry_equipment_4",
+        "level": "5",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1970,
+        "technology": "infantry_cw3",
+        "equipment": "infantry_equipment_6",
+        "base": "infantry_equipment_6",
+        "parent": "infantry_equipment_5",
+        "level": "6",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1980,
+        "technology": "infantry_cw4",
+        "equipment": "infantry_equipment_7",
+        "base": "infantry_equipment_7",
+        "parent": "infantry_equipment_6",
+        "level": "7",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1990,
+        "technology": "infantry_cw5",
+        "equipment": "infantry_equipment_8",
+        "base": "infantry_equipment_8",
+        "parent": "infantry_equipment_7",
+        "level": "8",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      }
+    ]
+  },
   "amechanized_equipment": {
     "family": "amechanized_equipment",
     "sprite": "mechanized",

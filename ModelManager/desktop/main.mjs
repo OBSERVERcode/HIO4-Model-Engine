@@ -110,5 +110,6 @@ else {
     app.quit();
   });
   app.on('window-all-closed', () => app.quit());
-  app.on('before-quit', () => server?.close());
+  // Keep the project API available until every save prompt has finished.
+  app.on('will-quit', () => server?.close());
 }

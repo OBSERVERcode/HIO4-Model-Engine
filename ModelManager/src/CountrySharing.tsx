@@ -1,4 +1,4 @@
-import {t as uiText} from './i18n';
+import {t as uiText,uiName} from './i18n';
 import {useState} from 'react';
 import {Button} from '@fluentui/react-components';
 import {CountryIdentity} from './CountryLanguage';
@@ -10,6 +10,7 @@ import {useProjectId,type State,type Row} from './api';
 import names from './countryNames.json';
 import './sharing.css';
 import {CrossFields,ScopeRules} from './CrossRules';
+import SourceCountry from './SourceCountry';
 import {SharingDialog} from './SharingDialog';
 
 export function recipients(rows:Row[]){
@@ -55,8 +56,8 @@ export function Flag({tag,project}:{tag:string;project:Row}){
  return <CountryIdentity tag={tag} project={project} size="small"/>;
 }
 
-export function SharingPanel({state,model,update,updateRules,updateGroups,source}:{state:State;model:Row;update:(rows:Row[])=>void;updateRules:(rows:Row[])=>void;updateGroups:(groups:Row)=>void;source:()=>void}){
- const uid=model.model_uid,origin=sourceTag(state,model);
+export function SharingPanel({state,model,update,updateRules,updateGroups,changeOrigin,source}:{changeOrigin:(value:Row|undefined)=>void;state:State;model:Row;update:(rows:Row[])=>void;updateRules:(rows:Row[])=>void;updateGroups:(groups:Row)=>void;source:()=>void}){
+ const uid=model.model_uid,original=sourceTag(state,model),origin=model._sourceChange?.tag||original;
  const host=hostId(state.project),project=useProjectId();
  const rows:Row[]=model._deployments??state.deployments.filter(d=>d.model_uid===uid&&!d.deleted);
  const [active,pick]=useState<string>(model._recipient||'');
@@ -88,11 +89,20 @@ export function SharingPanel({state,model,update,updateRules,updateGroups,source
    setDialog(false);
  }
  const inherited=mergedCard(model.game_card);
+ const factTitle=model.reality_fact?.model;
+ const sameTitle=typeof factTitle==='string'&&factTitle.toLowerCase()===model.name_en?.toLowerCase();
  const shared=rows.some(r=>r.enabled!==false&&r.game_tag!==origin&&r.game_tag!=='GEN'&&r.cross?.enabled!==false&&(r.cross?.mode||'managed')==='managed');
  const included=d?.cross?.enabled??(shared||active!==origin);
  return <section className="country-share">
    <div className="share-body">
+     {Array.isArray(model.reality_fact?.countries)&&model.reality_fact.countries.length>0&&
+       <div className="share-head" data-reality-country>
+         <strong>{uiText("现实研制国")}</strong>
+         <span>{model.reality_fact.countries.map((country:string)=>uiText(country)).join(" / ")}</span>
+         <small>{uiName({name_en:factTitle,name_zh:sameTitle?model.name_zh:undefined})}{model.reality_fact.year ? " · "+model.reality_fact.year : ""}</small>
+       </div>}
      <div className="share-head"><strong>{uiText("来源国家")}</strong><CountryIdentity tag={origin} project={state.project}/>
+       <SourceCountry state={state} model={model} original={original} change={changeOrigin}/>
        {model._recipient&&<Button size="small" data-source-country onClick={source}>{uiText("源型号")}</Button>}
      </div>
      <div className="share-head"><strong>{uiText("使用国家")}</strong><small>{rows.filter(r=>r.enabled!==false).length} {uiText("国 ·")} {model.cross_rules?.length||0} {uiText("条范围规则")}</small>
