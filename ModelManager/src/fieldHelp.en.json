@@ -1,0 +1,602 @@
+{
+  "archetype": {
+    "label": "Equipment family / national pool key",
+    "meaning": "The family of the auxiliary equipment, or the target equipment key in direct-pool mode. Use the game key here."
+  },
+  "parent": {
+    "label": "Parent equipment",
+    "meaning": "The specific chassis or airframe inherited by the generated equipment, taken from a verified template."
+  },
+  "sprite": {
+    "label": "Model lookup prefix",
+    "meaning": "Combines with visual_level to form the numeric entity alias. Equipment families can share this prefix."
+  },
+  "kind": {
+    "label": "Import method",
+    "meaning": "Use auxiliary for the named auxiliary route or direct_pool for a national pool."
+  },
+  "adapter": {
+    "label": "Generation adapter",
+    "meaning": "Selects the generator implementation that builds the route. Adding fields alone does not create an adapter."
+  },
+  "probe_role": {
+    "label": "Verified template selector",
+    "meaning": "Selects the verified template used by Studio."
+  },
+  "role": {
+    "label": "Position role",
+    "meaning": "Role identifier in the project's compilation table."
+  },
+  "game_tag": {
+    "label": "Receiving country",
+    "meaning": "Country that receives the event or the icon or model pool entry."
+  },
+  "source_tag": {
+    "label": "Country of origin",
+    "meaning": "Identifies the source country for asset filing and naming. It can differ from the receiving country."
+  },
+  "dependencies": {
+    "label": "Sources and dependencies",
+    "meaning": "Records required mods, DLC, and versions. The record does not install dependencies."
+  },
+  "definition_source": {
+    "label": "Definition source",
+    "meaning": "Scanned file path for tracing the definition back to its source."
+  },
+  "configuration_status": {
+    "label": "Configuration status",
+    "meaning": "Records template matching or pending adapter work."
+  },
+  "runtime_status": {
+    "label": "In-game verification status",
+    "meaning": "Records results from running the game. Static validation does not change this status."
+  },
+  "icon_gfx": {
+    "label": "Icon GFX key",
+    "meaning": "References a spriteType declaration by name. Enter the key instead of the image path."
+  },
+  "visual_level": {
+    "label": "Visual level",
+    "meaning": "Matches the number in the entity alias and is generated from the permanent visual ID."
+  },
+  "module_slots": {
+    "label": "Module slots",
+    "meaning": "Use inherit to inherit the slots of the parent equipment. Each slot accepts specific module types."
+  },
+  "variant_name": {
+    "label": "Variant name key",
+    "meaning": "Localization key used for the variant name."
+  },
+  "derived_variant_name": {
+    "label": "Derived variant name key",
+    "meaning": "Template key used for names of derived designs. Its behavior was not tested independently in this project."
+  },
+  "active": {
+    "label": "Equipment activation",
+    "meaning": "The V14 auxiliary equipment uses no and is added through an event."
+  },
+  "year": {
+    "label": "Equipment year",
+    "meaning": "The year in the equipment definition. Visual level and pool weight are separate fields."
+  },
+  "priority": {
+    "label": "Equipment priority",
+    "meaning": "V14 uses -1. The full sorting behavior has not been tested independently."
+  },
+  "is_buildable": {
+    "label": "Buildable flag",
+    "meaning": "V14 uses no to restrict direct construction of auxiliary equipment."
+  },
+  "is_convertable": {
+    "label": "Convertible flag",
+    "meaning": "V14 uses no to control equipment conversion eligibility."
+  },
+  "can_be_produced": {
+    "label": "Production condition",
+    "meaning": "V14 uses always = no."
+  },
+  "create_equipment_variant": {
+    "label": "Create equipment variant",
+    "meaning": "Creates an equipment design in the current country scope."
+  },
+  "type": {
+    "label": "Variant equipment key",
+    "meaning": "References the generated equipment in create_equipment_variant."
+  },
+  "model": {
+    "label": "Variant model",
+    "meaning": "References the semantic entity in the event. The matching visual_level still applies."
+  },
+  "modules": {
+    "label": "Starting modules",
+    "meaning": "Maps module slot keys to module IDs. Tanks and aircraft use different slots."
+  },
+  "allow_without_tech": {
+    "label": "Allow creation without research",
+    "meaning": "Allows creation before the equipment technology is researched. Module and dependency requirements still apply."
+  },
+  "obsolete": {
+    "label": "Obsolete flag",
+    "meaning": "Controls whether the new variant is marked obsolete."
+  },
+  "add_namespace": {
+    "label": "Event namespace",
+    "meaning": "Registers the event ID prefix."
+  },
+  "id": {
+    "label": "Event or animation ID",
+    "meaning": "Identifies the event in an event block or the animation alias in pdxmesh.animation."
+  },
+  "hidden": {
+    "label": "Hidden event",
+    "meaning": "Runs the event without a visible dialog."
+  },
+  "is_triggered_only": {
+    "label": "Triggered-only event",
+    "meaning": "Runs when explicitly called."
+  },
+  "immediate": {
+    "label": "Immediate effects",
+    "meaning": "Effects executed when the event fires."
+  },
+  "limit": {
+    "label": "Condition block",
+    "meaning": "Filters entries within the enclosing scope, such as an event or a national pool."
+  },
+  "original_tag": {
+    "label": "Original country tag",
+    "meaning": "Restricts the event to the receiving country's original tag."
+  },
+  "is_ai": {
+    "label": "AI condition",
+    "meaning": "V14 uses no to restrict the event to player countries."
+  },
+  "has_country_flag": {
+    "label": "Check country flag",
+    "meaning": "Prevents repeated imports for the same country."
+  },
+  "set_country_flag": {
+    "label": "Set country flag",
+    "meaning": "Records completion of the import for the country."
+  },
+  "on_startup": {
+    "label": "Startup hook",
+    "meaning": "Calls the country event on startup."
+  },
+  "every_country": {
+    "label": "Iterate countries",
+    "meaning": "Filters and visits countries according to the specified conditions."
+  },
+  "country_event": {
+    "label": "Country event",
+    "meaning": "Defines or calls a country event depending on scope."
+  },
+  "allowed": {
+    "label": "Decision eligibility",
+    "meaning": "Sets eligibility conditions for the decision."
+  },
+  "visible": {
+    "label": "Decision visibility",
+    "meaning": "Controls whether the decision is displayed."
+  },
+  "available": {
+    "label": "Decision availability",
+    "meaning": "Controls whether the decision can be taken."
+  },
+  "cost": {
+    "label": "Decision cost",
+    "meaning": "V14 uses zero."
+  },
+  "fire_only_once": {
+    "label": "One-time decision",
+    "meaning": "Prevents the decision from being executed again."
+  },
+  "complete_effect": {
+    "label": "Decision completion effect",
+    "meaning": "Calls the import event."
+  },
+  "ai_will_do": {
+    "label": "AI decision weight",
+    "meaning": "V14 uses factor = 0."
+  },
+  "source_entity": {
+    "label": "Source entity",
+    "meaning": "Lookup key for the imported assets. Preserve it when changing the display name."
+  },
+  "pdxmesh": {
+    "label": "Mesh declaration",
+    "meaning": "Entity reference to the declaration connecting the mesh, materials, and animations."
+  },
+  "file": {
+    "label": "Physical file path",
+    "meaning": "Points to the .mesh in pdxmesh or the .anim in an animation declaration."
+  },
+  "clone": {
+    "label": "Clone entity",
+    "meaning": "Reuses another entity. Numeric aliases use this field."
+  },
+  "meshsettings": {
+    "label": "Mesh material settings",
+    "meaning": "Specifies textures and shaders by material name and index."
+  },
+  "index": {
+    "label": "Material index",
+    "meaning": "Identifies a material slot in the mesh. Read the index from the source."
+  },
+  "texture_diffuse": {
+    "label": "Diffuse texture",
+    "meaning": "Provides material color."
+  },
+  "texture_normal": {
+    "label": "Normal map",
+    "meaning": "Provides surface normal detail."
+  },
+  "texture_specular": {
+    "label": "Specular map",
+    "meaning": "Provides material reflectivity data."
+  },
+  "shader": {
+    "label": "Shader",
+    "meaning": "Controls material rendering. Preserve the source declaration."
+  },
+  "state": {
+    "label": "Animation state",
+    "meaning": "Connects a gameplay state to animations, particles, and sounds."
+  },
+  "animation": {
+    "label": "Animation reference",
+    "meaning": "A state points to the pdxmesh animation ID. The animation declaration points to the .anim file."
+  },
+  "animation_blend_time": {
+    "label": "Animation blend time",
+    "meaning": "Controls how long animations blend during the transition."
+  },
+  "animation_speed": {
+    "label": "Animation speed",
+    "meaning": "Controls animation playback speed."
+  },
+  "default_state": {
+    "label": "Default state",
+    "meaning": "Selects the default animation state."
+  },
+  "get_state_from_parent": {
+    "label": "Inherit parent state",
+    "meaning": "Lets an attached entity follow its parent entity's state."
+  },
+  "state_time": {
+    "label": "State duration",
+    "meaning": "Controls how long the current state lasts."
+  },
+  "looping": {
+    "label": "Looping",
+    "meaning": "Controls whether the state loops."
+  },
+  "next_state": {
+    "label": "Next state",
+    "meaning": "Selects the state to enter when the current one finishes."
+  },
+  "chance": {
+    "label": "State weight",
+    "meaning": "Selection weight among state entries with the same name."
+  },
+  "propagate_state": {
+    "label": "Propagate state",
+    "meaning": "Passes the state to a specified node."
+  },
+  "event": {
+    "label": "Visual event",
+    "meaning": "Particle or sound event within an animation state."
+  },
+  "time": {
+    "label": "Visual event time",
+    "meaning": "Time parameter for a state event. Exact timing has not been tested independently."
+  },
+  "node": {
+    "label": "Node",
+    "meaning": "Identifies the node that receives an effect or state."
+  },
+  "particle": {
+    "label": "Particle effect",
+    "meaning": "References a particle declaration."
+  },
+  "keep_particle": {
+    "label": "Keep particle",
+    "meaning": "Controls particle persistence."
+  },
+  "trigger_once": {
+    "label": "Trigger once",
+    "meaning": "Controls whether the visual event can fire repeatedly."
+  },
+  "sound": {
+    "label": "Sound block",
+    "meaning": "Contains sound effect references."
+  },
+  "soundeffect": {
+    "label": "Sound effect",
+    "meaning": "References a game sound definition."
+  },
+  "light": {
+    "label": "Light",
+    "meaning": "References a lighting effect."
+  },
+  "scale": {
+    "label": "Scale",
+    "meaning": "Changes mesh or entity size."
+  },
+  "cull_radius": {
+    "label": "Culling radius",
+    "meaning": "Rendering culling parameter. Exact bounds have not been tested independently."
+  },
+  "attach": {
+    "label": "Attachment",
+    "meaning": "Attaches another entity to a skeleton node on the main entity."
+  },
+  "locator": {
+    "label": "Locator",
+    "meaning": "Defines or references a positioning node."
+  },
+  "position": {
+    "label": "Locator position",
+    "meaning": "Three-dimensional coordinates of the node."
+  },
+  "texture_anim_speed": {
+    "label": "Texture animation speed",
+    "meaning": "Texture animation parameter in game_data."
+  },
+  "spriteType": {
+    "label": "UI sprite declaration",
+    "meaning": "Registers the image under a GFX name. Map models use a separate sprite prefix."
+  },
+  "texturefile": {
+    "label": "Icon image path",
+    "meaning": "Image file referenced by spriteType."
+  },
+  "legacy_lazy_load": {
+    "label": "Icon loading policy",
+    "meaning": "Verified icon exports use no. The requirement has not been tested independently."
+  },
+  "pool": {
+    "label": "Candidate pool",
+    "meaning": "Registers model or icon options in the equipment designer."
+  },
+  "icons": {
+    "label": "Icon list",
+    "meaning": "References icon GFX keys."
+  },
+  "models": {
+    "label": "Model list",
+    "meaning": "References entities. Individual model names depend on the calling route."
+  },
+  "weight": {
+    "label": "Pool weight",
+    "meaning": "Controls candidate ordering. Studio uses the service year as a weight."
+  },
+  "sub_units": {
+    "label": "Pool unit filter",
+    "meaning": "Restricts the candidate to specified unit types."
+  },
+  "ideologies": {
+    "label": "Pool ideology filter",
+    "meaning": "Restricts the candidate to specified ideologies."
+  },
+  "cultures": {
+    "label": "Pool culture filter",
+    "meaning": "Restricts the candidate to specified graphical cultures."
+  },
+  "first_service_year": {
+    "label": "Base model service year",
+    "meaning": "Historical year used to calculate icon pool weight."
+  },
+  "model_uid": {
+    "label": "Model UUID",
+    "meaning": "Stable project identifier for the model."
+  },
+  "technical_stem": {
+    "label": "Stable symbol stem",
+    "meaning": "Base name used to generate game symbols."
+  },
+  "technical_ident": {
+    "label": "Permanent visual ID",
+    "meaning": "Used to generate visual_level and the corresponding numeric alias."
+  },
+  "name_en": {
+    "label": "English name",
+    "meaning": "Used for generated names and as a default source for the technical identifier."
+  },
+  "name_zh": {
+    "label": "Chinese name",
+    "meaning": "Used in Chinese displays and generated localization."
+  },
+  "author": {
+    "label": "Author",
+    "meaning": "Used for attribution and naming."
+  },
+  "symbol_slug": {
+    "label": "English technical identifier",
+    "meaning": "Component of the generated symbol, stored independently from the display name."
+  },
+  "mode": {
+    "label": "Asset composition",
+    "meaning": "Selects a standalone mesh, reuse, retexture, attachment, or animation."
+  },
+  "base_appearance_uid": {
+    "label": "Reused appearance",
+    "meaning": "References an existing appearance record."
+  },
+  "material_slot": {
+    "label": "Material slot name",
+    "meaning": "Identifies the target meshsettings when retexturing."
+  },
+  "origin_mod": {
+    "label": "Source mod",
+    "meaning": "Mod the assets came from."
+  },
+  "notes": {
+    "label": "Source notes",
+    "meaning": "Records asset details and limitations."
+  },
+  "legacy_source_id": {
+    "label": "Legacy source ID",
+    "meaning": "ID used by older adapters to find the source package."
+  },
+  "legacy_source_stem": {
+    "label": "Legacy source symbol",
+    "meaning": "Declaration stem used by older adapters."
+  },
+  "name": {
+    "label": "Name",
+    "meaning": "Declaration name or variant display name. Its meaning follows the entity, pdxmesh, animation, spriteType, or event scope."
+  },
+  "entity": {
+    "label": "Entity block",
+    "meaning": "Contains a model entity declaration."
+  },
+  "equipments": {
+    "label": "Equipment block",
+    "meaning": "Contains equipment definitions."
+  },
+  "objectTypes": {
+    "label": "Mesh declarations",
+    "meaning": "Contains mesh declaration blocks."
+  },
+  "spriteTypes": {
+    "label": "Icon declarations",
+    "meaning": "Contains UI sprite declaration blocks."
+  },
+  "game_data": {
+    "label": "Game data",
+    "meaning": "Contains game-specific parameters for the entity."
+  },
+  "optional_assets": {
+    "label": "Optional assets",
+    "meaning": "Preserves the source block. Its loading behavior has not been tested separately."
+  },
+  "parent_version": {
+    "label": "Parent version",
+    "meaning": "Variant parent version parameter retained from the verified template."
+  },
+  "effect": {
+    "label": "Effect block",
+    "meaning": "Contains scripted effects."
+  },
+  "if": {
+    "label": "Conditional block",
+    "meaning": "Runs effects when the conditions match."
+  },
+  "NOT": {
+    "label": "Negation",
+    "meaning": "Inverts a condition."
+  },
+  "always": {
+    "label": "Constant condition",
+    "meaning": "Returns the specified constant boolean."
+  },
+  "factor": {
+    "label": "Factor",
+    "meaning": "Numeric multiplier used in scopes such as AI decision weights."
+  },
+  "on_actions": {
+    "label": "Game hooks",
+    "meaning": "Contains game callback declarations."
+  },
+  "version": {
+    "label": "Version",
+    "meaning": "Mod version metadata."
+  },
+  "supported_version": {
+    "label": "Supported game version",
+    "meaning": "Declares intended game compatibility in the descriptor."
+  },
+  "tags": {
+    "label": "Mod tags",
+    "meaning": "Launcher categories for the mod."
+  },
+  "main_armament_slot": {
+    "label": "Tank main armament",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "turret_type_slot": {
+    "label": "Turret",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "suspension_type_slot": {
+    "label": "Suspension",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "armor_type_slot": {
+    "label": "Armor",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "engine_type_slot": {
+    "label": "Engine",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_main_weapon_slot": {
+    "label": "Aircraft main weapon",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_auxiliary_weapon_slot_1": {
+    "label": "Aircraft auxiliary weapon",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "special_type_slot_1": {
+    "label": "Aircraft special module",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "lc_main_armament_slot": {
+    "label": "Land cruiser main armament",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_anti_air_slot": {
+    "label": "Ship anti-air",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_armor_slot": {
+    "label": "Ship armor",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_battery_slot": {
+    "label": "Ship battery",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_deck_slot_1": {
+    "label": "Ship deck 1",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_deck_slot_2": {
+    "label": "Ship deck 2",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_engine_slot": {
+    "label": "Ship engine",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_radar_slot": {
+    "label": "Ship radar",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_secondaries_slot": {
+    "label": "Ship secondary battery",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "fixed_ship_torpedo_slot": {
+    "label": "Ship torpedo launcher",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "front_1_custom_slot": {
+    "label": "Forward custom ship slot",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "mid_1_custom_slot": {
+    "label": "Middle custom ship slot 1",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "mid_2_custom_slot": {
+    "label": "Middle custom ship slot 2",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  },
+  "rear_1_custom_slot": {
+    "label": "Aft custom ship slot",
+    "meaning": "Key in modules. The value is a module ID or empty. The parent equipment determines which modules fit this slot."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "Equipment modding": {
+    "keys": [
+      "archetype",
+      "parent",
+      "year",
+      "active",
+      "priority",
+      "visual_level",
+      "is_buildable",
+      "can_be_produced",
+      "is_convertable"
+    ],
+    "url": "https://github.com/thelight0211/hoi4-wiki/blob/main/Equipment%20modding%20-%20Hearts%20of%20Iron%204%20Wiki.md",
+    "note": "Web 工具已读正文 187–225、316 行；Wiki 将 visual_level 描述为图像优先级，数字别名配对结论来自本地历史实验。"
+  },
+  "Entity modding": {
+    "keys": [
+      "name",
+      "file",
+      "pdxmesh",
+      "animation",
+      "id",
+      "type",
+      "scale",
+      "cull_radius",
+      "default_state",
+      "get_state_from_parent",
+      "locator",
+      "position",
+      "state",
+      "state_time",
+      "animation_blend_time",
+      "animation_speed",
+      "looping",
+      "next_state",
+      "chance",
+      "propagate_state",
+      "event",
+      "time",
+      "trigger_once",
+      "node",
+      "light",
+      "particle",
+      "keep_particle",
+      "sound",
+      "soundeffect",
+      "attach"
+    ],
+    "url": "https://raw.githubusercontent.com/thelight0211/hoi4-wiki/main/Entity%20modding%20-%20Hearts%20of%20Iron%204%20Wiki.md",
+    "note": "Web 工具已读 Mesh、Entity、State、Event、Attach、Animation 段落；文档说明不等于本项目逐字段局内验收。"
+  },
+  "Unit modding": {
+    "keys": [
+      "sprite",
+      "clone",
+      "pdxmesh",
+      "default_state",
+      "state",
+      "animation",
+      "animation_blend_time",
+      "animation_speed",
+      "scale"
+    ],
+    "url": "https://github.com/thelight0211/hoi4-wiki/blob/main/Unit%20modding%20-%20Hearts%20of%20Iron%204%20Wiki.md",
+    "note": "Web 工具已读 Models 274–306 行。单位 weight 与 graphic_db.pool.weight 不属于同一语义。"
+  }
+}

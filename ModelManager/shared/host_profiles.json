@@ -1,0 +1,574 @@
+{
+  "vanilla": {
+    "label": "原版",
+    "shield": false,
+    "routes": [],
+    "links": {
+      "attack_helicopter": [
+        "helicopter_equipment"
+      ],
+      "utility_helicopter": [
+        "helicopter_equipment"
+      ],
+      "transport_helicopter": [
+        "helicopter_equipment"
+      ],
+      "recon_helicopter": [
+        "helicopter_equipment"
+      ],
+      "asw_helicopter": [
+        "helicopter_equipment"
+      ],
+      "sar_helicopter": [
+        "helicopter_equipment"
+      ],
+      "airborne_assault": [
+        "helicopter_equipment"
+      ],
+      "mine_helicopter": [
+        "helicopter_equipment"
+      ],
+      "tiltrotor": [
+        "helicopter_equipment"
+      ],
+      "unmanned_helicopter": [
+        "helicopter_equipment"
+      ],
+      "ship_helicopter": [
+        "helicopter_equipment"
+      ],
+      "official_helicopter_equipment": [
+        "helicopter_equipment"
+      ],
+      "utt_helicopter_naval_airframe": [
+        "helicopter_equipment"
+      ],
+      "utt_helicopter_land_naval_airframe": [
+        "helicopter_equipment"
+      ],
+      "utt_amechanized_equipment": [
+        "mechanized_equipment"
+      ],
+      "utt_wheeled_tank_chassis": [
+        "light_tank_chassis"
+      ],
+      "command_vehicle": [
+        "armored_support_vehicle"
+      ],
+      "ifv": [
+        "mechanized_equipment"
+      ],
+      "airborne_tank": [
+        "light_tank_chassis"
+      ],
+      "utt_stealth_bomber_airframe": [
+        "medium_plane_airframe"
+      ],
+      "utt_modern_tank_destroyer_chassis": [
+        "modern_tank_destroyer_chassis"
+      ]
+    },
+    "series": [
+      {
+        "major": "V",
+        "key": "ifv",
+        "code": "IFV",
+        "name": "步兵战车"
+      }
+    ],
+    "roles": [
+      {
+        "branch": "land",
+        "code": "UTTABAPC",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Airborne IFV",
+        "evidence": "amechanized_equipment",
+        "group": "空降装甲运兵车",
+        "id": "utt_amechanized_equipment",
+        "major": "V",
+        "mapping_status": "approximate",
+        "name": "空降装甲运兵车",
+        "note": "UTT 游戏定位推定",
+        "official_key": "amechanized_equipment",
+        "subrange": "apc"
+      },
+      {
+        "branch": "land",
+        "code": "UTTWHLT",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Light tank",
+        "evidence": "wheeled_tank_chassis",
+        "group": "轮式坦克底盘",
+        "id": "utt_wheeled_tank_chassis",
+        "major": "T",
+        "mapping_status": "approximate",
+        "name": "轮式坦克",
+        "note": "UTT 游戏定位推定",
+        "official_key": "wheeled_tank_chassis",
+        "subrange": "light"
+      },
+      {
+        "branch": "land",
+        "code": "UTTMBTD",
+        "definition_kind": "role_filter",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "MBTD",
+        "evidence": "modern_tank_destroyer_chassis",
+        "group": "现代自行反坦克炮",
+        "id": "utt_modern_tank_destroyer_chassis",
+        "major": "T",
+        "mapping_status": "approximate",
+        "name": "自行反坦克车",
+        "note": "UTT 游戏定位推定",
+        "official_key": "modern_tank_destroyer_chassis",
+        "subrange": "modern"
+      },
+      {
+        "branch": "air",
+        "code": "UTTSTB",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Medium bomber",
+        "evidence": "stealth_bomber_airframe",
+        "group": "隐形轰炸机机身",
+        "id": "utt_stealth_bomber_airframe",
+        "major": "A",
+        "mapping_status": "approximate",
+        "name": "隐形轰炸机",
+        "note": "UTT 游戏定位推定",
+        "official_key": "stealth_bomber_airframe",
+        "subrange": "medium"
+      },
+      {
+        "branch": "air",
+        "code": "UTTHNAV",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "NH",
+        "evidence": "helicopter_naval_airframe",
+        "group": "舰载海军直升机",
+        "id": "utt_helicopter_naval_airframe",
+        "major": "H",
+        "mapping_status": "approximate",
+        "name": "舰载直升机",
+        "note": "UTT 游戏定位推定",
+        "official_key": "helicopter_naval_airframe",
+        "subrange": "support"
+      },
+      {
+        "branch": "air",
+        "code": "UTTHLNAV",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Anti-submarine helicopter",
+        "evidence": "helicopter_land_naval_airframe",
+        "group": "陆基海军直升机",
+        "id": "utt_helicopter_land_naval_airframe",
+        "major": "H",
+        "mapping_status": "approximate",
+        "name": "陆基海军直升机",
+        "note": "UTT 游戏定位推定",
+        "official_key": "helicopter_land_naval_airframe",
+        "subrange": "support"
+      }
+    ],
+    "role_labels": {
+      "ifv": {
+        "subrange": "ifv",
+        "group": "步兵战车"
+      }
+    }
+  },
+  "utt": {
+    "label": "UTTNH 3.0",
+    "shield": true,
+    "routes": [
+      {
+        "archetype": "amechanized_equipment",
+        "branch": "land",
+        "code": "ABAPC",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/amechanized.txt",
+        "kind": "auxiliary",
+        "major_class": "V",
+        "name": "空降装甲运兵车",
+        "named_template": {
+          "archetype": "amechanized_equipment",
+          "module_slots": false,
+          "modules": {},
+          "parent": "amechanized_equipment_1",
+          "sprite": "mechanized"
+        },
+        "parent": "amechanized_equipment_1",
+        "reality_roles": [],
+        "route_uid": "1727a14e-0b6b-4104-88d3-2456f752a3f2",
+        "sprite": "mechanized",
+        "subrange": "apc"
+      },
+      {
+        "archetype": "heavy_mechanized_equipment",
+        "branch": "land",
+        "code": "HMECH",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/IFV.txt",
+        "kind": "auxiliary",
+        "major_class": "V",
+        "name": "重型机械化步兵战车",
+        "named_template": {
+          "archetype": "heavy_mechanized_equipment",
+          "module_slots": false,
+          "modules": {},
+          "parent": "heavy_mechanized_equipment_4",
+          "sprite": "mechanized"
+        },
+        "parent": "heavy_mechanized_equipment_4",
+        "reality_roles": [],
+        "route_uid": "0fa2d56c-ae9d-4b8c-aad2-c0c88cf67e29",
+        "sprite": "mechanized",
+        "subrange": "ifv"
+      },
+      {
+        "archetype": "para_tank_chassis",
+        "branch": "land",
+        "code": "PARAT",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/tank_chassis.txt",
+        "kind": "auxiliary",
+        "major_class": "T",
+        "name": "空降坦克底盘",
+        "named_template": {
+          "archetype": "para_tank_chassis",
+          "module_slots": false,
+          "modules": {},
+          "parent": "para_tank_chassis_1",
+          "sprite": "medium_armor"
+        },
+        "parent": "para_tank_chassis_1",
+        "reality_roles": [],
+        "route_uid": "9930119d-129c-4c7d-ac67-dd1fdf04b9d5",
+        "sprite": "medium_armor",
+        "subrange": "light"
+      },
+      {
+        "archetype": "wheeled_tank_chassis",
+        "branch": "land",
+        "code": "WHLT",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/tank_chassis.txt",
+        "kind": "auxiliary",
+        "major_class": "T",
+        "name": "轮式坦克底盘",
+        "named_template": {
+          "archetype": "wheeled_tank_chassis",
+          "module_slots": false,
+          "modules": {},
+          "parent": "wheeled_tank_chassis_2",
+          "sprite": "medium_armor"
+        },
+        "parent": "wheeled_tank_chassis_2",
+        "reality_roles": [],
+        "route_uid": "942d1b56-e532-4a4e-a6e1-a06e233df58f",
+        "sprite": "medium_armor",
+        "subrange": "light"
+      },
+      {
+        "archetype": "helicopter_airframe",
+        "branch": "air",
+        "code": "HLF",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/helicopters.txt",
+        "kind": "auxiliary",
+        "major_class": "H",
+        "name": "直升机机身",
+        "named_template": {
+          "archetype": "helicopter_airframe",
+          "module_slots": false,
+          "modules": {},
+          "parent": "helicopter_airframe_0",
+          "sprite": "helicopter_fighter"
+        },
+        "parent": "helicopter_airframe_0",
+        "reality_roles": [],
+        "route_uid": "04f5a74c-09d2-4018-95bf-a831d1b61831",
+        "sprite": "helicopter_fighter",
+        "subrange": "attack"
+      },
+      {
+        "archetype": "helicopter_cas_airframe",
+        "branch": "air",
+        "code": "HCAS",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/helicopters.txt",
+        "kind": "auxiliary",
+        "major_class": "H",
+        "name": "近距支援直升机",
+        "named_template": {
+          "archetype": "helicopter_cas_airframe",
+          "module_slots": false,
+          "modules": {},
+          "parent": "helicopter_cas_airframe_0",
+          "sprite": "helicopter_cas"
+        },
+        "parent": "helicopter_cas_airframe_0",
+        "reality_roles": [],
+        "route_uid": "b9f9380a-d3f5-4b5e-ae36-e108986228ed",
+        "sprite": "helicopter_cas",
+        "subrange": "attack"
+      },
+      {
+        "archetype": "transport_helicopter_equipment",
+        "branch": "air",
+        "code": "HTR",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/transport_helicopters.txt",
+        "kind": "auxiliary",
+        "major_class": "H",
+        "name": "运输直升机",
+        "named_template": {
+          "archetype": "transport_helicopter_equipment",
+          "module_slots": false,
+          "modules": {},
+          "parent": "transport_helicopter_equipment_3",
+          "sprite": "infantry"
+        },
+        "parent": "transport_helicopter_equipment_3",
+        "reality_roles": [],
+        "route_uid": "fcd12577-a4b0-4b1b-b9de-db9a6a191511",
+        "sprite": "infantry",
+        "subrange": "transport"
+      },
+      {
+        "archetype": "helicopter_land_naval_airframe",
+        "branch": "air",
+        "code": "HLNAV",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/helicopters.txt",
+        "kind": "auxiliary",
+        "major_class": "H",
+        "name": "陆基海军直升机",
+        "named_template": {
+          "archetype": "helicopter_land_naval_airframe",
+          "module_slots": false,
+          "modules": {},
+          "parent": "helicopter_land_naval_airframe_3",
+          "sprite": "helicopter_nav_bomber"
+        },
+        "parent": "helicopter_land_naval_airframe_3",
+        "reality_roles": [],
+        "route_uid": "d55bbc28-86b1-4b35-aeff-b104da616602",
+        "sprite": "helicopter_nav_bomber",
+        "subrange": "support"
+      },
+      {
+        "archetype": "helicopter_naval_airframe",
+        "branch": "air",
+        "code": "HNAV",
+        "configuration_status": "custom",
+        "definition_source": "common/units/equipment/z_naval_helicopter_airframes.txt",
+        "kind": "auxiliary",
+        "major_class": "H",
+        "name": "舰载海军直升机",
+        "named_template": {
+          "archetype": "helicopter_naval_airframe",
+          "module_slots": false,
+          "modules": {},
+          "parent": "helicopter_naval_airframe_0",
+          "sprite": "helicopter_nav_bomber"
+        },
+        "parent": "helicopter_naval_airframe_0",
+        "reality_roles": [],
+        "route_uid": "aa320565-4641-49c4-9f52-d9f1f803f627",
+        "sprite": "helicopter_nav_bomber",
+        "subrange": "support"
+      }
+    ],
+    "links": {
+      "utt_amechanized_equipment": [
+        "amechanized_equipment"
+      ],
+      "ifv": [
+        "heavy_mechanized_equipment"
+      ],
+      "airborne_tank": [
+        "para_tank_chassis"
+      ],
+      "utt_wheeled_tank_chassis": [
+        "wheeled_tank_chassis"
+      ],
+      "utility_helicopter": [
+        "helicopter_airframe"
+      ],
+      "attack_helicopter": [
+        "helicopter_cas_airframe"
+      ],
+      "utt_helicopter_naval_airframe": [
+        "helicopter_naval_airframe"
+      ],
+      "utt_helicopter_land_naval_airframe": [
+        "helicopter_land_naval_airframe"
+      ],
+      "transport_helicopter": [
+        "transport_helicopter_equipment"
+      ],
+      "command_vehicle": [
+        "armored_support_vehicle"
+      ],
+      "utt_stealth_bomber_airframe": [
+        "medium_plane_airframe"
+      ],
+      "utt_modern_tank_destroyer_chassis": [
+        "modern_tank_destroyer_chassis"
+      ],
+      "recon_helicopter": [
+        "helicopter_airframe"
+      ],
+      "sar_helicopter": [
+        "helicopter_airframe"
+      ],
+      "tiltrotor": [
+        "helicopter_airframe"
+      ],
+      "unmanned_helicopter": [
+        "helicopter_airframe"
+      ],
+      "airborne_assault": [
+        "transport_helicopter_equipment"
+      ],
+      "ship_helicopter": [
+        "helicopter_naval_airframe"
+      ],
+      "asw_helicopter": [
+        "helicopter_naval_airframe"
+      ],
+      "mine_helicopter": [
+        "helicopter_naval_airframe"
+      ]
+    },
+    "series": [
+      {
+        "major": "V",
+        "key": "ifv",
+        "code": "IFV",
+        "name": "步兵战车"
+      }
+    ],
+    "aliases": {
+      "utt_infantry_equipment": "command_vehicle",
+      "utt_heavy_mechanized_equipment": "ifv",
+      "utt_para_tank_chassis": "airborne_tank",
+      "utt_helicopter_airframe": "utility_helicopter",
+      "utt_helicopter_cas_airframe": "attack_helicopter",
+      "utt_transport_helicopter_equipment": "transport_helicopter"
+    },
+    "roles": [
+      {
+        "branch": "land",
+        "code": "UTTABAPC",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Airborne IFV",
+        "evidence": "amechanized_equipment",
+        "group": "空降装甲运兵车",
+        "id": "utt_amechanized_equipment",
+        "major": "V",
+        "mapping_status": "approximate",
+        "name": "空降装甲运兵车",
+        "note": "UTT 游戏定位推定",
+        "official_key": "amechanized_equipment",
+        "subrange": "apc"
+      },
+      {
+        "branch": "land",
+        "code": "UTTWHLT",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Light tank",
+        "evidence": "wheeled_tank_chassis",
+        "group": "轮式坦克底盘",
+        "id": "utt_wheeled_tank_chassis",
+        "major": "T",
+        "mapping_status": "approximate",
+        "name": "轮式坦克",
+        "note": "UTT 游戏定位推定",
+        "official_key": "wheeled_tank_chassis",
+        "subrange": "light"
+      },
+      {
+        "branch": "land",
+        "code": "UTTMBTD",
+        "definition_kind": "role_filter",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "MBTD",
+        "evidence": "modern_tank_destroyer_chassis",
+        "group": "现代自行反坦克炮",
+        "id": "utt_modern_tank_destroyer_chassis",
+        "major": "T",
+        "mapping_status": "approximate",
+        "name": "自行反坦克车",
+        "note": "UTT 游戏定位推定",
+        "official_key": "modern_tank_destroyer_chassis",
+        "subrange": "modern"
+      },
+      {
+        "branch": "air",
+        "code": "UTTSTB",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Medium bomber",
+        "evidence": "stealth_bomber_airframe",
+        "group": "隐形轰炸机机身",
+        "id": "utt_stealth_bomber_airframe",
+        "major": "A",
+        "mapping_status": "approximate",
+        "name": "隐形轰炸机",
+        "note": "UTT 游戏定位推定",
+        "official_key": "stealth_bomber_airframe",
+        "subrange": "medium"
+      },
+      {
+        "branch": "air",
+        "code": "UTTHNAV",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "NH",
+        "evidence": "helicopter_naval_airframe",
+        "group": "舰载海军直升机",
+        "id": "utt_helicopter_naval_airframe",
+        "major": "H",
+        "mapping_status": "approximate",
+        "name": "舰载直升机",
+        "note": "UTT 游戏定位推定",
+        "official_key": "helicopter_naval_airframe",
+        "subrange": "support"
+      },
+      {
+        "branch": "air",
+        "code": "UTTHLNAV",
+        "definition_kind": "archetype",
+        "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+        "en": "Anti-submarine helicopter",
+        "evidence": "helicopter_land_naval_airframe",
+        "group": "陆基海军直升机",
+        "id": "utt_helicopter_land_naval_airframe",
+        "major": "H",
+        "mapping_status": "approximate",
+        "name": "陆基海军直升机",
+        "note": "UTT 游戏定位推定",
+        "official_key": "helicopter_land_naval_airframe",
+        "subrange": "support"
+      }
+    ],
+    "role_labels": {
+      "ifv": {
+        "subrange": "ifv",
+        "group": "步兵战车"
+      }
+    },
+    "badge": "UTT",
+    "tier_aliases": {
+      "stealth_bomber_airframe": "medium_plane_airframe"
+    }
+  }
+}

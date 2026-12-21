@@ -1,0 +1,38 @@
+{
+  "name": "hio4-model-manager-pro",
+  "productName": "HIO4 Model Manager Pro",
+  "version": "0.9.27",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "vite --host 127.0.0.1",
+    "dev:api": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "desktop": "electron . --development",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@dnd-kit/helpers": "0.5.3",
+    "@dnd-kit/react": "0.5.3",
+    "@fluentui/react-components": "9.75.3",
+    "@fluentui/react-icons": "2.0.347",
+    "flag-icons": "7.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "concurrently": "9.2.5",
+    "electron": "45.5.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "license": "MIT"
+}

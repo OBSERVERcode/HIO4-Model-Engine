@@ -1,0 +1,21 @@
+
+.window-titlebar .display-toggle{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--colorNeutralStroke1);color:var(--colorNeutralForeground2);background:transparent;font:bold 17px/1 sans-serif;cursor:pointer;-webkit-app-region:no-drag}
+.window-titlebar .display-toggle:hover{background:var(--colorNeutralBackground3Hover)}
+.window-titlebar .display-toggle[aria-pressed=true]{background:#1267b6;color:white;border-color:#1267b6}
+.field-label code{font:12px/1.5 Consolas,monospace;color:var(--colorNeutralForeground2)}
+.gi-role-info dl div:has(.field-label){display:flex;flex-direction:column;gap:3px}
+.gi .view-switch{display:flex;gap:6px;margin:8px 0 14px}
+.gi .view-switch button{min-height:32px;border-radius:8px}
+.gi-work[hidden],.gi-form [hidden]{display:none!important}
+.gi .source-viewer{width:100%;display:flex;flex-direction:column;gap:10px;box-shadow:none;max-height:65vh;border-radius:8px}
+.gi .source-body{position:relative;min-height:0}
+.gi .source-viewer footer{flex-wrap:wrap}
+.gi .source-viewer header strong{overflow-wrap:anywhere}
+.gi .source-tree>div>details>summary{padding:10px 0;border-bottom:1px solid var(--gi-stroke);font-weight:600}
+.gi-form details summary{cursor:pointer}
+
+.gi-form .name-origin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:12px;overflow-wrap:anywhere}
+.name-origin dd{margin:0;user-select:text}
+.gi-form .field-label code{color:var(--colorNeutralForeground2)}
+.gi-work{min-width:0}
+.gi .view-switch button[aria-pressed=true]{color:var(--colorBrandForeground1)}

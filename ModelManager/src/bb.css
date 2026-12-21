@@ -1,0 +1,26 @@
+.bb-control{min-width:0}
+.bb-head,.bb-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bb-head>:first-child{margin-right:auto}
+.bb-head{margin:6px 0 10px}
+.bb-control textarea,.bb-output{display:block;box-sizing:border-box;width:100%;min-height:160px;padding:12px 14px;border:1px solid #50565e;border-radius:6px;background:#191a1d;color:#e3e7ed;font:14px/1.6 Consolas,monospace;resize:vertical}
+.bb-control textarea:focus{outline:2px solid #419fe3;outline-offset:-2px}
+.bb-output{font-family:inherit;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;max-height:380px;color:#c6d4df;background:#192632}
+.bb-output :is(h1,h2,h3){font-size:21px;color:#67c1f5;margin:6px 0 0;font-weight:500;line-height:1.35}
+.bb-output h2{font-size:18px}.bb-output h3{font-size:16px}
+.bb-output :is(ul,ol){padding-left:26px;margin:0}
+.bb-output li{white-space:pre-line}
+.bb-output blockquote,.bb-output pre{background:#101b25;border-left:3px solid #66859e;margin:4px 0;padding:10px;white-space:pre-wrap}
+.bb-output :is(td,th){border:1px solid #58738b;padding:4px 10px}
+.bb-output table{border-collapse:collapse}.bb-borderless :is(td,th){border:0}
+.bb-link{color:#8ed6ff;text-decoration:underline}
+.bb-spoiler{background:#0d1218}.bb-spoiler:not(:hover,:focus),.bb-spoiler:not(:hover,:focus) *{color:transparent!important;background:#0d1218!important}
+dialog.bb-modal{box-sizing:border-box;width:min(1250px,94vw);height:min(820px,91vh);padding:18px 22px;background:#202124;color:#eee;border:1px solid #50565e;border-radius:12px;box-shadow:0 12px 42px #0006}
+.bb-modal[open]{display:flex;flex-direction:column;gap:12px}
+.bb-modal::backdrop{background:#0009}
+.bb-tools button{min-width:32px}
+.bb-tools [data-tag=b]{font-weight:800}.bb-tools [data-tag=i]{font-style:italic}.bb-tools [data-tag=u]{text-decoration:underline}.bb-tools [data-tag=strike]{text-decoration:line-through}
+.bb-panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:180px;flex:1;gap:15px;grid-template-rows:minmax(0,1fr)}
+.bb-panes>div{display:flex;flex-direction:column;gap:8px;min-height:0}
+.bb-panes :is(textarea,.bb-output){flex:1;max-height:none;min-height:0;resize:none}
+@media(max-width:720px){.bb-panes{grid-template-columns:1fr;grid-template-rows:1fr 1fr;min-height:340px}}
+

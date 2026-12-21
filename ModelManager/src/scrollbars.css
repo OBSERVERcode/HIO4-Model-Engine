@@ -1,0 +1,41 @@
+/* Leave forced colors to the OS. The tab strip scrolls without a visible bar. */
+@media (forced-colors:none){
+ *{scrollbar-width:auto;scrollbar-color:auto}
+ *::-webkit-scrollbar{width:12px;height:12px}
+ *::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}
+ *::-webkit-scrollbar-thumb{
+   border:solid transparent;
+   background:var(--scroll-rest) padding-box;
+ }
+ *::-webkit-scrollbar-thumb:vertical{border-width:0 3px;border-radius:6px / 3px;min-height:20px}
+ *::-webkit-scrollbar-thumb:horizontal{border-width:3px 0;border-radius:3px / 6px;min-width:20px}
+ *::-webkit-scrollbar-thumb:hover,
+ *::-webkit-scrollbar-thumb:active{background-color:var(--scroll-hover)}
+ *::-webkit-scrollbar-button{
+   display:none;width:12px;height:12px;
+   background:transparent center/7px 7px no-repeat;
+ }
+ *::-webkit-scrollbar-button:vertical:start:decrement{display:block;background-image:var(--scroll-up-rest)}
+ *::-webkit-scrollbar-button:vertical:start:decrement:hover,
+ *::-webkit-scrollbar-button:vertical:start:decrement:active{background-image:var(--scroll-up-hover)}
+ *::-webkit-scrollbar-button:vertical:end:increment{display:block;background-image:var(--scroll-down-rest)}
+ *::-webkit-scrollbar-button:vertical:end:increment:hover,
+ *::-webkit-scrollbar-button:vertical:end:increment:active{background-image:var(--scroll-down-hover)}
+ *::-webkit-scrollbar-button:horizontal:start:decrement{display:block;background-image:var(--scroll-left-rest)}
+ *::-webkit-scrollbar-button:horizontal:start:decrement:hover,
+ *::-webkit-scrollbar-button:horizontal:start:decrement:active{background-image:var(--scroll-left-hover)}
+ *::-webkit-scrollbar-button:horizontal:end:increment{display:block;background-image:var(--scroll-right-rest)}
+ *::-webkit-scrollbar-button:horizontal:end:increment:hover,
+ *::-webkit-scrollbar-button:horizontal:end:increment:active{background-image:var(--scroll-right-hover)}
+}
+/* Reserve the rail even before overflow, not on clipped layout shells. */
+:is(.main,.nav-tree,.editor-scroll,.fui-DialogContent,.fui-Listbox,[role="listbox"],
+ .preview-info,.report,.number-preview,.hierarchy,.position-hierarchy,
+ .country-catalog,.table-wrap,.fui-Textarea textarea,textarea){scrollbar-gutter:stable}
+.fui-DialogSurface .fui-DialogBody{min-width:0;min-height:0;overflow:hidden}
+.fui-DialogSurface .fui-DialogContent{
+ min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;
+ scrollbar-gutter:stable;padding-inline-end:12px;box-sizing:border-box;
+}
+.fui-DialogContent>.asset-fields{min-width:0;max-width:100%}
+.fui-DialogContent :is(.fui-Field,.fui-Input,.fui-Textarea){min-width:0;max-width:100%}

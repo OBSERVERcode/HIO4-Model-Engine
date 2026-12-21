@@ -1,0 +1,43 @@
+.source-tree{font-size:13px;line-height:1.5;color:var(--gi-text);margin:8px 0 14px}
+.source-tree summary{cursor:pointer;padding:4px 0;user-select:none}
+.source-tree .source-node{margin-left:7px;padding-left:16px;border-left:1px solid var(--gi-stroke)}
+.source-tree .source-node summary{display:flex;align-items:center;gap:7px;font-weight:500}
+.source-tree .source-node summary:before{content:'▸'}
+.source-tree .source-node[open]>summary:before{content:'▾'}
+.source-node summary>span{min-width:0;overflow-wrap:anywhere}
+.gi .source-tree button.source-file,.gi .source-tree button.source-use{display:block;font-size:12px;margin-left:auto;padding:3px 8px;max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:5px}
+.gi .source-tree button.source-file:hover,.gi .source-tree button.source-use:hover{text-decoration:underline;color:var(--colorNeutralForeground1)}
+.source-node ul{list-style:none;margin:0 0 4px 5px;padding-left:14px;border-left:1px solid var(--gi-stroke)}
+.source-node li{display:flex;align-items:baseline;gap:10px;padding:3px 0}
+.source-node li code,.gi .source-tree button.source-use{background:var(--gi-base);border:1px solid var(--gi-stroke);padding:2px 6px;border-radius:5px;font-size:12px}
+.source-node li code{color:var(--colorNeutralForeground1);overflow-wrap:anywhere;white-space:pre-wrap}
+.gi .source-tree button.source-use{flex:none;max-width:40%}
+.source-viewer{width:min(1020px,88vw);max-height:82vh;box-sizing:border-box;padding:14px 18px;background:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);border:1px solid var(--gi-stroke);border-radius:14px;box-shadow:var(--shadow64)}
+.source-viewer[open]{display:flex;flex-direction:column;gap:10px}
+.source-viewer::backdrop{background:#0007}
+.source-viewer header,.source-viewer footer{display:flex;align-items:center;gap:12px}
+.source-viewer header button{margin-left:auto}
+.source-viewer footer{justify-content:flex-end}
+.source-path{overflow-wrap:anywhere;font-size:12px}
+.source-body{overflow:auto;background:var(--gi-base);padding:10px 0;border-radius:8px;user-select:text;font:13px/1.7 Consolas,monospace}
+.source-body>div{white-space:pre;min-width:100%;width:max-content;tab-size:4}
+.source-body i{position:sticky;left:0;display:inline-block;text-align:right;width:54px;background:var(--gi-base);padding-right:16px;color:var(--gi-text);user-select:none}
+.source-body [aria-current=location]{background:var(--colorBrandBackground2);color:var(--colorNeutralForeground1)}
+.gi-inline .gi-names{display:grid;gap:10px;margin:4px 0 0;padding:12px 0 0;border-top:1px solid var(--gi-stroke)}
+.gi-names>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.gi-names label{display:flex;flex-direction:column;min-width:0;font-size:12px;gap:4px;color:var(--gi-text)}
+.gi-names label span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gi-inline .gi-names input{width:100%;min-width:0;box-sizing:border-box;background:var(--gi-base);font:inherit;font-size:14px;border-radius:7px;padding:7px 9px;border:1px solid var(--gi-stroke);color:var(--colorNeutralForeground1)}
+.gi-inline .gi-names input::placeholder{color:var(--gi-text);opacity:.85}
+.gi-inline .gi-names input:focus{outline:1px solid var(--colorBrandForeground1)}
+.gi-inline .gi-names select{width:fit-content;font-size:13px}
+
+.gi-inline:has(.gi-names){width:min(540px,calc(100vw - 20px))}
+.gi-inline .gi-names .gi-name-options{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.gi-inline .gi-name-options select{width:auto;max-width:62%}
+.gi-inline .gi-name-options select:last-child{margin-left:auto;flex:none}
+.gi-inline .gi-names label{display:flex}
+.gi-position-row{display:flex;align-items:baseline;gap:clamp(12px,2vw,28px);margin:2px 0 4px;min-width:0}
+.gi-position-row .gi-roles{min-width:0;max-width:50%;margin:0}
+.gi-position-row .gi-role-choice{max-width:100%}
+.gi .gi-designer .gi-type-name:not(.fui-Button){margin:0;max-width:100%;padding:4px 6px;text-align:left;font-weight:500;color:var(--colorNeutralForeground1)}

@@ -1,0 +1,5 @@
+.project-history{display:flex;gap:1px;flex:none;-webkit-app-region:no-drag}
+.project-history button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:5px;color:var(--colorNeutralForeground2);background:transparent;cursor:pointer}
+.project-history button:enabled:hover{background:var(--colorNeutralBackground3Hover);color:var(--colorNeutralForeground1)}
+.project-history button:disabled{opacity:.36;cursor:default}
+@media(max-width:980px){.project-history button{width:22px}}

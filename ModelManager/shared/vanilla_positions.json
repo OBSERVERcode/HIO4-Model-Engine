@@ -1,0 +1,2776 @@
+{
+  "amphibious_mechanized_equipment": {
+    "family": "amphibious_mechanized_equipment",
+    "sprite": "amphibious_mechanized",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "amphibious_mechanized_infantry",
+        "equipment": "amphibious_mechanized_equipment_1",
+        "base": "amphibious_mechanized_equipment_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "infantry.txt",
+        "equipment_file": "amphibious_mechanized.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "amphibious_mechanized_infantry_2",
+        "equipment": "amphibious_mechanized_equipment_2",
+        "base": "amphibious_mechanized_equipment_2",
+        "parent": "amphibious_mechanized_equipment_1",
+        "level": "1",
+        "tech_file": "infantry.txt",
+        "equipment_file": "amphibious_mechanized.txt"
+      }
+    ]
+  },
+  "anti_air_equipment": {
+    "family": "anti_air_equipment",
+    "sprite": "infantry",
+    "tiers": [
+      {
+        "year": 1936,
+        "technology": "interwar_antiair",
+        "equipment": "anti_air_equipment_1",
+        "base": "anti_air_equipment_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "artillery.txt",
+        "equipment_file": "anti_air.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "antiair2",
+        "equipment": "anti_air_equipment_2",
+        "base": "anti_air_equipment_2",
+        "parent": "anti_air_equipment_1",
+        "level": "1",
+        "tech_file": "artillery.txt",
+        "equipment_file": "anti_air.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "antiair5",
+        "equipment": "anti_air_equipment_3",
+        "base": "anti_air_equipment_3",
+        "parent": "anti_air_equipment_2",
+        "level": "2",
+        "tech_file": "artillery.txt",
+        "equipment_file": "anti_air.txt"
+      }
+    ]
+  },
+  "anti_tank_equipment": {
+    "family": "anti_tank_equipment",
+    "sprite": "anti_tank",
+    "tiers": [
+      {
+        "year": 1936,
+        "technology": "interwar_antitank",
+        "equipment": "anti_tank_equipment_1",
+        "base": "anti_tank_equipment_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "artillery.txt",
+        "equipment_file": "anti_tank.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "antitank2",
+        "equipment": "anti_tank_equipment_2",
+        "base": "anti_tank_equipment_2",
+        "parent": "anti_tank_equipment_1",
+        "level": "1",
+        "tech_file": "artillery.txt",
+        "equipment_file": "anti_tank.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "antitank5",
+        "equipment": "anti_tank_equipment_3",
+        "base": "anti_tank_equipment_3",
+        "parent": "anti_tank_equipment_2",
+        "level": "2",
+        "tech_file": "artillery.txt",
+        "equipment_file": "anti_tank.txt"
+      }
+    ]
+  },
+  "armored_car_equipment": {
+    "family": "armored_car_equipment",
+    "sprite": "armored_car",
+    "tiers": [
+      {
+        "year": 1940,
+        "technology": "armored_car2",
+        "equipment": "armored_car_equipment_1",
+        "base": "armored_car_equipment_1",
+        "parent": "gw_armored_car_equipment",
+        "level": "0",
+        "tech_file": "infantry.txt",
+        "equipment_file": "armored_car.txt"
+      },
+      {
+        "year": 1942,
+        "technology": "armored_car3",
+        "equipment": "armored_car_equipment_2",
+        "base": "armored_car_equipment_2",
+        "parent": "armored_car_equipment_1",
+        "level": "1",
+        "tech_file": "infantry.txt",
+        "equipment_file": "armored_car.txt"
+      }
+    ]
+  },
+  "artillery_equipment": {
+    "family": "artillery_equipment",
+    "sprite": "artillery",
+    "tiers": [
+      {
+        "year": 1939,
+        "technology": "artillery1",
+        "equipment": "artillery_equipment_2",
+        "base": "artillery_equipment_2",
+        "parent": "artillery_equipment_1",
+        "level": "1",
+        "tech_file": "artillery.txt",
+        "equipment_file": "artillery.txt"
+      },
+      {
+        "year": 1942,
+        "technology": "artillery4",
+        "equipment": "artillery_equipment_3",
+        "base": "artillery_equipment_3",
+        "parent": "artillery_equipment_2",
+        "level": "2",
+        "tech_file": "artillery.txt",
+        "equipment_file": "artillery.txt"
+      }
+    ]
+  },
+  "rocket_artillery_equipment": {
+    "family": "rocket_artillery_equipment",
+    "sprite": "artillery",
+    "tiers": [
+      {
+        "year": 1940,
+        "technology": "rocket_artillery",
+        "equipment": "rocket_artillery_equipment_1",
+        "base": "rocket_artillery_equipment_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "artillery.txt",
+        "equipment_file": "artillery.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "rocket_artillery4",
+        "equipment": "rocket_artillery_equipment_2",
+        "base": "rocket_artillery_equipment_2",
+        "parent": "rocket_artillery_equipment_1",
+        "level": "1",
+        "tech_file": "artillery.txt",
+        "equipment_file": "artillery.txt"
+      }
+    ]
+  },
+  "motorized_rocket_equipment": {
+    "family": "motorized_rocket_equipment",
+    "sprite": "motorized",
+    "tiers": [
+      {
+        "year": 1939,
+        "technology": "motorized_rocket_unit",
+        "equipment": "motorized_rocket_equipment_1",
+        "base": "motorized_rocket_equipment_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "infantry.txt",
+        "equipment_file": "artillery.txt"
+      }
+    ]
+  },
+  "floating_harbor_equipment": {
+    "family": "floating_harbor_equipment",
+    "sprite": "",
+    "tiers": [
+      {
+        "year": 1940,
+        "technology": "landing_craft",
+        "equipment": "floating_harbor_equipment_1",
+        "base": "floating_harbor_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "naval.txt",
+        "equipment_file": "floating_harbor.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "mtg_landing_craft",
+        "equipment": "floating_harbor_equipment_1",
+        "base": "floating_harbor_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "MTG_naval_Support.txt",
+        "equipment_file": "floating_harbor.txt"
+      }
+    ]
+  },
+  "infantry_equipment": {
+    "family": "infantry_equipment",
+    "sprite": "amphibious_mechanized",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "infantry_weapons",
+        "equipment": "infantry_equipment_0",
+        "base": "infantry_equipment_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "infantry_weapons1",
+        "equipment": "infantry_equipment_1",
+        "base": "infantry_equipment_1",
+        "parent": "infantry_equipment_0",
+        "level": "1",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_infantry_weapons",
+        "equipment": "infantry_equipment_2",
+        "base": "infantry_equipment_2",
+        "parent": "infantry_equipment_1",
+        "level": "2",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      },
+      {
+        "year": 1942,
+        "technology": "advanced_infantry_weapons",
+        "equipment": "infantry_equipment_3",
+        "base": "infantry_equipment_3",
+        "parent": "infantry_equipment_2",
+        "level": "3",
+        "tech_file": "infantry.txt",
+        "equipment_file": "infantry.txt"
+      }
+    ]
+  },
+  "mechanized_equipment": {
+    "family": "mechanized_equipment",
+    "sprite": "mechanized",
+    "tiers": [
+      {
+        "year": 1940,
+        "technology": "mechanised_infantry",
+        "equipment": "mechanized_equipment_1",
+        "base": "mechanized_equipment_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "infantry.txt",
+        "equipment_file": "mechanized.txt"
+      },
+      {
+        "year": 1942,
+        "technology": "mechanised_infantry2",
+        "equipment": "mechanized_equipment_2",
+        "base": "mechanized_equipment_2",
+        "parent": "mechanized_equipment_1",
+        "level": "1",
+        "tech_file": "infantry.txt",
+        "equipment_file": "mechanized.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "mechanised_infantry3",
+        "equipment": "mechanized_equipment_3",
+        "base": "mechanized_equipment_3",
+        "parent": "mechanized_equipment_2",
+        "level": "2",
+        "tech_file": "infantry.txt",
+        "equipment_file": "mechanized.txt"
+      }
+    ]
+  },
+  "motorized_equipment": {
+    "family": "motorized_equipment",
+    "sprite": "anti_tank",
+    "tiers": [
+      {
+        "year": 1936,
+        "technology": "motorised_infantry",
+        "equipment": "motorized_equipment_1",
+        "base": "motorized_equipment_1",
+        "parent": "motorized_equipment_0",
+        "level": "",
+        "tech_file": "infantry.txt",
+        "equipment_file": "motorized.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "tech_trucks",
+        "equipment": "motorized_equipment_0",
+        "base": "motorized_equipment_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "infantry.txt",
+        "equipment_file": "motorized.txt"
+      }
+    ]
+  },
+  "motorbike_equipment": {
+    "family": "motorbike_equipment",
+    "sprite": "motorized_military_police",
+    "tiers": [
+      {
+        "year": 1938,
+        "technology": "sp_armored_motorized_military_police_tech",
+        "equipment": "motorbike_equipment_1",
+        "base": "motorbike_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "support.txt",
+        "equipment_file": "motorized.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "small_plane_airframe": {
+    "family": "small_plane_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "small_plane_airframe_0",
+        "base": "small_plane_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "small_plane_airframe_1",
+        "base": "small_plane_airframe_1",
+        "parent": "small_plane_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "small_plane_airframe_2",
+        "base": "small_plane_airframe_2",
+        "parent": "small_plane_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "small_plane_airframe_3",
+        "base": "small_plane_airframe_3",
+        "parent": "small_plane_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "small_plane_airframe_4",
+        "base": "small_plane_airframe_4",
+        "parent": "small_plane_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt",
+        "project_tech": true
+      },
+      {
+        "year": 1950,
+        "technology": "supersonic_small_airframe",
+        "equipment": "small_plane_airframe_5",
+        "base": "small_plane_airframe_5",
+        "parent": "small_plane_airframe_4",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_air_supersonic_jet",
+        "equipment": "small_plane_airframe_5",
+        "file": "air_projects.txt"
+      }
+    ]
+  },
+  "cv_small_plane_airframe": {
+    "family": "cv_small_plane_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "cv_small_plane_airframe_0",
+        "base": "cv_small_plane_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "cv_small_plane_airframe_1",
+        "base": "cv_small_plane_airframe_1",
+        "parent": "cv_small_plane_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "cv_small_plane_airframe_2",
+        "base": "cv_small_plane_airframe_2",
+        "parent": "cv_small_plane_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "cv_small_plane_airframe_3",
+        "base": "cv_small_plane_airframe_3",
+        "parent": "cv_small_plane_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "cv_small_plane_airframe_4",
+        "base": "cv_small_plane_airframe_4",
+        "parent": "cv_small_plane_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "medium_plane_airframe": {
+    "family": "medium_plane_airframe",
+    "sprite": "medium_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_medium_airframe",
+        "equipment": "medium_plane_airframe_0",
+        "base": "medium_plane_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_medium_airframe",
+        "equipment": "medium_plane_airframe_1",
+        "base": "medium_plane_airframe_1",
+        "parent": "medium_plane_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_medium_airframe",
+        "equipment": "medium_plane_airframe_2",
+        "base": "medium_plane_airframe_2",
+        "parent": "medium_plane_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_medium_airframe",
+        "equipment": "medium_plane_airframe_3",
+        "base": "medium_plane_airframe_3",
+        "parent": "medium_plane_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_medium_airframe",
+        "equipment": "medium_plane_airframe_4",
+        "base": "medium_plane_airframe_4",
+        "parent": "medium_plane_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "large_plane_airframe": {
+    "family": "large_plane_airframe",
+    "sprite": "heavy_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_large_airframe",
+        "equipment": "large_plane_airframe_0",
+        "base": "large_plane_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_large_airframe",
+        "equipment": "large_plane_airframe_1",
+        "base": "large_plane_airframe_1",
+        "parent": "large_plane_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_large_airframe",
+        "equipment": "large_plane_airframe_2",
+        "base": "large_plane_airframe_2",
+        "parent": "large_plane_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_large_airframe",
+        "equipment": "large_plane_airframe_3",
+        "base": "large_plane_airframe_3",
+        "parent": "large_plane_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_large_airframe",
+        "equipment": "large_plane_airframe_4",
+        "base": "large_plane_airframe_4",
+        "parent": "large_plane_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "transport_plane_equipment": {
+    "family": "transport_plane_equipment",
+    "sprite": "heavy_plane",
+    "tiers": [
+      {
+        "year": 1933,
+        "technology": "bba_early_transport_plane",
+        "equipment": "transport_plane_equipment_1",
+        "base": "transport_plane_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "quad_engine_airframe.txt"
+      },
+      {
+        "year": 1933,
+        "technology": "early_transport_plane",
+        "equipment": "transport_plane_equipment_1",
+        "base": "transport_plane_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "quad_engine_airframe.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "bba_improved_transport_plane",
+        "equipment": "transport_plane_equipment_2",
+        "base": "transport_plane_equipment_2",
+        "parent": "transport_plane_equipment_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "quad_engine_airframe.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_transport_plane",
+        "equipment": "transport_plane_equipment_2",
+        "base": "transport_plane_equipment_2",
+        "parent": "transport_plane_equipment_1",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "quad_engine_airframe.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "bba_strategic_airlifter",
+        "equipment": "transport_plane_equipment_3",
+        "base": "transport_plane_equipment_3",
+        "parent": "transport_plane_equipment_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "quad_engine_airframe.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "strategic_airlifter",
+        "equipment": "transport_plane_equipment_3",
+        "base": "transport_plane_equipment_3",
+        "parent": "transport_plane_equipment_2",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "quad_engine_airframe.txt"
+      }
+    ]
+  },
+  "railway_gun_equipment": {
+    "family": "railway_gun_equipment",
+    "sprite": "railway_gun",
+    "tiers": [
+      {
+        "year": 1936,
+        "technology": "railway_gun",
+        "equipment": "railway_gun_equipment_1",
+        "base": "railway_gun_equipment_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "support.txt",
+        "equipment_file": "railway_gun.txt"
+      }
+    ]
+  },
+  "repair_ship_hull": {
+    "family": "repair_ship_hull",
+    "sprite": "repair_ship",
+    "tiers": [
+      {
+        "year": 1942,
+        "technology": "sp_improved_repair_ship",
+        "equipment": "repair_ship_2",
+        "base": "repair_ship_2",
+        "parent": "repair_ship_1",
+        "level": "",
+        "tech_file": "MTG_naval_Support.txt",
+        "equipment_file": "repair_ships.txt",
+        "project_tech": true
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_naval_support_ships",
+        "equipment": "repair_ship_1",
+        "file": "naval_projects.txt"
+      }
+    ]
+  },
+  "ship_hull_carrier": {
+    "family": "ship_hull_carrier",
+    "sprite": "carrier",
+    "tiers": [
+      {
+        "year": 1936,
+        "technology": "basic_ship_hull_carrier",
+        "equipment": "ship_hull_carrier_1",
+        "base": "ship_hull_carrier_1",
+        "parent": "",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_carrier.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_ship_hull_carrier",
+        "equipment": "ship_hull_carrier_2",
+        "base": "ship_hull_carrier_2",
+        "parent": "ship_hull_carrier_1",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_carrier.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_ship_hull_carrier",
+        "equipment": "ship_hull_carrier_3",
+        "base": "ship_hull_carrier_3",
+        "parent": "ship_hull_carrier_2",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_carrier.txt"
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_naval_modern_carrier",
+        "equipment": "ship_hull_carrier_modern",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_ice_carrier",
+        "equipment": "ship_hull_mega_carrier",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_escort_carrier",
+        "equipment": "ship_hull_escort_carrier",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_modern_carrier",
+        "equipment": "modern_carrier",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_ice_carrier",
+        "equipment": "mega_carrier",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_escort_carrier",
+        "equipment": "escort_carrier",
+        "file": "naval_projects.txt"
+      }
+    ]
+  },
+  "ship_hull_cruiser": {
+    "family": "ship_hull_cruiser",
+    "sprite": "heavy_cruiser",
+    "tiers": [
+      {
+        "year": 1922,
+        "technology": "early_ship_hull_cruiser",
+        "equipment": "ship_hull_cruiser_1",
+        "base": "ship_hull_cruiser_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_cruiser.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_ship_hull_cruiser",
+        "equipment": "ship_hull_cruiser_2",
+        "base": "ship_hull_cruiser_2",
+        "parent": "ship_hull_cruiser_1",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_cruiser.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_ship_hull_cruiser",
+        "equipment": "ship_hull_cruiser_3",
+        "base": "ship_hull_cruiser_3",
+        "parent": "ship_hull_cruiser_2",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_cruiser.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_ship_hull_cruiser",
+        "equipment": "ship_hull_cruiser_4",
+        "base": "ship_hull_cruiser_4",
+        "parent": "ship_hull_cruiser_3",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_cruiser.txt"
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_naval_torpedo_cruiser",
+        "equipment": "torpedo_cruiser",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_torpedo_cruiser",
+        "equipment": "ship_hull_torpedo_cruiser",
+        "file": "naval_projects.txt"
+      }
+    ]
+  },
+  "ship_hull_heavy": {
+    "family": "ship_hull_heavy",
+    "sprite": "",
+    "tiers": [
+      {
+        "year": 1922,
+        "technology": "early_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_1",
+        "base": "ship_hull_heavy_1",
+        "parent": "ship_hull_pre_dreadnought",
+        "level": "0",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_2",
+        "base": "ship_hull_heavy_2",
+        "parent": "ship_hull_heavy_1",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_3",
+        "base": "ship_hull_heavy_3",
+        "parent": "ship_hull_heavy_2",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_4",
+        "base": "ship_hull_heavy_4",
+        "parent": "ship_hull_heavy_3",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_naval_modern_battleship",
+        "equipment": "ship_hull_heavy_modern",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_super_heavy_battleship",
+        "equipment": "ship_hull_super_heavy_1",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_super_heavy_battleship",
+        "equipment": "SH_battleship_1",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_modern_battleship",
+        "equipment": "modern_battleship",
+        "file": "naval_projects.txt"
+      }
+    ]
+  },
+  "ship_hull_light": {
+    "family": "ship_hull_light",
+    "sprite": "destroyer",
+    "tiers": [
+      {
+        "year": 1922,
+        "technology": "early_ship_hull_light",
+        "equipment": "ship_hull_light_1",
+        "base": "ship_hull_light_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_light.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_ship_hull_light",
+        "equipment": "ship_hull_light_2",
+        "base": "ship_hull_light_2",
+        "parent": "ship_hull_light_1",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_light.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_ship_hull_light",
+        "equipment": "ship_hull_light_3",
+        "base": "ship_hull_light_3",
+        "parent": "ship_hull_light_2",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_light.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_ship_hull_light",
+        "equipment": "ship_hull_light_4",
+        "base": "ship_hull_light_4",
+        "parent": "ship_hull_light_3",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_light.txt"
+      }
+    ]
+  },
+  "ship_hull_submarine": {
+    "family": "ship_hull_submarine",
+    "sprite": "submarine",
+    "tiers": [
+      {
+        "year": 1922,
+        "technology": "early_ship_hull_submarine",
+        "equipment": "ship_hull_submarine_1",
+        "base": "ship_hull_submarine_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_submarine.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_ship_hull_submarine",
+        "equipment": "ship_hull_submarine_2",
+        "base": "ship_hull_submarine_2",
+        "parent": "ship_hull_submarine_1",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_submarine.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_ship_hull_submarine",
+        "equipment": "ship_hull_submarine_3",
+        "base": "ship_hull_submarine_3",
+        "parent": "ship_hull_submarine_2",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_submarine.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_ship_hull_submarine",
+        "equipment": "ship_hull_submarine_4",
+        "base": "ship_hull_submarine_4",
+        "parent": "ship_hull_submarine_3",
+        "level": "",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_submarine.txt"
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_naval_cruiser_submarine",
+        "equipment": "ship_hull_cruiser_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_fleet_submarine",
+        "equipment": "ship_hull_fleet_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_midget_submarine",
+        "equipment": "ship_hull_midget_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_nuclear_submarine",
+        "equipment": "ship_hull_nuclear_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_submarine_carrier",
+        "equipment": "ship_hull_carrier_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_cruiser_submarine",
+        "equipment": "cruiser_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_fleet_submarine",
+        "equipment": "fleet_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_midget_submarine",
+        "equipment": "midget_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_nuclear_submarine",
+        "equipment": "nuclear_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_rocket_launching_submarine",
+        "equipment": "rocket_submarine",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_nuclear_missile_submarine",
+        "equipment": "nuclear_missile_submarine",
+        "file": "naval_projects.txt"
+      }
+    ]
+  },
+  "support_equipment": {
+    "family": "support_equipment",
+    "sprite": "armored_engineer",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "tech_support",
+        "equipment": "support_equipment_1",
+        "base": "support_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "support.txt",
+        "equipment_file": "support.txt"
+      }
+    ]
+  },
+  "support_ship_hull": {
+    "family": "support_ship_hull",
+    "sprite": "support_ship",
+    "tiers": [
+      {
+        "year": 1942,
+        "technology": "sp_improved_support_ship",
+        "equipment": "support_ship_2",
+        "base": "support_ship_2",
+        "parent": "support_ship_1",
+        "level": "",
+        "tech_file": "MTG_naval_Support.txt",
+        "equipment_file": "support_ships.txt",
+        "project_tech": true
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_naval_support_ships",
+        "equipment": "support_ship_1",
+        "file": "naval_projects.txt"
+      }
+    ]
+  },
+  "light_tank_chassis": {
+    "family": "light_tank_chassis",
+    "sprite": "infantry",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "light_tank_chassis_0",
+        "base": "light_tank_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_light_tank_chassis",
+        "equipment": "light_tank_chassis_1",
+        "base": "light_tank_chassis_1",
+        "parent": "light_tank_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "improved_light_tank_chassis",
+        "equipment": "light_tank_chassis_2",
+        "base": "light_tank_chassis_2",
+        "parent": "light_tank_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "advanced_light_tank_chassis",
+        "equipment": "light_tank_chassis_3",
+        "base": "light_tank_chassis_3",
+        "parent": "light_tank_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      }
+    ]
+  },
+  "medium_tank_chassis": {
+    "family": "medium_tank_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "medium_tank_chassis_0",
+        "base": "medium_tank_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1938,
+        "technology": "basic_medium_tank_chassis",
+        "equipment": "medium_tank_chassis_1",
+        "base": "medium_tank_chassis_1",
+        "parent": "medium_tank_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_medium_tank_chassis",
+        "equipment": "medium_tank_chassis_2",
+        "base": "medium_tank_chassis_2",
+        "parent": "medium_tank_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_medium_tank_chassis",
+        "equipment": "medium_tank_chassis_3",
+        "base": "medium_tank_chassis_3",
+        "parent": "medium_tank_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      }
+    ]
+  },
+  "heavy_tank_chassis": {
+    "family": "heavy_tank_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "heavy_tank_chassis_0",
+        "base": "heavy_tank_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_heavy_tank_chassis",
+        "equipment": "heavy_tank_chassis_1",
+        "base": "heavy_tank_chassis_1",
+        "parent": "heavy_tank_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_heavy_tank_chassis",
+        "equipment": "heavy_tank_chassis_2",
+        "base": "heavy_tank_chassis_2",
+        "parent": "heavy_tank_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_heavy_tank_chassis",
+        "equipment": "heavy_tank_chassis_3",
+        "base": "heavy_tank_chassis_3",
+        "parent": "heavy_tank_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      }
+    ]
+  },
+  "modern_tank_chassis": {
+    "family": "modern_tank_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1945,
+        "technology": "main_battle_tank_chassis",
+        "equipment": "modern_tank_chassis_1",
+        "base": "modern_tank_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      }
+    ]
+  },
+  "super_heavy_tank_chassis": {
+    "family": "super_heavy_tank_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "super_heavy_tank_chassis",
+        "equipment": "super_heavy_tank_chassis_1",
+        "base": "super_heavy_tank_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      }
+    ]
+  },
+  "amphibious_tank_chassis": {
+    "family": "amphibious_tank_chassis",
+    "sprite": "amphibious_armor",
+    "tiers": [
+      {
+        "year": 1938,
+        "technology": "amphibious_tank_chassis",
+        "equipment": "amphibious_tank_chassis_1",
+        "base": "amphibious_tank_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "tank_chassis.txt"
+      }
+    ]
+  },
+  "train_equipment": {
+    "family": "train_equipment",
+    "sprite": "",
+    "tiers": [
+      {
+        "year": 1910,
+        "technology": "basic_train",
+        "equipment": "train_equipment_1",
+        "base": "train_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "support.txt",
+        "equipment_file": "trains.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "armored_train",
+        "equipment": "train_equipment_3",
+        "base": "train_equipment_3",
+        "parent": "train_equipment_1",
+        "level": "",
+        "tech_file": "support.txt",
+        "equipment_file": "trains.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "wartime_train",
+        "equipment": "train_equipment_2",
+        "base": "train_equipment_2",
+        "parent": "train_equipment_1",
+        "level": "",
+        "tech_file": "support.txt",
+        "equipment_file": "trains.txt"
+      }
+    ]
+  },
+  "small_plane_cas_airframe": {
+    "family": "small_plane_cas_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "small_plane_cas_airframe_0",
+        "base": "small_plane_cas_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "small_plane_cas_airframe_1",
+        "base": "small_plane_cas_airframe_1",
+        "parent": "small_plane_cas_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "small_plane_cas_airframe_2",
+        "base": "small_plane_cas_airframe_2",
+        "parent": "small_plane_cas_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "small_plane_cas_airframe_3",
+        "base": "small_plane_cas_airframe_3",
+        "parent": "small_plane_cas_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "small_plane_cas_airframe_4",
+        "base": "small_plane_cas_airframe_4",
+        "parent": "small_plane_cas_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "cv_small_plane_cas_airframe": {
+    "family": "cv_small_plane_cas_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "cv_small_plane_cas_airframe_0",
+        "base": "cv_small_plane_cas_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "cv_small_plane_cas_airframe_1",
+        "base": "cv_small_plane_cas_airframe_1",
+        "parent": "cv_small_plane_cas_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "cv_small_plane_cas_airframe_2",
+        "base": "cv_small_plane_cas_airframe_2",
+        "parent": "cv_small_plane_cas_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "cv_small_plane_cas_airframe_3",
+        "base": "cv_small_plane_cas_airframe_3",
+        "parent": "cv_small_plane_cas_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "cv_small_plane_cas_airframe_4",
+        "base": "cv_small_plane_cas_airframe_4",
+        "parent": "cv_small_plane_cas_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "small_plane_naval_bomber_airframe": {
+    "family": "small_plane_naval_bomber_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "small_plane_naval_bomber_airframe_0",
+        "base": "small_plane_naval_bomber_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "small_plane_naval_bomber_airframe_1",
+        "base": "small_plane_naval_bomber_airframe_1",
+        "parent": "small_plane_naval_bomber_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "small_plane_naval_bomber_airframe_2",
+        "base": "small_plane_naval_bomber_airframe_2",
+        "parent": "small_plane_naval_bomber_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "small_plane_naval_bomber_airframe_3",
+        "base": "small_plane_naval_bomber_airframe_3",
+        "parent": "small_plane_naval_bomber_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "small_plane_naval_bomber_airframe_4",
+        "base": "small_plane_naval_bomber_airframe_4",
+        "parent": "small_plane_naval_bomber_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "cv_small_plane_naval_bomber_airframe": {
+    "family": "cv_small_plane_naval_bomber_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "cv_small_plane_naval_bomber_airframe_0",
+        "base": "cv_small_plane_naval_bomber_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "cv_small_plane_naval_bomber_airframe_1",
+        "base": "cv_small_plane_naval_bomber_airframe_1",
+        "parent": "cv_small_plane_naval_bomber_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "cv_small_plane_naval_bomber_airframe_2",
+        "base": "cv_small_plane_naval_bomber_airframe_2",
+        "parent": "cv_small_plane_naval_bomber_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "cv_small_plane_naval_bomber_airframe_3",
+        "base": "cv_small_plane_naval_bomber_airframe_3",
+        "parent": "cv_small_plane_naval_bomber_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "cv_small_plane_naval_bomber_airframe_4",
+        "base": "cv_small_plane_naval_bomber_airframe_4",
+        "parent": "cv_small_plane_naval_bomber_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "small_plane_suicide_airframe": {
+    "family": "small_plane_suicide_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "small_plane_suicide_airframe_0",
+        "base": "small_plane_suicide_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "small_plane_suicide_airframe_1",
+        "base": "small_plane_suicide_airframe_1",
+        "parent": "small_plane_suicide_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "small_plane_suicide_airframe_2",
+        "base": "small_plane_suicide_airframe_2",
+        "parent": "small_plane_suicide_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "small_plane_suicide_airframe_3",
+        "base": "small_plane_suicide_airframe_3",
+        "parent": "small_plane_suicide_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "small_plane_suicide_airframe_4",
+        "base": "small_plane_suicide_airframe_4",
+        "parent": "small_plane_suicide_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "cv_small_plane_suicide_airframe": {
+    "family": "cv_small_plane_suicide_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "cv_small_plane_suicide_airframe_0",
+        "base": "cv_small_plane_suicide_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "cv_small_plane_suicide_airframe_1",
+        "base": "cv_small_plane_suicide_airframe_1",
+        "parent": "cv_small_plane_suicide_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "cv_small_plane_suicide_airframe_2",
+        "base": "cv_small_plane_suicide_airframe_2",
+        "parent": "cv_small_plane_suicide_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "cv_small_plane_suicide_airframe_3",
+        "base": "cv_small_plane_suicide_airframe_3",
+        "parent": "cv_small_plane_suicide_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "cv_small_plane_suicide_airframe_4",
+        "base": "cv_small_plane_suicide_airframe_4",
+        "parent": "cv_small_plane_suicide_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "medium_plane_fighter_airframe": {
+    "family": "medium_plane_fighter_airframe",
+    "sprite": "medium_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_medium_airframe",
+        "equipment": "medium_plane_fighter_airframe_0",
+        "base": "medium_plane_fighter_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_medium_airframe",
+        "equipment": "medium_plane_fighter_airframe_1",
+        "base": "medium_plane_fighter_airframe_1",
+        "parent": "medium_plane_fighter_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_medium_airframe",
+        "equipment": "medium_plane_fighter_airframe_2",
+        "base": "medium_plane_fighter_airframe_2",
+        "parent": "medium_plane_fighter_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_medium_airframe",
+        "equipment": "medium_plane_fighter_airframe_3",
+        "base": "medium_plane_fighter_airframe_3",
+        "parent": "medium_plane_fighter_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_medium_airframe",
+        "equipment": "medium_plane_fighter_airframe_4",
+        "base": "medium_plane_fighter_airframe_4",
+        "parent": "medium_plane_fighter_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "medium_plane_scout_plane_airframe": {
+    "family": "medium_plane_scout_plane_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_medium_airframe",
+        "equipment": "medium_plane_scout_plane_airframe_0",
+        "base": "medium_plane_scout_plane_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_medium_airframe",
+        "equipment": "medium_plane_scout_plane_airframe_1",
+        "base": "medium_plane_scout_plane_airframe_1",
+        "parent": "medium_plane_scout_plane_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_medium_airframe",
+        "equipment": "medium_plane_scout_plane_airframe_2",
+        "base": "medium_plane_scout_plane_airframe_2",
+        "parent": "medium_plane_scout_plane_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_medium_airframe",
+        "equipment": "medium_plane_scout_plane_airframe_3",
+        "base": "medium_plane_scout_plane_airframe_3",
+        "parent": "medium_plane_scout_plane_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_medium_airframe",
+        "equipment": "medium_plane_scout_plane_airframe_4",
+        "base": "medium_plane_scout_plane_airframe_4",
+        "parent": "medium_plane_scout_plane_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "large_plane_maritime_patrol_plane_airframe": {
+    "family": "large_plane_maritime_patrol_plane_airframe",
+    "sprite": "heavy_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_large_airframe",
+        "equipment": "large_plane_maritime_patrol_plane_airframe_0",
+        "base": "large_plane_maritime_patrol_plane_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_large_airframe",
+        "equipment": "large_plane_maritime_patrol_plane_airframe_1",
+        "base": "large_plane_maritime_patrol_plane_airframe_1",
+        "parent": "large_plane_maritime_patrol_plane_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_large_airframe",
+        "equipment": "large_plane_maritime_patrol_plane_airframe_2",
+        "base": "large_plane_maritime_patrol_plane_airframe_2",
+        "parent": "large_plane_maritime_patrol_plane_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_large_airframe",
+        "equipment": "large_plane_maritime_patrol_plane_airframe_3",
+        "base": "large_plane_maritime_patrol_plane_airframe_3",
+        "parent": "large_plane_maritime_patrol_plane_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_large_airframe",
+        "equipment": "large_plane_maritime_patrol_plane_airframe_4",
+        "base": "large_plane_maritime_patrol_plane_airframe_4",
+        "parent": "large_plane_maritime_patrol_plane_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "jet_fighter_equipment": {
+    "family": "jet_fighter_equipment",
+    "sprite": "jet_plane",
+    "tiers": [
+      {
+        "year": 1945,
+        "technology": "jet_fighter1",
+        "equipment": "jet_fighter_equipment_1",
+        "base": "jet_fighter_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      },
+      {
+        "year": 1950,
+        "technology": "jet_fighter2",
+        "equipment": "jet_fighter_equipment_2",
+        "base": "jet_fighter_equipment_2",
+        "parent": "jet_fighter_equipment_1",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_air_supersonic_jet",
+        "equipment": "supersonic_fighter_equipment_1",
+        "file": "air_projects.txt"
+      }
+    ]
+  },
+  "rocket_interceptor_equipment": {
+    "family": "rocket_interceptor_equipment",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1944,
+        "technology": "rocket_engines",
+        "equipment": "rocket_interceptor_equipment_1",
+        "base": "rocket_interceptor_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "electronic_mechanical_engineering.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "sp_rockets_dual_chamber_rocket_engine_1",
+        "equipment": "rocket_interceptor_equipment_2",
+        "base": "rocket_interceptor_equipment_2",
+        "parent": "rocket_interceptor_equipment_1",
+        "level": "",
+        "tech_file": "electronic_mechanical_engineering.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      },
+      {
+        "year": 1945,
+        "technology": "improved_rocket_engines",
+        "equipment": "rocket_interceptor_equipment_2",
+        "base": "rocket_interceptor_equipment_2",
+        "parent": "rocket_interceptor_equipment_1",
+        "level": "",
+        "tech_file": "electronic_mechanical_engineering.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1946,
+        "technology": "advanced_rocket_engines",
+        "equipment": "rocket_interceptor_equipment_3",
+        "base": "rocket_interceptor_equipment_3",
+        "parent": "rocket_interceptor_equipment_2",
+        "level": "",
+        "tech_file": "electronic_mechanical_engineering.txt",
+        "equipment_file": "x_plane_airframes.txt"
+      },
+      {
+        "year": 1946,
+        "technology": "sp_rockets_dual_chamber_rocket_engine_2",
+        "equipment": "rocket_interceptor_equipment_3",
+        "base": "rocket_interceptor_equipment_3",
+        "parent": "rocket_interceptor_equipment_2",
+        "level": "",
+        "tech_file": "electronic_mechanical_engineering.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_rocket_interceptor",
+        "equipment": "rocket_interceptor_equipment_1",
+        "file": "rocket_projects.txt"
+      }
+    ]
+  },
+  "jet_tac_bomber_equipment": {
+    "family": "jet_tac_bomber_equipment",
+    "sprite": "medium_plane",
+    "tiers": [
+      {
+        "year": 1945,
+        "technology": "jet_tactical_bomber1",
+        "equipment": "jet_tac_bomber_equipment_1",
+        "base": "jet_tac_bomber_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      },
+      {
+        "year": 1950,
+        "technology": "jet_tactical_bomber2",
+        "equipment": "jet_tac_bomber_equipment_2",
+        "base": "jet_tac_bomber_equipment_2",
+        "parent": "jet_tac_bomber_equipment_1",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "jet_strat_bomber_equipment": {
+    "family": "jet_strat_bomber_equipment",
+    "sprite": "heavy_plane",
+    "tiers": [
+      {
+        "year": 1950,
+        "technology": "jet_strategic_bomber1",
+        "equipment": "jet_strat_bomber_equipment_1",
+        "base": "jet_strat_bomber_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "x_plane_airframes.txt",
+        "project_tech": true
+      }
+    ]
+  },
+  "light_tank_aa_chassis": {
+    "family": "light_tank_aa_chassis",
+    "sprite": "light_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "light_tank_aa_chassis_0",
+        "base": "light_tank_aa_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_light_tank_chassis",
+        "equipment": "light_tank_aa_chassis_1",
+        "base": "light_tank_aa_chassis_1",
+        "parent": "light_tank_aa_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "improved_light_tank_chassis",
+        "equipment": "light_tank_aa_chassis_2",
+        "base": "light_tank_aa_chassis_2",
+        "parent": "light_tank_aa_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "advanced_light_tank_chassis",
+        "equipment": "light_tank_aa_chassis_3",
+        "base": "light_tank_aa_chassis_3",
+        "parent": "light_tank_aa_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "light_tank_artillery_chassis": {
+    "family": "light_tank_artillery_chassis",
+    "sprite": "light_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "light_tank_artillery_chassis_0",
+        "base": "light_tank_artillery_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_light_tank_chassis",
+        "equipment": "light_tank_artillery_chassis_1",
+        "base": "light_tank_artillery_chassis_1",
+        "parent": "light_tank_artillery_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "improved_light_tank_chassis",
+        "equipment": "light_tank_artillery_chassis_2",
+        "base": "light_tank_artillery_chassis_2",
+        "parent": "light_tank_artillery_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "advanced_light_tank_chassis",
+        "equipment": "light_tank_artillery_chassis_3",
+        "base": "light_tank_artillery_chassis_3",
+        "parent": "light_tank_artillery_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "light_tank_destroyer_chassis": {
+    "family": "light_tank_destroyer_chassis",
+    "sprite": "light_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "light_tank_destroyer_chassis_0",
+        "base": "light_tank_destroyer_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_light_tank_chassis",
+        "equipment": "light_tank_destroyer_chassis_1",
+        "base": "light_tank_destroyer_chassis_1",
+        "parent": "light_tank_destroyer_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "improved_light_tank_chassis",
+        "equipment": "light_tank_destroyer_chassis_2",
+        "base": "light_tank_destroyer_chassis_2",
+        "parent": "light_tank_destroyer_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "advanced_light_tank_chassis",
+        "equipment": "light_tank_destroyer_chassis_3",
+        "base": "light_tank_destroyer_chassis_3",
+        "parent": "light_tank_destroyer_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "light_tank_amphibious_chassis": {
+    "family": "light_tank_amphibious_chassis",
+    "sprite": "amphibious_armor",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "light_tank_amphibious_chassis_0",
+        "base": "light_tank_amphibious_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "light_tank_amphibious_chassis_1",
+        "base": "light_tank_amphibious_chassis_1",
+        "parent": "light_tank_amphibious_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "light_tank_amphibious_chassis_2",
+        "base": "light_tank_amphibious_chassis_2",
+        "parent": "light_tank_amphibious_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "light_tank_amphibious_chassis_3",
+        "base": "light_tank_amphibious_chassis_3",
+        "parent": "light_tank_amphibious_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "medium_tank_aa_chassis": {
+    "family": "medium_tank_aa_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "medium_tank_aa_chassis_0",
+        "base": "medium_tank_aa_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1938,
+        "technology": "basic_medium_tank_chassis",
+        "equipment": "medium_tank_aa_chassis_1",
+        "base": "medium_tank_aa_chassis_1",
+        "parent": "medium_tank_aa_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_medium_tank_chassis",
+        "equipment": "medium_tank_aa_chassis_2",
+        "base": "medium_tank_aa_chassis_2",
+        "parent": "medium_tank_aa_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_medium_tank_chassis",
+        "equipment": "medium_tank_aa_chassis_3",
+        "base": "medium_tank_aa_chassis_3",
+        "parent": "medium_tank_aa_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "medium_tank_artillery_chassis": {
+    "family": "medium_tank_artillery_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "medium_tank_artillery_chassis_0",
+        "base": "medium_tank_artillery_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1938,
+        "technology": "basic_medium_tank_chassis",
+        "equipment": "medium_tank_artillery_chassis_1",
+        "base": "medium_tank_artillery_chassis_1",
+        "parent": "medium_tank_artillery_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_medium_tank_chassis",
+        "equipment": "medium_tank_artillery_chassis_2",
+        "base": "medium_tank_artillery_chassis_2",
+        "parent": "medium_tank_artillery_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_medium_tank_chassis",
+        "equipment": "medium_tank_artillery_chassis_3",
+        "base": "medium_tank_artillery_chassis_3",
+        "parent": "medium_tank_artillery_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "medium_tank_destroyer_chassis": {
+    "family": "medium_tank_destroyer_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "medium_tank_destroyer_chassis_0",
+        "base": "medium_tank_destroyer_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1938,
+        "technology": "basic_medium_tank_chassis",
+        "equipment": "medium_tank_destroyer_chassis_1",
+        "base": "medium_tank_destroyer_chassis_1",
+        "parent": "medium_tank_destroyer_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_medium_tank_chassis",
+        "equipment": "medium_tank_destroyer_chassis_2",
+        "base": "medium_tank_destroyer_chassis_2",
+        "parent": "medium_tank_destroyer_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_medium_tank_chassis",
+        "equipment": "medium_tank_destroyer_chassis_3",
+        "base": "medium_tank_destroyer_chassis_3",
+        "parent": "medium_tank_destroyer_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "medium_tank_amphibious_chassis": {
+    "family": "medium_tank_amphibious_chassis",
+    "sprite": "amphibious_armor",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "medium_tank_amphibious_chassis_0",
+        "base": "medium_tank_amphibious_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "medium_tank_amphibious_chassis_1",
+        "base": "medium_tank_amphibious_chassis_1",
+        "parent": "medium_tank_amphibious_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "medium_tank_amphibious_chassis_2",
+        "base": "medium_tank_amphibious_chassis_2",
+        "parent": "medium_tank_amphibious_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "medium_tank_amphibious_chassis_3",
+        "base": "medium_tank_amphibious_chassis_3",
+        "parent": "medium_tank_amphibious_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "heavy_tank_aa_chassis": {
+    "family": "heavy_tank_aa_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "heavy_tank_aa_chassis_0",
+        "base": "heavy_tank_aa_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_heavy_tank_chassis",
+        "equipment": "heavy_tank_aa_chassis_1",
+        "base": "heavy_tank_aa_chassis_1",
+        "parent": "heavy_tank_aa_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_heavy_tank_chassis",
+        "equipment": "heavy_tank_aa_chassis_2",
+        "base": "heavy_tank_aa_chassis_2",
+        "parent": "heavy_tank_aa_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_heavy_tank_chassis",
+        "equipment": "heavy_tank_aa_chassis_3",
+        "base": "heavy_tank_aa_chassis_3",
+        "parent": "heavy_tank_aa_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "heavy_tank_artillery_chassis": {
+    "family": "heavy_tank_artillery_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "heavy_tank_artillery_chassis_0",
+        "base": "heavy_tank_artillery_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_heavy_tank_chassis",
+        "equipment": "heavy_tank_artillery_chassis_1",
+        "base": "heavy_tank_artillery_chassis_1",
+        "parent": "heavy_tank_artillery_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_heavy_tank_chassis",
+        "equipment": "heavy_tank_artillery_chassis_2",
+        "base": "heavy_tank_artillery_chassis_2",
+        "parent": "heavy_tank_artillery_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_heavy_tank_chassis",
+        "equipment": "heavy_tank_artillery_chassis_3",
+        "base": "heavy_tank_artillery_chassis_3",
+        "parent": "heavy_tank_artillery_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "heavy_tank_destroyer_chassis": {
+    "family": "heavy_tank_destroyer_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1918,
+        "technology": "gwtank_chassis",
+        "equipment": "heavy_tank_destroyer_chassis_0",
+        "base": "heavy_tank_destroyer_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1934,
+        "technology": "basic_heavy_tank_chassis",
+        "equipment": "heavy_tank_destroyer_chassis_1",
+        "base": "heavy_tank_destroyer_chassis_1",
+        "parent": "heavy_tank_destroyer_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_heavy_tank_chassis",
+        "equipment": "heavy_tank_destroyer_chassis_2",
+        "base": "heavy_tank_destroyer_chassis_2",
+        "parent": "heavy_tank_destroyer_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_heavy_tank_chassis",
+        "equipment": "heavy_tank_destroyer_chassis_3",
+        "base": "heavy_tank_destroyer_chassis_3",
+        "parent": "heavy_tank_destroyer_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "heavy_tank_amphibious_chassis": {
+    "family": "heavy_tank_amphibious_chassis",
+    "sprite": "amphibious_armor",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "heavy_tank_amphibious_chassis_0",
+        "base": "heavy_tank_amphibious_chassis_0",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "heavy_tank_amphibious_chassis_1",
+        "base": "heavy_tank_amphibious_chassis_1",
+        "parent": "heavy_tank_amphibious_chassis_0",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "heavy_tank_amphibious_chassis_2",
+        "base": "heavy_tank_amphibious_chassis_2",
+        "parent": "heavy_tank_amphibious_chassis_1",
+        "level": "1",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      },
+      {
+        "year": 1941,
+        "technology": "amphibious_drive",
+        "equipment": "heavy_tank_amphibious_chassis_3",
+        "base": "heavy_tank_amphibious_chassis_3",
+        "parent": "heavy_tank_amphibious_chassis_2",
+        "level": "2",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "super_heavy_tank_aa_chassis": {
+    "family": "super_heavy_tank_aa_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "super_heavy_tank_chassis",
+        "equipment": "super_heavy_tank_aa_chassis_1",
+        "base": "super_heavy_tank_aa_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "super_heavy_tank_artillery_chassis": {
+    "family": "super_heavy_tank_artillery_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "super_heavy_tank_chassis",
+        "equipment": "super_heavy_tank_artillery_chassis_1",
+        "base": "super_heavy_tank_artillery_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "super_heavy_tank_destroyer_chassis": {
+    "family": "super_heavy_tank_destroyer_chassis",
+    "sprite": "heavy_armor",
+    "tiers": [
+      {
+        "year": 1941,
+        "technology": "super_heavy_tank_chassis",
+        "equipment": "super_heavy_tank_destroyer_chassis_1",
+        "base": "super_heavy_tank_destroyer_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "modern_tank_aa_chassis": {
+    "family": "modern_tank_aa_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1945,
+        "technology": "main_battle_tank_chassis",
+        "equipment": "modern_tank_aa_chassis_1",
+        "base": "modern_tank_aa_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "modern_tank_artillery_chassis": {
+    "family": "modern_tank_artillery_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1945,
+        "technology": "main_battle_tank_chassis",
+        "equipment": "modern_tank_artillery_chassis_1",
+        "base": "modern_tank_artillery_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "modern_tank_destroyer_chassis": {
+    "family": "modern_tank_destroyer_chassis",
+    "sprite": "medium_armor",
+    "tiers": [
+      {
+        "year": 1945,
+        "technology": "main_battle_tank_chassis",
+        "equipment": "modern_tank_destroyer_chassis_1",
+        "base": "modern_tank_destroyer_chassis_1",
+        "parent": "",
+        "level": "0",
+        "tech_file": "NSB_armor.txt",
+        "equipment_file": "x_tank_chassis.txt"
+      }
+    ]
+  },
+  "super_heavy_artillery_equipment": {
+    "family": "super_heavy_artillery_equipment",
+    "sprite": "super_heavy_artillery",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_land_super_heavy_howitzer",
+        "equipment": "super_heavy_artillery_equipment_1",
+        "file": "land_projects.txt"
+      }
+    ]
+  },
+  "self_propelled_super_heavy_artillery_equipment": {
+    "family": "self_propelled_super_heavy_artillery_equipment",
+    "sprite": "self_propelled_super_heavy_artillery",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_land_self_propelled_super_heavy_howitzer",
+        "equipment": "self_propelled_super_heavy_artillery_equipment_1",
+        "file": "land_projects.txt"
+      }
+    ]
+  },
+  "ballistic_missile_equipment": {
+    "family": "ballistic_missile_equipment",
+    "sprite": "missile_default",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_rockets_ballistic_missile",
+        "equipment": "ballistic_missile_equipment_1",
+        "file": "rocket_projects.txt"
+      },
+      {
+        "project": "sp_rockets_medium_range_ballistic_missile",
+        "equipment": "ballistic_missile_equipment_2",
+        "file": "rocket_projects.txt"
+      }
+    ]
+  },
+  "guided_missile_equipment": {
+    "family": "guided_missile_equipment",
+    "sprite": "missile_default",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_rockets_flying_bomb",
+        "equipment": "guided_missile_equipment_1",
+        "file": "rocket_projects.txt"
+      },
+      {
+        "project": "sp_rockets_ballistic_missile",
+        "equipment": "guided_missile_equipment_2",
+        "file": "rocket_projects.txt"
+      },
+      {
+        "project": "sp_rockets_medium_range_ballistic_missile",
+        "equipment": "guided_missile_equipment_3",
+        "file": "rocket_projects.txt"
+      }
+    ]
+  },
+  "helicopter_equipment": {
+    "family": "helicopter_equipment",
+    "sprite": "helicopter_brigade",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_air_helicopter",
+        "equipment": "helicopter_equipment_1",
+        "file": "air_projects.txt"
+      }
+    ]
+  },
+  "strat_bomber_intercontinental_equipment": {
+    "family": "strat_bomber_intercontinental_equipment",
+    "sprite": "strat_bomber_intercontinental",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_air_intercontinental_bomber",
+        "equipment": "strat_bomber_intercontinental_equipment_1",
+        "file": "air_projects.txt"
+      }
+    ]
+  },
+  "mothership_equipment": {
+    "family": "mothership_equipment",
+    "sprite": "mothership",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_air_mothership_aircraft",
+        "equipment": "mothership_equipment_0",
+        "file": "air_projects.txt"
+      }
+    ]
+  },
+  "nuclear_missile_equipment": {
+    "family": "nuclear_missile_equipment",
+    "sprite": "missile_default",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_nuclear_warheads",
+        "equipment": "nuclear_missile_equipment_1",
+        "file": "nuclear_projects.txt"
+      },
+      {
+        "project": "sp_rockets_long_range_ballistic_missile",
+        "equipment": "nuclear_missile_equipment_2",
+        "file": "rocket_projects.txt"
+      }
+    ]
+  },
+  "sam_missile_equipment": {
+    "family": "sam_missile_equipment",
+    "sprite": "missile_default",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_rockets_ground_to_air_missile",
+        "equipment": "sam_missile_equipment_1",
+        "file": "rocket_projects.txt"
+      }
+    ]
+  },
+  "armored_support_vehicle": {
+    "family": "armored_support_vehicle",
+    "sprite": "armored_engineer",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_land_military_engineering_vehicles",
+        "equipment": "armored_support_vehicle_1",
+        "file": "land_projects.txt"
+      }
+    ]
+  },
+  "super_heavy_railway_gun_equipment": {
+    "family": "super_heavy_railway_gun_equipment",
+    "sprite": "super_heavy_railway_gun",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_land_super_heavy_railway_gun",
+        "equipment": "super_heavy_railway_gun_equipment_1",
+        "file": "land_projects.txt"
+      }
+    ]
+  },
+  "land_cruiser_chassis": {
+    "family": "land_cruiser_chassis",
+    "sprite": "land_cruiser",
+    "tiers": [],
+    "special": [
+      {
+        "project": "sp_land_land_cruiser",
+        "equipment": "land_cruiser_chassis_1",
+        "file": "land_projects.txt"
+      },
+      {
+        "project": "sp_land_land_cruiser",
+        "equipment": "land_cruiser_equipment_1",
+        "file": "land_projects.txt"
+      }
+    ]
+  }
+}

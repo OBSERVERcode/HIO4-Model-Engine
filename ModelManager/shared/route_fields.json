@@ -1,0 +1,1052 @@
+[
+  {
+    "group": "定位与部署",
+    "key": "archetype",
+    "label": "装备族／国家池目标键",
+    "meaning": "辅助装备所属族；直接池模式下是目标装备键。不能用界面缩写替代",
+    "require": "链路必需"
+  },
+  {
+    "group": "定位与部署",
+    "key": "parent",
+    "label": "具体父装备",
+    "meaning": "生成装备继承的具体底盘或机身；当前取自成功模板",
+    "require": "辅助链模板必需"
+  },
+  {
+    "group": "定位与部署",
+    "key": "sprite",
+    "label": "模型查找前缀",
+    "meaning": "与 visual_level 拼成数字 Entity 别名；不同装备族可共享前缀",
+    "require": "辅助链必需"
+  },
+  {
+    "group": "定位与部署",
+    "key": "kind",
+    "label": "导入方式",
+    "meaning": "auxiliary 为具名辅助链，direct_pool 为国家池；属于软件配置",
+    "require": "必需"
+  },
+  {
+    "group": "定位与部署",
+    "key": "adapter",
+    "label": "生成适配器",
+    "meaning": "决定实际执行的生成实现；字段登记不能代替适配器",
+    "require": "内核提供"
+  },
+  {
+    "group": "定位与部署",
+    "key": "probe_role",
+    "label": "已验证模板入口",
+    "meaning": "选择成功模板；属于软件字段",
+    "require": "模板提供"
+  },
+  {
+    "group": "定位与部署",
+    "key": "role",
+    "label": "定位角色",
+    "meaning": "项目编译表角色标识，不是游戏官方装备键",
+    "require": "模板提供"
+  },
+  {
+    "group": "定位与部署",
+    "key": "game_tag",
+    "label": "接收游戏国家",
+    "meaning": "事件执行或图标模型池登记的国家",
+    "require": "部署必需"
+  },
+  {
+    "group": "定位与部署",
+    "key": "source_tag",
+    "label": "原产国家",
+    "meaning": "模型归档与名称归属，允许不同于接收国",
+    "require": "项目提供"
+  },
+  {
+    "group": "定位与部署",
+    "key": "dependencies",
+    "label": "来源与依赖",
+    "meaning": "记录必需的 Mod、DLC 或版本；文本登记不等于自动安装依赖",
+    "require": "按来源需要"
+  },
+  {
+    "group": "定位与部署",
+    "key": "definition_source",
+    "label": "定义来源",
+    "meaning": "扫描得到的文件路径，用于追溯",
+    "require": "只读"
+  },
+  {
+    "group": "定位与部署",
+    "key": "configuration_status",
+    "label": "配置状态",
+    "meaning": "模板匹配或待适配，不代表局内验收",
+    "require": "只读"
+  },
+  {
+    "group": "定位与部署",
+    "key": "runtime_status",
+    "label": "局内验证状态",
+    "meaning": "记录游戏运行证据，静态成功不得升级此状态",
+    "require": "只读"
+  },
+  {
+    "group": "定位与部署",
+    "key": "icon_gfx",
+    "label": "图标 GFX 键",
+    "meaning": "引用 spriteType 声明，不能填写图片路径代替",
+    "require": "当前直接池适配器必需"
+  },
+  {
+    "group": "装备与事件",
+    "key": "visual_level",
+    "label": "视觉等级",
+    "meaning": "必须与数字别名中的数值配对；按永久技术编号生成",
+    "require": "内核生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "module_slots",
+    "label": "模块槽",
+    "meaning": "inherit 继承父装备槽位；不能把任意模块塞入不兼容槽位",
+    "require": "设计器模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "variant_name",
+    "label": "变体名称键",
+    "meaning": "变体取名所引用的本地化键",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "derived_variant_name",
+    "label": "派生变体名称键",
+    "meaning": "派生设计名称的模板关联键；本项目未逐字段独立消融",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "active",
+    "label": "装备激活状态",
+    "meaning": "V14 辅助装备设为 no，配合事件添加",
+    "require": "模板固定，必要性未单测"
+  },
+  {
+    "group": "装备与事件",
+    "key": "year",
+    "label": "装备年份",
+    "meaning": "装备定义的年份；不等于视觉等级，也不会自动成为池权重",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "priority",
+    "label": "装备优先级",
+    "meaning": "V14 设 -1；本次仅确认用例，完整排序行为未单测",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "is_buildable",
+    "label": "可建造标记",
+    "meaning": "V14 为 no，限制辅助装备自身入口",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "is_convertable",
+    "label": "可改装标记",
+    "meaning": "V14 为 no，控制转换资格",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "can_be_produced",
+    "label": "可生产条件",
+    "meaning": "V14 使用 always=no",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "create_equipment_variant",
+    "label": "创建装备变体",
+    "meaning": "在当前国家作用域创建装备设计",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "type",
+    "label": "变体装备键",
+    "meaning": "在 create_equipment_variant 中引用生成的专用装备",
+    "require": "内核生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "model",
+    "label": "变体模型",
+    "meaning": "在事件内引用语义 Entity；不能替代 visual_level 配对",
+    "require": "内核生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "modules",
+    "label": "初始模块组合",
+    "meaning": "槽位键到模块键的映射；坦克与飞机不同",
+    "require": "按模板必需"
+  },
+  {
+    "group": "装备与事件",
+    "key": "allow_without_tech",
+    "label": "允许未解锁创建",
+    "meaning": "允许未有装备科技时创建；不证明任意缺失模块或依赖可忽略",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "obsolete",
+    "label": "过时状态",
+    "meaning": "控制创建变体是否标为过时",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "add_namespace",
+    "label": "事件命名空间",
+    "meaning": "注册事件 ID 前缀",
+    "require": "内核生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "id",
+    "label": "事件或动画标识",
+    "meaning": "事件内为事件 ID；pdxmesh.animation 中是动作别名，作用域不同",
+    "require": "内核生成或保留"
+  },
+  {
+    "group": "装备与事件",
+    "key": "hidden",
+    "label": "隐藏事件",
+    "meaning": "不显示事件窗口",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "is_triggered_only",
+    "label": "仅触发事件",
+    "meaning": "由显式调用执行",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "immediate",
+    "label": "立即效果",
+    "meaning": "事件触发后执行的效果块",
+    "require": "模板提供"
+  },
+  {
+    "group": "装备与事件",
+    "key": "limit",
+    "label": "条件块",
+    "meaning": "事件或国家池等作用域的条件，不能混为同一语义",
+    "require": "按模板"
+  },
+  {
+    "group": "装备与事件",
+    "key": "original_tag",
+    "label": "原始国家标签",
+    "meaning": "限定事件接收国家原始身份",
+    "require": "部署策略"
+  },
+  {
+    "group": "装备与事件",
+    "key": "is_ai",
+    "label": "AI 条件",
+    "meaning": "V14 使用 no 限定玩家国家",
+    "require": "部署策略"
+  },
+  {
+    "group": "装备与事件",
+    "key": "has_country_flag",
+    "label": "检查国家旗标",
+    "meaning": "阻止同一国家重复导入",
+    "require": "内核生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "set_country_flag",
+    "label": "设置国家旗标",
+    "meaning": "记录已经完成导入",
+    "require": "内核生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "on_startup",
+    "label": "开局入口",
+    "meaning": "调用国家事件的启动入口",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "every_country",
+    "label": "遍历国家",
+    "meaning": "按条件筛选接收事件的国家",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "country_event",
+    "label": "国家事件",
+    "meaning": "定义或调用国家事件，取决于作用域",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "allowed",
+    "label": "决议允许条件",
+    "meaning": "定义决议允许条件",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "visible",
+    "label": "决议显示条件",
+    "meaning": "决定决议是否展示",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "available",
+    "label": "决议可用条件",
+    "meaning": "决定决议能否执行",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "cost",
+    "label": "决议成本",
+    "meaning": "V14 为零",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "fire_only_once",
+    "label": "决议单次执行",
+    "meaning": "阻止重复执行",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "complete_effect",
+    "label": "决议执行效果",
+    "meaning": "调用导入事件",
+    "require": "模板生成"
+  },
+  {
+    "group": "装备与事件",
+    "key": "ai_will_do",
+    "label": "AI 决议意愿",
+    "meaning": "V14 factor=0",
+    "require": "模板生成"
+  },
+  {
+    "group": "视觉资源",
+    "key": "source_entity",
+    "label": "源 Entity",
+    "meaning": "输入资源的查找键；更改显示名称不能破坏此引用",
+    "require": "资源必需"
+  },
+  {
+    "group": "视觉资源",
+    "key": "pdxmesh",
+    "label": "网格声明",
+    "meaning": "Entity 引用的网格声明；连接 mesh 与材质动作",
+    "require": "资源必需"
+  },
+  {
+    "group": "视觉资源",
+    "key": "file",
+    "label": "物理文件路径",
+    "meaning": "pdxmesh 中指向 mesh，animation 中指向 anim",
+    "require": "资源必需"
+  },
+  {
+    "group": "视觉资源",
+    "key": "clone",
+    "label": "继承 Entity",
+    "meaning": "复用另一 Entity；数字别名使用此字段",
+    "require": "按组合需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "meshsettings",
+    "label": "网格材质设置",
+    "meaning": "按材质名称和 index 指定贴图及 shader",
+    "require": "按模型需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "index",
+    "label": "材质索引",
+    "meaning": "定位网格内部材质槽；不能凭空猜测",
+    "require": "按模型需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "texture_diffuse",
+    "label": "颜色贴图",
+    "meaning": "提供材质颜色",
+    "require": "按材质需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "texture_normal",
+    "label": "法线贴图",
+    "meaning": "提供表面法线细节",
+    "require": "按材质需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "texture_specular",
+    "label": "高光贴图",
+    "meaning": "提供材质反射相关数据",
+    "require": "按材质需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "shader",
+    "label": "着色器",
+    "meaning": "决定材质渲染方式，保留源声明",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "state",
+    "label": "动画状态",
+    "meaning": "将游戏状态与动作、粒子、声音连接",
+    "require": "按模型需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "animation",
+    "label": "动作引用",
+    "meaning": "状态内引用 pdxmesh 的动作 id；顶层声明连接 anim 文件",
+    "require": "按模型需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "animation_blend_time",
+    "label": "动作过渡时间",
+    "meaning": "控制动作混合时长",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "animation_speed",
+    "label": "动作播放速度",
+    "meaning": "控制播放速度",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "default_state",
+    "label": "默认状态",
+    "meaning": "指定默认动作状态",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "get_state_from_parent",
+    "label": "继承父状态",
+    "meaning": "供附属 Entity 继承主体状态",
+    "require": "按组合需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "state_time",
+    "label": "状态时长",
+    "meaning": "控制当前状态时长",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "looping",
+    "label": "循环播放",
+    "meaning": "状态是否循环",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "next_state",
+    "label": "下一状态",
+    "meaning": "状态结束后的转移",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "chance",
+    "label": "状态权重",
+    "meaning": "同名状态多个条目的选择权重",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "propagate_state",
+    "label": "传播状态",
+    "meaning": "将状态传播给指定节点",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "event",
+    "label": "视觉事件",
+    "meaning": "状态中的粒子声音事件，不是国家事件",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "time",
+    "label": "视觉事件时间",
+    "meaning": "状态内事件的时间参数；详细时序未单测",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "node",
+    "label": "节点",
+    "meaning": "定位特效或状态作用的节点",
+    "require": "按资源需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "particle",
+    "label": "粒子效果",
+    "meaning": "引用粒子声明",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "keep_particle",
+    "label": "保持粒子",
+    "meaning": "控制粒子持续行为",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "trigger_once",
+    "label": "单次触发",
+    "meaning": "控制视觉事件重复触发",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "sound",
+    "label": "声音块",
+    "meaning": "包含声音效果引用",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "soundeffect",
+    "label": "声音效果",
+    "meaning": "引用游戏声音定义",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "light",
+    "label": "灯光",
+    "meaning": "引用灯光效果",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "scale",
+    "label": "缩放",
+    "meaning": "调整网格或 Entity 大小",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "cull_radius",
+    "label": "裁剪半径",
+    "meaning": "渲染裁剪参数；实际边界未单测",
+    "require": "资源保留"
+  },
+  {
+    "group": "视觉资源",
+    "key": "attach",
+    "label": "挂件",
+    "meaning": "将另一 Entity 连接到主体骨骼节点",
+    "require": "按组合需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "locator",
+    "label": "挂点",
+    "meaning": "定义或引用位置节点",
+    "require": "按组合需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "position",
+    "label": "挂点位置",
+    "meaning": "节点的三维坐标",
+    "require": "按组合需要"
+  },
+  {
+    "group": "视觉资源",
+    "key": "texture_anim_speed",
+    "label": "贴图动画速度",
+    "meaning": "game_data 下的贴图动画参数",
+    "require": "资源保留"
+  },
+  {
+    "group": "图标与项目",
+    "key": "spriteType",
+    "label": "界面图标声明",
+    "meaning": "为图片注册 GFX 名称，与地图 sprite 前缀不同",
+    "require": "图标内核生成"
+  },
+  {
+    "group": "图标与项目",
+    "key": "texturefile",
+    "label": "图标图片路径",
+    "meaning": "spriteType 引用的图片文件",
+    "require": "图标必需"
+  },
+  {
+    "group": "图标与项目",
+    "key": "legacy_lazy_load",
+    "label": "图标加载策略",
+    "meaning": "成功图标包使用 no；是否必须未独立单测",
+    "require": "模板保留"
+  },
+  {
+    "group": "图标与项目",
+    "key": "pool",
+    "label": "候选池",
+    "meaning": "注册装备设计器图标或模型候选",
+    "require": "直接池必需"
+  },
+  {
+    "group": "图标与项目",
+    "key": "icons",
+    "label": "图标列表",
+    "meaning": "引用图标 GFX",
+    "require": "图标导入必需"
+  },
+  {
+    "group": "图标与项目",
+    "key": "models",
+    "label": "模型列表",
+    "meaning": "引用 Entity；不保证独立型号名称",
+    "require": "直接模型池必需"
+  },
+  {
+    "group": "图标与项目",
+    "key": "weight",
+    "label": "池权重",
+    "meaning": "候选池排序参数；项目约定用服役年份，不是游戏解锁年份",
+    "require": "模板或基础型号年份"
+  },
+  {
+    "group": "图标与项目",
+    "key": "sub_units",
+    "label": "池单位过滤",
+    "meaning": "限制候选适用单位",
+    "require": "源池按需保留"
+  },
+  {
+    "group": "图标与项目",
+    "key": "ideologies",
+    "label": "池意识形态过滤",
+    "meaning": "限制候选适用意识形态",
+    "require": "源池按需保留"
+  },
+  {
+    "group": "图标与项目",
+    "key": "cultures",
+    "label": "池文化过滤",
+    "meaning": "限制候选适用图形文化",
+    "require": "源池按需保留"
+  },
+  {
+    "group": "图标与项目",
+    "key": "first_service_year",
+    "label": "基础型号首次服役年",
+    "meaning": "项目历史属性，图标生成据此取 weight",
+    "require": "图标导入必需"
+  },
+  {
+    "group": "图标与项目",
+    "key": "model_uid",
+    "label": "型号 UUID",
+    "meaning": "项目稳定身份，不等同于游戏名称",
+    "require": "内核生成"
+  },
+  {
+    "group": "图标与项目",
+    "key": "technical_stem",
+    "label": "稳定技术主干",
+    "meaning": "生成游戏符号的基础名称",
+    "require": "内核生成"
+  },
+  {
+    "group": "图标与项目",
+    "key": "technical_ident",
+    "label": "永久视觉编号",
+    "meaning": "生成 visual_level 与数字别名",
+    "require": "内核生成"
+  },
+  {
+    "group": "图标与项目",
+    "key": "name_en",
+    "label": "英文名称",
+    "meaning": "生成名称与默认英文技术标识的来源",
+    "require": "型号输入"
+  },
+  {
+    "group": "图标与项目",
+    "key": "name_zh",
+    "label": "中文名称",
+    "meaning": "中文显示和本地化内容",
+    "require": "型号输入"
+  },
+  {
+    "group": "图标与项目",
+    "key": "author",
+    "label": "作者",
+    "meaning": "显示署名并参与命名",
+    "require": "项目提供"
+  },
+  {
+    "group": "图标与项目",
+    "key": "symbol_slug",
+    "label": "英文技术标识",
+    "meaning": "符号命名段，区别于可变显示名称",
+    "require": "默认生成"
+  },
+  {
+    "group": "图标与项目",
+    "key": "mode",
+    "label": "资源组合方式",
+    "meaning": "独立、复用、换贴图、挂件、动画",
+    "require": "用户选择"
+  },
+  {
+    "group": "图标与项目",
+    "key": "base_appearance_uid",
+    "label": "复用外观",
+    "meaning": "指向已有外观记录",
+    "require": "复用模式必需"
+  },
+  {
+    "group": "图标与项目",
+    "key": "material_slot",
+    "label": "材质槽名称",
+    "meaning": "换贴图时定位目标 meshsettings",
+    "require": "换贴图必需"
+  },
+  {
+    "group": "图标与项目",
+    "key": "origin_mod",
+    "label": "来源 Mod",
+    "meaning": "资源来源记录",
+    "require": "来源记录"
+  },
+  {
+    "group": "图标与项目",
+    "key": "notes",
+    "label": "来源备注",
+    "meaning": "记录资源解释与限制",
+    "require": "按需要"
+  },
+  {
+    "group": "图标与项目",
+    "key": "legacy_source_id",
+    "label": "兼容源编号",
+    "meaning": "旧适配器查找源包的编号",
+    "require": "当前旧适配器需要"
+  },
+  {
+    "group": "图标与项目",
+    "key": "legacy_source_stem",
+    "label": "兼容源符号",
+    "meaning": "旧适配器查找声明主干",
+    "require": "当前旧适配器需要"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "name",
+    "label": "字段作用",
+    "meaning": "声明名称或变体显示名；必须按 Entity、pdxmesh、animation、spriteType、事件内作用域区分",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "entity",
+    "label": "字段作用",
+    "meaning": "模型实体声明容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "equipments",
+    "label": "字段作用",
+    "meaning": "装备声明容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "objectTypes",
+    "label": "字段作用",
+    "meaning": "网格声明容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "spriteTypes",
+    "label": "字段作用",
+    "meaning": "图标声明容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "game_data",
+    "label": "字段作用",
+    "meaning": "Entity 游戏特定参数容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "optional_assets",
+    "label": "字段作用",
+    "meaning": "可选资源配置，保留源块；实际加载行为尚未单独验证",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "parent_version",
+    "label": "字段作用",
+    "meaning": "变体父版本参数；沿用实际模板，当前没有独立游戏对照",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "effect",
+    "label": "字段作用",
+    "meaning": "效果容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "if",
+    "label": "字段作用",
+    "meaning": "条件执行容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "NOT",
+    "label": "字段作用",
+    "meaning": "条件取反",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "always",
+    "label": "字段作用",
+    "meaning": "恒定条件",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "factor",
+    "label": "字段作用",
+    "meaning": "AI 决议意愿等作用域中的数值系数",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "on_actions",
+    "label": "字段作用",
+    "meaning": "游戏回调入口容器",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "version",
+    "label": "字段作用",
+    "meaning": "Mod 版本元数据",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "supported_version",
+    "label": "字段作用",
+    "meaning": "Mod 声明适用游戏版本，不保证运行兼容",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "容器与补充字段",
+    "key": "tags",
+    "label": "字段作用",
+    "meaning": "启动器 Mod 分类标签",
+    "require": "模板生成或原声明保留"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "main_armament_slot",
+    "label": "坦克主武器",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "turret_type_slot",
+    "label": "炮塔",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "suspension_type_slot",
+    "label": "悬挂",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "armor_type_slot",
+    "label": "装甲",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "engine_type_slot",
+    "label": "发动机",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_main_weapon_slot",
+    "label": "飞机固定主武器",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_auxiliary_weapon_slot_1",
+    "label": "飞机辅助武器",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "special_type_slot_1",
+    "label": "飞机特殊模块",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "lc_main_armament_slot",
+    "label": "陆地巡洋舰主武器",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_anti_air_slot",
+    "label": "舰船防空",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_armor_slot",
+    "label": "舰船装甲",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_battery_slot",
+    "label": "舰船火炮",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_deck_slot_1",
+    "label": "舰船甲板一",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_deck_slot_2",
+    "label": "舰船甲板二",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_engine_slot",
+    "label": "舰船发动机",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_radar_slot",
+    "label": "舰船雷达",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_secondaries_slot",
+    "label": "舰船副炮",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "fixed_ship_torpedo_slot",
+    "label": "舰船鱼雷",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "front_1_custom_slot",
+    "label": "舰船前部自定义",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "mid_1_custom_slot",
+    "label": "舰船中部自定义一",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "mid_2_custom_slot",
+    "label": "舰船中部自定义二",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  },
+  {
+    "group": "模块槽实例",
+    "key": "rear_1_custom_slot",
+    "label": "舰船后部自定义",
+    "meaning": "modules 中的槽位键；值为模块 ID 或 empty，合法类别取决于具体父装备槽位定义。槽位不能跨设计器照搬",
+    "require": "所选成功模板提供；不是所有型号都必需"
+  }
+]

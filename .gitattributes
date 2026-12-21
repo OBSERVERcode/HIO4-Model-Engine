@@ -1,2 +1,5 @@
-* text=auto eol=lf
-
+* -text
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.ico binary

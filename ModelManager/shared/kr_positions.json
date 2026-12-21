@@ -1,0 +1,144 @@
+{
+  "floating_harbor_equipment": {
+    "family": "floating_harbor_equipment",
+    "sprite": "",
+    "tiers": [
+      {
+        "year": 1940,
+        "technology": "mtg_landing_craft",
+        "equipment": "floating_harbor_equipment_1",
+        "base": "floating_harbor_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "MTG_naval_Support.txt",
+        "equipment_file": "floating_harbor.txt"
+      }
+    ]
+  },
+  "small_plane_airframe": {
+    "family": "small_plane_airframe",
+    "sprite": "light_plane",
+    "tiers": [
+      {
+        "year": 1926,
+        "technology": "iw_small_airframe",
+        "equipment": "small_plane_airframe_0",
+        "base": "small_plane_airframe_0",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_small_airframe",
+        "equipment": "small_plane_airframe_1",
+        "base": "small_plane_airframe_1",
+        "parent": "small_plane_airframe_0",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_small_airframe",
+        "equipment": "small_plane_airframe_2",
+        "base": "small_plane_airframe_2",
+        "parent": "small_plane_airframe_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1944,
+        "technology": "advanced_small_airframe",
+        "equipment": "small_plane_airframe_3",
+        "base": "small_plane_airframe_3",
+        "parent": "small_plane_airframe_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "modern_small_airframe",
+        "equipment": "small_plane_airframe_4",
+        "base": "small_plane_airframe_4",
+        "parent": "small_plane_airframe_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "plane_airframes.txt"
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_air_supersonic_jet",
+        "equipment": "small_plane_airframe_5",
+        "file": "air_projects.txt"
+      }
+    ]
+  },
+  "ship_hull_heavy": {
+    "family": "ship_hull_heavy",
+    "sprite": "",
+    "tiers": [
+      {
+        "year": 1922,
+        "technology": "early_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_1",
+        "base": "ship_hull_heavy_1",
+        "parent": "ship_hull_pre_dreadnought",
+        "level": "0",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      },
+      {
+        "year": 1936,
+        "technology": "basic_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_2",
+        "base": "ship_hull_heavy_2",
+        "parent": "ship_hull_heavy_1",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      },
+      {
+        "year": 1939,
+        "technology": "improved_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_3",
+        "base": "ship_hull_heavy_3",
+        "parent": "ship_hull_heavy_2",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      },
+      {
+        "year": 1943,
+        "technology": "advanced_ship_hull_heavy",
+        "equipment": "ship_hull_heavy_4",
+        "base": "ship_hull_heavy_4",
+        "parent": "ship_hull_heavy_3",
+        "level": "1",
+        "tech_file": "MTG_naval.txt",
+        "equipment_file": "ship_hull_heavy.txt"
+      }
+    ],
+    "special": [
+      {
+        "project": "sp_naval_modern_battleship",
+        "equipment": "ship_hull_heavy_modern",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_super_heavy_battleship",
+        "equipment": "ship_hull_super_heavy_1",
+        "file": "naval_projects.txt"
+      },
+      {
+        "project": "sp_naval_modern_battleship",
+        "equipment": "modern_battleship",
+        "file": "naval_projects.txt"
+      }
+    ]
+  }
+}

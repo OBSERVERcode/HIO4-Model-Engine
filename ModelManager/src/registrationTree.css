@@ -1,0 +1,22 @@
+.registration-tree{display:grid;gap:12px;min-width:0;flex:none;overflow-wrap:anywhere;font-size:13px;user-select:text}
+.registration-tree section{border:1px solid var(--colorNeutralStroke2);border-radius:8px;padding:12px;min-width:0;background:var(--colorNeutralBackground2)}
+.registration-tree h4{display:flex;flex-wrap:wrap;justify-content:space-between;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--colorNeutralStroke2);font-size:14px}
+.registration-tree small{color:var(--colorNeutralForeground2);font-size:12px;font-weight:400}
+.registration-tree summary{cursor:pointer;font-weight:600;padding:5px 0}
+.registration-tree summary small{display:block}
+.registration-tree ul{list-style:none;padding:0;margin:0}
+.registration-tree ul ul{padding-left:15px}
+.registration-tree li{position:relative;margin:0;padding:3px 0}
+.registration-tree li li:before,.registration-tree li li:after{position:absolute;content:"";top:0;left:-11px;height:100%;border-left:1px solid var(--colorNeutralStroke1)}
+.registration-tree li li:last-child:before{height:16px}
+.registration-tree li li:after{height:16px;width:8px;border-bottom:1px solid var(--colorNeutralStroke1);border-radius:0 0 0 4px}
+.registration-tree .rt-code{display:flex;gap:6px;align-items:baseline;color:var(--colorPaletteBlueForeground2)}
+.registration-tree [data-kind="新增"]{color:var(--colorPaletteGreenForeground1)}
+.registration-tree [data-kind="覆盖"]{color:var(--colorPaletteDarkOrangeForeground1)}
+.registration-tree b{flex:none;padding:0 4px;border-radius:4px;background:color-mix(in srgb,currentColor 10%,transparent);font-size:11px}
+.registration-tree code{white-space:normal;overflow-wrap:anywhere;min-width:0;font:13px/1.5 Consolas,monospace}
+.registration-tree button{cursor:pointer;background:var(--colorNeutralBackground1);color:var(--colorNeutralForeground2);border:none;padding:4px 6px;border-radius:4px;font:inherit}
+.registration-tree .rt-file{display:inline-flex;align-items:center;gap:5px;max-width:100%;font-size:12px;text-align:left;overflow-wrap:anywhere;vertical-align:middle}
+.registration-tree summary .rt-file{max-width:calc(100% - 24px);background:transparent;color:inherit;font:inherit}
+.registration-tree button:hover{color:var(--colorBrandForeground1);text-decoration:underline}
+.registration-tree .rt-file svg{flex:none}

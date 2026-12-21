@@ -1,0 +1,2 @@
+.library-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--colorNeutralStroke2);font-size:13px}
+.library-row small{display:block;color:var(--colorNeutralForeground3);margin-top:4px;overflow-wrap:anywhere}

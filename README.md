@@ -1,14 +1,63 @@
-# HIO4 Model Engine
+# HIO4 Model Engine — Model Manager Pro & Model Plugin
 
-[简体中文](docs/zh-CN.md) · [English](docs/en.md)
+**为《钢铁雄心 IV》制作和使用模型 Mod。** 作者用 HIO4 Model Manager Pro 整理、导出作品。玩家安装一次 HIO4 Model Plugin，就能让多个支持插件的作品在游戏内联动模型、图标和名称。
 
-HIO4 Model Engine 是《钢铁雄心 IV》的装备外观插件项目。配套 Mod 可按科技、底盘和作战定位组织模型，让玩家在同一装备族内选择具名模型，并联动图标和型号名。
+`HIO4-Model-Engine` 是两款工具的共同源码仓库。版本 `v0.9.27` 共用一份[发布说明](CHANGELOG.md)。管理器和插件可以分别安装。若发布说明标明插件未变，已安装兼容版本的玩家无需随管理器更新。
 
-本仓库当前提供 **0.9.13 美国测试版的功能说明和验证范围**。文档中的简化配置用于展示方案。当前内容不含游戏文件、第三方模型、插件安装包或个人测试环境。
+| 组件 | 源码入口 | 用途 |
+| --- | --- | --- |
+| HIO4 Model Manager Pro | [ModelManager](ModelManager/) | 整理素材、配置国家池与科技映射、导出作品 |
+| HIO4 Model Plugin | [ModelPlugin](ModelPlugin/) | 识别启用的作品，执行默认型号、联动、过滤与去重规则 |
+| 插件安装与卸载工具 | [PluginTools](PluginTools/) | 安装、更新或还原插件，使用前需另备配套二进制文件 |
 
-## English
+从源码开发时请保留整个仓库。管理器和插件可以分别构建，详见[开发指南](CONTRIBUTING.md)。
 
-HIO4 Model Engine is an equipment appearance project for Hearts of Iron IV. The plugin and companion mod organize named models by technology, chassis and combat role. Selecting a model can also update the icon and design name.
+[English](README.en.md) · [管理器指南](docs/管理器指南.md) · [插件指南](docs/插件指南.md) · [0.9.27 发布说明](CHANGELOG.md) · [后续计划](ROADMAP.md) · [修改源码](CONTRIBUTING.md)
 
-This repository currently documents the **0.9.13 US test build** and its validation scope. The configuration examples illustrate the proposed format. Game files, third-party assets, installation packages and local test environments are excluded.
+## 本次更新
 
+管理器 128 支持步兵右手武器静态预览，并为配置了资源隔离的独立项目处理与宿主同名的实体和网格。插件引擎保持 31，已安装该版本的玩家无需重装。[查看使用说明](docs/管理器指南.md)
+
+## 从哪开始
+
+- **制作作品**　下载或克隆完整仓库，按下方步骤运行管理器。管理器支持离线编辑，首次安装依赖可能需要网络。
+- **使用增强作品**　游戏里需要编译好的插件和兼容加载器。仓库提供插件源码与安装脚本，不含 DLL。若已有独立插件工具，请先读[安装与还原说明](docs/安装与卸载.md)。
+- **开发工具**　从[Python 内核](ModelManager/kernel/hio4_core.py)、[React 界面](ModelManager/src/App.tsx)、[自动排序](ModelManager/kernel/auto_weights.py)、[C++ 插件](ModelPlugin/selector.cpp)和[安装脚本](PluginTools/ModelPlugin.ps1)进入相关模块。
+
+软件和插件不附带模型作品。请自行准备游戏、必要的宿主 Mod 和有权使用的素材。
+
+## 直接从源码启动
+
+使用完整仓库，保留 ModelManager 和同级 tools 等目录。Windows x64 推荐 Python 3.12 和 Node.js 24，确认 python、node 和 npm.cmd 均可用。在 `HIO4-Model-Engine` 仓库根目录打开 PowerShell，执行以下命令。
+
+```powershell
+Set-Location ModelManager
+npm.cmd ci
+npm.cmd run desktop
+```
+
+首次安装依赖和启动 Electron 需要网络或预先准备好的缓存。后续可直接运行最后一条命令，或双击仓库根目录的 Start-Dev.cmd。源码入口会在必要时构建前端，不用制作 Windows 安装包。请将仓库放在可写目录，单独备份 `ModelManager/userdata` 与外部素材。游戏内联动仍需要兼容加载器和编译好的模型插件，制作普通国家池作品可以只运行管理器。
+
+## 从一个型号到一份作品
+
+假设你想让某个国家在现代坦克列表中使用 M1。先导入模型，再指定它的现实用途、来源国家和服役年份。接下来选择目标游戏或 Mod，检查 M1 应当进入哪些科技档位。最后预览导出结果，注册本地 Mod，在启动器启用作品。
+
+| 在管理器中 | 你可以决定 |
+| --- | --- |
+| 批量导入 | 哪些文件属于同一型号，哪些分类、图标或资源需要复核 |
+| 模型管理 | 型号的名称、年份、系列和可用国家，也可按国家组设置共享条件 |
+| 装备定位 | 同一批模型在不同宿主的科技树中分别对应哪些装备 |
+| 游戏界面配置 | 科研、生产和设计器的默认型号、名称和图标如何配合 |
+| Mod 导出 | 是否补齐缺档、保留早期型号、过滤旧模型，以及是否允许本作品控制默认值 |
+
+## 插件如何与普通 Mod 配合
+
+只启用作品时，游戏可以读取原生国家模型池。作者写入的原生名称和图形也可能生效。安装插件后，支持增强功能的作品还能联动选模、图标和名称，管理默认型号，过滤设计器列表并合并单位编成里的继承副本。
+
+多个作品命中同一个默认位置时，以后加载且提供有效默认值的作品为准。只想增加可选型号的作者可以取消“允许本作品设置默认型号”。
+
+## 使用范围
+
+当前为 Windows x64 版，未签名。插件工具会校验游戏主程序，更新游戏后可能需要等待适配。界面支持简体中文和英语。项目名称、游戏翻译、作者输入和原生规则语法独立保存。
+
+自有代码采用 [MIT](LICENSE)。原版加载器、依赖和素材的许可见[第三方说明](THIRD_PARTY.md)及[许可范围](许可范围.md)。

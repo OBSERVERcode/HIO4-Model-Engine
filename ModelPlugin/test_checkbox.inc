@@ -1,0 +1,30 @@
+ assert(!defaultCard(spg,list));
+ models[1].text.second=txt(spg->cards[0].entity);
+ const auto* first=defaultCard(spg,list);
+ assert(first && !defaultCard(mbt,list));
+ GameText preview=txt("USA_M1A1F_entity"),empty{},actual=models[1].text.second;
+ auto assign=[](GameText* dst,const char* data,size_t n){*dst=txt(string_view(data,n));};
+ assert(!defaultMatches(*first,empty,preview,true));
+ assert(bindPreview(preview,*first,assign));
+ assert(preview.view()=="H4M_D2_USA_B92AE339CF8A15_entity");
+ assert(defaultClick(0x1e5fcb7,&empty,list) && !defaultClick(0x1820cbb,&empty,list));
+ for(int click=0;click<8;++click){
+    actual=*toggle(&empty,actual,list);
+    assert(defaultMatches(*first,actual,preview,click%2==0));
+    assert(linked(spg,first->entity)==role.icon);
+ }
+ Row multi[3]{};
+ multi[1]=models[1];
+ Rows more{multi,3,3,&multi};
+ assert(defaultClick(0,&multi[1].text.second,more));
+ assert(!defaultClick(0,&multi[2].text.second,more));
+ assert(toggle(&multi[1].text.second,empty,more)==&multi[1].text.second);
+ more.count=1;
+ assert(!defaultCard(spg,more));
+ RoleCommit queued{spg};
+ assert(!queued.take(mbt,&mbt->cards[0]));
+ queued.pending=spg;
+ assert(!queued.take(spg,nullptr));
+ queued.pending=spg;
+ assert(queued.take(spg,first)==spg && !queued.take(spg,first));
+ std::cout<<"C2: 8 single-card toggles, multi, cached preview, role cancellation and once PASS"<<std::endl;

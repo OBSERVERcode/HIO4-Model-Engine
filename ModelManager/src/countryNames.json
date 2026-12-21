@@ -1,0 +1,2537 @@
+{
+  "GER": {
+    "zh": "德意志国",
+    "en": "German Reich",
+    "source_key": "GER_fascism",
+    "name_policy": "historical_full_name",
+    "short_zh": "德国",
+    "short_en": "Germany"
+  },
+  "ENG": {
+    "zh": "大不列颠及北爱尔兰联合王国",
+    "en": "United Kingdom of Great Britain and Northern Ireland",
+    "source_key": "ENG_democratic",
+    "name_policy": "historical_full_name",
+    "short_zh": "英国",
+    "short_en": "United Kingdom"
+  },
+  "SOV": {
+    "zh": "苏维埃社会主义共和国联盟",
+    "en": "Union of Soviet Socialist Republics",
+    "source_key": "SOV_communism",
+    "name_policy": "historical_full_name",
+    "short_zh": "苏联",
+    "short_en": "Soviet Union"
+  },
+  "SWE": {
+    "zh": "瑞典",
+    "en": "Sweden",
+    "source_key": "SWE_democratic",
+    "short_zh": "瑞典",
+    "short_en": "Sweden"
+  },
+  "FRA": {
+    "zh": "法兰西共和国",
+    "en": "French Republic",
+    "source_key": "FRA_democratic",
+    "name_policy": "historical_full_name",
+    "short_zh": "法国",
+    "short_en": "France"
+  },
+  "LUX": {
+    "zh": "卢森堡",
+    "en": "Luxembourg",
+    "source_key": "LUX_democratic",
+    "short_zh": "卢森堡",
+    "short_en": "Luxembourg"
+  },
+  "BEL": {
+    "zh": "比利时",
+    "en": "Belgium",
+    "source_key": "BEL_democratic",
+    "short_zh": "比利时",
+    "short_en": "Belgium"
+  },
+  "HOL": {
+    "zh": "荷兰",
+    "en": "Netherlands",
+    "source_key": "HOL_democratic",
+    "short_zh": "荷兰",
+    "short_en": "Netherlands"
+  },
+  "CZE": {
+    "zh": "捷克斯洛伐克共和国",
+    "en": "Czechoslovak Republic",
+    "source_key": "CZE_democratic",
+    "short_zh": "捷克斯洛伐克",
+    "short_en": "Czechoslovakia"
+  },
+  "POL": {
+    "zh": "波兰共和国",
+    "en": "Republic of Poland",
+    "source_key": "POL_neutrality",
+    "name_policy": "historical_full_name",
+    "short_zh": "波兰",
+    "short_en": "Poland"
+  },
+  "AUS": {
+    "zh": "奥地利联邦",
+    "en": "Federal State of Austria",
+    "source_key": "AUS_neutrality",
+    "short_zh": "奥地利",
+    "short_en": "Austria"
+  },
+  "LIT": {
+    "zh": "立陶宛",
+    "en": "Lithuania",
+    "source_key": "LIT_neutrality",
+    "short_zh": "立陶宛",
+    "short_en": "Lithuania"
+  },
+  "EST": {
+    "zh": "爱沙尼亚",
+    "en": "Estonia",
+    "source_key": "EST_neutrality",
+    "short_zh": "爱沙尼亚",
+    "short_en": "Estonia"
+  },
+  "LAT": {
+    "zh": "拉脱维亚",
+    "en": "Latvia",
+    "source_key": "LAT_neutrality",
+    "short_zh": "拉脱维亚",
+    "short_en": "Latvia"
+  },
+  "SPR": {
+    "zh": "西班牙帝国",
+    "en": "Spanish Empire",
+    "source_key": "SPR_neutrality",
+    "short_zh": "西班牙",
+    "short_en": "Spain"
+  },
+  "ITA": {
+    "zh": "意大利王国",
+    "en": "Kingdom of Italy",
+    "source_key": "ITA_fascism",
+    "name_policy": "historical_full_name",
+    "short_zh": "意大利",
+    "short_en": "Italy"
+  },
+  "ROM": {
+    "zh": "罗马尼亚王国",
+    "en": "Kingdom of Romania",
+    "source_key": "ROM_democratic",
+    "short_zh": "罗马尼亚",
+    "short_en": "Romania"
+  },
+  "YUG": {
+    "zh": "南斯拉夫王国",
+    "en": "Kingdom of Yugoslavia",
+    "source_key": "YUG_neutrality",
+    "name_policy": "historical_full_name",
+    "short_zh": "南斯拉夫",
+    "short_en": "Yugoslavia"
+  },
+  "SER": {
+    "zh": "塞尔维亚",
+    "en": "Serbia",
+    "source_key": "SER_neutrality",
+    "short_zh": "塞尔维亚",
+    "short_en": "Serbia"
+  },
+  "SWI": {
+    "zh": "瑞士联邦",
+    "en": "Swiss Confederation",
+    "source_key": "SWI_democratic",
+    "short_zh": "瑞士",
+    "short_en": "Switzerland"
+  },
+  "TUR": {
+    "zh": "土耳其",
+    "en": "Turkey",
+    "source_key": "TUR_neutrality",
+    "short_zh": "土耳其",
+    "short_en": "Turkey"
+  },
+  "GRE": {
+    "zh": "希腊王国",
+    "en": "Kingdom of Greece",
+    "source_key": "GRE_neutrality",
+    "short_zh": "希腊",
+    "short_en": "Greece"
+  },
+  "ALB": {
+    "zh": "阿尔巴尼亚王国",
+    "en": "Albanian Kingdom",
+    "source_key": "ALB_neutrality",
+    "short_zh": "阿尔巴尼亚",
+    "short_en": "Albania"
+  },
+  "NOR": {
+    "zh": "挪威",
+    "en": "Norway",
+    "source_key": "NOR_democratic",
+    "short_zh": "挪威",
+    "short_en": "Norway"
+  },
+  "DEN": {
+    "zh": "丹麦",
+    "en": "Denmark",
+    "source_key": "DEN_democratic",
+    "short_zh": "丹麦",
+    "short_en": "Denmark"
+  },
+  "BUL": {
+    "zh": "保加利亚沙皇国",
+    "en": "Tsardom of Bulgaria",
+    "source_key": "BUL_neutrality",
+    "short_zh": "保加利亚",
+    "short_en": "Bulgaria"
+  },
+  "POR": {
+    "zh": "葡萄牙",
+    "en": "Portugal",
+    "source_key": "POR_neutrality",
+    "short_zh": "葡萄牙",
+    "short_en": "Portugal"
+  },
+  "FIN": {
+    "zh": "芬兰",
+    "en": "Finland",
+    "source_key": "FIN_neutrality",
+    "short_zh": "芬兰",
+    "short_en": "Finland"
+  },
+  "IRE": {
+    "zh": "爱尔兰",
+    "en": "Ireland",
+    "source_key": "IRE_democratic",
+    "short_zh": "爱尔兰",
+    "short_en": "Ireland"
+  },
+  "HUN": {
+    "zh": "匈牙利王国",
+    "en": "Kingdom of Hungary",
+    "source_key": "HUN_neutrality",
+    "short_zh": "匈牙利",
+    "short_en": "Hungary"
+  },
+  "AFG": {
+    "zh": "阿富汗王国",
+    "en": "Kingdom of Afghanistan",
+    "source_key": "AFG_neutrality",
+    "short_zh": "阿富汗",
+    "short_en": "Afghanistan"
+  },
+  "ARG": {
+    "zh": "阿根廷",
+    "en": "Argentina",
+    "source_key": "ARG_neutrality",
+    "short_zh": "阿根廷",
+    "short_en": "Argentina"
+  },
+  "AST": {
+    "zh": "澳大利亚联邦",
+    "en": "Commonwealth of Australia",
+    "source_key": "AST_democratic",
+    "name_policy": "historical_full_name",
+    "short_zh": "澳大利亚",
+    "short_en": "Australia"
+  },
+  "BHU": {
+    "zh": "不丹王国",
+    "en": "Kingdom of Bhutan",
+    "source_key": "BHU_neutrality",
+    "short_zh": "不丹",
+    "short_en": "Bhutan"
+  },
+  "BOL": {
+    "zh": "玻利维亚共和国",
+    "en": "Bolivian Republic",
+    "source_key": "BOL_democratic",
+    "short_zh": "玻利维亚",
+    "short_en": "Bolivia"
+  },
+  "BRA": {
+    "zh": "巴西第二共和国",
+    "en": "Second Brazilian Republic",
+    "source_key": "BRA_democratic",
+    "short_zh": "巴西",
+    "short_en": "Brazil"
+  },
+  "CAN": {
+    "zh": "加拿大自治领",
+    "en": "Dominion of Canada",
+    "source_key": "CAN_democratic",
+    "name_policy": "historical_full_name",
+    "short_zh": "加拿大",
+    "short_en": "Canada"
+  },
+  "CHI": {
+    "zh": "中华民国",
+    "en": "Republic of China",
+    "source_key": "CHI_neutrality",
+    "name_policy": "historical_full_name",
+    "short_zh": "中华民国",
+    "short_en": "Republic of China"
+  },
+  "CHL": {
+    "zh": "智利",
+    "en": "Chile",
+    "source_key": "CHL_democratic",
+    "short_zh": "智利",
+    "short_en": "Chile"
+  },
+  "COL": {
+    "zh": "哥伦比亚",
+    "en": "Colombia",
+    "source_key": "COL_democratic",
+    "short_zh": "哥伦比亚",
+    "short_en": "Colombia"
+  },
+  "COS": {
+    "zh": "哥斯达黎加",
+    "en": "Costa Rica",
+    "source_key": "COS_democratic",
+    "short_zh": "哥斯达黎加",
+    "short_en": "Costa Rica"
+  },
+  "ECU": {
+    "zh": "厄瓜多尔",
+    "en": "Ecuador",
+    "source_key": "ECU_democratic",
+    "short_zh": "厄瓜多尔",
+    "short_en": "Ecuador"
+  },
+  "ELS": {
+    "zh": "萨尔瓦多",
+    "en": "El Salvador",
+    "source_key": "ELS_fascism",
+    "short_zh": "萨尔瓦多",
+    "short_en": "El Salvador"
+  },
+  "ETH": {
+    "zh": "埃塞俄比亚",
+    "en": "Ethiopia",
+    "source_key": "ETH_neutrality",
+    "short_zh": "埃塞俄比亚",
+    "short_en": "Ethiopia"
+  },
+  "GUA": {
+    "zh": "危地马拉",
+    "en": "Guatemala",
+    "source_key": "GUA_neutrality",
+    "short_zh": "危地马拉",
+    "short_en": "Guatemala"
+  },
+  "HON": {
+    "zh": "洪都拉斯",
+    "en": "Honduras",
+    "source_key": "HON_democratic",
+    "short_zh": "洪都拉斯",
+    "short_en": "Honduras"
+  },
+  "IRQ": {
+    "zh": "伊拉克哈希姆王国",
+    "en": "Hashemite Kingdom of Iraq",
+    "source_key": "IRQ_neutrality",
+    "short_zh": "伊拉克",
+    "short_en": "Iraq"
+  },
+  "JAP": {
+    "zh": "大日本帝国",
+    "en": "Empire of Japan",
+    "source_key": "JAP_neutrality",
+    "name_policy": "historical_full_name",
+    "short_zh": "日本",
+    "short_en": "Japan"
+  },
+  "KOR": {
+    "zh": "韩国",
+    "en": "Korea",
+    "source_key": "KOR_democratic",
+    "short_zh": "朝鲜",
+    "short_en": "Korea"
+  },
+  "LIB": {
+    "zh": "利比里亚",
+    "en": "Liberia",
+    "source_key": "LIB_democratic",
+    "short_zh": "利比里亚",
+    "short_en": "Liberia"
+  },
+  "MEX": {
+    "zh": "墨西哥",
+    "en": "Mexico",
+    "source_key": "MEX_neutrality",
+    "short_zh": "墨西哥",
+    "short_en": "Mexico"
+  },
+  "MEN": {
+    "zh": "蒙疆",
+    "en": "Mengjiang",
+    "source_key": "MEN_neutrality",
+    "short_zh": "蒙古国",
+    "short_en": "Mengkukuo"
+  },
+  "NEP": {
+    "zh": "尼泊尔王国",
+    "en": "Kingdom of Nepal",
+    "source_key": "NEP_neutrality",
+    "short_zh": "尼泊尔",
+    "short_en": "Nepal"
+  },
+  "NIC": {
+    "zh": "尼加拉瓜",
+    "en": "Nicaragua",
+    "source_key": "NIC_neutrality",
+    "short_zh": "尼加拉瓜",
+    "short_en": "Nicaragua"
+  },
+  "NZL": {
+    "zh": "新西兰自治领",
+    "en": "Dominion of New Zealand",
+    "source_key": "NZL_democratic",
+    "name_policy": "historical_full_name",
+    "short_zh": "新西兰",
+    "short_en": "New Zealand"
+  },
+  "PAN": {
+    "zh": "巴拿马",
+    "en": "Panama",
+    "source_key": "PAN_democratic",
+    "short_zh": "巴拿马",
+    "short_en": "Panama"
+  },
+  "PER": {
+    "zh": "伊朗王国",
+    "en": "Imperial State of Iran",
+    "source_key": "PER_neutrality",
+    "short_zh": "伊朗",
+    "short_en": "Iran"
+  },
+  "PHI": {
+    "zh": "菲律宾联邦",
+    "en": "Commonwealth of the Philippines",
+    "source_key": "PHI_democratic",
+    "short_zh": "菲律宾",
+    "short_en": "Philippines"
+  },
+  "PRU": {
+    "zh": "秘鲁",
+    "en": "Peru",
+    "source_key": "PRU_fascism",
+    "short_zh": "秘鲁",
+    "short_en": "Peru"
+  },
+  "SAF": {
+    "zh": "南非",
+    "en": "South Africa",
+    "source_key": "SAF_democratic",
+    "short_zh": "南非",
+    "short_en": "South Africa"
+  },
+  "SAU": {
+    "zh": "沙特阿拉伯王国",
+    "en": "Kingdom of Saudi Arabia",
+    "source_key": "SAU_neutrality",
+    "short_zh": "中阿拉伯",
+    "short_en": "Central Arabia"
+  },
+  "SIA": {
+    "zh": "暹罗王国",
+    "en": "Kingdom of Siam",
+    "source_key": "SIA_neutrality",
+    "short_zh": "暹罗",
+    "short_en": "Siam"
+  },
+  "SIK": {
+    "zh": "新疆军阀",
+    "en": "Sinkiang Clique",
+    "source_key": "SIK_communism",
+    "short_zh": "新疆",
+    "short_en": "Sinkiang"
+  },
+  "TIB": {
+    "zh": "西藏地方",
+    "en": "Tibet",
+    "source_key": "TIB_neutrality",
+    "short_zh": "西藏",
+    "short_en": "Tibet"
+  },
+  "URG": {
+    "zh": "乌拉圭东岸共和国",
+    "en": "Oriental Republic of Uruguay",
+    "source_key": "URG_democratic",
+    "short_zh": "乌拉圭",
+    "short_en": "Uruguay"
+  },
+  "VEN": {
+    "zh": "委内瑞拉",
+    "en": "Venezuela",
+    "source_key": "VEN_fascism",
+    "short_zh": "委内瑞拉",
+    "short_en": "Venezuela"
+  },
+  "YUN": {
+    "zh": "滇系军阀",
+    "en": "Yunnan Clique",
+    "source_key": "YUN_neutrality",
+    "short_zh": "云南",
+    "short_en": "Yunnan"
+  },
+  "USA": {
+    "zh": "美利坚合众国",
+    "en": "United States of America",
+    "source_key": "USA_democratic",
+    "name_policy": "historical_full_name",
+    "short_zh": "美国",
+    "short_en": "United States"
+  },
+  "MON": {
+    "zh": "蒙古人民共和国",
+    "en": "Mongolian People's Republic",
+    "source_key": "MON_communism",
+    "short_zh": "蒙古",
+    "short_en": "Mongolia"
+  },
+  "TAN": {
+    "zh": "图瓦人民共和国",
+    "en": "Tuvan People's Republic",
+    "source_key": "TAN_communism",
+    "short_zh": "唐努图瓦",
+    "short_en": "Tannu Tuva"
+  },
+  "PAR": {
+    "zh": "巴拉圭共和国",
+    "en": "Republic of Paraguay",
+    "source_key": "PAR_democratic",
+    "short_zh": "巴拉圭",
+    "short_en": "Paraguay"
+  },
+  "CUB": {
+    "zh": "古巴",
+    "en": "Cuba",
+    "source_key": "CUB_democratic",
+    "short_zh": "古巴",
+    "short_en": "Cuba"
+  },
+  "DOM": {
+    "zh": "多米尼加共和国",
+    "en": "Dominican Republic",
+    "source_key": "DOM_fascism",
+    "short_zh": "多米尼加",
+    "short_en": "Dominican Republic"
+  },
+  "HAI": {
+    "zh": "海地",
+    "en": "Haiti",
+    "source_key": "HAI_democratic",
+    "short_zh": "海地",
+    "short_en": "Haiti"
+  },
+  "YEM": {
+    "zh": "也门穆塔瓦基利亚王国",
+    "en": "Mutawakkilite Kingdom of Yemen",
+    "source_key": "YEM_neutrality",
+    "short_zh": "也门",
+    "short_en": "Yemen"
+  },
+  "OMA": {
+    "zh": "马斯喀特和阿曼苏丹国",
+    "en": "Sultanate of Muscat and Oman",
+    "source_key": "OMA_neutrality",
+    "short_zh": "阿曼",
+    "short_en": "Oman"
+  },
+  "SLO": {
+    "zh": "斯洛伐克",
+    "en": "Slovakia",
+    "source_key": "SLO_fascism",
+    "short_zh": "斯洛伐克",
+    "short_en": "Slovakia"
+  },
+  "RAJ": {
+    "zh": "印度",
+    "en": "India",
+    "source_key": "RAJ_neutrality",
+    "short_zh": "英属印度",
+    "short_en": "British India"
+  },
+  "CRO": {
+    "zh": "克罗地亚独立国",
+    "en": "Independent State of Croatia",
+    "source_key": "CRO_fascism",
+    "short_zh": "克罗地亚",
+    "short_en": "Croatia"
+  },
+  "GXC": {
+    "zh": "桂系军阀",
+    "en": "Guangxi Clique",
+    "source_key": "GXC_neutrality",
+    "short_zh": "广西",
+    "short_en": "Guangxi"
+  },
+  "PRC": {
+    "zh": "中华人民共和国",
+    "en": "People’s Republic of China",
+    "source_key": "PRC_communism",
+    "name_policy": "user_override",
+    "short_zh": "中国",
+    "short_en": "China"
+  },
+  "SHX": {
+    "zh": "晋系军阀",
+    "en": "Shanxi Clique",
+    "source_key": "SHX_neutrality",
+    "short_zh": "山西",
+    "short_en": "Shanxi"
+  },
+  "XSM": {
+    "zh": "青海马家军",
+    "en": "Qinghai Ma Clique",
+    "source_key": "XSM_neutrality",
+    "short_zh": "青海马家军",
+    "short_en": "Qinghai Ma"
+  },
+  "ICE": {
+    "zh": "冰岛",
+    "en": "Iceland",
+    "source_key": "ICE_democratic",
+    "short_zh": "冰岛",
+    "short_en": "Iceland"
+  },
+  "LEB": {
+    "zh": "黎巴嫩",
+    "en": "Lebanon",
+    "source_key": "LEB_democratic",
+    "short_zh": "黎巴嫩",
+    "short_en": "Lebanon"
+  },
+  "JOR": {
+    "zh": "约旦王国",
+    "en": "Kingdom of Jordan",
+    "source_key": "JOR_neutrality",
+    "short_zh": "约旦",
+    "short_en": "Jordan"
+  },
+  "SYR": {
+    "zh": "叙利亚",
+    "en": "Syria",
+    "source_key": "SYR_democratic",
+    "short_zh": "叙利亚",
+    "short_en": "Syria"
+  },
+  "EGY": {
+    "zh": "埃及王国",
+    "en": "Kingdom of Egypt",
+    "source_key": "EGY_neutrality",
+    "short_zh": "埃及",
+    "short_en": "Egypt"
+  },
+  "LBA": {
+    "zh": "利比亚王国",
+    "en": "Kingdom of Libya",
+    "source_key": "LBA_neutrality",
+    "short_zh": "利比亚",
+    "short_en": "Libya"
+  },
+  "WGR": {
+    "zh": "德意志联邦共和国",
+    "en": "Federal Republic of Germany",
+    "source_key": "WGR_democratic",
+    "short_zh": "德意志",
+    "short_en": "Germany"
+  },
+  "DDR": {
+    "zh": "德意志民主共和国",
+    "en": "German Democratic Republic",
+    "source_key": "DDR_communism",
+    "short_zh": "德意志",
+    "short_en": "Germany"
+  },
+  "PAL": {
+    "zh": "巴勒斯坦自由托管领",
+    "en": "Free Mandate of Palestine",
+    "source_key": "PAL_neutrality",
+    "short_zh": "巴勒斯坦",
+    "short_en": "Palestine"
+  },
+  "ISR": {
+    "zh": "以色列",
+    "en": "Israel",
+    "source_key": "ISR_democratic",
+    "short_zh": "以色列",
+    "short_en": "Israel"
+  },
+  "VIN": {
+    "zh": "越南共和国",
+    "en": "Republic of Vietnam",
+    "source_key": "VIN_democratic",
+    "short_zh": "越南",
+    "short_en": "Vietnam"
+  },
+  "CAM": {
+    "zh": "柬埔寨共和国",
+    "en": "Republic of Cambodia",
+    "source_key": "CAM_democratic",
+    "short_zh": "柬埔寨",
+    "short_en": "Cambodia"
+  },
+  "MAL": {
+    "zh": "马来西亚",
+    "en": "Malaysia",
+    "source_key": "MAL",
+    "short_zh": "马来西亚",
+    "short_en": "Malaysia"
+  },
+  "INS": {
+    "zh": "印度尼西亚共和国",
+    "en": "Republic of Indonesia",
+    "source_key": "INS_neutrality",
+    "short_zh": "印度尼西亚",
+    "short_en": "Indonesia"
+  },
+  "LAO": {
+    "zh": "老挝",
+    "en": "Laos",
+    "source_key": "LAO",
+    "short_zh": "老挝",
+    "short_en": "Laos"
+  },
+  "MNT": {
+    "zh": "黑山共和国",
+    "en": "Republic of Montenegro",
+    "source_key": "MNT_democratic",
+    "short_zh": "黑山",
+    "short_en": "Montenegro"
+  },
+  "UKR": {
+    "zh": "乌克兰",
+    "en": "Ukraine",
+    "source_key": "UKR",
+    "short_zh": "乌克兰",
+    "short_en": "Ukraine"
+  },
+  "GEO": {
+    "zh": "格鲁吉亚",
+    "en": "Georgia",
+    "source_key": "GEO",
+    "short_zh": "格鲁吉亚",
+    "short_en": "Georgia"
+  },
+  "ARM": {
+    "zh": "亚美尼亚",
+    "en": "Armenia",
+    "source_key": "ARM",
+    "short_zh": "亚美尼亚",
+    "short_en": "Armenia"
+  },
+  "BLR": {
+    "zh": "白俄罗斯",
+    "en": "Belarus",
+    "source_key": "BLR",
+    "short_zh": "白俄罗斯",
+    "short_en": "Belarus"
+  },
+  "ANG": {
+    "zh": "安哥拉",
+    "en": "Angola",
+    "source_key": "ANG_neutrality",
+    "short_zh": "安哥拉",
+    "short_en": "Angola"
+  },
+  "MZB": {
+    "zh": "莫桑比克",
+    "en": "Mozambique",
+    "source_key": "MZB_neutrality",
+    "short_zh": "莫桑比克",
+    "short_en": "Mozambique"
+  },
+  "ZIM": {
+    "zh": "津巴布韦",
+    "en": "Zimbabwe",
+    "source_key": "ZIM_neutrality",
+    "short_zh": "津巴布韦",
+    "short_en": "Zimbabwe"
+  },
+  "COG": {
+    "zh": "刚果国",
+    "en": "Congolese State",
+    "source_key": "COG_neutrality",
+    "short_zh": "刚果",
+    "short_en": "Congo"
+  },
+  "KEN": {
+    "zh": "肯尼亚",
+    "en": "Kenya",
+    "source_key": "KEN_neutrality",
+    "short_zh": "肯尼亚",
+    "short_en": "Kenya"
+  },
+  "PAK": {
+    "zh": "巴基斯坦",
+    "en": "Pakistan",
+    "source_key": "PAK_neutrality",
+    "short_zh": "巴基斯坦",
+    "short_en": "Pakistan"
+  },
+  "BOT": {
+    "zh": "博茨瓦纳",
+    "en": "Botswana",
+    "source_key": "BOT_neutrality",
+    "short_zh": "博茨瓦纳",
+    "short_en": "Botswana"
+  },
+  "MAN": {
+    "zh": "满洲国",
+    "en": "Manchukuo",
+    "source_key": "MAN_fascism",
+    "name_policy": "historical_full_name",
+    "short_zh": "满洲国",
+    "short_en": "Manchukuo"
+  },
+  "BAH": {
+    "zh": "巴哈马联邦",
+    "en": "Commonwealth of The Bahamas",
+    "source_key": "BAH_democratic",
+    "short_zh": "巴哈马",
+    "short_en": "Bahamas"
+  },
+  "BAN": {
+    "zh": "孟加拉",
+    "en": "Bangladesh",
+    "source_key": "BAN_democratic",
+    "short_zh": "孟加拉",
+    "short_en": "Bangladesh"
+  },
+  "BLZ": {
+    "zh": "伯利兹",
+    "en": "Belize",
+    "source_key": "BLZ_democratic",
+    "short_zh": "伯利兹",
+    "short_en": "Belize"
+  },
+  "BRM": {
+    "zh": "缅甸",
+    "en": "Burma",
+    "source_key": "BRM_democratic",
+    "short_zh": "缅甸",
+    "short_en": "Burma"
+  },
+  "CRC": {
+    "zh": "荷属安的列斯",
+    "en": "Netherlands Antilles",
+    "source_key": "CRC_democratic",
+    "short_zh": "安的列斯",
+    "short_en": "Antilles"
+  },
+  "GDL": {
+    "zh": "瓜德罗普共和国",
+    "en": "Republic of Guadeloupe",
+    "source_key": "GDL_democratic",
+    "short_zh": "瓜德罗普",
+    "short_en": "Guadeloupe"
+  },
+  "GYA": {
+    "zh": "圭亚那合作共和国",
+    "en": "Co-operative Republic of Guyana",
+    "source_key": "GYA_democratic",
+    "short_zh": "圭亚那",
+    "short_en": "Guyana"
+  },
+  "JAM": {
+    "zh": "牙买加",
+    "en": "Jamaica",
+    "source_key": "JAM_democratic",
+    "short_zh": "牙买加",
+    "short_en": "Jamaica"
+  },
+  "JAN": {
+    "zh": "扬马延海军大元帅领",
+    "en": "Grand Admiralship of Jan Mayen",
+    "source_key": "JAN_neutrality",
+    "short_zh": "扬马延",
+    "short_en": "Jan Mayen"
+  },
+  "KYR": {
+    "zh": "吉尔吉斯斯坦",
+    "en": "Kyrgyzstan",
+    "source_key": "KYR_democratic",
+    "short_zh": "吉尔吉斯斯坦",
+    "short_en": "Kyrgyzstan"
+  },
+  "MAD": {
+    "zh": "马达加斯加共和国",
+    "en": "Republic of Madagascar",
+    "source_key": "MAD_neutrality",
+    "short_zh": "马达加斯加",
+    "short_en": "Madagascar"
+  },
+  "MOL": {
+    "zh": "摩尔多瓦",
+    "en": "Moldova",
+    "source_key": "MOL_democratic",
+    "short_zh": "摩尔多瓦",
+    "short_en": "Moldova"
+  },
+  "PNG": {
+    "zh": "巴布亚新几内亚",
+    "en": "Papua New Guinea",
+    "source_key": "PNG_democratic",
+    "short_zh": "巴布亚",
+    "short_en": "Papua"
+  },
+  "PUE": {
+    "zh": "波多黎各",
+    "en": "Puerto Rico",
+    "source_key": "PUE_democratic",
+    "short_zh": "波多黎各",
+    "short_en": "Puerto Rico"
+  },
+  "QAT": {
+    "zh": "卡塔尔共和国",
+    "en": "Republic of Qatar",
+    "source_key": "QAT_democratic",
+    "short_zh": "卡塔尔",
+    "short_en": "Qatar"
+  },
+  "SCO": {
+    "zh": "苏格兰",
+    "en": "Scotland",
+    "source_key": "SCO_democratic",
+    "short_zh": "苏格兰",
+    "short_en": "Scotland"
+  },
+  "SRL": {
+    "zh": "斯里兰卡民主社会主义共和国",
+    "en": "Democratic Socialist Republic of Sri Lanka",
+    "source_key": "SRL_democratic",
+    "short_zh": "斯里兰卡",
+    "short_en": "Sri Lanka"
+  },
+  "SUR": {
+    "zh": "苏里南共和国",
+    "en": "Republic of Suriname",
+    "source_key": "SUR_democratic",
+    "short_zh": "苏里南",
+    "short_en": "Suriname"
+  },
+  "TAJ": {
+    "zh": "塔吉克斯坦共和国",
+    "en": "Republic of Tajikistan",
+    "source_key": "TAJ_democratic",
+    "short_zh": "塔吉克斯坦",
+    "short_en": "Tajikistan"
+  },
+  "TRI": {
+    "zh": "特立尼达和多巴哥共和国",
+    "en": "Republic of Trinidad and Tobago",
+    "source_key": "TRI_democratic",
+    "short_zh": "特立尼达和多巴哥",
+    "short_en": "Trinidad and Tobago"
+  },
+  "TMS": {
+    "zh": "土库曼斯坦共和国",
+    "en": "Republic of Turkmenistan",
+    "source_key": "TMS_democratic",
+    "short_zh": "土库曼斯坦",
+    "short_en": "Turkmenistan"
+  },
+  "UAE": {
+    "zh": "特鲁西尔诸邦",
+    "en": "Trucial States",
+    "source_key": "UAE_democratic",
+    "short_zh": "阿拉伯酋长国",
+    "short_en": "Arab Emirates"
+  },
+  "UZB": {
+    "zh": "乌兹别克斯坦共和国",
+    "en": "Republic of Uzbekistan",
+    "source_key": "UZB_democratic",
+    "short_zh": "乌兹别克斯坦",
+    "short_en": "Uzbekistan"
+  },
+  "KUW": {
+    "zh": "科威特王国",
+    "en": "Kingdom of Kuwait",
+    "source_key": "KUW_neutrality",
+    "short_zh": "科威特",
+    "short_en": "Kuwait"
+  },
+  "CYP": {
+    "zh": "塞浦路斯共和国",
+    "en": "Republic of Cyprus",
+    "source_key": "CYP_democratic",
+    "short_zh": "塞浦路斯",
+    "short_en": "Cyprus"
+  },
+  "MLT": {
+    "zh": "马耳他",
+    "en": "Malta",
+    "source_key": "MLT_democratic",
+    "short_zh": "马耳他",
+    "short_en": "Malta"
+  },
+  "ALG": {
+    "zh": "阿尔及利亚",
+    "en": "Algeria",
+    "source_key": "ALG_neutrality",
+    "short_zh": "阿尔及利亚",
+    "short_en": "Algeria"
+  },
+  "MOR": {
+    "zh": "摩洛哥王国",
+    "en": "Kingdom of Morocco",
+    "source_key": "MOR_neutrality",
+    "short_zh": "摩洛哥",
+    "short_en": "Morocco"
+  },
+  "TUN": {
+    "zh": "突尼斯",
+    "en": "Tunisia",
+    "source_key": "TUN_neutrality",
+    "short_zh": "突尼斯",
+    "short_en": "Tunisia"
+  },
+  "SUD": {
+    "zh": "苏丹",
+    "en": "Sudan",
+    "source_key": "SUD_neutrality",
+    "short_zh": "苏丹",
+    "short_en": "Sudan"
+  },
+  "ERI": {
+    "zh": "厄立特里亚",
+    "en": "Eritrea",
+    "source_key": "ERI_democratic",
+    "short_zh": "厄立特里亚",
+    "short_en": "Eritrea"
+  },
+  "DJI": {
+    "zh": "吉布提",
+    "en": "Djibouti",
+    "source_key": "DJI_neutrality",
+    "short_zh": "吉布提",
+    "short_en": "Djibouti"
+  },
+  "SOM": {
+    "zh": "索马里苏丹国",
+    "en": "Somali Sultanate",
+    "source_key": "SOM_neutrality",
+    "short_zh": "索马里",
+    "short_en": "Somalia"
+  },
+  "UGA": {
+    "zh": "乌干达",
+    "en": "Uganda",
+    "source_key": "UGA_democratic",
+    "short_zh": "乌干达",
+    "short_en": "Uganda"
+  },
+  "RWA": {
+    "zh": "卢旺达",
+    "en": "Rwanda",
+    "source_key": "RWA_neutrality",
+    "short_zh": "卢旺达",
+    "short_en": "Rwanda"
+  },
+  "BRD": {
+    "zh": "布隆迪王国",
+    "en": "Kingdom of Burundi",
+    "source_key": "BRD_neutrality",
+    "short_zh": "布隆迪",
+    "short_en": "Burundi"
+  },
+  "TZN": {
+    "zh": "坦桑尼亚",
+    "en": "Tanzania",
+    "source_key": "TZN_neutrality",
+    "short_zh": "坦桑尼亚",
+    "short_en": "Tanzania"
+  },
+  "ZAM": {
+    "zh": "赞比亚",
+    "en": "Zambia",
+    "source_key": "ZAM_democratic",
+    "short_zh": "赞比亚",
+    "short_en": "Zambia"
+  },
+  "MLW": {
+    "zh": "马拉维",
+    "en": "Malawi",
+    "source_key": "MLW_neutrality",
+    "short_zh": "马拉维",
+    "short_en": "Malawi"
+  },
+  "GAB": {
+    "zh": "加蓬",
+    "en": "Gabon",
+    "source_key": "GAB_neutrality",
+    "short_zh": "加蓬",
+    "short_en": "Gabon"
+  },
+  "RCG": {
+    "zh": "刚果-布拉柴维尔",
+    "en": "Congo-Brazzaville",
+    "source_key": "RCG_neutrality",
+    "short_zh": "刚果",
+    "short_en": "Congo"
+  },
+  "EQG": {
+    "zh": "赤道几内亚",
+    "en": "Equatorial Guinea",
+    "source_key": "EQG_neutrality",
+    "short_zh": "赤道几内亚",
+    "short_en": "Equatorial Guinea"
+  },
+  "CMR": {
+    "zh": "喀麦隆",
+    "en": "Cameroon",
+    "source_key": "CMR_neutrality",
+    "short_zh": "喀麦隆",
+    "short_en": "Cameroon"
+  },
+  "CAR": {
+    "zh": "中非共和国",
+    "en": "Central African Republic",
+    "source_key": "CAR_neutrality",
+    "short_zh": "中非共和国",
+    "short_en": "Central African Republic"
+  },
+  "CHA": {
+    "zh": "乍得",
+    "en": "Chad",
+    "source_key": "CHA_neutrality",
+    "short_zh": "乍得",
+    "short_en": "Chad"
+  },
+  "NGA": {
+    "zh": "尼日利亚",
+    "en": "Nigeria",
+    "source_key": "NGA_neutrality",
+    "short_zh": "尼日利亚",
+    "short_en": "Nigeria"
+  },
+  "DAH": {
+    "zh": "达荷美",
+    "en": "Dahomey",
+    "source_key": "DAH_neutrality",
+    "short_zh": "贝宁",
+    "short_en": "Benin"
+  },
+  "TOG": {
+    "zh": "多哥",
+    "en": "Togo",
+    "source_key": "TOG_neutrality",
+    "short_zh": "多哥",
+    "short_en": "Togo"
+  },
+  "GHA": {
+    "zh": "加纳",
+    "en": "Ghana",
+    "source_key": "GHA_neutrality",
+    "short_zh": "加纳",
+    "short_en": "Ghana"
+  },
+  "IVO": {
+    "zh": "科特迪瓦",
+    "en": "Côte d'Ivoire",
+    "source_key": "IVO_neutrality",
+    "short_zh": "科特迪瓦",
+    "short_en": "Côte d'Ivoire"
+  },
+  "VOL": {
+    "zh": "上沃尔特",
+    "en": "Upper Volta",
+    "source_key": "VOL_neutrality",
+    "short_zh": "上沃尔特",
+    "short_en": "Upper Volta"
+  },
+  "MLI": {
+    "zh": "马里",
+    "en": "Mali",
+    "source_key": "MLI_neutrality",
+    "short_zh": "马里",
+    "short_en": "Mali"
+  },
+  "SIE": {
+    "zh": "塞拉利昂",
+    "en": "Sierra Leone",
+    "source_key": "SIE_democratic",
+    "short_zh": "塞拉利昂",
+    "short_en": "Sierra Leone"
+  },
+  "GNA": {
+    "zh": "几内亚",
+    "en": "Guinea",
+    "source_key": "GNA_neutrality",
+    "short_zh": "几内亚",
+    "short_en": "Guinea"
+  },
+  "GNB": {
+    "zh": "几内亚比绍",
+    "en": "Guinea-Bissau",
+    "source_key": "GNB_communism",
+    "short_zh": "几内亚比绍",
+    "short_en": "Guinea-Bissau"
+  },
+  "SEN": {
+    "zh": "塞内加尔",
+    "en": "Senegal",
+    "source_key": "SEN_democratic",
+    "short_zh": "塞内加尔",
+    "short_en": "Senegal"
+  },
+  "GAM": {
+    "zh": "冈比亚",
+    "en": "Gambia",
+    "source_key": "GAM_democratic",
+    "short_zh": "冈比亚",
+    "short_en": "The Gambia"
+  },
+  "WLS": {
+    "zh": "威尔士",
+    "en": "Wales",
+    "source_key": "WLS_democratic",
+    "short_zh": "威尔士",
+    "short_en": "Wales"
+  },
+  "NGR": {
+    "zh": "尼日尔",
+    "en": "Niger",
+    "source_key": "NGR_neutrality",
+    "short_zh": "尼日尔",
+    "short_en": "Niger"
+  },
+  "CSA": {
+    "zh": "美利坚诸州邦联",
+    "en": "Confederacy of American States",
+    "source_key": "CSA_democratic",
+    "short_zh": "美利坚邦联",
+    "short_en": "Confederation of America"
+  },
+  "USB": {
+    "zh": "美利坚中立诸州",
+    "en": "Unaligned States of America",
+    "source_key": "USB_neutrality",
+    "short_zh": "美利坚中立诸州",
+    "short_en": "Unaligned States of America"
+  },
+  "MRT": {
+    "zh": "毛里塔尼亚",
+    "en": "Mauritania",
+    "source_key": "MRT_neutrality",
+    "short_zh": "毛里塔尼亚",
+    "short_en": "Mauritania"
+  },
+  "NMB": {
+    "zh": "纳米比亚",
+    "en": "Namibia",
+    "source_key": "NMB_democratic",
+    "short_zh": "纳米比亚",
+    "short_en": "Namibia"
+  },
+  "WES": {
+    "zh": "撒哈拉阿拉伯民主共和国",
+    "en": "Sahrawi Arab Democratic Republic",
+    "source_key": "WES_neutrality",
+    "short_zh": "西撒哈拉",
+    "short_en": "Western Sahara"
+  },
+  "BAS": {
+    "zh": "英属安的列斯共和国",
+    "en": "Republic of the British Antilles",
+    "source_key": "BAS_democratic",
+    "short_zh": "安的列斯",
+    "short_en": "Antilles"
+  },
+  "CAY": {
+    "zh": "卡宴共和国",
+    "en": "Republic of Cayenne",
+    "source_key": "CAY_democratic",
+    "short_zh": "圭亚那",
+    "short_en": "Guiana"
+  },
+  "MLD": {
+    "zh": "马尔代夫",
+    "en": "Maldives",
+    "source_key": "MLD_democratic",
+    "short_zh": "马尔代夫",
+    "short_en": "Maldives"
+  },
+  "FIJ": {
+    "zh": "美拉尼西亚联邦",
+    "en": "Melanesian Federation",
+    "source_key": "FIJ_democratic",
+    "short_zh": "斐济",
+    "short_en": "Fiji"
+  },
+  "FSM": {
+    "zh": "密克罗尼西亚联邦",
+    "en": "Federated States of Micronesia",
+    "source_key": "FSM_democratic",
+    "short_zh": "密克罗尼西亚",
+    "short_en": "Micronesia"
+  },
+  "TAH": {
+    "zh": "塔希提",
+    "en": "Tahiti",
+    "source_key": "TAH_neutrality",
+    "short_zh": "塔希提",
+    "short_en": "Tahiti"
+  },
+  "GUM": {
+    "zh": "马里亚纳联邦",
+    "en": "Mariana Federation",
+    "source_key": "GUM_democratic",
+    "short_zh": "马里亚纳",
+    "short_en": "Mariana Islands"
+  },
+  "SOL": {
+    "zh": "所罗门群岛",
+    "en": "Solomon Islands",
+    "source_key": "SOL_democratic",
+    "short_zh": "所罗门群岛",
+    "short_en": "Solomon Islands"
+  },
+  "SAM": {
+    "zh": "萨摩亚独立国",
+    "en": "Independent State of Samoa",
+    "source_key": "SAM_democratic",
+    "short_zh": "萨摩亚",
+    "short_en": "Samoa"
+  },
+  "HAW": {
+    "zh": "夏威夷王国",
+    "en": "Kingdom of Hawai'i",
+    "source_key": "HAW_neutrality",
+    "short_zh": "夏威夷",
+    "short_en": "Hawai'i"
+  },
+  "SLV": {
+    "zh": "斯洛文尼亚共和国",
+    "en": "Republic of Slovenia",
+    "source_key": "SLV_democratic",
+    "short_zh": "斯洛文尼亚",
+    "short_en": "Slovenia"
+  },
+  "BOS": {
+    "zh": "波斯尼亚-黑塞哥维那",
+    "en": "Bosnia-Herzegovina",
+    "source_key": "BOS_democratic",
+    "short_zh": "波斯尼亚",
+    "short_en": "Bosnia"
+  },
+  "HRZ": {
+    "zh": "黑塞哥维那",
+    "en": "Herzegovina",
+    "source_key": "HRZ_neutrality",
+    "short_zh": "黑塞哥维那",
+    "short_en": "Herzegovina"
+  },
+  "MAC": {
+    "zh": "马其顿共和国",
+    "en": "Republic of Macedonia",
+    "source_key": "MAC_democratic",
+    "short_zh": "马其顿",
+    "short_en": "Macedonia"
+  },
+  "NIR": {
+    "zh": "北爱尔兰",
+    "en": "Northern Ireland",
+    "source_key": "NIR_democratic",
+    "short_zh": "北爱尔兰",
+    "short_en": "Northern Ireland"
+  },
+  "BAY": {
+    "zh": "巴伐利亚王国",
+    "en": "Kingdom of Bavaria",
+    "source_key": "BAY_neutrality",
+    "short_zh": "巴伐利亚",
+    "short_en": "Bavaria"
+  },
+  "MEK": {
+    "zh": "梅克伦堡大公国",
+    "en": "Grand Duchy of Mecklenburg",
+    "source_key": "MEK_neutrality",
+    "short_zh": "梅克伦堡",
+    "short_en": "Mecklenburg"
+  },
+  "PRE": {
+    "zh": "普鲁士王国",
+    "en": "Kingdom of Prussia",
+    "source_key": "PRE_neutrality",
+    "short_zh": "普鲁士",
+    "short_en": "Prussia"
+  },
+  "SAX": {
+    "zh": "萨克森王国",
+    "en": "Kingdom of Saxony",
+    "source_key": "SAX_neutrality",
+    "short_zh": "萨克森",
+    "short_en": "Saxony"
+  },
+  "HAN": {
+    "zh": "威斯特伐利亚王国",
+    "en": "Kingdom of Westphalia",
+    "source_key": "HAN_neutrality",
+    "short_zh": "汉诺威",
+    "short_en": "Hannover"
+  },
+  "WUR": {
+    "zh": "巴登-符腾堡王国",
+    "en": "Kingdom of Baden-Württemberg",
+    "source_key": "WUR_neutrality",
+    "short_zh": "巴登-符腾堡",
+    "short_en": "Baden-Württemberg"
+  },
+  "SHL": {
+    "zh": "石勒苏益格-荷尔斯泰因",
+    "en": "Schleswig-Holstein",
+    "source_key": "SHL_democratic",
+    "short_zh": "石勒苏益格",
+    "short_en": "Schleswig"
+  },
+  "CAT": {
+    "zh": "加泰罗尼亚自由共和国",
+    "en": "Free Republic of Catalonia",
+    "source_key": "CAT_democratic",
+    "short_zh": "加泰罗尼亚",
+    "short_en": "Catalonia"
+  },
+  "NAV": {
+    "zh": "巴斯克国",
+    "en": "Basque Country",
+    "source_key": "NAV_democratic",
+    "short_zh": "巴斯克",
+    "short_en": "Basque Country"
+  },
+  "GLC": {
+    "zh": "加利西亚共和国",
+    "en": "Republic of Galiza",
+    "source_key": "GLC_democratic",
+    "short_zh": "加利西亚",
+    "short_en": "Galicia"
+  },
+  "ADU": {
+    "zh": "安达卢斯",
+    "en": "Al-Andalus",
+    "source_key": "ADU_neutrality",
+    "short_zh": "安达卢西亚",
+    "short_en": "Andalusia"
+  },
+  "BRI": {
+    "zh": "布列塔尼",
+    "en": "Brittany",
+    "source_key": "BRI_neutrality",
+    "short_zh": "布列塔尼",
+    "short_en": "Brittany"
+  },
+  "OCC": {
+    "zh": "奥克西塔共和国",
+    "en": "Occitan Republic",
+    "source_key": "OCC_democratic",
+    "short_zh": "奥克西塔尼亚",
+    "short_en": "Occitania"
+  },
+  "COR": {
+    "zh": "科西嘉共和国",
+    "en": "Corsican Republic",
+    "source_key": "COR_democratic",
+    "short_zh": "科西嘉",
+    "short_en": "Corsica"
+  },
+  "KUR": {
+    "zh": "库尔德斯坦",
+    "en": "Kurdistan",
+    "source_key": "KUR_democratic",
+    "short_zh": "库尔德斯坦",
+    "short_en": "Kurdistan"
+  },
+  "TRA": {
+    "zh": "特兰西瓦尼亚",
+    "en": "Transylvania",
+    "source_key": "TRA_democratic",
+    "short_zh": "特兰西瓦尼亚",
+    "short_en": "Transylvania"
+  },
+  "DNZ": {
+    "zh": "但泽自由市",
+    "en": "Free City of Danzig",
+    "source_key": "DNZ_fascism",
+    "short_zh": "但泽",
+    "short_en": "Danzig"
+  },
+  "SIL": {
+    "zh": "西里西亚",
+    "en": "Silesia",
+    "source_key": "SIL_democratic",
+    "short_zh": "西里西亚",
+    "short_en": "Silesia"
+  },
+  "KSH": {
+    "zh": "卡舒比",
+    "en": "Kashubia",
+    "source_key": "KSH_democratic",
+    "short_zh": "卡舒比",
+    "short_en": "Kashubia"
+  },
+  "DON": {
+    "zh": "顿河哥萨克军团",
+    "en": "Don Cossack Host",
+    "source_key": "DON_neutrality",
+    "short_zh": "顿河共和国",
+    "short_en": "Don Republic"
+  },
+  "KUB": {
+    "zh": "库班民族共和国",
+    "en": "Kuban National Republic",
+    "source_key": "KUB_neutrality",
+    "short_zh": "库班人民共和国",
+    "short_en": "Kuban People's Republic"
+  },
+  "BUK": {
+    "zh": "布哈拉扎吉德共和国",
+    "en": "Bukharan Jadidist Republic",
+    "source_key": "BUK_democratic",
+    "short_zh": "布哈拉扎吉德共和国",
+    "short_en": "Bukharan Jadidist Republic"
+  },
+  "ALT": {
+    "zh": "阿尔泰共和国",
+    "en": "Altai Republic",
+    "source_key": "ALT_democratic",
+    "short_zh": "阿尔泰共和国",
+    "short_en": "Altai Republic"
+  },
+  "KAL": {
+    "zh": "卡尔梅克",
+    "en": "Kalmykia",
+    "source_key": "KAL_democratic",
+    "short_zh": "卡尔梅克",
+    "short_en": "Kalmykia"
+  },
+  "KAR": {
+    "zh": "卡累利阿共和国",
+    "en": "Republic of Karelia",
+    "source_key": "KAR_democratic",
+    "short_zh": "卡累利阿共和国",
+    "short_en": "Republic of Karelia"
+  },
+  "CRI": {
+    "zh": "克里米亚共和国",
+    "en": "Republic of Crimea",
+    "source_key": "CRI_democratic",
+    "short_zh": "克里米亚共和国",
+    "short_en": "Republic of Crimea"
+  },
+  "TAT": {
+    "zh": "鞑靼斯坦共和国",
+    "en": "Republic of Tatarstan",
+    "source_key": "TAT_democratic",
+    "short_zh": "鞑靼斯坦共和国",
+    "short_en": "Republic of Tatarstan"
+  },
+  "CIN": {
+    "zh": "车臣-印古什共和国",
+    "en": "Chechen-Ingush Republic",
+    "source_key": "CIN_democratic",
+    "short_zh": "车臣-印古什共和国",
+    "short_en": "Chechen-Ingush Republic"
+  },
+  "DAG": {
+    "zh": "达吉斯坦群山共和国",
+    "en": "Mountainous Republic of Dagestan",
+    "source_key": "DAG_democratic",
+    "short_zh": "达吉斯坦群山共和国",
+    "short_en": "Mountainous Republic of Dagestan"
+  },
+  "BYA": {
+    "zh": "布里亚特共和国",
+    "en": "Republic of Buryatia",
+    "source_key": "BYA_democratic",
+    "short_zh": "布里亚特共和国",
+    "short_en": "Republic of Buryatia"
+  },
+  "CKK": {
+    "zh": "楚科奇共和国",
+    "en": "Chukotka Republic",
+    "source_key": "CKK_democratic",
+    "short_zh": "楚科奇共和国",
+    "short_en": "Chukotka Republic"
+  },
+  "FER": {
+    "zh": "远东共和国",
+    "en": "Far Eastern Republic",
+    "source_key": "FER_democratic",
+    "short_zh": "远东共和国",
+    "short_en": "Far Eastern Republic"
+  },
+  "YAK": {
+    "zh": "萨哈共和国",
+    "en": "Sakha Republic",
+    "source_key": "YAK_democratic",
+    "short_zh": "萨哈共和国",
+    "short_en": "Sakha Republic"
+  },
+  "VLA": {
+    "zh": "符拉迪沃斯托克独立共和国",
+    "en": "Vladivostok Independent Republic",
+    "source_key": "VLA_democratic",
+    "short_zh": "符拉迪沃斯托克独立共和国",
+    "short_en": "Vladivostok Independent Republic"
+  },
+  "KKP": {
+    "zh": "卡拉卡尔帕克斯坦共和国",
+    "en": "Republic of Karakalpakstan",
+    "source_key": "KKP_democratic",
+    "short_zh": "卡拉卡尔帕克斯坦共和国",
+    "short_en": "Republic of Karakalpakstan"
+  },
+  "YAM": {
+    "zh": "亚马尔共和国",
+    "en": "Yamalian Republic",
+    "source_key": "YAM_democratic",
+    "short_zh": "亚马尔共和国",
+    "short_en": "Yamalian Republic"
+  },
+  "TAY": {
+    "zh": "泰梅尔",
+    "en": "Taymyria",
+    "source_key": "TAY_democratic",
+    "short_zh": "泰梅尔",
+    "short_en": "Taymyria"
+  },
+  "OVO": {
+    "zh": "奥斯恰克-沃古尔民族共和国",
+    "en": "Ostyak-Vogul National Republic",
+    "source_key": "OVO_democratic",
+    "short_zh": "奥斯恰克-沃古尔民族共和国",
+    "short_en": "Ostyak-Vogul National Republic"
+  },
+  "NEN": {
+    "zh": "涅涅茨",
+    "en": "Nenetsia",
+    "source_key": "NEN_democratic",
+    "short_zh": "涅涅茨",
+    "short_en": "Nenetsia"
+  },
+  "KOM": {
+    "zh": "科米共和国",
+    "en": "Komi Republic",
+    "source_key": "KOM_democratic",
+    "short_zh": "科米共和国",
+    "short_en": "Komi Republic"
+  },
+  "ABK": {
+    "zh": "阿布哈兹",
+    "en": "Abkhazia",
+    "source_key": "ABK_democratic",
+    "short_zh": "阿布哈兹",
+    "short_en": "Abkhazia"
+  },
+  "KBK": {
+    "zh": "卡巴尔达及卡拉恰伊-巴尔卡尔联邦共和国",
+    "en": "Federal Republic of Kabardins and Karachay-Balkars",
+    "source_key": "KBK_democratic",
+    "short_zh": "卡巴尔达及卡拉恰伊-巴尔卡尔联邦共和国",
+    "short_en": "Federal Republic of Kabardins and Karachay-Balkars"
+  },
+  "NOA": {
+    "zh": "北奥塞梯-阿兰",
+    "en": "North Ossetia-Alania",
+    "source_key": "NOA_democratic",
+    "short_zh": "北奥塞梯-阿兰",
+    "short_en": "North Ossetia-Alania"
+  },
+  "VGE": {
+    "zh": "伏尔加德意志共和国",
+    "en": "Republic of Volga Germany",
+    "source_key": "VGE_democratic",
+    "short_zh": "伏尔加德意志共和国",
+    "short_en": "Republic of Volga Germany"
+  },
+  "BSK": {
+    "zh": "巴什科尔托斯坦",
+    "en": "Bashkortostan",
+    "source_key": "BSK_democratic",
+    "short_zh": "巴什科尔托斯坦",
+    "short_en": "Bashkortostan"
+  },
+  "KHI": {
+    "zh": "希瓦扎吉德共和国",
+    "en": "Khivan Jadidist Republic",
+    "source_key": "KHI_democratic",
+    "short_zh": "希瓦扎吉德共和国",
+    "short_en": "Khivan Jadidist Republic"
+  },
+  "UDM": {
+    "zh": "乌德穆尔特共和国",
+    "en": "Republic of Udmurtia",
+    "source_key": "UDM_democratic",
+    "short_zh": "乌德穆尔特共和国",
+    "short_en": "Republic of Udmurtia"
+  },
+  "CHU": {
+    "zh": "楚瓦什共和国",
+    "en": "Republic of Chuvashia",
+    "source_key": "CHU_democratic",
+    "short_zh": "楚瓦什共和国",
+    "short_en": "Republic of Chuvashia"
+  },
+  "MEL": {
+    "zh": "马里埃尔",
+    "en": "Mari El",
+    "source_key": "MEL_democratic",
+    "short_zh": "马里埃尔",
+    "short_en": "Mari El"
+  },
+  "RIF": {
+    "zh": "里夫共和国",
+    "en": "Republic of the Rif",
+    "source_key": "RIF_neutrality",
+    "short_zh": "里夫共和国",
+    "short_en": "Republic of the Rif"
+  },
+  "HAR": {
+    "zh": "哈勒尔酋长国",
+    "en": "Emirate of Harar",
+    "source_key": "HAR_neutrality",
+    "short_zh": "哈勒尔酋长国",
+    "short_en": "Emirate of Harar"
+  },
+  "TIG": {
+    "zh": "提格雷",
+    "en": "Tigray",
+    "source_key": "TIG_neutrality",
+    "short_zh": "提格雷",
+    "short_en": "Tigray"
+  },
+  "AFA": {
+    "zh": "奥萨苏丹国",
+    "en": "Sultanate of Aussa",
+    "source_key": "AFA_neutrality",
+    "short_zh": "奥萨苏丹国",
+    "short_en": "Sultanate of Aussa"
+  },
+  "BEG": {
+    "zh": "本尚古勒-古马兹国",
+    "en": "Benishangul-Gumuz Nation",
+    "source_key": "BEG_neutrality",
+    "short_zh": "本尚古勒-古马兹国",
+    "short_en": "Benishangul-Gumuz Nation"
+  },
+  "GBA": {
+    "zh": "甘贝拉",
+    "en": "Gambela",
+    "source_key": "GBA_neutrality",
+    "short_zh": "甘贝拉",
+    "short_en": "Gambela"
+  },
+  "SID": {
+    "zh": "锡达莫王国",
+    "en": "Kingdom of Sidamo",
+    "source_key": "SID_neutrality",
+    "short_zh": "锡达莫王国",
+    "short_en": "Kingdom of Sidamo"
+  },
+  "ORO": {
+    "zh": "奥罗莫",
+    "en": "Oromia",
+    "source_key": "ORO_neutrality",
+    "short_zh": "奥罗莫",
+    "short_en": "Oromia"
+  },
+  "QEM": {
+    "zh": "卡曼国",
+    "en": "Qemant State",
+    "source_key": "QEM_neutrality",
+    "short_zh": "卡曼国",
+    "short_en": "Qemant State"
+  },
+  "KHA": {
+    "zh": "哈卡斯共和国",
+    "en": "Republic of Khakassia",
+    "source_key": "KHA_democratic",
+    "short_zh": "哈卡斯共和国",
+    "short_en": "Republic of Khakassia"
+  },
+  "AOI": {
+    "zh": "东非意大利国",
+    "en": "Italian State of East Africa",
+    "source_key": "AOI_fascism",
+    "short_zh": "意属东非",
+    "short_en": "Africa Orientale Italiana"
+  },
+  "LBV": {
+    "zh": "伦巴第-威尼西亚王国",
+    "en": "Kingdom of Lombardy-Venetia",
+    "source_key": "LBV_neutrality",
+    "short_zh": "伦巴第-威尼西亚王国",
+    "short_en": "Kingdom of Lombardy-Venetia"
+  },
+  "PAP": {
+    "zh": "教宗国",
+    "en": "Papal States",
+    "source_key": "PAP_neutrality",
+    "short_zh": "教宗国",
+    "short_en": "Papal States"
+  },
+  "TOS": {
+    "zh": "托斯卡纳大公国",
+    "en": "Grand Duchy of Tuscany",
+    "source_key": "TOS_neutrality",
+    "short_zh": "托斯卡纳大公国",
+    "short_en": "Grand Duchy of Tuscany"
+  },
+  "SPM": {
+    "zh": "撒丁-皮埃蒙特",
+    "en": "Sardinia-Piedmont",
+    "source_key": "SPM_neutrality",
+    "short_zh": "撒丁-皮埃蒙特",
+    "short_en": "Sardinia-Piedmont"
+  },
+  "TTS": {
+    "zh": "两西西里王国",
+    "en": "Kingdom of the Two Sicilies",
+    "source_key": "TTS_neutrality",
+    "short_zh": "两西西里王国",
+    "short_en": "Kingdom of the Two Sicilies"
+  },
+  "SMI": {
+    "zh": "萨普米",
+    "en": "Sápmi",
+    "source_key": "SMI_neutrality",
+    "short_zh": "萨普米",
+    "short_en": "Sápmi"
+  },
+  "GRN": {
+    "zh": "格陵兰",
+    "en": "Greenland",
+    "source_key": "GRN_democratic",
+    "short_zh": "格陵兰",
+    "short_en": "Greenland"
+  },
+  "RAP": {
+    "zh": "拉帕努伊王国",
+    "en": "Kingdom of Rapa Nui",
+    "source_key": "RAP_neutrality",
+    "short_zh": "拉帕努伊",
+    "short_en": "Rapa Nui"
+  },
+  "YUC": {
+    "zh": "尤卡坦共和国",
+    "en": "Republic of Yucatán",
+    "source_key": "YUC_democratic",
+    "short_zh": "尤卡坦",
+    "short_en": "Yucatán"
+  },
+  "RIG": {
+    "zh": "里奥格兰德共和国",
+    "en": "Republic of the Rio Grande",
+    "source_key": "RIG_democratic",
+    "short_zh": "里奥格兰德共和国",
+    "short_en": "Republic of the Rio Grande"
+  },
+  "QUE": {
+    "zh": "魁北克",
+    "en": "Québec",
+    "source_key": "QUE_democratic",
+    "short_zh": "魁北克",
+    "short_en": "Québec"
+  },
+  "KAT": {
+    "zh": "加丹加国",
+    "en": "State of Katanga",
+    "source_key": "KAT_neutrality",
+    "short_zh": "加丹加",
+    "short_en": "Katanga"
+  },
+  "BIA": {
+    "zh": "比亚法拉共和国",
+    "en": "Republic of Biafra",
+    "source_key": "BIA_democratic",
+    "short_zh": "比亚法拉",
+    "short_en": "Biafra"
+  },
+  "WLA": {
+    "zh": "威尔士殖民领",
+    "en": "Y Wladychfa Gymreig",
+    "source_key": "WLA_neutrality",
+    "short_zh": "新威尔士",
+    "short_en": "Y Wladfa"
+  },
+  "CBV": {
+    "zh": "佛得角民主共和国",
+    "en": "Democratic Republic of Cabo Verde",
+    "source_key": "CBV_communism",
+    "short_zh": "佛得角",
+    "short_en": "Cabo Verde"
+  },
+  "BAR": {
+    "zh": "巴罗策兰王国",
+    "en": "Kingdom of Barotseland",
+    "source_key": "BAR_neutrality",
+    "short_zh": "巴罗策兰",
+    "short_en": "Barotseland"
+  },
+  "EVE": {
+    "zh": "鄂温克",
+    "en": "Evenkia",
+    "source_key": "EVE_democratic",
+    "short_zh": "鄂温克",
+    "short_en": "Evenkia"
+  },
+  "SOK": {
+    "zh": "索科托哈里发国",
+    "en": "Sokoto Caliphate",
+    "source_key": "SOK_neutrality",
+    "short_zh": "索科托",
+    "short_en": "Sokoto"
+  },
+  "THU": {
+    "zh": "图林根自由邦",
+    "en": "Free State of Thuringia",
+    "source_key": "THU_democratic",
+    "short_zh": "图林根",
+    "short_en": "Thuringia"
+  },
+  "HES": {
+    "zh": "黑森大公国",
+    "en": "Grand Duchy of Hesse",
+    "source_key": "HES_neutrality",
+    "short_zh": "黑森",
+    "short_en": "Hesse"
+  },
+  "RHI": {
+    "zh": "莱茵共和国",
+    "en": "Rhenish Republic",
+    "source_key": "RHI_democratic",
+    "short_zh": "莱茵兰",
+    "short_en": "Rhineland"
+  },
+  "UBD": {
+    "zh": "波罗的联合公国",
+    "en": "United Baltic Duchy",
+    "source_key": "UBD_neutrality",
+    "short_zh": "波罗的联合公国",
+    "short_en": "United Baltic Duchy"
+  },
+  "KOS": {
+    "zh": "科索沃共和国",
+    "en": "Kosovo Republic",
+    "source_key": "KOS_democratic",
+    "short_zh": "科索沃",
+    "short_en": "Kosovo"
+  },
+  "RKB": {
+    "zh": "比利时-北法专员辖区",
+    "en": "Reichskommissariat Belgien-Nordfrankreich",
+    "source_key": "RKB_fascism",
+    "short_zh": "比利时-北法专员辖区",
+    "short_en": "Reichskommissariat Belgien-Nordfrankreich"
+  },
+  "RKN": {
+    "zh": "尼德兰专员辖区",
+    "en": "Reichskommissariat Niederlande",
+    "source_key": "RKN_fascism",
+    "short_zh": "尼德兰专员辖区",
+    "short_en": "Reichskommissariat Niederlande"
+  },
+  "RKG": {
+    "zh": "挪威专员辖区",
+    "en": "Reichskommissariat Norwegen",
+    "source_key": "RKG_fascism",
+    "short_zh": "挪威专员辖区",
+    "short_en": "Reichskommissariat Norwegen"
+  },
+  "RKU": {
+    "zh": "乌克兰专员辖区",
+    "en": "Reichskommissariat Ukraine",
+    "source_key": "RKU_fascism",
+    "short_zh": "乌克兰专员辖区",
+    "short_en": "Reichskommissariat Ukraine"
+  },
+  "RKO": {
+    "zh": "东方专员辖区",
+    "en": "Reichskommissariat Ostland",
+    "source_key": "RKO_fascism",
+    "short_zh": "东方专员辖区",
+    "short_en": "Reichskommissariat Ostland"
+  },
+  "RKK": {
+    "zh": "高加索专员辖区",
+    "en": "Reichskommissariat Kaukasien",
+    "source_key": "RKK_fascism",
+    "short_zh": "高加索专员辖区",
+    "short_en": "Reichskommissariat Kaukasien"
+  },
+  "RKT": {
+    "zh": "突厥斯坦专员辖区",
+    "en": "Reichskommissariat Turkestan",
+    "source_key": "RKT_fascism",
+    "short_zh": "突厥斯坦专员辖区",
+    "short_en": "Reichskommissariat Turkestan"
+  },
+  "RKM": {
+    "zh": "莫斯科专员辖区",
+    "en": "Reichskommissariat Moskowien",
+    "source_key": "RKM_fascism",
+    "short_zh": "莫斯科专员辖区",
+    "short_en": "Reichskommissariat Moskowien"
+  },
+  "RKL": {
+    "zh": "乌拉尔专员辖区",
+    "en": "Reichskommissariat Ural",
+    "source_key": "RKL_fascism",
+    "short_zh": "乌拉尔专员辖区",
+    "short_en": "Reichskommissariat Ural"
+  },
+  "GEN": {
+    "zh": "波兰总督府",
+    "en": "Generalgouvernement",
+    "source_key": "GEN_fascism",
+    "short_zh": "波兰总督府",
+    "short_en": "Generalgouvernement"
+  },
+  "RKH": {
+    "zh": "波默恩-摩赫恩保护国",
+    "en": "Reichsprotektorat Böhmen-Mähren",
+    "source_key": "RKH_fascism",
+    "short_zh": "波默恩-摩赫恩保护国",
+    "short_en": "Protektorat Böhmen und Mähren"
+  },
+  "RKI": {
+    "zh": "伊比利亚专员辖区",
+    "en": "Reichskommissariat Iberien",
+    "source_key": "RKI_fascism",
+    "short_zh": "伊比利亚专员辖区",
+    "short_en": "Reichskommissariat Iberien"
+  },
+  "RKC": {
+    "zh": "巴尔干专员辖区",
+    "en": "Reichskommissariat Balkan",
+    "source_key": "RKC_fascism",
+    "short_zh": "巴尔干专员辖区",
+    "short_en": "Reichskommissariat Balkan"
+  },
+  "RGB": {
+    "zh": "大不列颠专员辖区",
+    "en": "Reichskommissariat Großbritannien",
+    "source_key": "RGB_fascism",
+    "short_zh": "大不列颠专员辖区",
+    "short_en": "Reichskommissariat Großbritannien"
+  },
+  "RKA": {
+    "zh": "中非专员辖区",
+    "en": "Reichskommissariat Mittelafrika",
+    "source_key": "RKA_fascism",
+    "short_zh": "中非专员辖区",
+    "short_en": "Reichskommissariat Mittelafrika"
+  },
+  "RNA": {
+    "zh": "北非专员辖区",
+    "en": "Reichskommissariat Nordafrika",
+    "source_key": "RNA_fascism",
+    "short_zh": "北非专员辖区",
+    "short_en": "Reichskommissariat Nordafrika"
+  },
+  "RKV": {
+    "zh": "小威尼斯专员辖区",
+    "en": "Reichskommissariat Klein-Venedig",
+    "source_key": "RKV_fascism",
+    "short_zh": "小威尼斯专员辖区",
+    "short_en": "Reichskommissariat Klein-Venedig"
+  },
+  "RAN": {
+    "zh": "安第斯专员辖区",
+    "en": "Reichskommissariat Anden",
+    "source_key": "RAN_fascism",
+    "short_zh": "安第斯专员辖区",
+    "short_en": "Reichskommissariat Anden"
+  },
+  "RCO": {
+    "zh": "哥伦比亚专员辖区",
+    "en": "Reichskommissariat Kolumbus",
+    "source_key": "RCO_fascism",
+    "short_zh": "哥伦比亚专员辖区",
+    "short_en": "Reichskommissariat Kolumbus"
+  },
+  "RUS": {
+    "zh": "北美专员辖区",
+    "en": "Reichskommissariat Nordamerika",
+    "source_key": "RUS_fascism",
+    "short_zh": "北美专员辖区",
+    "short_en": "Reichskommissariat Nordamerika"
+  },
+  "RHD": {
+    "zh": "印度斯坦专员辖区",
+    "en": "Reichskommissariat Hindustan",
+    "source_key": "RHD_fascism",
+    "short_zh": "印度斯坦专员辖区",
+    "short_en": "Reichskommissariat Hindustan"
+  },
+  "RAR": {
+    "zh": "阿拉伯专员辖区",
+    "en": "Reichskommissariat Arabien",
+    "source_key": "RAR_fascism",
+    "short_zh": "阿拉伯专员辖区",
+    "short_en": "Reichskommissariat Arabien"
+  },
+  "ROA": {
+    "zh": "东亚专员辖区",
+    "en": "Reichskommissariat Ostasien",
+    "source_key": "ROA_fascism",
+    "short_zh": "东亚专员辖区",
+    "short_en": "Reichskommissariat Ostasien"
+  },
+  "RAA": {
+    "zh": "澳大拉西亚专员辖区",
+    "en": "Reichskommissariat Australasien",
+    "source_key": "RAA_fascism",
+    "short_zh": "澳大拉西亚专员辖区",
+    "short_en": "Reichskommissariat Australasien"
+  },
+  "GAR": {
+    "zh": "瓜拉尼国",
+    "en": "Guaraní Nation",
+    "source_key": "GAR_neutrality",
+    "short_zh": "瓜拉尼国",
+    "short_en": "Guaraní Nation"
+  },
+  "INC": {
+    "zh": "印加帝国",
+    "en": "Inca Empire",
+    "source_key": "INC_neutrality",
+    "short_zh": "新印加国",
+    "short_en": "Neo-Inca State"
+  },
+  "MIS": {
+    "zh": "莫斯基托王国",
+    "en": "Mosquito Kingdom",
+    "source_key": "MIS_neutrality",
+    "short_zh": "莫斯基蒂亚",
+    "short_en": "Mosquitia"
+  },
+  "MAY": {
+    "zh": "玛雅国",
+    "en": "Maya State",
+    "source_key": "MAY_neutrality",
+    "short_zh": "玛雅",
+    "short_en": "Maya"
+  },
+  "INU": {
+    "zh": "因纽特合众国",
+    "en": "United Inuit States",
+    "source_key": "INU_neutrality",
+    "short_zh": "因纽特",
+    "short_en": "Inuit"
+  },
+  "CHR": {
+    "zh": "查鲁亚国",
+    "en": "Charrúa Nation",
+    "source_key": "CHR_neutrality",
+    "short_zh": "查鲁亚国",
+    "short_en": "Charrúa Nation"
+  },
+  "ITZ": {
+    "zh": "伊察民族国",
+    "en": "Itza Nation",
+    "source_key": "ITZ_neutrality",
+    "short_zh": "伊察国",
+    "short_en": "Itza State"
+  },
+  "NAH": {
+    "zh": "纳瓦国",
+    "en": "Nahua Nation",
+    "source_key": "NAH_neutrality",
+    "short_zh": "纳瓦国",
+    "short_en": "Nahua Nation"
+  },
+  "IAS": {
+    "zh": "地峡-美洲印第安国",
+    "en": "Isthmo-Amerindian State",
+    "source_key": "IAS_neutrality",
+    "short_zh": "地峡-美洲印第安",
+    "short_en": "Isthmo-Amerindia"
+  },
+  "DIP": {
+    "zh": "印度游击武装",
+    "en": "Indian Partisans",
+    "source_key": "DIP_neutrality",
+    "short_zh": "印度游击武装",
+    "short_en": "Indian Partisans"
+  },
+  "PSH": {
+    "zh": "普什图斯坦酋长国",
+    "en": "Emirate of Pashtunistan",
+    "source_key": "PSH_neutrality",
+    "short_zh": "普什图斯坦",
+    "short_en": "Pashtunistan"
+  },
+  "HYD": {
+    "zh": "海德拉巴",
+    "en": "Hyderabad",
+    "source_key": "HYD_neutrality",
+    "short_zh": "海德拉巴",
+    "short_en": "Hyderabad"
+  },
+  "MYS": {
+    "zh": "迈索尔",
+    "en": "Mysore",
+    "source_key": "MYS_neutrality",
+    "short_zh": "迈索尔",
+    "short_en": "Mysore"
+  },
+  "RJP": {
+    "zh": "拉杰普塔纳",
+    "en": "Rajputana",
+    "source_key": "RJP_neutrality",
+    "short_zh": "拉杰普塔纳",
+    "short_en": "Rajputana"
+  },
+  "CIP": {
+    "zh": "中印度诸土邦",
+    "en": "Central Indian Princely States",
+    "source_key": "CIP_neutrality",
+    "short_zh": "中印度诸土邦",
+    "short_en": "Central Indian Princely States"
+  },
+  "RAS": {
+    "zh": "马德拉斯诸土邦",
+    "en": "Madras Princely States",
+    "source_key": "RAS_neutrality",
+    "short_zh": "马德拉斯诸邦",
+    "short_en": "Madras States"
+  },
+  "NWF": {
+    "zh": "西北边境诸省",
+    "en": "North-Western Frontier Provinces",
+    "source_key": "NWF_neutrality",
+    "short_zh": "西北边境诸省",
+    "short_en": "North-Western Frontier Provinces"
+  },
+  "KAS": {
+    "zh": "克什米尔",
+    "en": "Kashmir",
+    "source_key": "KAS_neutrality",
+    "short_zh": "克什米尔",
+    "short_en": "Kashmir"
+  },
+  "MPU": {
+    "zh": "曼尼普尔",
+    "en": "Manipur",
+    "source_key": "MPU_neutrality",
+    "short_zh": "曼尼普尔",
+    "short_en": "Manipur"
+  },
+  "WIS": {
+    "zh": "西印度诸邦",
+    "en": "Western Indian States",
+    "source_key": "WIS_neutrality",
+    "short_zh": "古吉拉特",
+    "short_en": "Gujarat"
+  },
+  "KOL": {
+    "zh": "戈尔哈布尔-德干诸邦",
+    "en": "Deccan States",
+    "source_key": "KOL_neutrality",
+    "short_zh": "戈尔哈布尔-德干诸邦",
+    "short_en": "Kolhapur and Deccan States"
+  },
+  "KHL": {
+    "zh": "卡利斯坦",
+    "en": "Khalistan",
+    "source_key": "KHL_neutrality",
+    "short_zh": "卡利斯坦",
+    "short_en": "Khalistan"
+  },
+  "SIN": {
+    "zh": "信德",
+    "en": "Sindh",
+    "source_key": "SIN_neutrality",
+    "short_zh": "信德",
+    "short_en": "Sindh"
+  },
+  "SKK": {
+    "zh": "锡金王国",
+    "en": "Kingdom of Sikkim",
+    "source_key": "SKK_neutrality",
+    "short_zh": "锡金",
+    "short_en": "Sikkim"
+  },
+  "FSA": {
+    "zh": "南阿拉伯联邦",
+    "en": "Federation of South Arabia",
+    "source_key": "FSA_neutrality",
+    "short_zh": "南阿拉伯联邦",
+    "short_en": "Federation of South Arabia"
+  },
+  "ASY": {
+    "zh": "亚述",
+    "en": "Assyria",
+    "source_key": "ASY_neutrality",
+    "short_zh": "亚述",
+    "short_en": "Assyria"
+  },
+  "BHR": {
+    "zh": "巴林王国",
+    "en": "Kingdom of Bahrain",
+    "source_key": "BHR_neutrality",
+    "short_zh": "巴林",
+    "short_en": "Bahrain"
+  },
+  "IMO": {
+    "zh": "阿曼教长国",
+    "en": "Imamate of Oman",
+    "source_key": "IMO_neutrality",
+    "short_zh": "阿曼教长国",
+    "short_en": "Imamate of Oman"
+  },
+  "BLC": {
+    "zh": "俾路支斯坦",
+    "en": "Balochistan",
+    "source_key": "BLC_neutrality",
+    "short_zh": "俾路支斯坦",
+    "short_en": "Balochistan"
+  },
+  "EZO": {
+    "zh": "虾夷共和国",
+    "en": "Ezo Republic",
+    "source_key": "EZO_democratic",
+    "short_zh": "虾夷",
+    "short_en": "Ezo"
+  },
+  "OKN": {
+    "zh": "琉球王国",
+    "en": "Ryukyu Kingdom",
+    "source_key": "OKN_neutrality",
+    "short_zh": "冲绳",
+    "short_en": "Okinawa"
+  },
+  "ANU": {
+    "zh": "阿伊努共和国",
+    "en": "Ainu Republic",
+    "source_key": "ANU_democratic",
+    "short_zh": "阿伊努",
+    "short_en": "Ainu"
+  },
+  "PLU": {
+    "zh": "帕劳共和国",
+    "en": "Republic of Palau",
+    "source_key": "PLU_democratic",
+    "short_zh": "帕劳",
+    "short_en": "Palau"
+  },
+  "FOR": {
+    "zh": "台湾民主国",
+    "en": "Republic of Taiwan",
+    "source_key": "FOR_neutrality",
+    "short_zh": "福尔摩沙",
+    "short_en": "Formosa"
+  },
+  "TML": {
+    "zh": "东帝汶民主共和国",
+    "en": "Democratic Republic of Timor-Leste",
+    "source_key": "TML_democratic",
+    "short_zh": "东帝汶",
+    "short_en": "East Timor"
+  },
+  "CHM": {
+    "zh": "占婆共和国",
+    "en": "Champa Republic",
+    "source_key": "CHM_democratic",
+    "short_zh": "占婆",
+    "short_en": "Champa"
+  },
+  "SNG": {
+    "zh": "新加坡",
+    "en": "Singapore",
+    "source_key": "SNG_democratic",
+    "short_zh": "新加坡",
+    "short_en": "Singapore"
+  },
+  "SAR": {
+    "zh": "沙捞越王国",
+    "en": "Raj of Sarawak",
+    "source_key": "SAR_neutrality",
+    "short_zh": "沙捞越",
+    "short_en": "Sarawak"
+  },
+  "SAB": {
+    "zh": "沙巴共和国",
+    "en": "Republic of Sabah",
+    "source_key": "SAB_democratic",
+    "short_zh": "沙巴",
+    "short_en": "Sabah"
+  },
+  "BRN": {
+    "zh": "文莱达鲁萨兰国",
+    "en": "Brunei Darussalam",
+    "source_key": "BRN_neutrality",
+    "short_zh": "文莱",
+    "short_en": "Brunei"
+  },
+  "WPG": {
+    "zh": "西巴布亚共和国",
+    "en": "Republic of West Papua",
+    "source_key": "WPG_democratic",
+    "short_zh": "西巴布亚",
+    "short_en": "West Papua"
+  },
+  "KUM": {
+    "zh": "哈密汗国",
+    "en": "Kumul Khanate",
+    "source_key": "KUM_neutrality",
+    "short_zh": "哈密汗国",
+    "short_en": "Kumul Khanate"
+  },
+  "GSM": {
+    "zh": "甘肃马家军",
+    "en": "Gansu Ma Clique",
+    "source_key": "GSM_neutrality",
+    "short_zh": "甘肃马家军",
+    "short_en": "Gansu Ma"
+  },
+  "GDC": {
+    "zh": "粤系军阀",
+    "en": "Guangdong Clique",
+    "source_key": "GDC_neutrality",
+    "short_zh": "广东",
+    "short_en": "Guangdong"
+  },
+  "KHM": {
+    "zh": "和阗马家军",
+    "en": "Khotan Ma Clique",
+    "source_key": "KHM_neutrality",
+    "short_zh": "和阗马家军",
+    "short_en": "Khotan Ma"
+  },
+  "NXM": {
+    "zh": "宁夏马家军",
+    "en": "Ningxia Ma Clique",
+    "source_key": "NXM_neutrality",
+    "short_zh": "宁夏马家军",
+    "short_en": "Ningxia Ma"
+  },
+  "SND": {
+    "zh": "鲁系军阀",
+    "en": "Shandong Clique",
+    "source_key": "SND_neutrality",
+    "short_zh": "山东",
+    "short_en": "Shandong"
+  },
+  "SIC": {
+    "zh": "川系军阀",
+    "en": "Sichuan Clique",
+    "source_key": "SIC_neutrality",
+    "short_zh": "四川",
+    "short_en": "Sichuan"
+  },
+  "XIC": {
+    "zh": "东北军与陕军",
+    "en": "Northeast and Shaanxi Army",
+    "source_key": "XIC_neutrality",
+    "short_zh": "西安",
+    "short_en": "Xi'an"
+  },
+  "RNG": {
+    "zh": "中华民国维新政府",
+    "en": "Reformed Government of the Republic of China",
+    "source_key": "RNG_neutrality",
+    "short_zh": "中国",
+    "short_en": "China"
+  },
+  "PSR": {
+    "zh": "菲律宾第二共和国",
+    "en": "Second Philippine Republic",
+    "source_key": "PSR_neutrality",
+    "short_zh": "菲律宾第二共和国",
+    "short_en": "Second Philippine Republic"
+  },
+  "SDL": {
+    "zh": "苏台德",
+    "en": "Sudetenland",
+    "source_key": "SDL_fascism",
+    "short_zh": "苏台德",
+    "short_en": "Sudetenland"
+  },
+  "RUT": {
+    "zh": "喀尔巴阡-乌克兰",
+    "en": "Carpatho-Ukraine",
+    "source_key": "RUT_democratic",
+    "short_zh": "喀尔巴阡-乌克兰",
+    "short_en": "Carpatho-Ukraine"
+  },
+  "GAL": {
+    "zh": "加利西亚和洛多梅里亚王国",
+    "en": "Kingdom of Galicia and Lodomeria",
+    "source_key": "GAL_neutrality",
+    "short_zh": "加利西亚和洛多梅里亚",
+    "short_en": "Galicia and Lodomeria"
+  },
+  "BLI": {
+    "zh": "巴厘王国",
+    "en": "Kingdomship of Bali",
+    "source_key": "BLI_neutrality",
+    "short_zh": "巴厘",
+    "short_en": "Bali"
+  },
+  "ATJ": {
+    "zh": "亚齐达鲁萨兰王国",
+    "en": "Kingdom of Aceh Darussalam",
+    "source_key": "ATJ_neutrality",
+    "short_zh": "亚齐",
+    "short_en": "Aceh"
+  },
+  "SSI": {
+    "zh": "锡亚斯里因陀罗补罗苏丹国",
+    "en": "Sultanate of Siak Sri Indrapura",
+    "source_key": "SSI_neutrality",
+    "short_zh": "锡亚克",
+    "short_en": "Siak"
+  },
+  "POK": {
+    "zh": "坤甸卡德里亚苏丹国",
+    "en": "Pontianak Kadriyah Sultanate",
+    "source_key": "POK_neutrality",
+    "short_zh": "坤甸",
+    "short_en": "Pontianak"
+  },
+  "GOW": {
+    "zh": "戈瓦苏丹国",
+    "en": "Sultanate of Gowa",
+    "source_key": "GOW_neutrality",
+    "short_zh": "戈瓦",
+    "short_en": "Gowa"
+  },
+  "TNE": {
+    "zh": "特尔纳特苏丹国",
+    "en": "Sultanate of Ternate",
+    "source_key": "TNE_neutrality",
+    "short_zh": "特尔纳特",
+    "short_en": "Ternate"
+  },
+  "BOU": {
+    "zh": "布干维尔共和国",
+    "en": "Republic of Bougainville",
+    "source_key": "BOU_democratic",
+    "short_zh": "布干维尔",
+    "short_en": "Bougainville"
+  },
+  "VAN": {
+    "zh": "瓦努阿图共和国",
+    "en": "Republic of Vanuatu",
+    "source_key": "VAN_democratic",
+    "short_zh": "瓦努阿图",
+    "short_en": "Vanuatu"
+  },
+  "CPS": {
+    "zh": "占巴塞王国",
+    "en": "Kingdom of Champasak",
+    "source_key": "CPS_neutrality",
+    "short_zh": "占巴塞",
+    "short_en": "Champasak"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "official_mechanized_equipment": {
+    "archetype": "mechanized_equipment",
+    "parent": "mechanized_equipment_1",
+    "sprite": "mechanized",
+    "position": "MECH"
+  },
+  "official_small_plane_airframe": {
+    "archetype": "small_plane_airframe",
+    "parent": "small_plane_airframe_0",
+    "sprite": "light_plane",
+    "position": "FTR"
+  },
+  "official_cv_small_plane_airframe": {
+    "archetype": "cv_small_plane_airframe",
+    "parent": "cv_small_plane_airframe_0",
+    "sprite": "light_plane",
+    "position": "CVF"
+  },
+  "official_heavy_tank_chassis": {
+    "archetype": "heavy_tank_chassis",
+    "parent": "heavy_tank_chassis_0",
+    "sprite": "heavy_armor",
+    "position": "HT"
+  },
+  "official_super_heavy_tank_chassis": {
+    "archetype": "super_heavy_tank_chassis",
+    "parent": "super_heavy_tank_chassis_1",
+    "sprite": "heavy_armor",
+    "position": "SHT"
+  },
+  "official_light_tank_aa_chassis": {
+    "archetype": "light_tank_aa_chassis",
+    "parent": "light_tank_aa_chassis_0",
+    "sprite": "light_armor",
+    "position": "LSPAA"
+  },
+  "official_light_tank_artillery_chassis": {
+    "archetype": "light_tank_artillery_chassis",
+    "parent": "light_tank_artillery_chassis_0",
+    "sprite": "light_armor",
+    "position": "LSPG"
+  },
+  "official_light_tank_destroyer_chassis": {
+    "archetype": "light_tank_destroyer_chassis",
+    "parent": "light_tank_destroyer_chassis_0",
+    "sprite": "light_armor",
+    "position": "LTD"
+  },
+  "official_medium_tank_aa_chassis": {
+    "archetype": "medium_tank_aa_chassis",
+    "parent": "medium_tank_aa_chassis_0",
+    "sprite": "medium_armor",
+    "position": "MSPAA"
+  },
+  "official_medium_tank_artillery_chassis": {
+    "archetype": "medium_tank_artillery_chassis",
+    "parent": "medium_tank_artillery_chassis_0",
+    "sprite": "medium_armor",
+    "position": "MSPG"
+  },
+  "official_medium_tank_destroyer_chassis": {
+    "archetype": "medium_tank_destroyer_chassis",
+    "parent": "medium_tank_destroyer_chassis_0",
+    "sprite": "medium_armor",
+    "position": "MTD"
+  },
+  "official_heavy_tank_aa_chassis": {
+    "archetype": "heavy_tank_aa_chassis",
+    "parent": "heavy_tank_aa_chassis_0",
+    "sprite": "heavy_armor",
+    "position": "HSPAA"
+  },
+  "official_heavy_tank_artillery_chassis": {
+    "archetype": "heavy_tank_artillery_chassis",
+    "parent": "heavy_tank_artillery_chassis_0",
+    "sprite": "heavy_armor",
+    "position": "HSPG"
+  },
+  "official_heavy_tank_destroyer_chassis": {
+    "archetype": "heavy_tank_destroyer_chassis",
+    "parent": "heavy_tank_destroyer_chassis_0",
+    "sprite": "heavy_armor",
+    "position": "HTD"
+  }
+}

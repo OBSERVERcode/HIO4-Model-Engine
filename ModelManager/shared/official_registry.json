@@ -1,0 +1,6044 @@
+[
+  {
+    "name": "amphibious_mechanized_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/amphibious_mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "81446c5e3b9b373b36693ae95faced779f85170e42ae59033fa2305f417456f3",
+    "major_class": "V",
+    "subrange": "apc",
+    "branch": "land",
+    "code": "AAPC",
+    "label": "两栖登陆载具",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "amphibious_mechanized_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "amphibious_mechanized_equipment"
+    },
+    "source": "common/units/equipment/amphibious_mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "81446c5e3b9b373b36693ae95faced779f85170e42ae59033fa2305f417456f3",
+    "major_class": "V",
+    "subrange": "apc",
+    "branch": "land",
+    "code": "AMPHIBIOUS_APC",
+    "label": "基础型履带登陆车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "amphibious_mechanized_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "amphibious_mechanized_equipment",
+      "parent": "amphibious_mechanized_equipment_1"
+    },
+    "source": "common/units/equipment/amphibious_mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "81446c5e3b9b373b36693ae95faced779f85170e42ae59033fa2305f417456f3",
+    "major_class": "V",
+    "subrange": "apc",
+    "branch": "land",
+    "code": "AMPHIBIOUS_APC",
+    "label": "改进型履带登陆车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "anti_air_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/anti_air.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3f3606e69c3a6de005d7ee4e4c8ffb707de078196c31c6a75be815a1042ffb26",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "AAA",
+    "label": "牵引式防空炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "anti_air_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "anti_air_equipment"
+    },
+    "source": "common/units/equipment/anti_air.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3f3606e69c3a6de005d7ee4e4c8ffb707de078196c31c6a75be815a1042ffb26",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "MANPADS",
+    "label": "牵引式防空炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "anti_air_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "anti_air_equipment",
+      "parent": "anti_air_equipment_1"
+    },
+    "source": "common/units/equipment/anti_air.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3f3606e69c3a6de005d7ee4e4c8ffb707de078196c31c6a75be815a1042ffb26",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "MANPADS",
+    "label": "改进型防空炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "anti_air_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "anti_air_equipment",
+      "parent": "anti_air_equipment_2"
+    },
+    "source": "common/units/equipment/anti_air.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3f3606e69c3a6de005d7ee4e4c8ffb707de078196c31c6a75be815a1042ffb26",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "MANPADS",
+    "label": "先进型防空炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "anti_tank_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/anti_tank.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6bfce3b8e7b4eeaf07a7da4c1d50cf85d7353d529a753bc75e28526c7c5ee2cb",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "ATG",
+    "label": "牵引式反坦克炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "anti_tank_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "anti_tank_equipment"
+    },
+    "source": "common/units/equipment/anti_tank.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6bfce3b8e7b4eeaf07a7da4c1d50cf85d7353d529a753bc75e28526c7c5ee2cb",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "ATGM",
+    "label": "牵引式反坦克炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "anti_tank_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "anti_tank_equipment",
+      "parent": "anti_tank_equipment_1"
+    },
+    "source": "common/units/equipment/anti_tank.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6bfce3b8e7b4eeaf07a7da4c1d50cf85d7353d529a753bc75e28526c7c5ee2cb",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "ATGM",
+    "label": "改进型反坦克炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "anti_tank_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "anti_tank_equipment",
+      "parent": "anti_tank_equipment_2"
+    },
+    "source": "common/units/equipment/anti_tank.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6bfce3b8e7b4eeaf07a7da4c1d50cf85d7353d529a753bc75e28526c7c5ee2cb",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "ATGM",
+    "label": "先进型反坦克炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "armored_car_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/armored_car.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3d098bb15d890013064d38910df8b3efec2fa4a5e15c2294d61c69c7784be898",
+    "major_class": "V",
+    "subrange": "recon",
+    "branch": "land",
+    "code": "REC",
+    "label": "装甲车",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "gw_armored_car_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "armored_car_equipment"
+    },
+    "source": "common/units/equipment/armored_car.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3d098bb15d890013064d38910df8b3efec2fa4a5e15c2294d61c69c7784be898",
+    "major_class": "V",
+    "subrange": "recon",
+    "branch": "land",
+    "code": "REC",
+    "label": "战间期装甲车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "armored_car_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "armored_car_equipment",
+      "parent": "gw_armored_car_equipment"
+    },
+    "source": "common/units/equipment/armored_car.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3d098bb15d890013064d38910df8b3efec2fa4a5e15c2294d61c69c7784be898",
+    "major_class": "V",
+    "subrange": "recon",
+    "branch": "land",
+    "code": "REC",
+    "label": "基础装甲车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "armored_car_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "armored_car_equipment",
+      "parent": "armored_car_equipment_1"
+    },
+    "source": "common/units/equipment/armored_car.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3d098bb15d890013064d38910df8b3efec2fa4a5e15c2294d61c69c7784be898",
+    "major_class": "V",
+    "subrange": "recon",
+    "branch": "land",
+    "code": "REC",
+    "label": "先进装甲车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "armored_car_at_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "armored_car_equipment",
+      "parent": "armored_car_equipment_2"
+    },
+    "source": "common/units/equipment/armored_car.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3d098bb15d890013064d38910df8b3efec2fa4a5e15c2294d61c69c7784be898",
+    "major_class": "V",
+    "subrange": "recon",
+    "branch": "land",
+    "code": "REC",
+    "label": "反坦克装甲车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "artillery_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "FG",
+    "label": "牵引式火炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "artillery_equipment"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "MORTAR",
+    "label": "牵引式火炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "artillery_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "artillery_equipment",
+      "parent": "artillery_equipment_1"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "MORTAR",
+    "label": "改进型火炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "artillery_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "artillery_equipment",
+      "parent": "artillery_equipment_2"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "MORTAR",
+    "label": "先进型火炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "rocket_artillery_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "RA",
+    "label": "牵引式火箭炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "rocket_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "rocket_artillery_equipment"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "ROCKET_LAUNCHER",
+    "label": "牵引式火箭炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "rocket_artillery_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "rocket_artillery_equipment",
+      "parent": "rocket_artillery_equipment_1"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "ROCKET_LAUNCHER",
+    "label": "先进型火箭炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "motorized_rocket_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "V",
+    "subrange": "motorized",
+    "branch": "land",
+    "code": "MLRS",
+    "label": "自行火箭炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "motorized_rocket_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "motorized_rocket_equipment"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "V",
+    "subrange": "motorized",
+    "branch": "land",
+    "code": "MLRS",
+    "label": "自行火箭炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "super_heavy_artillery_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "SUPER_HEAVY_ARTILLERY_EQUIPMENT",
+    "label": "超重型榴弹炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "super_heavy_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "super_heavy_artillery_equipment"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "SUPER_HEAVY_ARTILLERY_EQUIPMENT_1",
+    "label": "超重型榴弹炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "self_propelled_super_heavy_artillery_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "SELF_PROPELLED_SUPER_HEAVY_ARTILLERY_EQUIPMENT",
+    "label": "自行超重型榴弹炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "self_propelled_super_heavy_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "self_propelled_super_heavy_artillery_equipment"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54",
+    "major_class": "I",
+    "subrange": "artillery",
+    "branch": "land",
+    "code": "SELF_PROPELLED_SUPER_HEAVY_ARTILLERY_EQUIPMENT_1",
+    "label": "自行超重型榴弹炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ballistic_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ballistic_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "432989281b7a47e25cd2b709e919954e8650332212367547650f2ba6ce8c583a",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "BM",
+    "label": "弹道导弹",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "ballistic_missile_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ballistic_missile_equipment",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/ballistic_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "432989281b7a47e25cd2b709e919954e8650332212367547650f2ba6ce8c583a",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "TEL",
+    "label": "基础弹道导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ballistic_missile_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ballistic_missile_equipment",
+      "parent": "ballistic_missile_equipment_1",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/ballistic_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "432989281b7a47e25cd2b709e919954e8650332212367547650f2ba6ce8c583a",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "TEL",
+    "label": "中程弹道导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ballistic_missile_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ballistic_missile_equipment",
+      "parent": "ballistic_missile_equipment_2",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/ballistic_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "432989281b7a47e25cd2b709e919954e8650332212367547650f2ba6ce8c583a",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "TEL",
+    "label": "洲际弹道导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "convoy",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "convoy",
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/convoys.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "28d9aa495fd3e9054f7f7879939f2757a6f8349bb206089cc6ab028f9077c9dd",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "CONV",
+    "label": "运输船",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "convoy_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "convoy"
+    },
+    "source": "common/units/equipment/convoys.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "28d9aa495fd3e9054f7f7879939f2757a6f8349bb206089cc6ab028f9077c9dd",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "LST",
+    "label": "运输船",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "explosive_ammo_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/emplacement_gun_ammo.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ebacdf56a2dfd9be6fb8bbbcf1b07de611822ed8ec7b24a2c375f024b3ac777e",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "LRC",
+    "label": "多级加速大口径火炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "explosive_ammo_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "explosive_ammo_equipment",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/emplacement_gun_ammo.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ebacdf56a2dfd9be6fb8bbbcf1b07de611822ed8ec7b24a2c375f024b3ac777e",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "EXPLOSIVE_AMMO_EQUIPMENT_1",
+    "label": "多级加速大口径火炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "floating_harbor_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "floating_harbor",
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/floating_harbor.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "dd49bd5649ef1e26b36ecb5d4e445e3989c9192b7306cefe7f80fafb854da429",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "FH",
+    "label": "浮动港口",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "floating_harbor_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "floating_harbor_equipment"
+    },
+    "source": "common/units/equipment/floating_harbor.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "dd49bd5649ef1e26b36ecb5d4e445e3989c9192b7306cefe7f80fafb854da429",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "FLOATING_HARBOR_EQUIPMENT_1",
+    "label": "浮动港口",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "guided_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/guided_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "93d4086309a7bbdb3016ab7667f195b3348f7d9504f9b97348c2214f428deb78",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "GM",
+    "label": "制导导弹",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "guided_missile_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "guided_missile_equipment",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/guided_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "93d4086309a7bbdb3016ab7667f195b3348f7d9504f9b97348c2214f428deb78",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "LOIT",
+    "label": "基础制导导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "guided_missile_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "guided_missile_equipment",
+      "parent": "guided_missile_equipment_1",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/guided_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "93d4086309a7bbdb3016ab7667f195b3348f7d9504f9b97348c2214f428deb78",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "LOIT",
+    "label": "改进型制导导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "guided_missile_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "guided_missile_equipment",
+      "parent": "guided_missile_equipment_2",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/guided_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "93d4086309a7bbdb3016ab7667f195b3348f7d9504f9b97348c2214f428deb78",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "LOIT",
+    "label": "先进型制导导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "helicopter_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/helicopter.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cb2e28e453a33648de57a2c3934ab3d9e14d8a5bbe61bbf64c19b3fa93b93d70",
+    "major_class": "H",
+    "subrange": "transport",
+    "branch": "air",
+    "code": "HEL",
+    "label": "直升机",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "helicopter_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "helicopter_equipment"
+    },
+    "source": "common/units/equipment/helicopter.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cb2e28e453a33648de57a2c3934ab3d9e14d8a5bbe61bbf64c19b3fa93b93d70",
+    "major_class": "H",
+    "subrange": "transport",
+    "branch": "air",
+    "code": "AH",
+    "label": "直升机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "infantry_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/infantry.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0b2b15df8618b68ceb4892510c965f0d8618b365937fd8e12581a6d512e01cf1",
+    "major_class": "I",
+    "subrange": "infantry",
+    "branch": "land",
+    "code": "INF",
+    "label": "步兵装备",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "infantry_equipment_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "infantry_equipment"
+    },
+    "source": "common/units/equipment/infantry.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0b2b15df8618b68ceb4892510c965f0d8618b365937fd8e12581a6d512e01cf1",
+    "major_class": "I",
+    "subrange": "infantry",
+    "branch": "land",
+    "code": "INF",
+    "label": "初级步兵装备",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "infantry_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "infantry_equipment",
+      "parent": "infantry_equipment_0"
+    },
+    "source": "common/units/equipment/infantry.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0b2b15df8618b68ceb4892510c965f0d8618b365937fd8e12581a6d512e01cf1",
+    "major_class": "I",
+    "subrange": "infantry",
+    "branch": "land",
+    "code": "INF",
+    "label": "步兵装备 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "infantry_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "infantry_equipment",
+      "parent": "infantry_equipment_1"
+    },
+    "source": "common/units/equipment/infantry.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0b2b15df8618b68ceb4892510c965f0d8618b365937fd8e12581a6d512e01cf1",
+    "major_class": "I",
+    "subrange": "infantry",
+    "branch": "land",
+    "code": "INF",
+    "label": "步兵装备 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "infantry_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "infantry_equipment",
+      "parent": "infantry_equipment_2"
+    },
+    "source": "common/units/equipment/infantry.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0b2b15df8618b68ceb4892510c965f0d8618b365937fd8e12581a6d512e01cf1",
+    "major_class": "I",
+    "subrange": "infantry",
+    "branch": "land",
+    "code": "INF",
+    "label": "步兵装备 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "strat_bomber_intercontinental_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "strat_bomber_intercontinental",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/intercontinental_bomber.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "65a9c3c023cb5ab7c6d0cd9abd8bba03e714e22ccef1cf02e00b5603dbc73352",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "ICB",
+    "label": "洲际战略轰炸机",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "strat_bomber_intercontinental_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "strat_bomber_intercontinental_equipment"
+    },
+    "source": "common/units/equipment/intercontinental_bomber.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "65a9c3c023cb5ab7c6d0cd9abd8bba03e714e22ccef1cf02e00b5603dbc73352",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "NB",
+    "label": "洲际战略轰炸机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "mechanized_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6f89e16244898146ac39afa975c7d1ebd43d9e853f2e4682ba9fe98318f19e8b",
+    "major_class": "V",
+    "subrange": "apc",
+    "branch": "land",
+    "code": "MECH",
+    "label": "机械化装备",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "mechanized_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "mechanized_equipment"
+    },
+    "source": "common/units/equipment/mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6f89e16244898146ac39afa975c7d1ebd43d9e853f2e4682ba9fe98318f19e8b",
+    "major_class": "V",
+    "subrange": "apc",
+    "branch": "land",
+    "code": "APC",
+    "label": "机械化装备 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "mechanized_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "mechanized_equipment",
+      "parent": "mechanized_equipment_1"
+    },
+    "source": "common/units/equipment/mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6f89e16244898146ac39afa975c7d1ebd43d9e853f2e4682ba9fe98318f19e8b",
+    "major_class": "V",
+    "subrange": "apc",
+    "branch": "land",
+    "code": "APC",
+    "label": "机械化装备 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "mechanized_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "mechanized_equipment",
+      "parent": "mechanized_equipment_2"
+    },
+    "source": "common/units/equipment/mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6f89e16244898146ac39afa975c7d1ebd43d9e853f2e4682ba9fe98318f19e8b",
+    "major_class": "V",
+    "subrange": "apc",
+    "branch": "land",
+    "code": "APC",
+    "label": "机械化装备 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "mothership_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "mothership",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/mothership.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "69360b09c0a3f3a59a114cf4d69dd1425dacc98a33fe7b779f98897aec027496",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "FLYCV",
+    "label": "空天母舰",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "mothership_equipment_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "mothership_equipment"
+    },
+    "source": "common/units/equipment/mothership.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "69360b09c0a3f3a59a114cf4d69dd1425dacc98a33fe7b779f98897aec027496",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "FLYCV",
+    "label": "空天母舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "motorized_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/motorized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "b25c3797280f471b89a43da5b02e135091cf205acdf37c09d547a88df52d5128",
+    "major_class": "V",
+    "subrange": "motorized",
+    "branch": "land",
+    "code": "MRAP",
+    "label": "卡车",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "motorized_equipment_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "motorized_equipment"
+    },
+    "source": "common/units/equipment/motorized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "b25c3797280f471b89a43da5b02e135091cf205acdf37c09d547a88df52d5128",
+    "major_class": "V",
+    "subrange": "motorized",
+    "branch": "land",
+    "code": "MRAP",
+    "label": "早期卡车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "motorized_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "motorized_equipment",
+      "parent": "motorized_equipment_0"
+    },
+    "source": "common/units/equipment/motorized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "b25c3797280f471b89a43da5b02e135091cf205acdf37c09d547a88df52d5128",
+    "major_class": "V",
+    "subrange": "motorized",
+    "branch": "land",
+    "code": "MRAP",
+    "label": "卡车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "motorbike_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/motorized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "b25c3797280f471b89a43da5b02e135091cf205acdf37c09d547a88df52d5128",
+    "major_class": "V",
+    "subrange": "motorized",
+    "branch": "land",
+    "code": "MOTORCYCLE",
+    "label": "军用摩托车",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "motorbike_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "motorbike_equipment"
+    },
+    "source": "common/units/equipment/motorized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "b25c3797280f471b89a43da5b02e135091cf205acdf37c09d547a88df52d5128",
+    "major_class": "V",
+    "subrange": "motorized",
+    "branch": "land",
+    "code": "MOTORCYCLE",
+    "label": "军用摩托车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "nuclear_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/nuclear_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ffefd87305fbf4f4b4f640d3720b31a53e828822c8366192b2429ca10e10cf7f",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "NBM",
+    "label": "核弹道导弹",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "nuclear_missile_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "nuclear_missile_equipment",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/nuclear_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ffefd87305fbf4f4b4f640d3720b31a53e828822c8366192b2429ca10e10cf7f",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "ORBW",
+    "label": "中程核导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "nuclear_missile_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "nuclear_missile_equipment",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/nuclear_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ffefd87305fbf4f4b4f640d3720b31a53e828822c8366192b2429ca10e10cf7f",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "ORBW",
+    "label": "洲际核导弹",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "small_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "light_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "战斗机",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "small_plane_airframe_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "战间期小型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "small_plane_airframe_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "small_plane_airframe_0"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "基础小型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "small_plane_airframe_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "small_plane_airframe_1"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "改进型小型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "small_plane_airframe_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "small_plane_airframe_2"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "先进型小型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "small_plane_airframe_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "small_plane_airframe_3"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "现代小型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "small_plane_airframe_5",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "small_plane_airframe_4",
+      "sprite": "supersonic_jet_plane"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "超音速小型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_small_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "light_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "舰载战斗机",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "cv_small_plane_airframe_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "战间期舰载机机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_small_plane_airframe_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe",
+      "parent": "cv_small_plane_airframe_0"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "基础舰载机机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_small_plane_airframe_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe",
+      "parent": "cv_small_plane_airframe_1"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "改进型舰载机机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_small_plane_airframe_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe",
+      "parent": "cv_small_plane_airframe_2"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "先进型舰载机机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_small_plane_airframe_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe",
+      "parent": "cv_small_plane_airframe_3"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "现代舰载机机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "medium_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "BMR",
+    "label": "战术轰炸机",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "medium_plane_airframe_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "战间期中型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_plane_airframe_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "parent": "medium_plane_airframe_0"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "基础中型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_plane_airframe_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "parent": "medium_plane_airframe_1"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "改进型中型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_plane_airframe_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "parent": "medium_plane_airframe_2"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "先进型中型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_plane_airframe_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "parent": "medium_plane_airframe_3"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "现代中型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "large_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "heavy_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "STRAT",
+    "label": "战略轰炸机",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "large_plane_airframe_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "战间期大型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "large_plane_airframe_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe",
+      "parent": "large_plane_airframe_0"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "基础大型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "large_plane_airframe_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe",
+      "parent": "large_plane_airframe_1"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "改进型大型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "large_plane_airframe_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe",
+      "parent": "large_plane_airframe_2"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "先进型大型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "large_plane_airframe_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe",
+      "parent": "large_plane_airframe_3"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "现代大型机身",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "transport_plane_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "medium_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/quad_engine_airframe.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "1bf361dc1eb34de87af642b3a10fe8c89cbc25ae46bf5df4a4b37ea484e73cd1",
+    "major_class": "A",
+    "subrange": "transport",
+    "branch": "air",
+    "code": "TRN",
+    "label": "运输机",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "transport_plane_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "transport_plane_equipment"
+    },
+    "source": "common/units/equipment/quad_engine_airframe.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "1bf361dc1eb34de87af642b3a10fe8c89cbc25ae46bf5df4a4b37ea484e73cd1",
+    "major_class": "A",
+    "subrange": "transport",
+    "branch": "air",
+    "code": "TRN",
+    "label": "战间期型运输机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "transport_plane_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "transport_plane_equipment",
+      "parent": "transport_plane_equipment_1"
+    },
+    "source": "common/units/equipment/quad_engine_airframe.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "1bf361dc1eb34de87af642b3a10fe8c89cbc25ae46bf5df4a4b37ea484e73cd1",
+    "major_class": "A",
+    "subrange": "transport",
+    "branch": "air",
+    "code": "TRN",
+    "label": "改进型运输机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "transport_plane_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "transport_plane_equipment",
+      "parent": "transport_plane_equipment_2"
+    },
+    "source": "common/units/equipment/quad_engine_airframe.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "1bf361dc1eb34de87af642b3a10fe8c89cbc25ae46bf5df4a4b37ea484e73cd1",
+    "major_class": "A",
+    "subrange": "transport",
+    "branch": "air",
+    "code": "TRN",
+    "label": "现代运输机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "railway_gun_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/railway_gun.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ade3bb4f09bf4c58f6d7b02f2799d89d2bed3948f59659fcabdb215bcaff5540",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "RAILWAY_GUN",
+    "label": "列车炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "railway_gun_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "railway_gun_equipment"
+    },
+    "source": "common/units/equipment/railway_gun.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ade3bb4f09bf4c58f6d7b02f2799d89d2bed3948f59659fcabdb215bcaff5540",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "RAILWAY_GUN",
+    "label": "列车炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "repair_ship_hull",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/repair_ships.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0054e569d59c3c399a2062676faea544d391efc99d6b455fb0c6ccf85c4354f3",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "AR",
+    "label": "维修船",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "repair_ship_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "repair_ship_hull"
+    },
+    "source": "common/units/equipment/repair_ships.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "0054e569d59c3c399a2062676faea544d391efc99d6b455fb0c6ccf85c4354f3",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "AR",
+    "label": "维修船",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "repair_ship_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "repair_ship_hull",
+      "parent": "repair_ship_1"
+    },
+    "source": "common/units/equipment/repair_ships.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "0054e569d59c3c399a2062676faea544d391efc99d6b455fb0c6ccf85c4354f3",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "AR",
+    "label": "改进型维修船",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "sam_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/sam_missile.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "bcd451661658585fce25eb18472e6aadd298851300309a189c81d4f8ba022d6b",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "SAM",
+    "label": "地对空导弹",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "sam_missile_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "sam_missile_equipment",
+      "sprite": "missile_default"
+    },
+    "source": "common/units/equipment/sam_missile.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "bcd451661658585fce25eb18472e6aadd298851300309a189c81d4f8ba022d6b",
+    "major_class": "A",
+    "subrange": "missile",
+    "branch": "air",
+    "code": "SAM",
+    "label": "地对空导弹I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "carrier",
+      "interface_category": "interface_category_capital_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "航空母舰",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "ship_hull_carrier_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "基础型航空母舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_carrier_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "ship_hull_carrier_1"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "改良型航空母舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_carrier_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "ship_hull_carrier_2"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "先进型航空母舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_carrier_modern",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "ship_hull_carrier_3"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CVN",
+    "label": "现代航空母舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_mega_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CVA",
+    "label": "冰航母",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_carrier_conversion_bb",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "改装战列舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_carrier_conversion_ca",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "改装巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_escort_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CVE",
+    "label": "护航航母",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "carrier_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "航空母舰 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "carrier_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "carrier_1"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "航空母舰 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "carrier_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "carrier_2"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "航空母舰 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "carrier_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "carrier_3"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "航空母舰 IV型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "modern_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "carrier_4"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "现代航空母舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "mega_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "冰航母",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "escort_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec",
+    "major_class": "S",
+    "subrange": "carrier",
+    "branch": "sea",
+    "code": "CV",
+    "label": "护航航母",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_screen_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CR",
+    "label": "巡洋舰",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "ship_hull_cruiser_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "早期巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "ship_hull_cruiser_1"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "基础型巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "ship_hull_cruiser_2"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "改良型巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "ship_hull_cruiser_3"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "先进型巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_cruiser_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "轻巡洋舰 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_cruiser_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "light_cruiser_1"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "轻巡洋舰 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_cruiser_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "light_cruiser_2"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "轻巡洋舰 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_cruiser_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "light_cruiser_3"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "轻巡洋舰 IV型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_cruiser_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "重巡洋舰 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_cruiser_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "heavy_cruiser_1"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "重巡洋舰 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_cruiser_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "heavy_cruiser_2"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "重巡洋舰 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_cruiser_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "heavy_cruiser_3"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "重巡洋舰 IV型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "torpedo_cruiser",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "interface_category": "interface_category_screen_ships"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "重雷装巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_torpedo_cruiser",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "interface_category": "interface_category_screen_ships"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "重雷装巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser_panzerschiff",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "装甲舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser_coastal_defense_ship",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "岸防舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser_modern_aa",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_cruiser",
+      "parent": "ship_hull_cruiser_4"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57",
+    "major_class": "S",
+    "subrange": "cruiser",
+    "branch": "sea",
+    "code": "CL",
+    "label": "ship_hull_cruiser_modern_aa",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_heavy",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_capital_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "CAP",
+    "label": "重型战舰",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "ship_hull_pre_dreadnought",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "前无畏舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_heavy_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "ship_hull_pre_dreadnought"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "早期重型战舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_heavy_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "ship_hull_heavy_1"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "基础型重型战舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_heavy_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "ship_hull_heavy_2"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "改良型重型战舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_heavy_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "ship_hull_heavy_3"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "先进型重型战舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_heavy_modern",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "ship_hull_heavy_4"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "现代战列舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_super_heavy_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "超重型战舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "battleship_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "战列舰 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "battleship_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "battleship_1"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "战列舰 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "battleship_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "battleship_2"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "战列舰 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "battleship_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "battleship_3"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "战列舰 IV型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "SH_battleship_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "超重战列舰 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "SH_battleship_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "SH_battleship_1"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "超重战列舰 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "battle_cruiser_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "战列巡洋舰 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "battle_cruiser_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "battle_cruiser_1"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "战列巡洋舰 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "modern_battleship",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_heavy",
+      "parent": "battleship_4"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d",
+    "major_class": "S",
+    "subrange": "battleship",
+    "branch": "sea",
+    "code": "BC",
+    "label": "现代战列舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_light",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_screen_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "轻型船体",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "ship_hull_light_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "早期驱逐舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_light_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light",
+      "parent": "ship_hull_light_1"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "基础型驱逐舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_light_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light",
+      "parent": "ship_hull_light_2"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "改良型驱逐舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_light_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light",
+      "parent": "ship_hull_light_3"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "先进型驱逐舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "destroyer_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "驱逐舰 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "destroyer_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light",
+      "parent": "destroyer_1"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "驱逐舰 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "destroyer_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light",
+      "parent": "destroyer_2"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "驱逐舰 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "destroyer_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_light",
+      "parent": "destroyer_3"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da",
+    "major_class": "S",
+    "subrange": "destroyer",
+    "branch": "sea",
+    "code": "DD",
+    "label": "驱逐舰 IV型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "潜艇",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "ship_hull_submarine_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "早期潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_submarine_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "parent": "ship_hull_submarine_1"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "基础型潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_submarine_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "parent": "ship_hull_submarine_2"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "改良型潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_submarine_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "parent": "ship_hull_submarine_3"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "先进型潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_cruiser_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SSC",
+    "label": "巡洋潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_fleet_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SSF",
+    "label": "舰队潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_midget_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SSM",
+    "label": "袖珍潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_nuclear_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SSN",
+    "label": "核潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "ship_hull_carrier_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SSCV",
+    "label": "潜水航母",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "submarine_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "潜艇 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "submarine_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "parent": "submarine_1"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "潜艇 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "submarine_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "parent": "submarine_2"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "潜艇 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "submarine_4",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "parent": "submarine_3"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "潜艇 IV型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cruiser_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "interface_category": "interface_category_other_ships"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "巡洋潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "fleet_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine",
+      "interface_category": "interface_category_other_ships"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "舰队潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "midget_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "袖珍潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "nuclear_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SS",
+    "label": "核潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "rocket_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SSG",
+    "label": "导弹发射潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "nuclear_missile_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590",
+    "major_class": "S",
+    "subrange": "submarine",
+    "branch": "sea",
+    "code": "SSBN",
+    "label": "核导弹潜艇",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "armored_support_vehicle",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/specialist_armored_vehicles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cd151e22fa93fc14a4bdaa1bb1bab0480a9da72ac0be301c74f96a611bea21ff",
+    "major_class": "V",
+    "subrange": "support",
+    "branch": "land",
+    "code": "MINE_TANK",
+    "label": "装甲支援车",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "armored_support_vehicle_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "armored_support_vehicle"
+    },
+    "source": "common/units/equipment/specialist_armored_vehicles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cd151e22fa93fc14a4bdaa1bb1bab0480a9da72ac0be301c74f96a611bea21ff",
+    "major_class": "V",
+    "subrange": "support",
+    "branch": "land",
+    "code": "MINE_TANK",
+    "label": "装甲支援车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "super_heavy_railway_gun_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/super_heavy_railway_gun.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "14c14da045bfec86db68da1ed29f69b59c2de54649a17362e0868399d4ef1597",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "SUPER_HEAVY_RAILWAY_GUN_EQUIPMENT",
+    "label": "超重型列车炮",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "super_heavy_railway_gun_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "super_heavy_railway_gun_equipment"
+    },
+    "source": "common/units/equipment/super_heavy_railway_gun.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "14c14da045bfec86db68da1ed29f69b59c2de54649a17362e0868399d4ef1597",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "SUPER_HEAVY_RAILWAY_GUN_EQUIPMENT_1",
+    "label": "超重型列车炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "support_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/support.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "fd41d5223c62cf955d650bbad0b1adecfae6be9e1cc43904fb0118fb5d3e5385",
+    "major_class": "I",
+    "subrange": "infantry",
+    "branch": "land",
+    "code": "ENGINEER",
+    "label": "支援装备",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "support_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "support_equipment"
+    },
+    "source": "common/units/equipment/support.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "fd41d5223c62cf955d650bbad0b1adecfae6be9e1cc43904fb0118fb5d3e5385",
+    "major_class": "I",
+    "subrange": "infantry",
+    "branch": "land",
+    "code": "ENGINEER",
+    "label": "支援装备",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "support_ship_hull",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/support_ships.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c651efa1e979484f498a7485d8d345a117c4c55f67f96dc9bd6c57adc7fdcd0d",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "AOR",
+    "label": "支援船",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "support_ship_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "support_ship_hull"
+    },
+    "source": "common/units/equipment/support_ships.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "c651efa1e979484f498a7485d8d345a117c4c55f67f96dc9bd6c57adc7fdcd0d",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "AOR",
+    "label": "支援船",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "support_ship_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "support_ship_hull",
+      "parent": "support_ship_1"
+    },
+    "source": "common/units/equipment/support_ships.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "c651efa1e979484f498a7485d8d345a117c4c55f67f96dc9bd6c57adc7fdcd0d",
+    "major_class": "S",
+    "subrange": "auxiliary",
+    "branch": "sea",
+    "code": "AOR",
+    "label": "改进型支援船",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "轻型坦克",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "light_tank_chassis_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "战间期型轻型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_chassis_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis",
+      "parent": "light_tank_chassis_0"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "基础型轻型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_chassis_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis",
+      "parent": "light_tank_chassis_1"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "改进型轻型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_chassis_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis",
+      "parent": "light_tank_chassis_2"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "先进型轻型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "中型坦克",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "medium_tank_chassis_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "战间期型中型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_chassis_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_chassis",
+      "parent": "medium_tank_chassis_0"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "基础型中型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_chassis_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_chassis",
+      "parent": "medium_tank_chassis_1"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "改进型中型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_chassis_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_chassis",
+      "parent": "medium_tank_chassis_2"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "先进型中型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "重型坦克",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "heavy_tank_chassis_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "战间期型重型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_chassis_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_chassis",
+      "parent": "heavy_tank_chassis_0"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "基础型重型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_chassis_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_chassis",
+      "parent": "heavy_tank_chassis_1"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "改进型重型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_chassis_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_chassis",
+      "parent": "heavy_tank_chassis_2"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "先进型重型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "modern_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBT",
+    "label": "现代坦克",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "modern_tank_chassis_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBT",
+    "label": "现代坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "super_heavy_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHT",
+    "label": "超重型坦克",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "super_heavy_tank_chassis_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHT",
+    "label": "超重型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "amphibious_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "amphibious",
+    "branch": "land",
+    "code": "AMP",
+    "label": "两栖坦克",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "amphibious_tank_chassis_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "amphibious_tank_chassis"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "amphibious",
+    "branch": "land",
+    "code": "AMP",
+    "label": "两栖坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "land_cruiser_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "land_cruiser",
+    "branch": "land",
+    "code": "LANDCRU",
+    "label": "陆地巡洋舰底盘",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "land_cruiser_chassis_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "land_cruiser_chassis"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf",
+    "major_class": "T",
+    "subrange": "land_cruiser",
+    "branch": "land",
+    "code": "LANDCRU",
+    "label": "陆地巡洋舰底盘",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "train_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "train",
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/trains.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cebdda7ebe259c806c918d9bbd245ad9ee202672517a8dfd32f65c098dfa80cd",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "ATR",
+    "label": "火车",
+    "definition_kind": "archetype"
+  },
+  {
+    "name": "train_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "train_equipment"
+    },
+    "source": "common/units/equipment/trains.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cebdda7ebe259c806c918d9bbd245ad9ee202672517a8dfd32f65c098dfa80cd",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "ATR",
+    "label": "民用火车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "train_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "train_equipment",
+      "parent": "train_equipment_1"
+    },
+    "source": "common/units/equipment/trains.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cebdda7ebe259c806c918d9bbd245ad9ee202672517a8dfd32f65c098dfa80cd",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "ATR",
+    "label": "战备简化型火车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "train_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "train_equipment",
+      "parent": "train_equipment_1"
+    },
+    "source": "common/units/equipment/trains.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cebdda7ebe259c806c918d9bbd245ad9ee202672517a8dfd32f65c098dfa80cd",
+    "major_class": "I",
+    "subrange": "rail",
+    "branch": "land",
+    "code": "ATR",
+    "label": "装甲火车",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "fighter_equipment_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "战间期型战斗机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "fighter_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "fighter_equipment_0"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "战斗机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "fighter_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "fighter_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "战斗机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "fighter_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "parent": "fighter_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "FTR",
+    "label": "战斗机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "jet_fighter_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "jet_fighter_equipment"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "JET_FIGHTER_EQUIPMENT_1",
+    "label": "喷气式战斗机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "jet_fighter_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "jet_fighter_equipment",
+      "parent": "jet_fighter_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "JET_FIGHTER_EQUIPMENT_2",
+    "label": "喷气式战斗机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "supersonic_fighter_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "jet_fighter_equipment",
+      "parent": "jet_fighter_equipment_2",
+      "sprite": "supersonic_jet_plane"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "SUPERSONIC_FIGHTER_EQUIPMENT_1",
+    "label": "超音速战斗机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_fighter_equipment_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "战间期型舰载战斗机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_fighter_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe",
+      "parent": "cv_fighter_equipment_0"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "舰载战斗机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_fighter_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe",
+      "parent": "cv_fighter_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "舰载战斗机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_fighter_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_airframe",
+      "parent": "cv_fighter_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVF",
+    "label": "舰载战斗机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "CAS_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_cas_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "CAS",
+    "label": "近距支援机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "CAS_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_cas_airframe",
+      "parent": "CAS_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "CAS",
+    "label": "近距支援机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "CAS_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_cas_airframe",
+      "parent": "CAS_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "CAS",
+    "label": "近距支援机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_CAS_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_cas_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CARRIER_ATTACK",
+    "label": "舰载近距支援机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_CAS_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_cas_airframe",
+      "parent": "cv_CAS_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CARRIER_ATTACK",
+    "label": "舰载近距支援机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_CAS_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_cas_airframe",
+      "parent": "cv_CAS_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CARRIER_ATTACK",
+    "label": "舰载近距支援机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "nav_bomber_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_naval_bomber_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "TORPEDO_BOMBER",
+    "label": "海军轰炸机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "nav_bomber_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_naval_bomber_airframe",
+      "parent": "nav_bomber_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "TORPEDO_BOMBER",
+    "label": "海军轰炸机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "nav_bomber_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_naval_bomber_airframe",
+      "parent": "nav_bomber_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "TORPEDO_BOMBER",
+    "label": "海军轰炸机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_nav_bomber_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_naval_bomber_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVNAV",
+    "label": "舰载海军轰炸机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_nav_bomber_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_naval_bomber_airframe",
+      "parent": "cv_nav_bomber_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVNAV",
+    "label": "舰载海军轰炸机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "cv_nav_bomber_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "cv_small_plane_naval_bomber_airframe",
+      "parent": "cv_nav_bomber_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVNAV",
+    "label": "舰载海军轰炸机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "rocket_interceptor_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "rocket_interceptor_equipment"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "ROCKET_INTERCEPTOR_EQUIPMENT_1",
+    "label": "火箭动力截击机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "rocket_interceptor_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "rocket_interceptor_equipment",
+      "parent": "rocket_interceptor_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "ROCKET_INTERCEPTOR_EQUIPMENT_2",
+    "label": "火箭动力截击机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "rocket_interceptor_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "rocket_interceptor_equipment",
+      "parent": "rocket_interceptor_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "ROCKET_INTERCEPTOR_EQUIPMENT_3",
+    "label": "火箭动力截击机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "rocket_suicide_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "small_plane_suicide_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "ROCKET_SUICIDE_EQUIPMENT_1",
+    "label": "自杀攻击用飞行器",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "tac_bomber_equipment_0",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "战间期型轰炸机",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "tac_bomber_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "parent": "tac_bomber_equipment_0"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "战术轰炸机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "tac_bomber_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "parent": "tac_bomber_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "战术轰炸机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "tac_bomber_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "parent": "tac_bomber_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "LIGHT_BOMBER",
+    "label": "战术轰炸机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "jet_tac_bomber_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "jet_tac_bomber_equipment"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "JET_TAC_BOMBER_EQUIPMENT_1",
+    "label": "喷气式战术轰炸机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "jet_tac_bomber_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "jet_tac_bomber_equipment",
+      "parent": "jet_tac_bomber_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "JET_TAC_BOMBER_EQUIPMENT_2",
+    "label": "喷气式战术轰炸机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_fighter_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_fighter_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "HEAVY_FIGHTER_EQUIPMENT_1",
+    "label": "重型战斗机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_fighter_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_fighter_airframe",
+      "parent": "heavy_fighter_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "HEAVY_FIGHTER_EQUIPMENT_2",
+    "label": "重型战斗机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_fighter_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_fighter_airframe",
+      "parent": "heavy_fighter_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "HEAVY_FIGHTER_EQUIPMENT_3",
+    "label": "重型战斗机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "scout_plane_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_scout_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "RECON_AIRCRAFT",
+    "label": "侦察机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "scout_plane_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_plane_scout_plane_airframe",
+      "parent": "scout_plane_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "RECON_AIRCRAFT",
+    "label": "侦察机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "strat_bomber_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "战略轰炸机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "strat_bomber_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe",
+      "parent": "strat_bomber_equipment_1"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "战略轰炸机 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "strat_bomber_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "large_plane_airframe",
+      "parent": "strat_bomber_equipment_2"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "HBMR",
+    "label": "战略轰炸机 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "jet_strat_bomber_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "jet_strat_bomber_equipment"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "JET_STRAT_BOMBER_EQUIPMENT_1",
+    "label": "喷气式战略轰炸机 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "small_plane_cas_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "CAS",
+    "label": "近距支援机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "cv_small_plane_cas_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "cv_small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVCAS",
+    "label": "舰载近距支援机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "small_plane_naval_bomber_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "NAV",
+    "label": "海军轰炸机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "cv_small_plane_naval_bomber_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "cv_small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVNAV",
+    "label": "舰载海军轰炸机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "small_plane_suicide_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "SA",
+    "label": "自杀式飞行器",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "cv_small_plane_suicide_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "cv_small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "carrier",
+    "branch": "air",
+    "code": "CVSA",
+    "label": "舰载自杀攻击机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "medium_plane_fighter_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "sprite": "light_plane"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "HF",
+    "label": "重型战斗机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "medium_plane_scout_plane_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "sprite": "scout_plane"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "RECCE",
+    "label": "侦察机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "large_plane_maritime_patrol_plane_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "large_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "MPA",
+    "label": "海军巡逻轰炸机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "jet_fighter_equipment",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "small_plane_airframe",
+      "sprite": "jet_plane"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "JF",
+    "label": "喷气式战斗机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "rocket_interceptor_equipment",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "light",
+    "branch": "air",
+    "code": "RI",
+    "label": "火箭动力截击机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "jet_tac_bomber_equipment",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "medium",
+    "branch": "air",
+    "code": "JTB",
+    "label": "喷气式战术轰炸机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "jet_strat_bomber_equipment",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "large_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a",
+    "major_class": "A",
+    "subrange": "heavy",
+    "branch": "air",
+    "code": "JSB",
+    "label": "喷气式战略轰炸机",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "gw_tank_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "一战坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis",
+      "parent": "gw_tank_equipment"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "轻型坦克 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis",
+      "parent": "light_tank_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "轻型坦克 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_chassis",
+      "parent": "light_tank_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LT",
+    "label": "轻型坦克 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_artillery_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPG",
+    "label": "轻型自行火炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_artillery_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_artillery_chassis",
+      "parent": "light_tank_artillery_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPG",
+    "label": "轻型自行火炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_artillery_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_artillery_chassis",
+      "parent": "light_tank_artillery_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPG",
+    "label": "轻型自行火炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_destroyer_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_destroyer_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LTD",
+    "label": "轻型自行反坦克炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_destroyer_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_destroyer_chassis",
+      "parent": "light_tank_destroyer_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LTD",
+    "label": "轻型自行反坦克炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_destroyer_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_destroyer_chassis",
+      "parent": "light_tank_destroyer_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LTD",
+    "label": "轻型自行反坦克炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_aa_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_aa_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPAA",
+    "label": "轻型自行防空炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_aa_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_aa_chassis",
+      "parent": "light_tank_aa_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPAA",
+    "label": "轻型自行防空炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_aa_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "light_tank_aa_chassis",
+      "parent": "light_tank_aa_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPAA",
+    "label": "轻型自行防空炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "中型坦克 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_chassis",
+      "parent": "medium_tank_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "中型坦克 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_chassis",
+      "parent": "medium_tank_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MT",
+    "label": "中型坦克 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_artillery_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPG",
+    "label": "中型自行火炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_artillery_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_artillery_chassis",
+      "parent": "medium_tank_artillery_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPG",
+    "label": "中型自行火炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_artillery_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_artillery_chassis",
+      "parent": "medium_tank_artillery_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPG",
+    "label": "中型自行火炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_destroyer_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_destroyer_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MTD",
+    "label": "中型自行反坦克炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_destroyer_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_destroyer_chassis",
+      "parent": "medium_tank_destroyer_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MTD",
+    "label": "中型自行反坦克炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_destroyer_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_destroyer_chassis",
+      "parent": "medium_tank_destroyer_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MTD",
+    "label": "中型自行反坦克炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_aa_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_aa_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPAA",
+    "label": "中型自行防空炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_aa_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_aa_chassis",
+      "parent": "medium_tank_aa_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPAA",
+    "label": "中型自行防空炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "medium_tank_aa_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "medium_tank_aa_chassis",
+      "parent": "medium_tank_aa_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPAA",
+    "label": "中型自行防空炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "重型坦克 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_chassis",
+      "parent": "heavy_tank_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "重型坦克 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_chassis",
+      "parent": "heavy_tank_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HT",
+    "label": "重型坦克 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_artillery_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPG",
+    "label": "重型自行火炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_artillery_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_artillery_chassis",
+      "parent": "heavy_tank_artillery_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPG",
+    "label": "重型自行火炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_artillery_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_artillery_chassis",
+      "parent": "heavy_tank_artillery_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPG",
+    "label": "重型自行火炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_destroyer_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_destroyer_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HTD",
+    "label": "重型自行反坦克炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_destroyer_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_destroyer_chassis",
+      "parent": "heavy_tank_destroyer_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HTD",
+    "label": "重型自行反坦克炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_destroyer_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_destroyer_chassis",
+      "parent": "heavy_tank_destroyer_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HTD",
+    "label": "重型自行反坦克炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_aa_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_aa_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPAA",
+    "label": "重型自行防空炮 I型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_aa_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_aa_chassis",
+      "parent": "heavy_tank_aa_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPAA",
+    "label": "重型自行防空炮 II型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "heavy_tank_aa_equipment_3",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "heavy_tank_aa_chassis",
+      "parent": "heavy_tank_aa_equipment_2"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPAA",
+    "label": "重型自行防空炮 III型",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "modern_tank_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBT",
+    "label": "现代坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "modern_tank_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "modern_tank_artillery_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBSPG",
+    "label": "现代自行火炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "modern_tank_destroyer_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "modern_tank_destroyer_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBTD",
+    "label": "现代自行反坦克炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "modern_tank_aa_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "modern_tank_aa_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBSPAA",
+    "label": "现代自行防空炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "super_heavy_tank_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHT",
+    "label": "超重型坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "super_heavy_tank_artillery_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "super_heavy_tank_artillery_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHSPG",
+    "label": "超重型自行火炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "super_heavy_tank_destroyer_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "super_heavy_tank_destroyer_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHTD",
+    "label": "超重型自行反坦克炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "super_heavy_tank_aa_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "super_heavy_tank_aa_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHSPAA",
+    "label": "超重型自行防空炮",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "amphibious_tank_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "amphibious_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "amphibious",
+    "branch": "land",
+    "code": "AMP",
+    "label": "基础型两栖坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "amphibious_tank_equipment_2",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "amphibious_tank_chassis",
+      "parent": "amphibious_tank_equipment_1"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "amphibious",
+    "branch": "land",
+    "code": "AMP",
+    "label": "改进型两栖坦克",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "land_cruiser_equipment_1",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "land_cruiser_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "land_cruiser",
+    "branch": "land",
+    "code": "LANDCRU",
+    "label": "陆地巡洋舰",
+    "definition_kind": "equipment"
+  },
+  {
+    "name": "light_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPAA",
+    "label": "轻型自行防空炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "light_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LSPG",
+    "label": "轻型自行火炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "light_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LTD",
+    "label": "轻型自行反坦克炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "light_tank_amphibious_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LAMP",
+    "label": "轻型两栖坦克",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "light_tank_flame_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "light",
+    "branch": "land",
+    "code": "LFL",
+    "label": "轻型喷火坦克",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "medium_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPAA",
+    "label": "中型自行防空炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "medium_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MSPG",
+    "label": "中型自行火炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "medium_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MTD",
+    "label": "中型自行反坦克炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "medium_tank_amphibious_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MAMP",
+    "label": "中型两栖坦克",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "medium_tank_flame_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "medium",
+    "branch": "land",
+    "code": "MFL",
+    "label": "中型喷火坦克",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "heavy_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPAA",
+    "label": "重型自行防空炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "heavy_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HSPG",
+    "label": "重型自行火炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "heavy_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HTD",
+    "label": "重型自行反坦克炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "heavy_tank_amphibious_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HAMP",
+    "label": "重型两栖坦克",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "heavy_tank_flame_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "heavy",
+    "branch": "land",
+    "code": "HFL",
+    "label": "重型喷火坦克",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "super_heavy_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHSPAA",
+    "label": "超重型自行防空炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "super_heavy_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHSPG",
+    "label": "超重型自行火炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "super_heavy_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "super_heavy",
+    "branch": "land",
+    "code": "SHTD",
+    "label": "超重型自行反坦克炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "modern_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBSPAA",
+    "label": "现代自行防空炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "modern_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBSPG",
+    "label": "现代自行火炮",
+    "definition_kind": "role_filter"
+  },
+  {
+    "name": "modern_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65",
+    "major_class": "T",
+    "subrange": "modern",
+    "branch": "land",
+    "code": "MBTD",
+    "label": "现代自行反坦克炮",
+    "definition_kind": "role_filter"
+  }
+]

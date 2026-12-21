@@ -1,0 +1,929 @@
+{
+  "amphibious_mechanized_equipment": {
+    "name": "amphibious_mechanized_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/amphibious_mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "81446c5e3b9b373b36693ae95faced779f85170e42ae59033fa2305f417456f3"
+  },
+  "amphibious_tank_chassis": {
+    "name": "amphibious_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf"
+  },
+  "anti_air_equipment": {
+    "name": "anti_air_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/anti_air.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3f3606e69c3a6de005d7ee4e4c8ffb707de078196c31c6a75be815a1042ffb26"
+  },
+  "anti_tank_equipment": {
+    "name": "anti_tank_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/anti_tank.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6bfce3b8e7b4eeaf07a7da4c1d50cf85d7353d529a753bc75e28526c7c5ee2cb"
+  },
+  "armored_car_equipment": {
+    "name": "armored_car_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/armored_car.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "3d098bb15d890013064d38910df8b3efec2fa4a5e15c2294d61c69c7784be898"
+  },
+  "armored_support_vehicle": {
+    "name": "armored_support_vehicle",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/specialist_armored_vehicles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cd151e22fa93fc14a4bdaa1bb1bab0480a9da72ac0be301c74f96a611bea21ff"
+  },
+  "artillery_equipment": {
+    "name": "artillery_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54"
+  },
+  "ballistic_missile_equipment": {
+    "name": "ballistic_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ballistic_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "432989281b7a47e25cd2b709e919954e8650332212367547650f2ba6ce8c583a"
+  },
+  "convoy": {
+    "name": "convoy",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "convoy",
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/convoys.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "28d9aa495fd3e9054f7f7879939f2757a6f8349bb206089cc6ab028f9077c9dd"
+  },
+  "cv_small_plane_airframe": {
+    "name": "cv_small_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "light_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a"
+  },
+  "cv_small_plane_cas_airframe": {
+    "name": "cv_small_plane_cas_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "cv_small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a"
+  },
+  "cv_small_plane_naval_bomber_airframe": {
+    "name": "cv_small_plane_naval_bomber_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "cv_small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a"
+  },
+  "guided_missile_equipment": {
+    "name": "guided_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/guided_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "93d4086309a7bbdb3016ab7667f195b3348f7d9504f9b97348c2214f428deb78"
+  },
+  "heavy_tank_aa_chassis": {
+    "name": "heavy_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "heavy_tank_amphibious_chassis": {
+    "name": "heavy_tank_amphibious_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "heavy_tank_artillery_chassis": {
+    "name": "heavy_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "heavy_tank_chassis": {
+    "name": "heavy_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf"
+  },
+  "heavy_tank_destroyer_chassis": {
+    "name": "heavy_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "heavy_tank_flame_chassis": {
+    "name": "heavy_tank_flame_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "helicopter_equipment": {
+    "name": "helicopter_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/helicopter.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cb2e28e453a33648de57a2c3934ab3d9e14d8a5bbe61bbf64c19b3fa93b93d70"
+  },
+  "infantry_equipment": {
+    "name": "infantry_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/infantry.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0b2b15df8618b68ceb4892510c965f0d8618b365937fd8e12581a6d512e01cf1"
+  },
+  "land_cruiser_chassis": {
+    "name": "land_cruiser_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf"
+  },
+  "large_plane_airframe": {
+    "name": "large_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "heavy_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a"
+  },
+  "large_plane_maritime_patrol_plane_airframe": {
+    "name": "large_plane_maritime_patrol_plane_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "large_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a"
+  },
+  "light_tank_aa_chassis": {
+    "name": "light_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "light_tank_amphibious_chassis": {
+    "name": "light_tank_amphibious_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "light_tank_artillery_chassis": {
+    "name": "light_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "light_tank_chassis": {
+    "name": "light_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf"
+  },
+  "light_tank_destroyer_chassis": {
+    "name": "light_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "light_tank_flame_chassis": {
+    "name": "light_tank_flame_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "light_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "mechanized_equipment": {
+    "name": "mechanized_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/mechanized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "6f89e16244898146ac39afa975c7d1ebd43d9e853f2e4682ba9fe98318f19e8b"
+  },
+  "medium_plane_airframe": {
+    "name": "medium_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "medium_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a"
+  },
+  "medium_plane_scout_plane_airframe": {
+    "name": "medium_plane_scout_plane_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_plane_airframe",
+      "sprite": "scout_plane"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a"
+  },
+  "medium_tank_aa_chassis": {
+    "name": "medium_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "medium_tank_amphibious_chassis": {
+    "name": "medium_tank_amphibious_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "medium_tank_artillery_chassis": {
+    "name": "medium_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "medium_tank_chassis": {
+    "name": "medium_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf"
+  },
+  "medium_tank_destroyer_chassis": {
+    "name": "medium_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "medium_tank_flame_chassis": {
+    "name": "medium_tank_flame_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "medium_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "modern_tank_aa_chassis": {
+    "name": "modern_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "modern_tank_artillery_chassis": {
+    "name": "modern_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "modern_tank_chassis": {
+    "name": "modern_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf"
+  },
+  "modern_tank_destroyer_chassis": {
+    "name": "modern_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "modern_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "mothership_equipment": {
+    "name": "mothership_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "mothership",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/mothership.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "69360b09c0a3f3a59a114cf4d69dd1425dacc98a33fe7b779f98897aec027496"
+  },
+  "motorbike_equipment": {
+    "name": "motorbike_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/motorized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "b25c3797280f471b89a43da5b02e135091cf205acdf37c09d547a88df52d5128"
+  },
+  "motorized_equipment": {
+    "name": "motorized_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/motorized.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "b25c3797280f471b89a43da5b02e135091cf205acdf37c09d547a88df52d5128"
+  },
+  "motorized_rocket_equipment": {
+    "name": "motorized_rocket_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54"
+  },
+  "nuclear_missile_equipment": {
+    "name": "nuclear_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/nuclear_missiles.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ffefd87305fbf4f4b4f640d3720b31a53e828822c8366192b2429ca10e10cf7f"
+  },
+  "nuclear_missile_submarine": {
+    "name": "nuclear_missile_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "railway_gun_equipment": {
+    "name": "railway_gun_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/railway_gun.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "ade3bb4f09bf4c58f6d7b02f2799d89d2bed3948f59659fcabdb215bcaff5540"
+  },
+  "repair_ship_hull": {
+    "name": "repair_ship_hull",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/repair_ships.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0054e569d59c3c399a2062676faea544d391efc99d6b455fb0c6ccf85c4354f3"
+  },
+  "rocket_artillery_equipment": {
+    "name": "rocket_artillery_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/artillery.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c2288032e61a461af7b3fdb6765f72d256a502f5050567f51e25798bb690cd54"
+  },
+  "rocket_submarine": {
+    "name": "rocket_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "sam_missile_equipment": {
+    "name": "sam_missile_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "missile_default",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/sam_missile.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "bcd451661658585fce25eb18472e6aadd298851300309a189c81d4f8ba022d6b"
+  },
+  "ship_hull_carrier": {
+    "name": "ship_hull_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "carrier",
+      "interface_category": "interface_category_capital_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec"
+  },
+  "ship_hull_carrier_modern": {
+    "name": "ship_hull_carrier_modern",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier",
+      "parent": "ship_hull_carrier_3"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec"
+  },
+  "ship_hull_carrier_submarine": {
+    "name": "ship_hull_carrier_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "ship_hull_cruiser": {
+    "name": "ship_hull_cruiser",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_screen_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_cruiser.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ba00626c08b4e82e44a71fb6551a05f5e89e67b2dc0d3bcbe18a142453dece57"
+  },
+  "ship_hull_cruiser_submarine": {
+    "name": "ship_hull_cruiser_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "ship_hull_escort_carrier": {
+    "name": "ship_hull_escort_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec"
+  },
+  "ship_hull_fleet_submarine": {
+    "name": "ship_hull_fleet_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "ship_hull_heavy": {
+    "name": "ship_hull_heavy",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_capital_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_heavy.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "8ddcb8c014540851e93cca86415d208135512e0233ad1f8567ab868cdd7e789d"
+  },
+  "ship_hull_light": {
+    "name": "ship_hull_light",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_screen_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_light.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "a544882655fbb70907dce347c023085db49e80defe3fbdd1edd0dad1686801da"
+  },
+  "ship_hull_mega_carrier": {
+    "name": "ship_hull_mega_carrier",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_carrier"
+    },
+    "source": "common/units/equipment/ship_hull_carrier.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "9e75265675448584e5186f753f822f9c21e6db829e6e97fb559c39440f6330ec"
+  },
+  "ship_hull_midget_submarine": {
+    "name": "ship_hull_midget_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "ship_hull_nuclear_submarine": {
+    "name": "ship_hull_nuclear_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "archetype": "ship_hull_submarine"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "ship_hull_submarine": {
+    "name": "ship_hull_submarine",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/ship_hull_submarine.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "4be7fcdff830adb006d879aa9bd0ba565cd08bc50c7abdc535d525e0abf8e590"
+  },
+  "small_plane_airframe": {
+    "name": "small_plane_airframe",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "light_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "6bf753c2bd7ac5a79520b43b12331e0e84cd122d997378676d3facf78fa9b05a"
+  },
+  "small_plane_cas_airframe": {
+    "name": "small_plane_cas_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a"
+  },
+  "small_plane_naval_bomber_airframe": {
+    "name": "small_plane_naval_bomber_airframe",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "small_plane_airframe"
+    },
+    "source": "common/units/equipment/x_plane_airframes.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "0747e1a834d4c44eeee593bc0d5cbd7f636be6f34be89be53b19f83afcd08f8a"
+  },
+  "strat_bomber_intercontinental_equipment": {
+    "name": "strat_bomber_intercontinental_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "strat_bomber_intercontinental",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/intercontinental_bomber.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "65a9c3c023cb5ab7c6d0cd9abd8bba03e714e22ccef1cf02e00b5603dbc73352"
+  },
+  "super_heavy_tank_aa_chassis": {
+    "name": "super_heavy_tank_aa_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "super_heavy_tank_artillery_chassis": {
+    "name": "super_heavy_tank_artillery_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "super_heavy_tank_chassis": {
+    "name": "super_heavy_tank_chassis",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_armor",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": true,
+    "sha256": "ad420e0bffc41a062a9457d67c18d59a91f0d8972ef6985e22e443eadd4983bf"
+  },
+  "super_heavy_tank_destroyer_chassis": {
+    "name": "super_heavy_tank_destroyer_chassis",
+    "wrapper": "duplicate_archetypes",
+    "fields": {
+      "archetype": "super_heavy_tank_chassis"
+    },
+    "source": "common/units/equipment/x_tank_chassis.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "847194cf28e16dbe9f08a863c0d7541ec34d8c591d54d70b3211f74ae696ca65"
+  },
+  "support_equipment": {
+    "name": "support_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/support.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "fd41d5223c62cf955d650bbad0b1adecfae6be9e1cc43904fb0118fb5d3e5385"
+  },
+  "support_ship_hull": {
+    "name": "support_ship_hull",
+    "wrapper": "equipments",
+    "fields": {
+      "interface_category": "interface_category_other_ships",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/support_ships.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "c651efa1e979484f498a7485d8d345a117c4c55f67f96dc9bd6c57adc7fdcd0d"
+  },
+  "train_equipment": {
+    "name": "train_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "train",
+      "interface_category": "interface_category_land",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/trains.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "cebdda7ebe259c806c918d9bbd245ad9ee202672517a8dfd32f65c098dfa80cd"
+  },
+  "transport_plane_equipment": {
+    "name": "transport_plane_equipment",
+    "wrapper": "equipments",
+    "fields": {
+      "sprite": "medium_plane",
+      "interface_category": "interface_category_air",
+      "is_archetype": "yes"
+    },
+    "source": "common/units/equipment/quad_engine_airframe.txt",
+    "load_order": 0,
+    "has_module_slots": false,
+    "sha256": "1bf361dc1eb34de87af642b3a10fe8c89cbc25ae46bf5df4a4b37ea484e73cd1"
+  }
+}

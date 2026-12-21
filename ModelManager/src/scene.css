@@ -1,0 +1,54 @@
+.fui-DialogSurface.scene-dialog{--mm-long-width:1160px}
+.scene-layout{margin:0;padding:0 3px;border:none;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:20px;align-items:start;min-width:0}
+.scene-left,.scene-section,.scene-right{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.scene-right{position:sticky;top:0}
+.scene-layout small{color:var(--colorNeutralForeground2);overflow-wrap:anywhere;line-height:1.6}
+.scene-layout select{background:var(--colorNeutralBackground1);color:inherit;border:1px solid var(--colorNeutralStroke1);border-radius:4px;min-height:32px;max-width:100%}
+.scene-section{border-top:1px solid var(--colorNeutralStroke2);padding:14px 0 4px}
+.scene-row,.scene-layout .mode-segments{display:flex;flex-wrap:wrap;gap:6px}
+.scene-layout .mode-segments button{min-width:0;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.scene-pair,.scene-vector,.scene-clip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+.scene-vector{grid-template-columns:auto repeat(3,minmax(0,1fr))}
+.scene-clip{grid-template-columns:minmax(0,100px) minmax(0,1fr) auto}
+.scene-layout :is(.fui-Field,.fui-Input,input){min-width:0}
+.scene-right .unit-preview{display:block;padding:0;max-height:none;border:none}
+.scene-right .model-viewport,.scene-placeholder{display:grid;place-items:center;position:relative;width:100%;height:clamp(215px,44vh,490px);background:var(--colorNeutralBackground2);border:1px solid var(--colorNeutralStroke2);border-radius:10px}
+.scene-right .model-viewport{background:radial-gradient(ellipse at 48% 38%,#82868b 0%,#575d64 67%,#40464d)}
+.scene-placeholder{box-sizing:border-box;padding:20px;color:var(--colorNeutralForeground2)}
+.scene-right .preview-error{white-space:normal;height:auto;margin-top:8px;overflow:auto}
+.scene-dialog .fui-DialogActions .preview-error{flex:1;min-width:0}
+@media(max-width:830px){.scene-layout{grid-template-columns:minmax(0,1fr)}.scene-right{position:static}}
+
+.scene-dialog .import-pane[hidden]{display:none}
+.scene-dialog .import-pane:not([hidden]){display:contents}
+.import-title,.texture-inputs .scene-row,.scene-right .scene-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.import-title>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 200px}
+.import-title .mode-segments{display:flex;flex:0 1 525px;font-size:14px;flex-wrap:wrap}
+.import-title .mode-segments button{white-space:nowrap}
+.texture-inputs .scene-row small{margin-right:auto}
+.texture-row{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:end;gap:10px}
+.texture-row>button{padding:0;border:1px solid var(--colorNeutralStroke1);background:var(--colorNeutralBackground2);border-radius:6px;color:inherit;overflow:hidden;cursor:zoom-in}
+.texture-row>button:disabled{cursor:default;color:var(--colorNeutralForeground3)}
+.texture-thumb,.texture-original{display:grid;place-items:center;overflow:hidden;min-width:0}
+.texture-thumb{height:52px}
+.texture-thumb img,.texture-original img{background:repeating-conic-gradient(#767a80 0 25%,#575b62 0 50%) 50%/18px 18px;object-fit:contain;width:100%;height:100%;min-width:0;min-height:0}
+.texture-original{grid-template-rows:minmax(0,1fr) auto;height:clamp(215px,44vh,490px);border:1px solid var(--colorNeutralStroke2);border-radius:10px;background:var(--colorNeutralBackground2);overflow-wrap:anywhere}
+.texture-original span,.texture-original small{padding:10px;max-width:100%;box-sizing:border-box}
+.scene-waiting{display:flex;gap:6px;flex-wrap:wrap;padding:10px;border:1px solid var(--colorPaletteMarigoldBorder1);border-radius:6px}
+.scene-waiting small{width:100%}
+.scene-left>details>summary{cursor:pointer}
+.scene-left .asset-fields{margin-top:10px}
+.scene-dialog .scene-left>.mode-segments button{flex:1 1 115px}
+.scene-dialog .scene-left .path-input-row{min-width:0}
+.scene-right .preview-error{max-height:90px}
+@media(max-width:830px){.scene-layout .scene-right{grid-row:1}.scene-right .model-viewport,.scene-placeholder,.texture-original{height:27vh}}
+
+.scene-adjust summary{font-size:13px;color:var(--colorNeutralForeground2)}
+.scene-adjust[open] .scene-vector{margin-top:6px}
+.scene-dialog .path-input-row input{text-overflow:clip}
+.scene-dialog .scene-left textarea{font:inherit;color:inherit;background:var(--colorNeutralBackground1);resize:vertical;border:1px solid var(--colorNeutralStroke1);border-radius:5px;padding:8px}
+.scene-dialog .scene-left .mode-segments{flex-wrap:wrap}
+.scene-dialog .scene-left .mode-segments button{font-size:14px;padding-inline:9px}
+.scene-dialog .path-input-row button[aria-label]{min-width:30px;padding:0}
+.scene-dialog .scene-left,.scene-dialog .texture-inputs{gap:9px}
+.scene-dialog .texture-inputs{padding-top:9px}

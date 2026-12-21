@@ -1,0 +1,58 @@
+/* Project-wide dialog sizing. Standard confirmation is the default.
+   Long forms opt in. Only the content region scrolls. */
+:root {
+  --mm-dialog-margin: 24px;
+  --mm-compact-width: 424px;
+  --mm-compact-max-height: 320px;
+  --mm-long-width: 720px;
+}
+.fui-DialogSurface.fui-DialogSurface {
+  --available-h: calc(100dvh - 2 * var(--mm-dialog-margin));
+  --available-w: calc(100vw - 2 * var(--mm-dialog-margin));
+  box-sizing: border-box;
+  width: min(var(--mm-compact-width), var(--available-w));
+  max-width: var(--mm-compact-width);
+  height: fit-content;
+  max-height: min(var(--mm-compact-max-height), var(--available-h));
+  padding: 22px 24px;
+  margin: auto;
+}
+.fui-DialogSurface .fui-DialogBody {
+  min-height: 0;
+  height: auto;
+  max-height: calc(min(var(--mm-compact-max-height), var(--available-h)) - 46px);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  row-gap: 14px;
+}
+.fui-DialogSurface .fui-DialogBody > :is(.fui-DialogTitle,.fui-DialogContent,.fui-DialogActions) {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.fui-DialogSurface .fui-DialogContent {
+  min-height: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding-right: 8px;
+}
+.fui-DialogSurface .fui-DialogActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fui-DialogSurface .fui-DialogActions .fui-Button{min-width:68px}
+.fui-DialogSurface.dialog-long {
+  width: min(var(--mm-long-width),var(--available-w));
+  max-width: var(--mm-long-width);
+  height: var(--available-h);
+  max-height: var(--available-h);
+  padding: 24px;
+}
+.fui-DialogSurface.dialog-long .fui-DialogBody {
+  height: 100%;
+  max-height: 100%;
+  row-gap: 8px;
+}
+.save-prompt .fui-DialogContent p{margin:6px 0;color:var(--colorNeutralForeground2)}
+.save-prompt .fui-DialogActions .fui-Button:first-child{margin-right:auto}

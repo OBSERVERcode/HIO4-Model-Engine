@@ -1,10 +1,26 @@
-# Public, reviewed files only
-/*
-!/.gitignore
-!/.gitattributes
-!/README.md
-!/docs/
-/docs/*
-!/docs/zh-CN.md
-!/docs/en.md
+node_modules/
+dist/
+build/
+data/
+.local/
+__pycache__/
+*.pyc
+*.sqlite*
+*.log
+*.bak
+*.dll
+*.exe
+*.zip
+.env*
+SHA256SUMS.txt
 
+ModelManager/userdata/
+*.mesh
+*.dds
+*.tga
+*.sav
+*.hoi4
+*.pem
+*.key
+.vscode/
+.idea/

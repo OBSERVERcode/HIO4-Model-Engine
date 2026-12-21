@@ -1,0 +1,302 @@
+{
+  "version": "Operation Postern v1.20.0.0.8873 (0c4f)",
+  "definitions": 342,
+  "unique_keys": 342,
+  "dlcs": [
+    {
+      "directory": "dlc001_german_historical_portraits",
+      "manifests": [
+        "dlc001.dlc"
+      ]
+    },
+    {
+      "directory": "dlc002_polish_content_pack",
+      "manifests": [
+        "dlc002.dlc"
+      ]
+    },
+    {
+      "directory": "dlc003_rocket_launcher_unit_pack",
+      "manifests": [
+        "dlc003.dlc"
+      ]
+    },
+    {
+      "directory": "dlc004_famous_battleships_unit_pack",
+      "manifests": []
+    },
+    {
+      "directory": "dlc005_heavy_cruisers_unit_pack",
+      "manifests": []
+    },
+    {
+      "directory": "dlc006_soviet_tanks_unit_pack",
+      "manifests": [
+        "dlc006.dlc"
+      ]
+    },
+    {
+      "directory": "dlc007_german_tanks_unit_pack",
+      "manifests": [
+        "dlc007.dlc"
+      ]
+    },
+    {
+      "directory": "dlc008_french_tanks_unit_pack",
+      "manifests": [
+        "dlc008.dlc"
+      ]
+    },
+    {
+      "directory": "dlc009_british_tanks_unit_pack",
+      "manifests": [
+        "dlc009.dlc"
+      ]
+    },
+    {
+      "directory": "dlc010_us_tanks_unit_pack",
+      "manifests": [
+        "dlc010.dlc"
+      ]
+    },
+    {
+      "directory": "dlc011_german_march_order_music_pack",
+      "manifests": [
+        "dlc011.dlc"
+      ]
+    },
+    {
+      "directory": "dlc012_allied_radio_music_pack",
+      "manifests": [
+        "dlc012.dlc"
+      ]
+    },
+    {
+      "directory": "dlc013_sabaton",
+      "manifests": [
+        "dlc013.dlc"
+      ]
+    },
+    {
+      "directory": "dlc014_wallpaper",
+      "manifests": []
+    },
+    {
+      "directory": "dlc016_artbook",
+      "manifests": []
+    },
+    {
+      "directory": "dlc017_original_soundtrack",
+      "manifests": []
+    },
+    {
+      "directory": "dlc018_together_for_victory",
+      "manifests": []
+    },
+    {
+      "directory": "dlc019_sabaton_vol2",
+      "manifests": [
+        "dlc019.dlc"
+      ]
+    },
+    {
+      "directory": "dlc020_death_or_dishonor",
+      "manifests": []
+    },
+    {
+      "directory": "dlc021_anniversary_pack",
+      "manifests": [
+        "dlc021.dlc"
+      ]
+    },
+    {
+      "directory": "dlc022_waking_the_tiger",
+      "manifests": []
+    },
+    {
+      "directory": "dlc023_man_the_guns",
+      "manifests": []
+    },
+    {
+      "directory": "dlc024_man_the_guns_wallpaper",
+      "manifests": []
+    },
+    {
+      "directory": "dlc025_axis_armor_pack",
+      "manifests": [
+        "dlc025.dlc"
+      ]
+    },
+    {
+      "directory": "dlc026_radio_pack",
+      "manifests": [
+        "dlc026.dlc"
+      ]
+    },
+    {
+      "directory": "dlc027_la_resistance_preorder_bonus",
+      "manifests": [
+        "dlc027.dlc"
+      ]
+    },
+    {
+      "directory": "dlc028_la_resistance",
+      "manifests": [
+        "dlc028.dlc"
+      ]
+    },
+    {
+      "directory": "dlc029_allied_armor_pack",
+      "manifests": [
+        "dlc029.dlc"
+      ]
+    },
+    {
+      "directory": "dlc030_allied_speeches_pack",
+      "manifests": [
+        "dlc030.dlc"
+      ]
+    },
+    {
+      "directory": "dlc031_battle_for_the_bosporus",
+      "manifests": [
+        "dlc031.dlc"
+      ]
+    },
+    {
+      "directory": "dlc032_eastern_front_planes_pack",
+      "manifests": [
+        "dlc032.dlc"
+      ]
+    },
+    {
+      "directory": "dlc033_songs_of_the_eastern_front",
+      "manifests": [
+        "dlc033.dlc"
+      ]
+    },
+    {
+      "directory": "dlc034_no_step_back",
+      "manifests": [
+        "dlc034.dlc"
+      ]
+    },
+    {
+      "directory": "dlc035_no_step_back_preorder_bonus",
+      "manifests": [
+        "dlc035.dlc"
+      ]
+    },
+    {
+      "directory": "dlc036_by_blood_alone",
+      "manifests": [
+        "dlc036.dlc"
+      ]
+    },
+    {
+      "directory": "dlc037_by_blood_alone_preorder_bonus",
+      "manifests": [
+        "dlc037.dlc"
+      ]
+    },
+    {
+      "directory": "dlc038_arms_against_tyranny",
+      "manifests": [
+        "dlc038.dlc"
+      ]
+    },
+    {
+      "directory": "dlc039_arms_against_tyranny_preorder_bonus",
+      "manifests": [
+        "dlc039.dlc"
+      ]
+    },
+    {
+      "directory": "dlc040_trial_of_allegiance",
+      "manifests": [
+        "dlc040.dlc"
+      ]
+    },
+    {
+      "directory": "dlc041_trial_of_allegiance_preorder_bonus",
+      "manifests": [
+        "dlc041.dlc"
+      ]
+    },
+    {
+      "directory": "dlc042_content_creator_pack_soviet_union_2d_art",
+      "manifests": [
+        "dlc042.dlc"
+      ]
+    },
+    {
+      "directory": "dlc043_gotterdammerung",
+      "manifests": [
+        "dlc043.dlc"
+      ]
+    },
+    {
+      "directory": "dlc044_expansion_pass_1_ride_of_the_valkyries",
+      "manifests": [
+        "dlc044.dlc"
+      ]
+    },
+    {
+      "directory": "dlc045_expansion_pass_1_supporter_pack",
+      "manifests": [
+        "dlc045.dlc"
+      ]
+    },
+    {
+      "directory": "dlc046_graveyard_of_empires",
+      "manifests": [
+        "dlc046.dlc"
+      ]
+    },
+    {
+      "directory": "dlc047_prototype_vehicles",
+      "manifests": [
+        "dlc047.dlc"
+      ]
+    },
+    {
+      "directory": "dlc048_expansion_pass_2_seaplane_tenders",
+      "manifests": [
+        "dlc048.dlc"
+      ]
+    },
+    {
+      "directory": "dlc049_no_compromise_no_surrender",
+      "manifests": [
+        "dlc049.dlc"
+      ]
+    },
+    {
+      "directory": "dlc050_warships_of_the_pacific",
+      "manifests": [
+        "dlc050.dlc"
+      ]
+    },
+    {
+      "directory": "dlc051_peace_for_our_time",
+      "manifests": [
+        "dlc051.dlc"
+      ]
+    },
+    {
+      "directory": "dlc052_thunder_at_our_gates",
+      "manifests": [
+        "dlc052.dlc"
+      ]
+    }
+  ],
+  "archives": [
+    {
+      "archive": "dlc/dlc003_rocket_launcher_unit_pack/dlc003.zip",
+      "equipment_files": []
+    }
+  ],
+  "loose_dlc_definitions": 0,
+  "wiki_status": "Equipment wiki read in browser (oldid=106006): terminology checked; exhaustive DLC wiki cross-check incomplete",
+  "scope": "All equipment declarations in the installed official common data and installed DLC containers; not modules, technologies or buildings."
+}

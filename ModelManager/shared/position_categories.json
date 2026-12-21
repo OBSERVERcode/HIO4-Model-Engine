@@ -1,0 +1,189 @@
+[
+  {
+    "code": "I",
+    "name": "步兵",
+    "branch": "land",
+    "children": [
+      {
+        "key": "artillery",
+        "code": "ART",
+        "name": "牵引与支援炮兵"
+      },
+      {
+        "key": "infantry",
+        "code": "INF",
+        "name": "步兵与支援装备"
+      },
+      {
+        "key": "rail",
+        "code": "RAIL",
+        "name": "铁路装备"
+      }
+    ]
+  },
+  {
+    "code": "V",
+    "name": "车辆",
+    "branch": "land",
+    "children": [
+      {
+        "key": "apc",
+        "code": "MECH",
+        "name": "机械化车辆"
+      },
+      {
+        "key": "recon",
+        "code": "REC",
+        "name": "侦察车辆"
+      },
+      {
+        "key": "motorized",
+        "code": "MOT",
+        "name": "摩托化车辆"
+      },
+      {
+        "key": "support",
+        "code": "ASV",
+        "name": "勤务车辆"
+      }
+    ]
+  },
+  {
+    "code": "T",
+    "name": "坦克",
+    "branch": "land",
+    "children": [
+      {
+        "key": "light",
+        "code": "LT",
+        "name": "轻型坦克"
+      },
+      {
+        "key": "medium",
+        "code": "MT",
+        "name": "中型坦克"
+      },
+      {
+        "key": "heavy",
+        "code": "HT",
+        "name": "重型坦克"
+      },
+      {
+        "key": "modern",
+        "code": "MBT",
+        "name": "现代坦克"
+      },
+      {
+        "key": "super_heavy",
+        "code": "SHT",
+        "name": "超重型坦克"
+      },
+      {
+        "key": "amphibious",
+        "code": "AMPHIBIOUS",
+        "name": "两栖坦克"
+      },
+      {
+        "key": "land_cruiser",
+        "code": "LAND_CRUISER",
+        "name": "陆地巡洋舰"
+      }
+    ]
+  },
+  {
+    "code": "A",
+    "name": "飞机",
+    "branch": "air",
+    "children": [
+      {
+        "key": "missile",
+        "code": "MSL",
+        "name": "导弹装备"
+      },
+      {
+        "key": "heavy",
+        "code": "HAC",
+        "name": "重型飞机"
+      },
+      {
+        "key": "light",
+        "code": "LAC",
+        "name": "轻型飞机"
+      },
+      {
+        "key": "carrier",
+        "code": "CV",
+        "name": "舰载飞机"
+      },
+      {
+        "key": "medium",
+        "code": "MAC",
+        "name": "中型飞机"
+      },
+      {
+        "key": "transport",
+        "code": "TRA",
+        "name": "运输机"
+      }
+    ]
+  },
+  {
+    "code": "H",
+    "name": "直升机",
+    "branch": "air",
+    "children": [
+      {
+        "key": "attack",
+        "code": "AH",
+        "name": "攻击直升机"
+      },
+      {
+        "key": "support",
+        "code": "SH",
+        "name": "支援直升机"
+      },
+      {
+        "key": "transport",
+        "code": "TH",
+        "name": "运输直升机"
+      }
+    ]
+  },
+  {
+    "code": "S",
+    "name": "舰艇",
+    "branch": "sea",
+    "children": [
+      {
+        "key": "auxiliary",
+        "code": "AUX",
+        "name": "辅助舰艇"
+      },
+      {
+        "key": "carrier",
+        "code": "CV",
+        "name": "航空母舰"
+      },
+      {
+        "key": "cruiser",
+        "code": "CR",
+        "name": "巡洋舰"
+      },
+      {
+        "key": "battleship",
+        "code": "BB",
+        "name": "主力战舰"
+      },
+      {
+        "key": "destroyer",
+        "code": "DD",
+        "name": "驱逐舰"
+      },
+      {
+        "key": "submarine",
+        "code": "SS",
+        "name": "潜艇"
+      }
+    ]
+  }
+]

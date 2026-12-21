@@ -1,0 +1,32 @@
+void testSingleIcon(){
+    using namespace hio4::linking;
+    constexpr auto id="mechanized_equipment_6";
+    constexpr auto entity="H4M_H4X_USA_m113_mechanized_equipment_6_entity";
+    Set pack{id,"mechanized_equipment",{{entity,196099,"m113.dds"}},false};
+    Group group{id,-1,-1,{{entity,"m113.dds",0}}};
+    const auto* card=&pack.cards.front();
+    OrdinaryWindow s{};
+    s.bind(window,box,&pack,123);
+    Row items[3]{};
+    items[1].text.second=txt(entity);
+    Rows rows{items,3,2,&items};
+    auto ok=[&]{return singleIcon(s,&group,rows,entity,{},card,true);};
+    assert(!ok());
+    s.select(card);
+    assert(ok());
+    assert(!singleIcon(s,&group,rows,entity,{},card,false));
+    assert(!singleIcon(s,&group,rows,entity,"other_entity",card,true));
+    assert(!singleIcon(s,&group,rows,entity,{},nullptr,true));
+    assert(!singleIcon(s,&group,rows,"other_entity",{},card,true));
+    assert(!singleIcon(s,nullptr,rows,entity,{},card,true));
+    rows.count=3;assert(!ok());
+    rows.count=2;
+    group.cards.front().linked=-1;assert(!ok());
+    group.cards.front().linked=0;
+    group.autoLink=false;assert(!ok());
+    group.autoLink=true;
+    s.resetIcon(card);assert(!ok());
+    s.select(card);s.clear();assert(!ok());
+    s.select(card);s.bind(window,box,&pack,124);assert(!ok());
+    std::cout<<"PASS ordinary single icon, default, paid, unlinked, multi, reset, cancel and rebind guards\n";
+}
