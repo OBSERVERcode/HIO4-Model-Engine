@@ -9,13 +9,21 @@ ICONS = ('follow','keep')
 
 def compile_controls(project):
     raw = project.get('plugin_controls', {})
-    if not isinstance(raw,dict) or raw.keys() - {'variant','model','overrides','filter024','hide_host','hide_official','b2f','multi027','provide_defaults','filter_scope','division_merge'}:
+    if not isinstance(raw,dict) or raw.keys() - {'variant','model','overrides','filter024','hide_host','hide_official','b2f','multi027','provide_defaults','filter_scope','division_merge','utt_extended_only','filter_groups','filter_enabled','buttons_enabled'}:
         raise ValueError('插件设置字段无效')
     def flag(value):
         if type(value) is not bool:
             raise ValueError('按钮开关须为布尔值')
         return 'on' if value else 'off'
     for switch in ('hide_host','hide_official','b2f','multi027','provide_defaults','division_merge'):flag(raw.get(switch,True))
+    flag(raw.get('utt_extended_only',True))
+    flag(raw.get('filter_enabled',True))
+    flag(raw.get('buttons_enabled',True))
+    groups=raw.get('filter_groups',{})
+    if not isinstance(groups,dict) or any(not isinstance(v,dict) or
+            any(not isinstance(k,str) or not re.fullmatch(r'[^/\s]+/[^/\s]+',k) or type(b) is not bool
+                for k,b in v.items()) for v in groups.values()):
+        raise ValueError('II 级分类屏蔽设置无效')
     if raw.get('filter_scope','imported') not in ('all','imported'):
         raise ValueError('无效的模型过滤范围')
     lines = ['[default]']
@@ -41,6 +49,8 @@ def compile_controls(project):
         for key in ('variant','model'):
             if key in item:
                 lines.append(key+' = '+flag(item[key]))
+    if not raw.get('buttons_enabled',True):
+        lines=['[default]','model = off','variant = off']
     cfg=raw.get('filter024',{})
     if not isinstance(cfg,dict) or cfg.keys()-{'mode','source','icons'}:
         raise ValueError('024 过滤选项无效')
@@ -49,6 +59,7 @@ def compile_controls(project):
         value=cfg.get(key,choices[0])
         if value not in choices:
             raise ValueError('024 过滤值无效 '+key)
+        if key=='mode' and not raw.get('filter_enabled',True):value='off'
         filters.append(key+'='+value)
     return {'buttons':'\n'.join(lines),'filter024':'\n'.join(filters),'filter026':CROSS_FILTER}
 
@@ -59,6 +70,7 @@ def source_table(project):
     from hio4_source_scan import parse,walk,scalar
     from hio4_source_graph import recover_asset_declarations
     controls=project.get('plugin_controls',{})
+    if not controls.get('filter_enabled',True):return '0\t0\n',[]
     flags=[str(int(controls.get(key,True))) for key in ('hide_host','hide_official')]
     names=set()
     warnings=[]

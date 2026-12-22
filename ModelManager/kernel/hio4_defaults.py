@@ -1,6 +1,6 @@
 """Read-only preview of deployed defaults by technology and country."""
 from collections import defaultdict
-from hio4_tier_plan import project_plan
+from hio4_tier_plan import project_plan,entries as tier_entries
 
 def production_key(tag,equipment):
     prefix='' if tag in ('default','GEN') else tag+'_'
@@ -12,7 +12,7 @@ def preview(state):
     for i in state['icons']:
         if i.get('enabled',True) and not i.get('deleted'):icons[i.get('model_uid')].append(i)
     rows=defaultdict(list)
-    for (uid,tag,role),pick in project_plan(state).items():
+    for (uid,tag,role),pick in tier_entries(project_plan(state)):
         m=models.get(uid)
         eq=pick.get('equipment')
         if not m or not eq or not m.get('preferred_default'):continue

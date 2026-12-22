@@ -3,7 +3,7 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from hio4_source_graph import SourceGraph
-from hio4_source_scan import parse, scalar, walk
+from hio4_source_scan import parse, scalar, walk, attachment_edges
 from hio4_source_entries import script_model_entries
 from hio4_source_relinks import fingerprint, host_mod_name, source_links
 
@@ -222,11 +222,10 @@ def catalog_source(q, *, index_path=None, graph=None):
                 refs.append(dict(target=parent, kind='clone', slot=None, node=None))
             for n in walk(effective['nodes']):
                 if (n['key'] or '').lower() == 'attach' and isinstance(n['value'], list):
-                    for a in n['value']:
-                        if (a['key'] or '').lower() != 'name' and isinstance(a['value'], str):
-                            refs.append(dict(target=a['value'], kind='attach', slot=scalar(n['value'], 'name'), node=a['key']))
+                    for slot,joint,target in attachment_edges(n['value']):
+                        refs.append(dict(target=target, kind='attach', slot=slot, node=joint))
             for ref in refs:
-                edges.append(dict(ref, source=name, file=raw['relative']))
+                edges.append(dict(ref, source=name, file=raw['relative'],line=raw['node']['line'],layer=raw['layer']))
                 visit(ref['target'])
         except ValueError as exc:
             errors.append(dict(entity=name, error=str(exc)))

@@ -11,9 +11,9 @@ type Picks=Record<Axis,string[]>;
 const uniq=(values:string[])=>[...new Set(values)];
 type Group={name:string;tags:string[]};
 type Groups=Record<string,Group>;
-type Props={state:State;groupData:Groups;tags:string[];rows:Row[];defaults:Row;close:()=>void;apply:(countries:string[],settings:Row,rules:Row[],groups:Groups)=>void};
+type Props={state:State;home:string;groupData:Groups;tags:string[];rows:Row[];defaults:Row;close:()=>void;apply:(countries:string[],settings:Row,rules:Row[],groups:Groups)=>void};
 
-export function SharingDialog({state,groupData,tags,rows,defaults,close,apply}:Props){
+export function SharingDialog({state,home,groupData,tags,rows,defaults,close,apply}:Props){
  const bridge=useProjectBridge();
  const [options,load]=useState<Row>({});
  const [error,fail]=useState('');
@@ -49,7 +49,7 @@ export function SharingDialog({state,groupData,tags,rows,defaults,close,apply}:P
    set({...p,groups:chosen,continents:[],exclude:p.exclude.filter(t=>available.includes(t))});
    world(false);edit(null);search('');
  }
- const existing=rows.map(d=>d.game_tag);
+ const existing=[home,...rows.map(d=>d.game_tag)];
  const explicit=uniq([...p.countries,...p.groups.flatMap(g=>groups[g]||[])]);
  const targets=explicit.filter(t=>!p.exclude.includes(t));
  const dynamic=global||p.continents.length>0;
@@ -78,7 +78,7 @@ export function SharingDialog({state,groupData,tags,rows,defaults,close,apply}:P
    apply(rules.length?[]:targets,settings,rules,draft);
  }
  const country=!!editing||axis==='countries'||axis==='exclude';
- const list=values.map(key=>{
+ const list=values.filter(key=>editing||axis!=='countries'||pool||key!==home).map(key=>{
    const info=country?countryInfo(key,state.project):null;
    const label=!editing&&axis==='groups'?draft[key]?.name:info?.short_zh||labels[key]||(axis==='continents'?scopes[key]:'');
    return {key,info,label:axis==='groups'?label:uiText(label||'')};

@@ -40,6 +40,15 @@ export function hostRoutes(state:State):Row[]{
  });
 }
 
+// Undefined uses ordinary role mappings. An empty list is an unresolved override.
+export function modelRoutes(state:State,row:Row,role:string,available:Row[]){
+ const model=row.model_uid?row:state.models.find(m=>m.family_uid===row.family_uid&&m.is_base&&!m.deleted);
+ const link=model?.model_route_links?.[hostId(state.project)];
+ if(!role||!link||link.role!==role||model?.additional_roles?.length)return undefined;
+ const matches=hostRoutes(state).filter(r=>r.archetype===link.archetype);
+ return matches.length===1?available.filter(r=>r.route_uid===matches[0].route_uid):[];
+}
+
 export function hostMarks(state:State,game:boolean){
  const marks=new Map<string,string>();
  if(game)for(const route of hostRoutes(state)){

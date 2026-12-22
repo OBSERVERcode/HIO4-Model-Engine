@@ -1,0 +1,47 @@
+{
+  "entity SOV_MD4_light_armor_entity_2": {
+    "target": "SOV_BMP2_entity",
+    "sites": [
+      [
+        "gfx/entities/SOV_MD_infantryandvehicle.asset",
+        4105
+      ]
+    ],
+    "selected": [
+      "gfx/entities/SOV_MD_infantryandvehicle.asset",
+      4105
+    ],
+    "files": {
+      "gfx/entities/sov_md_infantryandvehicle.asset": "2f1f7b3bcfe4e6a9f65f95efe3fe1f7ec7baa0707b9e5b0c002ac0cd3baa2481",
+      "gfx/entities/sov_md_infantryandvehicle.gfx": "8e891b381f5161674c29b2e4e5edf3feb150b5276b7e95e28ea87000562b3202",
+      "gfx/entities/units_vehicles.asset": "b95f8d7f36a6b315f3b9c9607c3d00827faa43fb1d8cd452af15fcbe709d3c2b",
+      "gfx/models/units/vehicles/sov/bmp2.mesh": "7d4b983bd3dbe4e35cccde1c73c11b78cdbfbe79a65d07fc76037c830af5b94b"
+    },
+    "reason": "The retired vehicle attachment explicitly calls for the animated Soviet BMP-2. The mounted dependency supplies its complete vehicle declaration."
+  },
+  "pdxmesh geo_type96_mesh": {
+    "target": "geo_type96_mesh",
+    "sites": [
+      [
+        "gfx/entities/_geo_Modern_vehicles.gfx",
+        1392
+      ],
+      [
+        "gfx/entities/_geo_WW2_small_arms.gfx",
+        83
+      ]
+    ],
+    "selected": [
+      "gfx/entities/_geo_WW2_small_arms.gfx",
+      83
+    ],
+    "files": {
+      "gfx/entities/_geo_japan_infantry.asset": "3f64ab65a77c63aa4c6d4e333dda78fc0a9640f91b4ad34e064694f02ba81708",
+      "gfx/entities/_geo_modern_vehicles.gfx": "e56b95dcdcfdef707ecf38caa82215559dda76dbe9bd2299a1cf1fec16a6c691",
+      "gfx/entities/_geo_ww2_small_arms.gfx": "305287f21cc4f72a61d22ff1bea488d6d3fa9ec6cba3aa8b736c0be33d16f77e",
+      "gfx/models/units/small_arms/geo_type96.mesh": "9d1c5d9666831da175bc89d3955dd8357d14d626c42e191a8bf22b469411ba1f",
+      "gfx/models/units/vehicles/geo_type96.mesh": "aa64c43798e1c31d9add62426b8f9708003c8283545f85960a951d15df8f428d"
+    },
+    "reason": "All three source callers are infantry weapon poses cloned from the Type 11. The other declaration is a vehicle."
+  }
+}

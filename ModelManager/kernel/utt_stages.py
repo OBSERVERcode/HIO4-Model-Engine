@@ -16,8 +16,10 @@ def protect_base_keys(labels, bases):
             not (re.match(r'^[A-Z0-9]{3}_',key) and key[4:] in bases)}
 
 
-def textures(roots, gfx, tech):
-    for stem in (f'USA_{tech}_medium',f'{tech}_medium',f'USA_{tech}',tech):
+def textures(roots, gfx, tech, tag='USA'):
+    if not tech:return ''
+    prefixes = (tag+'_','') if tag and tag!='*' else ('',)
+    for stem in (prefix+tech+suffix for suffix in ('_medium','') for prefix in prefixes):
         path=gfx.get('gfx_'+stem.lower())
         if path and valid_texture(roots,path):return path
     return ''

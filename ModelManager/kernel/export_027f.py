@@ -15,10 +15,10 @@ from export_026b2 import (appearance, delivery, export_mod, finish_export, model
 from export_026b2c import ordinary_checkbox, inherited_icons
 from selection_026b2f import selection
 from local_mod import identity
-from utt_stages import native_production_title
+from utt_stages import native_production_title, textures as tech_texture
 
 
-def numbered(files, plan, key, defaults):
+def numbered(files, plan, key, defaults, platform_icon):
     """Names are independent of playset order. Keep the B-2f parser's key shapes."""
     def digest(name):
         return sha256((key + '/' + name).encode()).hexdigest()[:16]
@@ -62,12 +62,13 @@ def numbered(files, plan, key, defaults):
                 eq, family, _, alias, tex, *_ = card.split('\t')
                 if alias not in models:
                     raise ValueError('未登记的作品型号 '+alias)
-                if alias in safe[tag] or alias in safe['*']:
+                if eq not in selected and (alias in safe[tag] or alias in safe['*']):
                     i = indices[eq]
-                    # Only the production label changes. Research, preview
-                    # texture and the designer's selected model remain linked.
-                    title = int(not native_production_title(family,eq))
-                    selected.setdefault(eq, f'{eq}\t{i}\t{i}\t-1\t{title}\t{tex}')
+                    # Keep the model indices independent of blank production art.
+                    platform = native_production_title(family,eq)
+                    title = int(not platform)
+                    art = (platform_icon(tag, eq) or '-') if platform else tex
+                    selected[eq] = f'{eq}\t{i}\t{i}\t-1\t{title}\t{art}'
                 indices[eq] += 1
             if selected:
                 result['hio4/stages_'+profile+'.tsv'] = '\n'.join(selected.values())
@@ -95,7 +96,7 @@ def publish(state, folder, options, preview):
         # Authoring inputs and the independent resource closure are produced
         # by the regular manager. Never copy its legacy pools or metadata.
         review = {} if preview else None
-        result = export_mod(state, work/'input', dict(options, folder='', cover='', instructions=False),
+        result = export_mod(state, work/'input', dict(options, folder='', cover='', instructions=False,_semantic_input=True),
                             _input=True, _review=review)
         src = Path(result['path'])
         plan = appearance.compile_input(src/'equipment.txt', allow_cross=True)
@@ -107,39 +108,65 @@ def publish(state, folder, options, preview):
         mod = stage/'mod'/key
         mod.mkdir(parents=True)
         raw = src/'mod'/key
-        if options['standalone']:
-            manifest = json.loads((src/'resource_manifest.json').read_text('utf8'))
-            for rel, expected in manifest.items():
-                if Path(rel).name in ('zzzz_'+key+'.asset','zzzz_'+key+'.txt') or Path(rel).name.startswith(key+'_l_'):
-                    continue
-                path = raw/rel
-                if sha256(path.read_bytes()).hexdigest() != expected:
-                    raise ValueError('资源清单不匹配 '+rel)
-                (mod/rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(path, mod/rel)
-        else:
-            from physical_scene import deliver
-            deliver(state, {r.get('model_uid') or r['uid'] for r in bindings if r['export_mode']!='icons'}, mod)
+        trace = result.pop('_trace')
+        manifest = json.loads((src/'resource_manifest.json').read_text('utf8'))
+        for rel, expected in manifest.items():
+            if Path(rel).name in ('zzzz_'+key+'.asset','zzzz_'+key+'.txt') or Path(rel).name.startswith(key+'_l_'):
+                continue
+            path = raw/rel
+            if sha256(path.read_bytes()).hexdigest() != expected:
+                raise ValueError('资源清单不匹配 '+rel)
+            (mod/rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, mod/rel)
         roots = retained(project)
-        sources = list(roots)
-        if not options['standalone']:
-            from independent_assets import folder as source_folder
-            for s in state['sources']:
-                if s.get('root_path') and (p:=source_folder(s['root_path'])).is_dir() and p not in sources:
-                    sources.append(p)
-        sources.append(mod)
-        textures = separate_textures(plan['跨国'], bindings, sources)
-        production = production_icons_026b2.choices(project, plan['跨国'], roots)
+        sources = [mod]
+        textures = separate_textures(plan['跨国'], bindings, sources) if options['standalone'] else {}
+        gfx = production_icons_026b2.sprites(roots)
+        tiers = production_icons_026b2.host_tiers(project)
+        production = production_icons_026b2.choices(project, plan['跨国'], roots, gfx=gfx, tiers=tiers)
+        platforms = []
+        # retained() lists the base game first. Validate the winning host file first.
+        priority_roots = roots[::-1]
+        def platform_icon(tag, eq):
+            tech = tiers.get(eq, {}).get('technology')
+            path = tech_texture(priority_roots, gfx, tech, tag)
+            platforms.append(dict(tag=tag,equipment=eq,technology=tech,path=path or '-'))
+            return path
+
         files = render_test(plan, bindings, production)
         if preview:
             from cross_export import review_plan
             result['entries'] = review_plan(state, list(zip(bindings, review.pop('tags'), strict=True)),
                                              plan=plan, **review)
-        counts = selection(files, bindings, plan, project)
+        from filter_tiers import policy
+        tiers_filter = policy(state)
+        counts = selection(files, bindings, plan, project, tier_policy=tiers_filter)
+        if tiers_filter is not None:
+            counts['scoped_equipment']=len(tiers_filter['eligible'])
+            (stage/'filter_tiers.json').write_text(json.dumps(tiers_filter,ensure_ascii=False,indent=2),'utf8')
+            result['warnings'].append('分档与 II 级分类屏蔽需要 0.9.27 F5 插件。旧版保留候选，不执行本作品的分档屏蔽。')
         split_assets(files, sources)
         inherited_icons(files, bindings)
         ordinary_checkbox(files, roots)
-        files, stamp, models = numbered(files, plan, key, defaults)
+        files, stamp, models = numbered(files, plan, key, defaults, platform_icon)
+        # Stage-only DDS files also need ownership checks, but never extra designer cards.
+        from independent_assets import digest
+        paths = [c['path'] for c in production if c['status']=='add']
+        paths.extend(c['path'] for c in platforms if c['path']!='-')
+        for rel in dict.fromkeys(paths):
+            if not rel.lower().startswith('gfx/') or '..' in Path(rel).parts or ':' in rel:
+                raise ValueError('生产图标路径无效 '+rel)
+            src_icon = next(root/rel for root in reversed(roots) if (root/rel).is_file())
+            icon_digest = digest(src_icon)
+            if trace['reference']:
+                if trace['inputs'].setdefault(rel,icon_digest)!=icon_digest:
+                    raise ValueError('生产图标同路径内容冲突 '+rel)
+            elif (mod/rel).exists():
+                if digest(mod/rel)!=icon_digest:
+                    raise ValueError('生产图标同路径内容冲突 '+rel)
+            else:
+                (mod/rel).parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(src_icon,mod/rel)
         from titles_027f3 import compile_titles
         titles=compile_titles(state,files,key) if defaults else {}
         deps = result['dependencies']
@@ -160,17 +187,20 @@ def publish(state, folder, options, preview):
             with dst.open('x',encoding='utf8',newline='\n') as stream:
                 stream.write(text.rstrip('\n')+'\n')
         from host_links_027f import snapshots
+        from owned_assets import isolate
+        result['assets'].update(isolate(stage,mod,state,bindings,plan,trace=trace))
+        result['warnings'].extend(result['assets']['name_audit']['warnings'])
+        if n:=result['assets']['name_audit']['material_review']:
+            result['warnings'].append(f'{n} 处依赖网格的内嵌材质不在同目录，需实机复核。详见 resource_map.json 的 material_review。')
         snapshots(stage,state,bindings,options)
         delivery(stage,mod,options)
         if options['instructions']:
-            (stage/'安装说明.txt').write_text('仅上传 mod/'+key+'。国家池可单独使用。增强功能需另装 0.9.27 F3 通用插件，所有作品共用。依赖作品先启用。','utf-8-sig')
-        for name,data in [('appearance',plan),('bindings',bindings),('selection',counts),('production_icons',production)]:
+            version='F5' if tiers_filter is not None else 'F3'
+            (stage/'安装说明.txt').write_text('仅上传 mod/'+key+'。国家池可单独使用。增强功能需另装 0.9.27 '+version+' 通用插件，所有作品共用。依赖作品先启用。','utf-8-sig')
+        for name,data in [('appearance',plan),('bindings',bindings),('selection',counts),
+                          ('production_icons',production),('platform_icons',platforms)]:
             (stage/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
         shutil.copyfile(src/'equipment.txt',stage/'equipment.txt')
-        if options['standalone']:
-            resources={p.relative_to(mod).as_posix():sha256(p.read_bytes()).hexdigest()
-                       for p in sorted(mod.rglob('*')) if p.is_file() and p.relative_to(mod).parts[0] in ('gfx','interface','localisation','sound')}
-            (stage/'resource_manifest.json').write_text(json.dumps(resources,indent=2),'utf8')
         issues = read_issues(src)
         with (stage/'异常清单.csv').open('w',encoding='utf-8-sig',newline='') as f:
             writer=csv.writer(f)
@@ -186,8 +216,6 @@ def publish(state, folder, options, preview):
             result['warnings'].append(f'{missing} 条分配缺图，保留模型并沿用游戏图标。详见异常清单。')
         result['native_fallbacks'] = sum(bool(r.get('fallback_reason')) and r['export_mode']!='managed'
                                          and not r.get('icon_issue') for r in bindings)
-        if options['standalone']:
-            result['assets']['files'] = len(resources)
         result.pop('path')
         if not preview:
             dest = folder/('Multi_027F_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))

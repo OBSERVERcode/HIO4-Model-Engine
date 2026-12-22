@@ -133,7 +133,7 @@ def export_mod(state,folder,opts,preview=False,*,_input=False,_review=None):
         enhanced=True
     else:
         result=export_cross(state,folder,standalone=opts['standalone'],all_active=scope=='project',
-                            preview_only=preview,options=options,review=_review)
+                            preview_only=preview,options=options,review=_review,_intermediate=_input)
         enhanced=bool(result['managed'] or result.get('inherited_only'))
         if preview and enhanced and opts['installer']:installer_files()
     return dict(result,preview=preview,enhanced=enhanced,installer=enhanced and opts['installer'],scope=scope)

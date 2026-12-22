@@ -347,6 +347,9 @@ class AssetWorkspace:
         if not ROOT_PATH.match(raw) and '/' not in raw:
             if suffix in IMAGE_TYPES | {'.mesh', '.anim', '.wav', '.ogg'}:
                 options = self.by_name.get(raw.casefold(), [])
+                if suffix in ('.dds','.tga'):
+                    from resource_evidence import model_textures
+                    options=model_textures(options,context)
                 if options and all(not file.get('alternatives') for file in options):
                     try:
                         if len(options) == 1 or len({file_digest(*file_stamp(file['path'])) for file in options}) == 1:

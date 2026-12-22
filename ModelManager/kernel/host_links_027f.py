@@ -73,7 +73,11 @@ def snapshots(stage, state, bindings, options):
     # Never include local cover or destination paths in the reports.
     settings = {key:options.get(key) for key in ('name','version','author','scope','mode',
                                                  'standalone','installer','instructions')}
+    settings['name_template_version']=2
     settings['plugin_controls'] = project.get('plugin_controls',{})
+    for key in ('interface_name_formats','interface_name_follow'):
+        settings[key]=project.get(key,{})
+    settings['tier_preferences'] = project.get('tier_preferences',{}).get(host(project),{})
     for name, data in [('model_catalog',catalog),('host_links',dict(host=host(project),bindings=rows)),
                        ('export_settings',settings)]:
         (stage/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2,sort_keys=True),'utf8')

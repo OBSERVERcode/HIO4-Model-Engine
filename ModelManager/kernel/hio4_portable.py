@@ -89,7 +89,7 @@ def bind_catalog(state, *, check=False):
     if p.get('utt_assignment_version')!=2:return state
     opts=p['model_import']
     if p.get('utt_name_format')!=2:
-        opts.setdefault('name_format','[year] {name}')
+        opts.setdefault('name_format','[{year}] {name}')
         p['utt_name_format']=2
         if not p.get('mod_name'):p['mod_name']='UTT | Named Models - 18 Nations'
     source=next((x for x in state['sources'] if '3413890094' in x.get('name','')),None)

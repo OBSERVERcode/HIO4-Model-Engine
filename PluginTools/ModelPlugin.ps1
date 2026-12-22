@@ -1,5 +1,5 @@
 ﻿# Windows PowerShell 5.1. No administrator rights or Python required.
-param([ValidateSet('install','uninstall')] [string]$Action, [string]$Target='', [string]$Directory='', [switch]$LegacyPayload)
+param([ValidateSet('install','uninstall')] [string]$Action, [string]$Target='', [string]$Directory='', [switch]$LegacyPayload, [switch]$DevelopmentF5)
 $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $exeHash='D4584FDAF6593CA08696715C8FB773A87BDE28727C92B6B7F796C9B01AAB16FE'
@@ -84,6 +84,13 @@ function Invoke-ModelSetup {
             'B1A67D07AB8EC3491F51AD2FCFD71CCC7049755D6F95EB63BEFE70A3CA45F20F',
             '0F70227C72417B375A38E3D8042238DAC39DAD332A8DD01909DBAEB9501FA41A')
         $older=$script:older+$known+@('73A483F7C9955390844F8B6AD4D59C994A79BE07637658549639EB49BEF803C8')
+    }
+    if ($DevelopmentF5) {
+        if (!$sourceTree -or $legacy) {throw (Get-SetupText 'F5 仅用于开发源码目录。' "F5 requires the development source tree.")}
+        $older+=@($modelHash)
+        $known+=@($modelHash)
+        $modelHash='3F173629AA8980D9B18C73B1E914F11945DA9146F4CBC951AB1799C5E4ECBA0E'
+        $version='0.9.27 F5'
     }
     $known+=@($modelHash)
     $preview=$Target -eq 'check'
@@ -201,6 +208,7 @@ function Invoke-ModelSetup {
         $root=Split-Path (Split-Path $PSScriptRoot)
         $loaderSrc=Join-Path (Split-Path $root) 'HOI4-Perf-Accelerator-main\release\version.dll'
         $modelSrc=Join-Path $root 'local\Offline027F\F3\build1\hio4_names.dll'
+        if ($DevelopmentF5) {$modelSrc=Join-Path $root 'local\Offline027F\F5\build1\hio4_names.dll'}
     } else {
         $loaderSrc=Join-Path $PSScriptRoot 'version.dll'
         $payload=if ($legacy) {'hio4_names.dll'} else {'hio4_model_plugin.dll'}

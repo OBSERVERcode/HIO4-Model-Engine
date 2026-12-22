@@ -444,6 +444,12 @@
       ],
       "mine_helicopter": [
         "helicopter_naval_airframe"
+      ],
+      "truck": [
+        "motorized_equipment"
+      ],
+      "light_tactical": [
+        "motorized_equipment"
       ]
     },
     "series": [

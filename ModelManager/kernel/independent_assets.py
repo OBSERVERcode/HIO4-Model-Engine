@@ -40,40 +40,13 @@ def digest(p):
 
 
 
-def isolate_block(code, aliases, paths):
-    """Remap declaration identities and typed references, never state or locator names."""
-    from hio4_source_scan import parse
-    top,=parse(code,spans=True)
-    kind=top['key'].lower()
-    edits=[]
-    def visit(nodes,parent):
-        for node in nodes:
-            key=(node['key'] or '').lower()
-            val=node['value']
-            if isinstance(val,list):
-                visit(val,key)
-                continue
-            replacement=None
-            if key=='name' and parent is None:
-                replacement=aliases.get((kind,val))
-            elif key=='pdxmesh':replacement=aliases.get(('pdxmesh',val))
-            elif key=='type' and parent=='animation':replacement=aliases.get(('animation',val))
-            elif (parent=='attach' and key!='name') or key=='clone':
-                replacement=aliases.get(('entity',val))
-            elif key=='file' and kind=='pdxmesh':
-                replacement=paths.get(val.replace(chr(92),'/').casefold())
-            if replacement:
-                edits.append((node['value_start'],node['end'],json.dumps(replacement)))
-    visit(top['value'],None)
-    for start,end,value in reversed(edits):code=code[:start]+value+code[end:]
-    return code
-
 def check_infantry_states(graph, entity):
     """A resolved model can still request an absent *local* mesh animation ID."""
-    from hio4_source_scan import fields, scalar
+    from hio4_source_scan import fields, scalar, attachment_edges
     body=graph.effective('entity',entity)['nodes']
-    if not any(isinstance(a,list) and (scalar(a,'name') or '').lower().startswith('rifle')
-               for a in fields(body,'attach')):return
+    if not any((slot or '').lower().startswith('rifle') or joint.lower() in ('right_hand_node','left_hand_node')
+               for a in fields(body,'attach') if isinstance(a,list)
+               for slot,joint,_ in attachment_edges(a)):return
     name=scalar(body,'pdxmesh')
     if not name:return
     mesh=graph.effective('pdxmesh',name)['nodes']
@@ -83,7 +56,7 @@ def check_infantry_states(graph, entity):
     if missing:raise ValueError('步兵网格缺少动作编号 '+entity+' / '+name+' · '+' / '.join(missing))
 
 
-def stage(state,library,audit,patch):
+def stage(state,library,audit,patch,*,trace=None,reference=False):
     from cross_export import words
     from hio4_source_icons import resolve_designer_icon
     base=retained(state['project'])
@@ -98,10 +71,10 @@ def stage(state,library,audit,patch):
     labels=set()
     donors=set()
     resolved=set()
-    isolate=state['project'].get('isolate_host_symbols') is True and len(base)>1
-    mesh_paths={}
-    namespace='mmp_'+hashlib.sha256(patch.name.encode()).hexdigest()[:12]+'_'
-
+    effects_seen={}
+    rebuild=trace is not None
+    if rebuild:
+        trace.update(inputs={},providers=[],reference=reference,sprites={})
     def builtin(path):
         return any(Path(path).resolve().is_relative_to(p) for p in base)
 
@@ -120,12 +93,13 @@ def stage(state,library,audit,patch):
         if origin.get(rel)==src:return
         if rel in origin and digest(origin[rel])!=digest(src):raise ValueError('同路径资源内容冲突 '+rel.as_posix())
         origin[rel]=src
-        if builtin(src) and not name:return
-        if isolate and rel.suffix.lower()=='.mesh' and (base[-1]/rel).is_file() and digest(src)!=digest(base[-1]/rel):
-            renamed=rel.with_name(namespace+rel.name)
-            if (base[-1]/renamed).exists():raise ValueError('独立网格与宿主重名 '+str(renamed))
-            mesh_paths[rel.as_posix().casefold()]=renamed.as_posix()
-            rel=renamed
+        if reference:
+            provider=next(p for p in reversed(roots) if src.is_relative_to(p))
+            if str(provider) not in trace['providers']:
+                trace['providers'].append(str(provider))
+            trace['inputs'][rel.as_posix()]=digest(src)
+            return
+        if builtin(src) and not name and not rebuild:return
         dest=patch/rel
         if dest.exists():
             if digest(src)!=digest(dest):raise ValueError('组合文件冲突 '+rel.as_posix())
@@ -161,8 +135,12 @@ def stage(state,library,audit,patch):
             resolved.add(key)
             result=graph.resolve(dict(entity=entity,mesh=key[-1]),reference_only=True)
             if result['unresolved']:raise ValueError(entity+' · '+' / '.join(result['unresolved']))
-            for item in result['runtime_dependencies']:
-                if not builtin(item['file']):raise ValueError(entity+' 使用外部特效或声音，请先改用补丁 '+item['name'])
+            if rebuild:
+                from asset_closure import effects
+                effects(graph,result['runtime_dependencies'],effects_seen,blocks,lambda info:copy(info,roots))
+            else:
+                for item in result['runtime_dependencies']:
+                    if not builtin(item['file']):raise ValueError(entity+' 使用外部特效或声音，请先改用补丁 '+item['name'])
             for d in result['declarations']:
                 kind,name=d['kind'],d['name']
                 code=d['code']
@@ -172,7 +150,7 @@ def stage(state,library,audit,patch):
                     if declarations[k]!=code:raise ValueError('同名声明内容冲突 '+name)
                     continue
                 declarations[k]=code
-                if builtin(d['path']) and not d.get('reference_repair') and not (key[-1] and name==entity):continue
+                if not rebuild and builtin(d['path']) and not d.get('reference_repair') and not (key[-1] and name==entity):continue
                 suffix='.gfx' if kind=='pdxmesh' else '.asset'
                 dest=relative(d['relative']).parent/('zz_mmp_selected_'+patch.name+suffix)
                 blocks[dest].append(code)
@@ -190,20 +168,13 @@ def stage(state,library,audit,patch):
                 copy({'path':src,'relative':icon},[folder(path)],icon if not builtin(src) or info['relative_path']!=icon else None)
                 continue
             if not graph:raise ValueError('找不到图标来源 '+icon)
-            copy(resolve_designer_icon(graph,icon),roots)
+            image=resolve_designer_icon(graph,icon)
+            if rebuild and icon.startswith('GFX_'):
+                if trace['sprites'].setdefault(icon,image['relative'])!=image['relative']:
+                    raise ValueError('同名图标精灵绑定不同资源 '+icon)
+            copy(image,roots)
 
-    if isolate:
-        host_keys={key for graph in graphs.values() for key,records in graph.index.items()
-                   if key in declarations and any(Path(rec['path']).is_relative_to(base[-1]) for rec in records)}
-        # Public entry names are still referenced by the work manifest.
-        aliases={(kind,name):namespace+name for kind,name in host_keys
-                 if kind in ('animation','pdxmesh','entity') and (kind!='entity' or name not in entities)
-                 and any(not builtin(rec['path']) for graph in graphs.values()
-                         for rec in graph.index.get((kind,name),()))}
-        if any((kind,new) in declarations or any((kind,new) in g.index for g in graphs.values())
-               for (kind,_),new in aliases.items()):raise ValueError('独立声明命名冲突')
     for rel,rows in blocks.items():
-        if isolate:rows=[isolate_block(row,aliases,mesh_paths) for row in rows]
         script='\n'.join(rows)+'\n'
         if rel.suffix=='.gfx':script='objectTypes = {\n'+script+'}\n'
         dest=patch/rel
@@ -224,7 +195,7 @@ def stage(state,library,audit,patch):
                 if key not in table:
                     if not any(key in t for t in loc.values()):raise ValueError('找不到本地化键 '+key)
                     continue
-                if table.sites[key][1]<len(base):continue
+                if not rebuild and table.sites[key][1]<len(base):continue
                 if not re.fullmatch(r'[\w.-]+',key):raise ValueError('本地化键无效 '+key)
                 lines.append(' '+key+':0 '+json.dumps(table[key],ensure_ascii=False))
                 pending.extend(re.findall(r'\$([\w.-]+)(?:\|[^$]*)?\$',table[key]))
@@ -232,13 +203,6 @@ def stage(state,library,audit,patch):
                 dest=patch/'localisation'/lang/('mmp_selected_'+patch.name+'_l_'+lang+'.yml')
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 dest.write_text('\n'.join(lines)+'\n','utf-8-sig')
-    # Never use donor declarations in this pass.
-    reopened=SourceGraph(patch,base,asset_mode=True)
-    for entity in sorted(entities):
-        issues=reopened.resolve(dict(entity=entity),reference_only=True,include_declarations=False)['unresolved']
-        if issues:raise ValueError('独立回读失败 '+entity+' · '+' / '.join(issues))
-        check_infantry_states(reopened,entity)
-    for icon in icons:resolve_designer_icon(reopened,icon)
     manifest={p.relative_to(patch).as_posix():digest(p) for p in sorted(patch.rglob('*'))
               if p.is_file() and p.relative_to(patch).parts[0].lower() in ('gfx','interface','localisation','sound')}
     (patch.parent.parent/'resource_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),'utf8')

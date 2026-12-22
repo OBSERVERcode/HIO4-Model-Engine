@@ -129,8 +129,15 @@ def collect(graph, memberships, errors, country, selected=None):
             if tech['model'] and (not tech['inherited'] or tech['model'] in graph.primary_entities
                                   or tech['model']+'_entity' in graph.primary_entities):
                 add(tech['model'],dict(tech,equipment=key,country=None))
-    for entity,links in list(memberships.items()):
+    physical = getattr(graph, 'physical_scan', None)
+    extra = physical.separate(memberships) if physical else {}
+    for entity,links in [*memberships.items(), *extra.items()]:
         if selected and entity!=selected:continue
+        def extend(record):
+            if extra.get(entity) is not links:
+                add(entity,record)
+            elif record not in links:
+                links.append(record)
         seen=set()
         for e in list(links):
             key=e.get('equipment')
@@ -139,15 +146,15 @@ def collect(graph, memberships, errors, country, selected=None):
             if pair in seen:continue
             seen.add(pair)
             for d in [*definitions.get(key,[]),*unlocks.get(key,[])]:
-                add(entity,dict(d,equipment=key,country=e.get('country')))
+                extend(dict(d,equipment=key,country=e.get('country')))
                 if d.get('technology'):
                     # A different country's history does not prove this recipient has the technology.
                     possible=[g for g in grants.get(d['technology'],[]) if not g['history_tag']]
                     for grant in grants.get(d['technology'],[]):
                         if grant['history_tag'] and grant['history_tag']==e.get('country'):
-                            add(entity,dict(grant,equipment=key,country=e.get('country')))
+                            extend(dict(grant,equipment=key,country=e.get('country')))
                     if possible:
-                        add(entity,dict(possible[0],equipment=key,country=e.get('country'),
+                        extend(dict(possible[0],equipment=key,country=e.get('country'),
                                         unscoped_count=len(possible)))
 
 

@@ -108,6 +108,9 @@ def decode_mesh(path,settings=(),*,host_notes=None,load_idle=None,tree=None):
     for obj in objects['children']:
         shifts=wheel_shifts(obj,load_idle)
         for part_index,node in enumerate(x for x in obj['children'] if x['name']=='mesh'):
+            # Keep the slot number of empty exporter placeholders. Nonempty
+            # records still go through all vertex and triangle checks below.
+            if not node['props'] and not node['children']:continue
             slot=overrides.get((obj['name'],part_index),[])
             material=next((x['props'] for x in node['children'] if x['name']=='material'),{})
             shader=scalar(slot,'shader') or material.get('shader')
@@ -131,47 +134,81 @@ def decode_mesh(path,settings=(),*,host_notes=None,load_idle=None,tree=None):
     return parts
 
 
-def held_weapon(nodes):
-    # Only one idle weapon. Alternate hands, the back and root are animation slots.
-    choices=set()
-    for node in nodes:
-        block=node['value']
-        if (node['key'] or '').lower()!='attach' or not isinstance(block,list):continue
-        slot=scalar(block,'name')
-        for item in block:
-            joint=item['key'] or ''
-            if joint.lower()=='right_hand_node' and isinstance(item['value'],str):
-                choices.add((slot,joint,item['value']))
-    primary={c for c in choices if c[0]=='rifle1'} or choices
-    if len(primary)>1:raise ValueError('右手挂接不唯一')
-    return next(iter(primary),None)
+PREVIEW_ERRORS=(OSError,ValueError,IndexError,KeyError,TypeError,OverflowError,struct.error)
 
 
-def weapon_parts(graph,nodes,points):
-    from scene_transform import socket, place, ZERO
-    item=held_weapon(nodes)
-    if item is None:return [],None
-    slot,joint,target=item
-    key=next((prefix+joint for prefix in ('locator/','bone/') if prefix+joint in points),None)
-    if not key:raise ValueError('缺少挂点 '+joint)
-    child=graph.effective('entity',target)
-    name=scalar(child['nodes'],'pdxmesh')
-    if not name:raise ValueError('手持实体缺少网格 '+target)
-    mesh=graph.effective('pdxmesh',name)
-    info=graph.file(scalar(mesh['nodes'],'file'),mesh['relative'])
-    scale=float(scalar(mesh['nodes'],'scale') or 1)*float(scalar(child['nodes'],'scale') or 1)
-    if not math.isfinite(scale) or scale<=0:raise ValueError('手持实体缩放无效')
-    frame,_=socket(points,dict(anchor=key,offset=ZERO,angles=ZERO,scale=scale),'_preview_hand')
-    if frame[2]<=0:raise ValueError('右手挂点在当前姿态不可见')
-    settings=[n['value'] for n in mesh['nodes'] if n['key']=='meshsettings' and isinstance(n['value'],list)]
-    parts=decode_mesh(info['path'],settings)
-    for part in parts:
-        place(part,frame)
-        part.update(attachment=target,attachment_slot=slot,attachment_node=joint)
-    return parts,info['relative']
+def pose_points(graph,body,mesh,info,tree,parts,warnings):
+    from infantry_pose import infantry,skeleton,declared_idle,apply_pose
+    from scene_transform import anchors
+    points=anchors(tree)
+    if not any(infantry(b['name'] for b in bones) for bones in skeleton(tree)):
+        return points,False
+    try:
+        clip=declared_idle(info['path'],nodes=mesh['nodes'],graph=graph,entity=body)
+        if apply_pose(tree,parts,clip,read_pdx_tree,points,normalize=True):
+            return points,True
+        warnings.append('没有找到人物待机动画，显示绑定姿势。')
+    except PREVIEW_ERRORS as exc:
+        warnings.append('无法匹配人物待机动画，显示绑定姿势。 · '+str(exc))
+    return points,False
+
+
+def attachment_parts(graph,nodes,points,warnings,*,posed=True,parents=(),budget=None):
+    """Follow effective entity edges, including child props, in local PDX frames."""
+    from hio4_source_scan import attachment_edges,fields
+    from scene_transform import socket,place,ZERO
+    if budget is None:budget=[64]
+    edges=list(dict.fromkeys(edge for block in fields(nodes,'attach') if isinstance(block,list)
+                             for edge in attachment_edges(block)))
+    if not posed and len(edges)>1:
+        # A binding pose has no animation visibility. Do not stack alternative poses.
+        edges=[e for e in edges if e[1].lower()=='right_hand_node']
+        if len(edges)!=1:
+            warnings.append('无法确定绑定姿势的可见挂接')
+            return []
+    out=[]
+    occupied={}
+    for slot,joint,target in edges:
+        occupied.setdefault((slot,joint),set()).add(target)
+    for slot,joint,target in edges:
+        try:
+            if len(occupied[slot,joint])>1:raise ValueError('同一挂点的子实体不唯一')
+            key=next((p+joint for p in ('locator/','bone/') if p+joint in points),None)
+            if not key:raise ValueError('缺少挂点 '+joint)
+            frame,_=socket(points,dict(anchor=key,offset=ZERO,angles=ZERO,scale=1),'_preview_socket')
+            # Zero scale on a posed parent also hides all descendant attachments.
+            if frame[2]<=1e-7:continue
+            if target in parents:raise ValueError('挂接循环 '+target)
+            if len(parents)>=12 or budget[0]<=0:raise ValueError('挂接层级或数量超出预览限制')
+            budget[0]-=1
+            child=graph.effective('entity',target)['nodes']
+            name=scalar(child,'pdxmesh')
+            if not name:raise ValueError('挂接实体缺少网格 '+target)
+            mesh=graph.effective('pdxmesh',name)
+            info=graph.file(scalar(mesh['nodes'],'file'),mesh['relative'])
+            scale=float(scalar(mesh['nodes'],'scale') or 1)*float(scalar(child,'scale') or 1)
+            if not math.isfinite(scale) or scale<0:raise ValueError('挂接实体缩放无效')
+            if scale==0:continue
+            frame=frame[0],frame[1],frame[2]*scale
+            settings=[s for s in fields(mesh['nodes'],'meshsettings') if isinstance(s,list)]
+            tree=read_pdx_tree(info['path'])
+            parts=decode_mesh(info['path'],settings,tree=tree)
+            for part in parts:
+                part.update(attachment=target,attachment_slot=slot,attachment_node=joint,
+                            _texture_source=info['relative'])
+            if fields(child,'attach'):
+                nested,animated=pose_points(graph,child,mesh,info,tree,parts,warnings)
+                parts.extend(attachment_parts(graph,child,nested,warnings,
+                             posed=animated or not any(k.startswith('bone/') for k in nested),
+                             parents=(*parents,target),budget=budget))
+            for part in parts:place(part,frame)
+            out.extend(parts)
+        except PREVIEW_ERRORS as exc:
+            warnings.append('挂接预览失败 · '+str(slot or joint)+' / '+target+' · '+str(exc))
+    return out
 
 def preview_recipe(recipe,mesh_override=None,*,graph_class=PreviewGraph):
-    key=json.dumps(['visible-parts-v12',recipe,mesh_override],sort_keys=True)
+    key=json.dumps(['visible-parts-v13',recipe,mesh_override],sort_keys=True)
     cached_path=cache_path('preview',key)
     cached=read_cache(cached_path)
     if cached and valid(cached['stamps']):return cached['result']
@@ -192,30 +229,20 @@ def preview_recipe(recipe,mesh_override=None,*,graph_class=PreviewGraph):
     notes=[] if recipe.get('host_visible') else None
     def load_idle():
         return idle_offsets(graph,mesh['nodes'],info,read_pdx_tree)
-    from infantry_pose import infantry,skeleton,declared_idle,apply_pose
+    from infantry_pose import infantry,skeleton
     tree=read_pdx_tree(info['path'])
     parts=decode_mesh(info['path'],settings,host_notes=notes,load_idle=load_idle,tree=tree)
-    weapon_context=None
     if any(infantry(b['name'] for b in bones) for bones in skeleton(tree)):
-        from scene_transform import anchors
-        points=anchors(tree)
-        try:
-            clip=declared_idle(info['path'],recipe.get('dependency_roots',[]),nodes=mesh['nodes'],graph=graph)
-            if not apply_pose(tree,parts,clip,read_pdx_tree,points,normalize=True):
-                warnings.append('没有找到人物待机动画，显示绑定姿势。')
-        except (OSError,ValueError,IndexError,KeyError,TypeError,OverflowError):
-            warnings.append('无法匹配人物待机动画，显示绑定姿势。')
-        try:
-            extra,weapon_context=weapon_parts(graph,entity['nodes'],points)
-            parts.extend(extra)
-        except (OSError,ValueError,IndexError,KeyError,TypeError,OverflowError,struct.error) as exc:
-            warnings.append('手持挂接预览失败 · '+str(exc))
+        points,posed=pose_points(graph,entity['nodes'],mesh,info,tree,parts,warnings)
+        parts.extend(attachment_parts(graph,entity['nodes'],points,warnings,
+                                      posed=posed,parents=(entity['name'],)))
     textures={}
     for part in parts:
+        context=part.pop('_texture_source',info['relative'])
         texture=part.pop('texture_override',None) or part['diffuse']
         if not texture:continue
         try:
-            file=graph.file(texture,weapon_context if 'attachment' in part else info['relative'])['path']
+            file=graph.file(texture,context)['path']
             if file not in textures:
                 p=Path(file)
                 if p.stat().st_size>32*1024*1024:raise ValueError('贴图超过预览上限')

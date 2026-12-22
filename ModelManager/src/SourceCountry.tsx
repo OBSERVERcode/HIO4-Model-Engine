@@ -12,7 +12,7 @@ export default function SourceCountry({state,model,original,change}:Props){
  const [open,setOpen]=useState(false);
  const tag=model._sourceChange?.tag||original;
  return <>
-  <Button size="small" icon={<Edit16Regular/>} data-edit-origin aria-label={t("编辑来源国家")} onClick={()=>setOpen(true)}>{t("编辑")}</Button>
+  <Button size="small" icon={<Edit16Regular/>} data-edit-origin title={t("编辑来源国家")} aria-label={t("编辑来源国家")} onClick={()=>setOpen(true)}/>
   {open&&<Picker state={state} model={model} original={original} current={tag} close={()=>setOpen(false)} change={change}/>}
  </>;
 }
@@ -54,7 +54,7 @@ function Picker({state,model,original,current,close,change}:Props&{current:strin
       <label><input type="radio" name="origin-scope" checked={scope==='model'} onChange={()=>setScope('model')}/> {t("仅此型号，移出原家族并独立为基础型号")}</label>
       <label><input type="radio" name="origin-scope" checked={scope==='family'} onChange={()=>setScope('family')}/> {t("整个型号家族，共 {0} 个型号",others.length+1)}</label>
      </div>}
-     <p className="sharing-tip">{t("保留使用国家和各国配置。保存型号后生效。")}</p>
+     <p className="sharing-tip">{t("启用的型号始终供来源国使用。保存后保留原使用国家和各国配置。")}</p>
     </DialogContent>
     <DialogActions>
      <Button onClick={close}>{t("取消")}</Button>

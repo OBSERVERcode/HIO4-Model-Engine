@@ -296,7 +296,7 @@ def workshop_files(plan, final, project, dependencies, enhanced=True):
     return patch
 
 
-def export_cross(state,root,*,all_active=False,preview_only=False,standalone=False,options=None,review=None):
+def export_cross(state,root,*,all_active=False,preview_only=False,standalone=False,options=None,review=None,_intermediate=False,effects=False):
     enhanced=not options or options["mode"]=="enhanced"
     if options:state={**state,"project":{**state["project"],"mod_name":options["name"]}}
     from independent_assets import protect,stage
@@ -514,7 +514,7 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
     def ranked(rows):
         return list(assign_recipients(rows,library,recipients,lambda tag,eq:config(state,tag,eq).get('默认')))
     pending=ranked(pending)
-    if all_active and state['project'].get('tier_inheritance'):
+    if all_active and (state['project'].get('tier_inheritance') or state['project'].get('tier_preferences')):
         from explicit_inheritance import fill_equipment
         public=[]
         if state['project'].get('cross_native','').strip():
@@ -522,9 +522,11 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                 entry=Path(tmp)/'public.txt'
                 entry.write_text(shared_header(state['project'])+'\n原生池={作用域=default 装备=check 模型=check_entity}','utf8')
                 public=appearance.compile_input(entry,allow_cross=True)['原生池'][:-1]
-        pending=ranked(fill_equipment(state['project'],pending,library,recipients,public))
+        from hio4_countries import home_tags
+        pending=ranked(fill_equipment(state['project'],pending,library,recipients,public,homes=home_tags(state)))
+    preview_issues=[] if effects and preview_only else None
     warnings_local,overridden=export_checks(state,[dict(card,export_mode=rule.get('mode','managed'))
-        for card,rule in pending]) if all_active else ([],{})
+        for card,rule in pending],preview_issues=preview_issues) if all_active else ([],{})
     for card,rule in pending:
         mode=rule.get('mode','managed')
         reason=''
@@ -562,6 +564,9 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
         render_card(card,rule,reason,False)
 
     header=shared_header(state['project'])
+    if effects and preview_only and not rows and not re.search(r'原生池\s*=',header):
+        from export_effects import summarize
+        return summarize(state,{'原生池':[],'跨国':{'deployments':[]}},[],options,recipients,len(skipped))
     if preview_only and not rows and skipped and not re.search(r'原生池\s*=',header):
         return dict(cross=True,preview=True,models=0,managed=0,native=0,unmapped_count=len(skipped),
                     model_only_fallbacks=0,native_fallbacks=0,revision=state['project']['revision'],
@@ -578,6 +583,9 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                 raise ValueError('公共规则只能填写国家组与原生池')
         entry.write_text(source,'utf8')
         plan=appearance.compile_input(entry,allow_cross=True)
+    if effects and preview_only:
+        from export_effects import summarize
+        return dict(summarize(state,plan,audit,options,recipients,len(skipped)),issues=preview_issues)
     from physical_scene import deliver
     scene_ids={r.get('model_uid') or r['uid'] for r in audit if r.get('export_mode')!='icons'}
     if preview_only:deliver(state,scene_ids)
@@ -622,6 +630,10 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
         from plugin_controls import source_table
         sources,notes=source_table(state['project'])
         warnings.extend(notes)
+    rebuild = standalone or (bool(options or all_active) and (not _intermediate or (options or {}).get('_semantic_input')))
+    if rebuild:
+        from owned_assets import namespace
+        summary['asset_prefix']=namespace(state['project'])
     if review is not None:
         # F4 must preview the final promoted cards, including models without an icon.
         review.update(tags=[tag for _,tag in reviewed],omitted=omitted,active=active,numbers=numbers)
@@ -640,7 +652,35 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
         final=Path(temp)/'patch'
         patch=workshop_files(plan,final,state['project'],dependencies,enhanced)
         deliver(state,scene_ids,patch)
-        if standalone:summary['assets']=stage(state,library,audit,patch)
+        trace = {}
+        if rebuild:
+            summary['assets']=stage(state,library,audit,patch,trace=trace,reference=not standalone)
+            if not standalone:
+                # A sound, attachment or animation can come from a third Mod.
+                # Register only actual providers beyond the selected game and host.
+                base=retained(state['project'])
+                added=[]
+                for provider in map(Path,trace['providers']):
+                    if provider in base:
+                        continue
+                    label=host_mod_name(provider)
+                    if not label:
+                        raise ValueError('物理依赖缺少可识别的 Mod 描述文件 '+provider.name)
+                    if label not in dependencies:
+                        added.append(label)
+                        dependencies.append(label)
+                if added:
+                    descriptor=patch/'descriptor.mod'
+                    text=descriptor.read_text('utf8')
+                    text=re.sub(r'(?m)^dependencies=\{ .* \}$','',text)
+                    descriptor.write_text(text.rstrip()+'\ndependencies={ '+' '.join(map(quoted,dependencies))+' }\n','utf8')
+                    meta=patch/'hio4/manifest.json'
+                    if meta.is_file():
+                        data=json.loads(meta.read_text('utf8'))
+                        data['dependencies']=dependencies
+                        meta.write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
+            if _intermediate:
+                summary['_trace']=trace
         if summary['managed']:
             from plugin_controls import compile_controls
             controls=compile_controls(state['project'])
@@ -674,6 +714,14 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
         (final/'equipment.txt').write_text(source,'utf8')
         (final/'bindings.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),'utf8')
         from mod_export import delivery
+        if rebuild and not _intermediate:
+            from owned_assets import isolate
+            summary['assets'].update(isolate(final,patch,state,audit,plan,trace=trace))
+            warnings.extend(summary['assets']['name_audit']['warnings'])
+            if n:=summary['assets']['name_audit']['material_review']:
+                warnings.append(f'{n} 处依赖网格的内嵌材质不在同目录，需实机复核。详见 resource_map.json 的 material_review。')
+            (final/'bindings.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),'utf8')
+            (final/'appearance.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),'utf8')
         delivery(final,patch,options)
         finish_export(final,target)
     return dict(summary,path=str(target))

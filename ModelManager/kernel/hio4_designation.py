@@ -17,7 +17,7 @@ def spelling(text):
         if prefix=='E' and match[2] not in ('10','50','75'):return match[0]
         # National and pre-1962 naval designations have their own punctuation.
         tail=text[match.start():]
-        if re.match(r'(?:B1(?= Centauro| bis|“半人马)|A109(?=CM)|A129(?![0-9])|F9(?=F)|F2(?=H)|SU-122(?=-54))',tail):
+        if re.match(r'(?:B1(?= Centauro| bis|[ “]半人马)|A(?:9|10)(?= ?巡洋坦克)|A13(?= Mk (?:Ⅰ|Ⅱ|II?\b))|A109(?=CM)|A129(?![0-9])|F9(?=F)|F2(?=H)|SU-122(?=-54))',tail):
             return match[0]
         if match.start() and prefix not in ('E','Mi','MiG','Su') and not re.search('[‐‑‒–—−-]',match[0]):return match[0]
         return prefix+'-'+match[2]

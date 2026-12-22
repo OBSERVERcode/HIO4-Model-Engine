@@ -71,7 +71,8 @@ def ui_catalog(state):
             and not m.get('host_unmapped')}
     plan=include_grants(state,project_plan(state))
     assigned=defaultdict(list)
-    for (uid,tag,role),tier in plan.items():
+    from hio4_tier_plan import entries as tier_entries
+    for (uid,tag,role),tier in tier_entries(plan):
         if tier.get('equipment'):assigned[uid,tag].append(tier['equipment'])
     for (uid,tag),binding in bindings.items():
         rule=binding.get('cross') or {}
@@ -116,13 +117,19 @@ def export_config(project,country,equipment,role,technology,cfg,research_default
     scope=host(project)+'/*/@tech/'+technology
     shared=project.get('interface_configs',{}).get(scope,{}).get('科技',{})
     name1=shared.get('名称') or tech.get('名称') or {}
-    from titles_027f3 import title_value
+    from titles_027f3 import title_value,follows_research
     tech['名称']=title_value(name1,research_defaults)
-    name3=title_value(production.get('名称'),production_defaults)
-    production['名称']=dict(tech['名称']) if name3.get('mode')=='跟随科研' else name3
+    name3=production.get('名称')
+    production['名称']=(dict(tech['名称']) if follows_research(project,'Name3',name3)
+                       else title_value(name3,production_defaults))
     typ=project.get('interface_configs',{}).get(f'{host(project)}/*/@type/{equipment}',{})
     if typ.get('生产',{}).get('副标题'):
         production['副标题']=typ['生产']['副标题']
+    configs=project.get('interface_configs',{})
+    explicit_full=any(configs.get(f'{host(project)}/{scope}/@full',{}).get(equipment)
+                      for scope in ('*',country))
+    if not explicit_full and follows_research(project,'Name4',production.get('副标题')):
+        production['副标题']=dict(tech['名称'])
     from utt_stages import native_production_title
     production['空底盘']=native_production_title(role,equipment)
     if not production.get('模型') or production['模型']=='跟随科研':

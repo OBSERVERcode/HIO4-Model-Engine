@@ -35,8 +35,52 @@ def route_choices(project):
     return choices
 
 
-def expand(project,country,models,groups,eligible):
-    rules=project.get('tier_inheritance',{}).get(host(project),[])
+def validate_preferences(project):
+    profiles=project.get('tier_preferences',{})
+    if not isinstance(profiles,dict):
+        raise ValueError('科技继承设置无效')
+    for cfg in profiles.values():
+        if (not isinstance(cfg,dict) or cfg.keys()-{'history','history_enabled','fill_enabled'}
+                or any(type(cfg.get(k,True))!=bool for k in ('history_enabled','fill_enabled'))
+                or type(cfg.get('history',1))!=int or cfg.get('history',1) not in (1,2,3,-1)):
+            raise ValueError('科技继承开关或范围无效')
+
+
+def effective_rules(project):
+    """Overlay the host-wide history depth without rewriting existing exceptions."""
+    key=host(project)
+    saved=project.get('tier_inheritance',{}).get(key,[])
+    cfg=project.get('tier_preferences',{}).get(key,{})
+    validate_preferences(project)
+    depth=cfg.get('history') if cfg.get('history_enabled',True) else 0
+    allowed={role for role,tiers in route_choices(project).items()
+             if len(tiers)>1 and not tiers[0]['blocked']} if depth else set()
+    # Only host-wide rules own gap filling. Legacy country rows may still set
+    # history depth, but cannot enable, suppress or move the shared boundary.
+    shared={r['role']:r for r in saved if r['tag']=='*'}
+    rules=[]
+    wildcard=set()
+    for item in saved:
+        rule=dict(item)
+        role=rule['role']
+        if rule['tag']!='*':
+            if depth is not None or (not rule.get('history') and (rule.get('fill') or rule.get('start'))):
+                continue
+            common=shared.get(role,{})
+            rule.update(fill=common.get('fill',False),start=common.get('start',''))
+        if not cfg.get('fill_enabled',True):rule.update(fill=False,start='')
+        if depth is not None:rule['history']=depth if role in allowed else 0
+        if rule['tag']=='*':wildcard.add(role)
+        rules.append(rule)
+    rules.extend(dict(tag='*',role=role,fill=False,start='',history=depth)
+                 for role in sorted(allowed-wildcard))
+    # Keep explicit zero history when the role also has a global history rule.
+    active={r['role'] for r in rules if r.get('fill') or r.get('start') or r.get('history')}
+    return [r for r in rules if r['role'] in active]
+
+
+def expand(project,country,models,groups,eligible,*,homes):
+    rules=effective_rules(project)
     if not rules:return
     table=tree(project)
     selected={}
@@ -56,7 +100,10 @@ def expand(project,country,models,groups,eligible):
                 if uid not in eligible or r!=role or slot.get('project_unlock') or (model.get('source_inventory') or {}).get('special_projects'):continue
                 if slot.get('technology')==t['technology']:original[i].append(uid)
         if not original:continue
-        first=min(original)
+        domestic={i:[uid for uid in bucket if homes.get(models[uid].get('family_uid'))==country]
+                  for i,bucket in original.items()}
+        domestic={i:u for i,u in domestic.items() if u}
+        first=min(domestic,default=len(tiers))
         boundary=rule.get('start')
         start=next((i for i,t in enumerate(tiers) if t['id']==boundary),None) if boundary else first
         if start is None:raise ValueError('提前使用的起始科技已失效 '+role)
@@ -64,22 +111,28 @@ def expand(project,country,models,groups,eligible):
         if type(limit)!=int or not -1<=limit<=200:raise ValueError('历史档数无效')
         for i,t in enumerate(tiers):
             eq=t['equipment']
-            if i<first:
-                sources=[first] if i>=start and not groups.get(eq) else []
-            else:
+            if groups.get(eq):
+                donors=original
                 lower=sorted((j for j in original if j<i),reverse=True)
-                if not groups.get(eq):
-                    sources=lower[:1] if rule.get('fill') else []
-                    if sources and limit:sources=lower if limit<0 else lower[:limit+1]
-                else:sources=lower if limit<0 else lower[:limit]
+                sources=lower if limit<0 else lower[:limit]
+                kind='history'
+            elif i<first:
+                donors=domestic
+                sources=[first] if domestic and i>=start else []
+                kind='early'
+            else:
+                donors=domestic
+                lower=sorted((j for j in domestic if j<i),reverse=True)
+                sources=(lower if limit<0 else lower[:limit+1]) if rule.get('fill') else []
+                kind='gap'
             def visual(uid):
                 m=models[uid]
                 return (m.get('source_entity') or uid,m.get('source_mesh_override'),str(m.get('manual_icon') or ''))
             seen={visual(uid) for uid in groups.get(eq,{})}
             for j in sources:
-                for uid in original[j]:
+                for uid in donors[j]:
                     if uid in groups.get(eq,{}) or visual(uid) in seen:continue
                     groups.setdefault(eq,{})[uid]=(role,dict(t,inherited_from=tiers[j]['equipment'],
-                        inherit_kind='early' if j>i else 'history' if i in original else 'gap',
+                        inherit_kind=kind,
                         source_year=tiers[j]['year']))
                     seen.add(visual(uid))

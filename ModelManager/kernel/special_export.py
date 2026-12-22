@@ -89,6 +89,50 @@ def direct_slots(project,wanted):
     return result
 
 
+def registered_grants(project,model,tag,role):
+    """A grouped generic missile may have two explicit equipment aliases.
+    Keep the DLC branch and project as evidence. Do not grant technology.
+    """
+    from registration_groups import active_group
+    group=active_group(model)
+    if not group or tag!=group['country'] or host(project)!='utt' or role!='ballistic_missile_equipment':
+        return []
+    names={name.removesuffix('_entity') for name in group.get('origins',{})}
+    records=[r for r in catalog('utt')[role].get('special',()) if r['equipment'] in names]
+    layers=list(roots(project))
+    if not records or [label for label,_ in layers]!=['UTT','原版']:return []
+    slots=[]
+    for record in records:
+        eq=record['equipment']
+        files=[]
+        for folder,name in [('special_projects/projects',record['file']),('units/equipment','ballistic_missiles.txt')]:
+            path=next((root/'common'/folder/name for _,root in layers if (root/'common'/folder/name).is_file()),None)
+            if not path:return []
+            files.append(path)
+        path,definition=files
+        try:
+            bodies=fields(_projects(path,_version(path)),record['project'])
+            defs=_definitions(definition,_version(definition)).get(eq,())
+        except OSError:return []
+        if len(bodies)!=1 or not isinstance(bodies[0],list) or len(defs)!=1:return []
+        archetypes,years,line=defs[0]
+        if archetypes!=[role] or len(years)!=1 or not str(years[0]).isdigit():return []
+        outputs=fields(bodies[0],'project_output')
+        if len(outputs)!=1 or not isinstance(outputs[0],list):return []
+        grants=[]
+        for block in fields(outputs[0],'enable_equipments'):
+            if not isinstance(block,list) or len(block)!=2:continue
+            limits=fields(block,'limit')
+            if len(limits)!=1 or not isinstance(limits[0],list) or len(limits[0])!=1:continue
+            cond=limits[0][0]
+            if (cond['key'],cond['op'],cond['value'])!=('has_dlc','=','Gotterdammerung'):continue
+            grants.extend(n['line'] for n in block if not n['key'] and n['value']==eq)
+        if len(grants)!=1:return []
+        evidence=dict(record,line=grants[0],dlc=['Gotterdammerung'],equipment_file=definition.name,equipment_line=line)
+        slots.append(dict(mode='project',equipment=eq,technology='',year=int(years[0]),project_unlock=evidence))
+    return slots
+
+
 def include_grants(state,plan):
     """Add only direct project targets absent from the ordinary plan. Keep saved state unchanged."""
     if host(state['project'])!='vanilla':return plan

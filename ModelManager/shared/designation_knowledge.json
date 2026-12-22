@@ -1,0 +1,4871 @@
+{
+  "version": 1,
+  "origin": "Major9/Recommended10/final/short8.json · master",
+  "records": {
+    "Raketenjagdpanzer 1": {
+      "short": "RakJPz 1",
+      "full": "1型反坦克导弹发射车（RakJPz 1）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Raketenjagdpanzer 2": {
+      "short": "RakJPz 2",
+      "full": "2型反坦克导弹发射车（RakJPz 2）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV102 Striker": {
+      "short": "FV102 打击者",
+      "full": "FV102“打击者”反坦克导弹发射车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Land Rover MILAN": {
+      "short": "路虎（米兰）",
+      "full": "路虎反坦克导弹发射车（米兰）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Jaguar 1 HOT": {
+      "short": "美洲豹 1（霍特）",
+      "full": "“美洲豹”1反坦克导弹发射车（霍特）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Volkswagen Iltis MILAN": {
+      "short": "伊尔蒂斯（米兰）",
+      "full": "大众“伊尔蒂斯”反坦克导弹发射车（米兰）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "9P149 Shturm-S": {
+      "short": "9P149 风暴-S",
+      "full": "9P149“风暴-S”反坦克导弹发射车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M901 ITV": {
+      "short": "M901",
+      "full": "M901改进型陶式导弹发射车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "VAB MEPHISTO": {
+      "short": "VAB 梅菲斯托",
+      "full": "VAB“梅菲斯托”反坦克导弹发射车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "VCC-1 TUA": {
+      "short": "VCC-1 TUA",
+      "full": "VCC-1 TUA反坦克导弹发射车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Jaguar 2 TOW": {
+      "short": "美洲豹 2（陶式）",
+      "full": "“美洲豹”2反坦克导弹发射车（陶式）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BJ212 (HJ-8)": {
+      "short": "BJ212（红箭-8）",
+      "full": "北京BJ212反坦克导弹发射车（红箭-8）",
+      "source": "",
+      "status": "组合待核",
+      "url": ""
+    },
+    "FV603 Saracen": {
+      "short": "FV603 撒拉逊",
+      "full": "FV603“撒拉逊”装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-13 VTT": {
+      "short": "AMX-13 VTT",
+      "full": "AMX-13 VTT装甲输送车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "BTR-50 family": {
+      "short": "BTR-50",
+      "full": "BTR-50系列装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BTR-40B": {
+      "short": "BTR-40B",
+      "full": "BTR-40B装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BTR-60P": {
+      "short": "BTR-60P",
+      "full": "BTR-60P装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M113 armored personnel carrier": {
+      "short": "M113",
+      "full": "M113装甲输送车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M113A2": {
+      "short": "M113A2",
+      "full": "M113A2装甲输送车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M113A3": {
+      "short": "M113A3",
+      "full": "M113A3装甲输送车",
+      "source": "M113A3 Armored Personnel Carrier",
+      "status": "官方资料用名",
+      "url": "https://asc.army.mil/docs/wsh2/1989-wsh.pdf#page=25"
+    },
+    "M113 early": {
+      "short": "M113（早期）",
+      "full": "M113装甲输送车（早期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M113 A1 G": {
+      "short": "M113A1G",
+      "full": "M113A1G装甲输送车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "FV432": {
+      "short": "FV432",
+      "full": "FV432装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M113A1 (Italian livery)": {
+      "short": "M113A1（意大利涂装）",
+      "full": "M113A1装甲输送车（意大利涂装）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "BTR-60PB": {
+      "short": "BTR-60PB",
+      "full": "BTR-60PB装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 63 (YW531A)": {
+      "short": "63式输送车（YW531A）",
+      "full": "63式装甲输送车（YW531A）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 63 (YW531C)": {
+      "short": "63式输送车（YW531C）",
+      "full": "63式装甲输送车（YW531C）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "BMD-1": {
+      "short": "BMD-1",
+      "full": "BMD-1空降战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "MT-LB": {
+      "short": "MT-LB",
+      "full": "MT-LB多用途履带式装甲牵引车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BTR-70": {
+      "short": "BTR-70",
+      "full": "BTR-70装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat 6614": {
+      "short": "菲亚特6614",
+      "full": "菲亚特6614装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "LVTP-7": {
+      "short": "LVTP-7",
+      "full": "LVTP-7履带式两栖输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 73 APC": {
+      "short": "73式装甲输送车",
+      "full": "73式装甲人员输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BTR-D": {
+      "short": "BTR-D",
+      "full": "BTR-D空降装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Saxon": {
+      "short": "撒克逊",
+      "full": "“撒克逊”装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV103 Spartan": {
+      "short": "FV103 斯巴达人",
+      "full": "FV103“斯巴达人”装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "TPz 1 Fuchs MILAN": {
+      "short": "TPz 1 狐（米兰）",
+      "full": "TPz 1“狐”式装甲输送车（米兰）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "TPz 1 Fuchs": {
+      "short": "TPz 1 狐",
+      "full": "TPz 1“狐”式装甲输送车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "VAB": {
+      "short": "VAB",
+      "full": "VAB装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "VAB T20/13": {
+      "short": "VAB T20/13",
+      "full": "VAB T20/13装甲车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "VCC-1 Camillino": {
+      "short": "VCC-1 卡米利诺",
+      "full": "VCC-1“卡米利诺”装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BMD-2": {
+      "short": "BMD-2",
+      "full": "BMD-2空降战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BTR-80": {
+      "short": "BTR-80",
+      "full": "BTR-80装甲输送车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "BMD-3": {
+      "short": "BMD-3",
+      "full": "BMD-3空降战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "WZ-551": {
+      "short": "WZ-551",
+      "full": "WZ-551轮式装甲车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "ZSD-89 II": {
+      "short": "ZSD-89Ⅱ",
+      "full": "89式装甲输送车（ZSD-89Ⅱ）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Schützenpanzer Lang HS 30": {
+      "short": "HS 30",
+      "full": "HS 30长车体步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV432 RARDEN": {
+      "short": "FV432（RARDEN机炮）",
+      "full": "FV432装甲输送车（RARDEN机炮）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BMP-1": {
+      "short": "BMP-1",
+      "full": "BMP-1步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BMP-1P": {
+      "short": "BMP-1P",
+      "full": "BMP-1P步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Marder 1": {
+      "short": "黄鼠狼 1",
+      "full": "“黄鼠狼”1步兵战车",
+      "source": "Schützenpanzer Marder 1",
+      "status": "官方资料用名",
+      "url": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/schuetzenpanzer-marder"
+    },
+    "AMX-10P": {
+      "short": "AMX-10P",
+      "full": "AMX-10P步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Marder 1A1": {
+      "short": "黄鼠狼 1A1",
+      "full": "“黄鼠狼”1A1步兵战车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "BMP-2": {
+      "short": "BMP-2",
+      "full": "BMP-2步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M2 Bradley": {
+      "short": "M2 布雷德利",
+      "full": "M2“布雷德利”步兵战车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Marder 1A2": {
+      "short": "黄鼠狼 1A2",
+      "full": "“黄鼠狼”1A2步兵战车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "BMP-3": {
+      "short": "BMP-3",
+      "full": "BMP-3步兵战车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "FV510 Warrior": {
+      "short": "FV510 武士",
+      "full": "FV510“武士”步兵战车",
+      "source": "Warrior infantry fighting vehicle",
+      "status": "官方资料用名",
+      "url": "https://www.army.mod.uk/learn-and-explore/equipment/combat-vehicles/warrior/"
+    },
+    "FV510 Warrior (ERA)": {
+      "short": "FV510 武士（反应装甲）",
+      "full": "FV510“武士”步兵战车（反应装甲）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Warrior MILAN": {
+      "short": "武士（米兰）",
+      "full": "“武士”步兵战车（米兰）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Marder 1A3": {
+      "short": "黄鼠狼 1A3",
+      "full": "“黄鼠狼”1A3步兵战车",
+      "source": "Schützenpanzer Marder 1A3",
+      "status": "官方资料用名",
+      "url": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/schuetzenpanzer-marder"
+    },
+    "Type 89 IFV": {
+      "short": "89式装甲战斗车",
+      "full": "89式装甲战斗车",
+      "source": "89式装甲戦闘車",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/gsdf/equipment/ve/"
+    },
+    "Marder 2 (prototype)": {
+      "short": "黄鼠狼 2（原型）",
+      "full": "“黄鼠狼”2步兵战车（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "BM-21 Grad": {
+      "short": "BM-21 冰雹",
+      "full": "BM-21“冰雹”多管火箭炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "LARS 1": {
+      "short": "LARS 1",
+      "full": "LARS 1轻型多管火箭炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BM-27 Uragan": {
+      "short": "BM-27 飓风",
+      "full": "BM-27“飓风”多管火箭炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 75 130 mm MLRS": {
+      "short": "75式火箭炮",
+      "full": "75式130毫米自行多管火箭炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "LARS 2": {
+      "short": "LARS 2",
+      "full": "LARS 2轻型多管火箭炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M270 MLRS": {
+      "short": "M270",
+      "full": "M270多管火箭炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "MARS (M270 MLRS)": {
+      "short": "MARS（M270）",
+      "full": "MARS多管火箭炮（M270）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV701 Ferret Mk 2": {
+      "short": "FV701 雪貂 Mk 2",
+      "full": "FV701“雪貂”Mk 2装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BRDM-1": {
+      "short": "BRDM-1",
+      "full": "BRDM-1装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV601 Saladin": {
+      "short": "FV601 萨拉丁",
+      "full": "FV601“萨拉丁”装甲车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panhard AML-60": {
+      "short": "潘哈德AML-60",
+      "full": "潘哈德AML-60装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panhard AML-90": {
+      "short": "潘哈德AML-90",
+      "full": "潘哈德AML-90装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BRDM-2": {
+      "short": "BRDM-2",
+      "full": "BRDM-2装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat 6616": {
+      "short": "菲亚特6616",
+      "full": "菲亚特6616装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV101 Scorpion": {
+      "short": "FV101 蝎",
+      "full": "FV101“蝎”式轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV107 Scimitar": {
+      "short": "FV107 弯刀",
+      "full": "FV107“弯刀”装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV721 Fox": {
+      "short": "FV721 狐",
+      "full": "FV721“狐”式装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Volkswagen Iltis (reconnaissance)": {
+      "short": "伊尔蒂斯 侦察车",
+      "full": "大众“伊尔蒂斯”侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 87 RCV": {
+      "short": "87式侦察车",
+      "full": "87式侦察警戒车",
+      "source": "87式偵察警戒車",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/gsdf/neae/6d/equipment_detail_03.htm"
+    },
+    "Magirus-Deutz Jupiter": {
+      "short": "木星 卡车",
+      "full": "马基路斯-道依茨“木星”卡车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Ural-375D": {
+      "short": "乌拉尔-375D",
+      "full": "乌拉尔-375D军用卡车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M577G": {
+      "short": "M577G",
+      "full": "M577G装甲指挥车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Alvis Stalwart": {
+      "short": "壮汉",
+      "full": "阿尔维斯“壮汉”两栖运输车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "MAN KAT1 6×6": {
+      "short": "曼恩KAT1 6×6",
+      "full": "曼恩KAT1型6×6军用卡车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Ural-4320": {
+      "short": "乌拉尔-4320",
+      "full": "乌拉尔-4320军用卡车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Volkswagen Iltis (command)": {
+      "short": "伊尔蒂斯 指挥车",
+      "full": "大众“伊尔蒂斯”指挥车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "PT-76": {
+      "short": "PT-76",
+      "full": "PT-76水陆两栖坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-13": {
+      "short": "AMX-13",
+      "full": "AMX-13轻型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "AMX-13/90": {
+      "short": "AMX-13/90",
+      "full": "AMX-13/90轻型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M42A1 Duster": {
+      "short": "M42A1 除尘者",
+      "full": "M42A1“除尘者”自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-13 Harpon": {
+      "short": "AMX-13 鱼叉",
+      "full": "AMX-13“鱼叉”反坦克导弹型轻型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M41 Walker Bulldog": {
+      "short": "M41 沃克猛犬",
+      "full": "M41“沃克猛犬”轻型坦克",
+      "source": "M41（華克猛犬）戰車",
+      "status": "机构报道用名",
+      "url": "https://www.taichung.gov.tw/media/268349/4911493771.pdf#page=3"
+    },
+    "M41A1": {
+      "short": "M41A1 沃克猛犬",
+      "full": "M41A1“沃克猛犬”轻型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Hotchkiss M201 (106 mm)": {
+      "short": "M201（106毫米炮）",
+      "full": "霍奇基斯M201越野车（106毫米无后坐力炮）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat Campagnola AR 59 (M40A1)": {
+      "short": "AR 59（M40A1）",
+      "full": "菲亚特AR 59越野车（M40A1无后坐力炮）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "ASU-85": {
+      "short": "ASU-85",
+      "full": "ASU-85空降自行反坦克炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "PT-76B": {
+      "short": "PT-76B",
+      "full": "PT-76B水陆两栖坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Schützenpanzer Kurz 11-2": {
+      "short": "11-2侦察车",
+      "full": "11-2型短车体装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M113 (120 mm mortar)": {
+      "short": "M113迫击炮（120毫米）",
+      "full": "M113自行迫击炮（120毫米）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 60 106 mm Recoilless Gun": {
+      "short": "60式无后坐力炮",
+      "full": "60式自行106毫米无后坐力炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 62-I": {
+      "short": "62-Ⅰ式轻坦",
+      "full": "62-Ⅰ式轻型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 62": {
+      "short": "62式轻坦",
+      "full": "62式轻型坦克",
+      "source": "62式轻型坦克",
+      "status": "机构报道用名",
+      "url": "https://hrbzx.gov.cn/uploads/site2/20211118/70b5e86b00fd22ffdc7b04.pdf#page=92"
+    },
+    "Type 63": {
+      "short": "63式水陆坦克",
+      "full": "63式水陆坦克",
+      "source": "63式水陆坦克",
+      "status": "机构报道用名",
+      "url": "https://www.81.mil.cn/bq_208581/16450972.html"
+    },
+    "M551 Sheridan": {
+      "short": "M551 谢里登",
+      "full": "M551“谢里登”装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M551A1 Sheridan (TTS)": {
+      "short": "M551A1 谢里登（热成像）",
+      "full": "M551A1“谢里登”装甲侦察车（热成像瞄准镜）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FV712 Ferret Mk 5 Swingfire": {
+      "short": "FV712 雪貂 Mk 5",
+      "full": "FV712“雪貂”Mk 5反坦克导弹发射车（Swingfire）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "2S1 Gvozdika": {
+      "short": "2S1 康乃馨",
+      "full": "2S1“康乃馨”自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "9P148 Konkurs carrier": {
+      "short": "9P148 竞赛",
+      "full": "9P148“竞赛”反坦克导弹发射车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Spähpanzer Luchs A1": {
+      "short": "山猫 A1",
+      "full": "“山猫”A1装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Spähpanzer Luchs A2": {
+      "short": "山猫 A2",
+      "full": "“山猫”A2装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Land Rover L6 WOMBAT": {
+      "short": "路虎（L6）",
+      "full": "路虎越野车（L6无后坐力炮）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "2S9 Nona-S": {
+      "short": "2S9 诺娜-S",
+      "full": "2S9“诺娜-S”自行迫榴炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-10 RC": {
+      "short": "AMX-10 RC",
+      "full": "AMX-10 RC轮式装甲侦察车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "AMX-10 rc surblindage": {
+      "short": "AMX-10 RC（附加装甲）",
+      "full": "AMX-10 RC轮式装甲侦察车（附加装甲）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "ERC 90 F4 Sagaie": {
+      "short": "ERC 90 F4 标枪",
+      "full": "ERC 90 F4“标枪”装甲侦察车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Wiesel 1 MK 20": {
+      "short": "鼬鼠 1（20毫米炮）",
+      "full": "“鼬鼠”1武器运载车（20毫米机炮）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Wiesel 1 TOW": {
+      "short": "鼬鼠 1（陶式）",
+      "full": "“鼬鼠”1反坦克导弹发射车（陶式）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "E-10 anti aircraft camouflage": {
+      "short": "E-10高炮（迷彩）",
+      "full": "E-10自行高射炮（迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-10 anti aircraft grey": {
+      "short": "E-10高炮（灰色）",
+      "full": "E-10自行高射炮（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-10 self propelled gun camouflage": {
+      "short": "E-10自行火炮（迷彩）",
+      "full": "E-10自行火炮（迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-10 self propelled gun grey": {
+      "short": "E-10自行火炮（灰色）",
+      "full": "E-10自行火炮（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-10 light tank camouflage": {
+      "short": "E-10轻坦（迷彩）",
+      "full": "E-10轻型坦克（迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-10 light tank grey": {
+      "short": "E-10轻坦（灰色）",
+      "full": "E-10轻型坦克（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-10 tank destroyer camouflage": {
+      "short": "E-10歼击车（迷彩）",
+      "full": "E-10坦克歼击车（迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-10 tank destroyer grey": {
+      "short": "E-10歼击车（灰色）",
+      "full": "E-10坦克歼击车（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Marder VTS 1 (prototype)": {
+      "short": "黄鼠狼 VTS 1",
+      "full": "“黄鼠狼”VTS 1试验车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Ru 251": {
+      "short": "Ru 251（原型）",
+      "full": "Ru 251轻型侦察坦克（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 flakpanzer grey": {
+      "short": "E-75高炮（灰色）",
+      "full": "E-75自行高射炮（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 flakpanzer woodland": {
+      "short": "E-75高炮（林地迷彩）",
+      "full": "E-75自行高射炮（林地迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 panzerhaubitze grey": {
+      "short": "E-75自榴炮（灰色）",
+      "full": "E-75自行榴弹炮（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 panzerhaubitze woodland": {
+      "short": "E-75自榴炮（林地迷彩）",
+      "full": "E-75自行榴弹炮（林地迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 standardpanzer grey": {
+      "short": "E-75坦克（灰色）",
+      "full": "E-75标准坦克（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 standardpanzer woodland": {
+      "short": "E-75坦克（林地迷彩）",
+      "full": "E-75标准坦克（林地迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 jagdpanzer grey": {
+      "short": "E-75歼击车（灰色）",
+      "full": "E-75坦克歼击车（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-75 jagdpanzer woodland": {
+      "short": "E-75歼击车（林地迷彩）",
+      "full": "E-75坦克歼击车（林地迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Centurion Mk 5": {
+      "short": "百夫长 Mk 5",
+      "full": "“百夫长”Mk 5坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Centurion Mk 6": {
+      "short": "百夫长 Mk 6",
+      "full": "“百夫长”Mk 6坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Chieftain Mk 2": {
+      "short": "酋长 Mk 2",
+      "full": "“酋长”Mk 2主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Chieftain Mk 5": {
+      "short": "酋长 Mk 5",
+      "full": "“酋长”Mk 5主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Leopard 1": {
+      "short": "豹 1",
+      "full": "“豹”1主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M47 Patton": {
+      "short": "M47 巴顿",
+      "full": "M47“巴顿”坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M48A2 Patton": {
+      "short": "M48A2 巴顿",
+      "full": "M48A2“巴顿”坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Leopard 1A1": {
+      "short": "豹 1A1",
+      "full": "“豹”1A1主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Leopard 1A2": {
+      "short": "豹 1A2",
+      "full": "“豹”1A2主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "AMX-105 AU 50": {
+      "short": "AMX-105 AU 50",
+      "full": "AMX-105 AU 50自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M42 Duster": {
+      "short": "M42 除尘者",
+      "full": "M42“除尘者”自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M48 Patton": {
+      "short": "M48 巴顿",
+      "full": "M48“巴顿”坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M48A1 Patton": {
+      "short": "M48A1 巴顿",
+      "full": "M48A1“巴顿”坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M48A2GA2": {
+      "short": "M48A2GA2 巴顿",
+      "full": "M48A2GA2“巴顿”坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "SU-122-54": {
+      "short": "SU-122-54",
+      "full": "SU-122-54自行火炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "ZSU-57-2": {
+      "short": "ZSU-57-2",
+      "full": "ZSU-57-2自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M50 Ontos": {
+      "short": "M50 昂图斯",
+      "full": "M50“昂图斯”自行无后坐力炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "T-55": {
+      "short": "T-55",
+      "full": "T-55中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "T-55A": {
+      "short": "T-55A",
+      "full": "T-55A中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M60": {
+      "short": "M60",
+      "full": "M60主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M60A1": {
+      "short": "M60A1",
+      "full": "M60A1主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M60A3": {
+      "short": "M60A3",
+      "full": "M60A3主战坦克",
+      "source": "M60A3戰車",
+      "status": "官方资料用名",
+      "url": "https://www.mnd.gov.tw/en/File/56107#page=3"
+    },
+    "Type 59-I": {
+      "short": "59-Ⅰ式坦克",
+      "full": "59-Ⅰ式中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 59 (ZTZ-59)": {
+      "short": "ZTZ-59",
+      "full": "1959年式中型坦克",
+      "source": "1959年式中型坦克",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/jfjbmap/content/1/2018-06/01/10/2018060110_pdf.pdf#page=1"
+    },
+    "Type 61": {
+      "short": "61式坦克",
+      "full": "61式坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 74": {
+      "short": "74式坦克",
+      "full": "74式坦克",
+      "source": "74式戦車",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/gsdf/equipment/ve/"
+    },
+    "T-62": {
+      "short": "T-62",
+      "full": "T-62主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M107 175 mm SPG": {
+      "short": "M107（175毫米）",
+      "full": "M107型175毫米自行加农炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M107 self-propelled gun": {
+      "short": "M107",
+      "full": "M107自行加农炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M109G 155mm": {
+      "short": "M109G（155毫米）",
+      "full": "M109G型155毫米自行榴弹炮",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M109L 155mm": {
+      "short": "M109L",
+      "full": "M109L型155毫米自行榴弹炮",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M109 howitzer": {
+      "short": "M109",
+      "full": "M109自行榴弹炮",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M109A2": {
+      "short": "M109A2",
+      "full": "M109A2式155毫米自行榴弹炮",
+      "source": "M109A2式155公厘自走砲",
+      "status": "官方资料用名",
+      "url": "https://www.mnd.gov.tw/en/File/33691#page=105"
+    },
+    "M109A6 Paladin": {
+      "short": "M109A6 帕拉丁",
+      "full": "M109A6“帕拉丁”155毫米自行榴弹炮",
+      "source": "M109A6“帕拉丁”155毫米自行榴弹炮",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/bq_208581/9865109.html"
+    },
+    "M109A3G": {
+      "short": "M109A3G",
+      "full": "M109A3G自行榴弹炮",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M109G": {
+      "short": "M109G",
+      "full": "M109G自行榴弹炮",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M110 203 mm SPH": {
+      "short": "M110",
+      "full": "M110型203毫米自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M110A2 203 mm SPH": {
+      "short": "M110A2",
+      "full": "M110A2型203毫米自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M110A2G": {
+      "short": "M110A2G",
+      "full": "M110A2G自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Challenger 2": {
+      "short": "挑战者 2",
+      "full": "“挑战者”2主战坦克",
+      "source": "“挑战者”2主战坦克",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/gfbmap/content/21/2021-03/19/04/2021031904_pdf.pdf#page=1"
+    },
+    "Chieftain Mk 10": {
+      "short": "酋长 Mk 10",
+      "full": "“酋长”Mk 10主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Challenger 1": {
+      "short": "挑战者 1",
+      "full": "“挑战者”1主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Chieftain Mk 11": {
+      "short": "酋长 Mk 11",
+      "full": "“酋长”Mk 11主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "FV433 Abbot": {
+      "short": "FV433 修道院长",
+      "full": "FV433“修道院长”自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Kanonenjagdpanzer 90 mm": {
+      "short": "90毫米歼击车",
+      "full": "90毫米炮式坦克歼击车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "ZSU-23-4 Shilka": {
+      "short": "ZSU-23-4 石勒喀河",
+      "full": "ZSU-23-4“石勒喀河”23毫米四联自行高炮",
+      "source": "ZSU-23-4“石勒喀河”23毫米四联自行高炮",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/yw_208727/16467840.html"
+    },
+    "ZSU-23-4 Shilka (camouflage)": {
+      "short": "ZSU-23-4 石勒喀河（迷彩）",
+      "full": "ZSU-23-4“石勒喀河”自行高射炮（迷彩）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "ZSU-23-4M Biryusa": {
+      "short": "ZSU-23-4M 比留萨",
+      "full": "ZSU-23-4M“比留萨”自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-30B": {
+      "short": "AMX-30B",
+      "full": "AMX-30B主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-30B2": {
+      "short": "AMX-30B2",
+      "full": "AMX-30B2主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-30B2 BRENUS": {
+      "short": "AMX-30B2（BRENUS）",
+      "full": "AMX-30B2主战坦克（BRENUS反应装甲）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M163 VADS": {
+      "short": "M163 火神",
+      "full": "M163“火神”自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M163A1 VADS": {
+      "short": "M163A1 火神",
+      "full": "M163A1“火神”自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "T-64A": {
+      "short": "T-64A",
+      "full": "T-64A主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-64B": {
+      "short": "T-64B",
+      "full": "T-64B主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-64BV": {
+      "short": "T-64BV",
+      "full": "T-64BV主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 63 37 mm SPAAG": {
+      "short": "63式双37高炮",
+      "full": "63式双管37毫米自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AMX-13 DCA": {
+      "short": "AMX-13 DCA",
+      "full": "AMX-13 DCA自行高射炮",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 70 122 mm SPH": {
+      "short": "70式122毫米自榴炮",
+      "full": "70式122毫米自行榴弹炮",
+      "source": "70式122mm自行榴弹炮",
+      "status": "机构报道用名",
+      "url": "https://www.xlgl.gov.cn/eportal/ui?articleKey=f9f87fbebda247d3895b59d7f4e36b0b&columnId=15c99e9ab8a245c5864a3b7ba2ab1f69&pageId=550aa0b1312947ea9d9e6b9b067ff955"
+    },
+    "2S3 Akatsiya": {
+      "short": "2S3 金合欢",
+      "full": "2S3“金合欢”自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "2S3 Akatsiya (Chinese livery)": {
+      "short": "2S3 金合欢（中国涂装）",
+      "full": "2S3“金合欢”自行榴弹炮（中国涂装）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "2S3M Akatsiya": {
+      "short": "2S3M 金合欢",
+      "full": "2S3M“金合欢”自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Leopard 1A3": {
+      "short": "豹 1A3",
+      "full": "“豹”1A3主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 69": {
+      "short": "69式坦克",
+      "full": "69式中型坦克",
+      "source": "69式中型坦克",
+      "status": "官方资料用名",
+      "url": "https://wap.sasac.gov.cn/n4470048/n29955503/n31729007/n31729012/c31729516/content.html"
+    },
+    "T-72": {
+      "short": "T-72",
+      "full": "T-72主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 79 (ZTZ-79)": {
+      "short": "ZTZ-79",
+      "full": "79式主战坦克（ZTZ-79）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72 Desert": {
+      "short": "T-72（沙漠）",
+      "full": "T-72主战坦克（沙漠涂装）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72 Ural": {
+      "short": "T-72 乌拉尔",
+      "full": "T-72“乌拉尔”主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72A": {
+      "short": "T-72A",
+      "full": "T-72A主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72B": {
+      "short": "T-72B",
+      "full": "T-72B主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72BV": {
+      "short": "T-72BV",
+      "full": "T-72BV主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72B obr. 1989": {
+      "short": "T-72B（1989年型）",
+      "full": "T-72B主战坦克（1989年型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72B3": {
+      "short": "T-72B3",
+      "full": "T-72B3主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72B3 Model 2016": {
+      "short": "T-72B3（2016年型）",
+      "full": "T-72B3主战坦克（2016年型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Leopard 1A4": {
+      "short": "豹 1A4",
+      "full": "“豹”1A4主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M150 I-TOW": {
+      "short": "M150（改进型陶式）",
+      "full": "M150反坦克导弹发射车（改进型陶式）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 74 105 mm self-propelled howitzer": {
+      "short": "74式105毫米自榴炮",
+      "full": "74式105毫米自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 75 155 mm SPH": {
+      "short": "75式155毫米自榴炮",
+      "full": "75式155毫米自行榴弹炮",
+      "source": "75式自走155mmりゅう弾砲",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/gsdf/nae/2d/kuniwomamoru/soubihin/souki/75jisouryuudannpou.htm"
+    },
+    "2S7 Pion": {
+      "short": "2S7 芍药",
+      "full": "2S7“芍药”自行加农炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Flakpanzer Gepard": {
+      "short": "猎豹 高炮",
+      "full": "“猎豹”自行高射炮",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-80": {
+      "short": "T-80",
+      "full": "T-80主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "T-80B": {
+      "short": "T-80B",
+      "full": "T-80B主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-80BV": {
+      "short": "T-80BV",
+      "full": "T-80BV主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-80U": {
+      "short": "T-80U",
+      "full": "T-80U主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "AMX-30 AuF1": {
+      "short": "AMX-30 AuF1",
+      "full": "AMX-30 AuF1自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Roland (tracked)": {
+      "short": "罗兰（履带式）",
+      "full": "“罗兰”防空导弹系统（履带式）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Roland (wheeled)": {
+      "short": "罗兰（轮式）",
+      "full": "“罗兰”防空导弹系统（轮式）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Leopard 2": {
+      "short": "豹 2",
+      "full": "“豹”2主战坦克",
+      "source": "Kampfpanzer Leopard 2",
+      "status": "官方资料用名",
+      "url": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/leopard-2"
+    },
+    "Leopard 2A1": {
+      "short": "豹 2A1",
+      "full": "“豹”2A1主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "VAB VDAA": {
+      "short": "VAB VDAA",
+      "full": "VAB VDAA防空装甲车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M1 Abrams": {
+      "short": "M1 艾布拉姆斯",
+      "full": "M1“艾布拉姆斯”主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M1A1 Abrams": {
+      "short": "M1A1 艾布拉姆斯",
+      "full": "M1A1“艾布拉姆斯”主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M1A2 Abrams": {
+      "short": "M1A2 艾布拉姆斯",
+      "full": "M1A2“艾布拉姆斯”主战坦克",
+      "source": "M1A2 Abrams",
+      "status": "官方资料用名",
+      "url": "https://www.benning.army.mil/infantry/ARTB/RSLC/content/pdf/20240321%20Vehicle%20Identification%20Study%20Guide_Updated.pdf#page=42"
+    },
+    "OF-40": {
+      "short": "OF-40",
+      "full": "OF-40主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "OF-40 Mk 2": {
+      "short": "OF-40 Mk 2",
+      "full": "OF-40 Mk 2主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "2K22 Tunguska": {
+      "short": "2K22 通古斯卡",
+      "full": "2K22“通古斯卡”弹炮合一防空系统",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Challenger 1 Mk 2": {
+      "short": "挑战者 1 Mk 2",
+      "full": "“挑战者”1 Mk 2主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Challenger 1 Mk 3": {
+      "short": "挑战者 1 Mk 3",
+      "full": "“挑战者”1 Mk 3主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M-84": {
+      "short": "M-84",
+      "full": "M-84主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M-84AB": {
+      "short": "M-84AB",
+      "full": "M-84AB主战坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 59-II": {
+      "short": "59-Ⅱ式坦克",
+      "full": "59-Ⅱ式中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Leopard 2A4": {
+      "short": "豹 2A4",
+      "full": "“豹”2A4主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Leopard 1A5": {
+      "short": "豹 1A5",
+      "full": "“豹”1A5主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "SIDAM 25": {
+      "short": "SIDAM 25",
+      "full": "SIDAM 25自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 87 SPAAG": {
+      "short": "87式自行高炮",
+      "full": "87式自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "PTZ-89": {
+      "short": "PTZ-89",
+      "full": "89式120毫米自行反坦克炮",
+      "source": "89式120毫米自行反坦克炮",
+      "status": "官方资料用名",
+      "url": "https://www.sastind.gov.cn/n10086200/n10086344/c10171283/content.html"
+    },
+    "WZ-504 (HJ-8)": {
+      "short": "WZ-504（红箭-8）",
+      "full": "WZ-504反坦克导弹发射车（红箭-8）",
+      "source": "",
+      "status": "组合待核",
+      "url": ""
+    },
+    "ZTZ-80": {
+      "short": "ZTZ-80",
+      "full": "80式主战坦克（ZTZ-80）",
+      "source": "80式主战坦克",
+      "status": "机构报道用名",
+      "url": "https://www.xlgl.gov.cn/eportal/ui?articleKey=f9f87fbebda247d3895b59d7f4e36b0b&columnId=15c99e9ab8a245c5864a3b7ba2ab1f69&pageId=550aa0b1312947ea9d9e6b9b067ff955"
+    },
+    "ZTZ-88A": {
+      "short": "ZTZ-88A",
+      "full": "88A式主战坦克（ZTZ-88A）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "2S19 Msta-S": {
+      "short": "2S19 姆斯塔-S",
+      "full": "2S19“姆斯塔-S”自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "PGZ-88": {
+      "short": "PGZ-88",
+      "full": "PGZ-88式双管37毫米自行高射炮",
+      "source": "PGZ-88 (Type 88) Chinese 37mm Self-Propelled Anti-Aircraft Gun",
+      "status": "机构报道用名",
+      "url": "https://odin.t2com.army.mil/WEG/Asset/d5c817fc8f66b6ceeacda67bf96e34a3"
+    },
+    "2K22M Tunguska-M": {
+      "short": "2K22M 通古斯卡-M",
+      "full": "2K22M“通古斯卡-M”弹炮合一防空系统",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 90": {
+      "short": "90式坦克",
+      "full": "90式坦克",
+      "source": "90式戦車",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/gsdf/equipment/ve/"
+    },
+    "B1 Centauro": {
+      "short": "B1 半人马座",
+      "full": "B1“半人马座”轮式突击炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Leclerc": {
+      "short": "勒克莱尔",
+      "full": "“勒克莱尔”主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "AS-90": {
+      "short": "AS-90",
+      "full": "AS-90自行榴弹炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 85-IIM": {
+      "short": "85-ⅡM型坦克",
+      "full": "85-ⅡM型主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "C1 Ariete": {
+      "short": "C1 公羊",
+      "full": "C1“公羊”主战坦克",
+      "source": "Carro Armato “Ariete”",
+      "status": "官方资料用名",
+      "url": "https://www.esercito.difesa.it/equipaggiamenti/veicoli-blindati-e-corazzati-da-combattimento/veicoli-da-combattimento/carro-armato-ariete/81543.html"
+    },
+    "Leopard 2A5": {
+      "short": "豹 2A5",
+      "full": "“豹”2A5主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "ZTZ-96": {
+      "short": "ZTZ-96",
+      "full": "96式主战坦克",
+      "source": "96式主战坦克",
+      "status": "官方资料用名",
+      "url": "https://www.sastind.gov.cn/n10086200/n10086344/c10171283/content.html"
+    },
+    "T-90A": {
+      "short": "T-90A",
+      "full": "T-90A主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "AMX-32 (prototype)": {
+      "short": "AMX-32（原型）",
+      "full": "AMX-32主战坦克（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "AMX-40 (prototype)": {
+      "short": "AMX-40（原型）",
+      "full": "AMX-40主战坦克（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Challenger Marksman (prototype)": {
+      "short": "挑战者 神射手（原型）",
+      "full": "“挑战者”底盘“神射手”自行高射炮（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Chieftain Marksman (prototype)": {
+      "short": "酋长 神射手（原型）",
+      "full": "“酋长”底盘“神射手”自行高射炮（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-50 standardpanzer grey": {
+      "short": "E-50坦克（灰色）",
+      "full": "E-50标准坦克（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-50 standardpanzer woodland": {
+      "short": "E-50坦克（林地迷彩）",
+      "full": "E-50标准坦克（林地迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-50 flakpanzer grey": {
+      "short": "E-50高炮（灰色）",
+      "full": "E-50自行高射炮（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-50 flakpanzer woodland": {
+      "short": "E-50高炮（林地迷彩）",
+      "full": "E-50自行高射炮（林地迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-50 panzerhaubitze grey": {
+      "short": "E-50自榴炮（灰色）",
+      "full": "E-50自行榴弹炮（灰色）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-50 panzerhaubitze woodland": {
+      "short": "E-50自榴炮（林地迷彩）",
+      "full": "E-50自行榴弹炮（林地迷彩）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "E-50 Jagdpanzer": {
+      "short": "E-50歼击车",
+      "full": "E-50坦克歼击车",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Falcon SPAAG (prototype)": {
+      "short": "猎鹰（原型）",
+      "full": "“猎鹰”自行高射炮（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "KPz 70 (prototype)": {
+      "short": "KPz 70（原型）",
+      "full": "KPz 70主战坦克（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "MBT-70 (prototype)": {
+      "short": "MBT-70（原型）",
+      "full": "MBT-70主战坦克（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "OTOMATIC (prototype)": {
+      "short": "OTOMATIC（原型）",
+      "full": "OTOMATIC自行高射炮（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "McDonnell F2H Banshee": {
+      "short": "F2H 女妖",
+      "full": "F2H“女妖”舰载战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Grumman F9F Panther": {
+      "short": "F9F 黑豹",
+      "full": "F9F“黑豹”舰载战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Douglas A-4 Skyhawk": {
+      "short": "A-4 天鹰",
+      "full": "A-4“天鹰”攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Vought F-8 Crusader": {
+      "short": "F-8 十字军战士",
+      "full": "F-8“十字军战士”舰载战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "F-4J Phantom II": {
+      "short": "F-4J 鬼怪 Ⅱ",
+      "full": "F-4J“鬼怪”Ⅱ舰载战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Blackburn Buccaneer": {
+      "short": "掠夺者",
+      "full": "“掠夺者”攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault Étendard IV": {
+      "short": "军旗 Ⅳ",
+      "full": "“军旗”Ⅳ舰载攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Grumman A-6 Intruder": {
+      "short": "A-6 入侵者",
+      "full": "A-6“入侵者”舰载攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Vought F-8E(FN) Crusader": {
+      "short": "F-8E（FN） 十字军战士",
+      "full": "F-8E（FN）“十字军战士”舰载战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "LTV A-7 Corsair II": {
+      "short": "A-7 海盗 Ⅱ",
+      "full": "A-7“海盗”Ⅱ舰载攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AV-8A Harrier": {
+      "short": "AV-8A 鹞",
+      "full": "AV-8A“鹞”式攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "AV-8B Harrier II": {
+      "short": "AV-8B 鹞 Ⅱ",
+      "full": "AV-8B“鹞”Ⅱ攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "McDonnell Douglas F-4N Phantom II": {
+      "short": "F-4N 鬼怪 Ⅱ",
+      "full": "F-4N“鬼怪”Ⅱ舰载战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Grumman F-14 Tomcat": {
+      "short": "F-14 雄猫",
+      "full": "F-14“雄猫”舰载战斗机",
+      "source": "F-14“雄猫”战斗机",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/bq_208581/10164957.html?big=fan"
+    },
+    "Grumman F-14A Tomcat": {
+      "short": "F-14A 雄猫",
+      "full": "F-14A“雄猫”舰载战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Yakovlev Yak-38 (blue-grey)": {
+      "short": "雅克-38（蓝灰色）",
+      "full": "雅克-38舰载垂直起降攻击机（蓝灰色）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Yakovlev Yak-38": {
+      "short": "雅克-38",
+      "full": "雅克-38舰载垂直起降攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault Super Étendard": {
+      "short": "超级军旗",
+      "full": "“超级军旗”舰载攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "BAe Sea Harrier": {
+      "short": "海鹞",
+      "full": "“海鹞”舰载战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "McDonnell Douglas F/A-18D Hornet": {
+      "short": "F/A-18D 大黄蜂",
+      "full": "F/A-18D“大黄蜂”舰载战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "McDonnell Douglas F/A-18C Hornet": {
+      "short": "F/A-18C 大黄蜂",
+      "full": "F/A-18C“大黄蜂”舰载战斗机",
+      "source": "F/A-18C Hornet",
+      "status": "官方资料用名",
+      "url": "https://www.navair.navy.mil/product/FA-18-D-Hornet"
+    },
+    "F/A-18 Hornet": {
+      "short": "F/A-18 大黄蜂",
+      "full": "F/A-18“大黄蜂”舰载战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Plane Fighter Hawkerhart": {
+      "short": "哈特",
+      "full": "霍克“哈特”轻型轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Messerschmitt Bf 109": {
+      "short": "Bf 109",
+      "full": "梅塞施密特Bf 109战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "P-51 Mustang": {
+      "short": "P-51 野马",
+      "full": "P-51“野马”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Tupolev Tu-2": {
+      "short": "图-2",
+      "full": "图-2轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Gloster Meteor": {
+      "short": "流星",
+      "full": "“流星”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Lockheed F-80 Shooting Star": {
+      "short": "F-80 流星",
+      "full": "F-80“流星”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "de Havilland Vampire": {
+      "short": "吸血鬼",
+      "full": "“吸血鬼”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mikoyan-Gurevich MiG-9": {
+      "short": "米格-9",
+      "full": "米格-9战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Republic F-84F Thunderstreak": {
+      "short": "F-84F 雷闪",
+      "full": "F-84F“雷闪”战斗轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Republic F-84 Thunderjet": {
+      "short": "F-84 雷喷气",
+      "full": "F-84“雷喷气”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "F-86F Kyokko": {
+      "short": "F-86F 旭光",
+      "full": "F-86F“旭光”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Canadair CL-13 Sabre": {
+      "short": "CL-13 佩刀",
+      "full": "加拿大飞机公司CL-13“佩刀”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "North American F-86D Sabre": {
+      "short": "F-86D 佩刀",
+      "full": "F-86D“佩刀”截击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-86F Sabre": {
+      "short": "F-86F 佩刀",
+      "full": "F-86F“佩刀”战斗机",
+      "source": "F-86F噴射機",
+      "status": "官方资料用名",
+      "url": "https://air.mnd.gov.tw/TW/FileService/FileService_3rdWing_02-5-7-3.aspx"
+    },
+    "Mikoyan-Gurevich MiG-15": {
+      "short": "米格-15",
+      "full": "米格-15战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "North American F-86 Sabre": {
+      "short": "F-86 佩刀",
+      "full": "F-86“佩刀”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-94C Starfire": {
+      "short": "F-94C 星火",
+      "full": "F-94C“星火”截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault MD.450 Ouragan": {
+      "short": "MD.450 暴风",
+      "full": "达索MD.450“暴风”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "MiG-17F": {
+      "short": "米格-17F",
+      "full": "米格-17F战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Dassault Mystère IV": {
+      "short": "神秘 Ⅳ",
+      "full": "“神秘”Ⅳ战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "North American F-100 Super Sabre": {
+      "short": "F-100 超级佩刀",
+      "full": "F-100“超级佩刀”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "North American F-100D Super Sabre": {
+      "short": "F-100D 超级佩刀",
+      "full": "F-100D“超级佩刀”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Hawker Hunter": {
+      "short": "猎人",
+      "full": "“猎人”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Canadair CL-13B Sabre Mk 6": {
+      "short": "CL-13B 佩刀 Mk 6",
+      "full": "CL-13B“佩刀”Mk 6战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault Mystère IV A": {
+      "short": "神秘 ⅣA",
+      "full": "“神秘”ⅣA战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mikoyan-Gurevich MiG-19": {
+      "short": "米格-19",
+      "full": "米格-19战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "F-102 Delta Dagger": {
+      "short": "F-102 三角剑",
+      "full": "F-102“三角剑”截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Gloster Javelin": {
+      "short": "标枪",
+      "full": "“标枪”截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Shenyang J-5": {
+      "short": "歼-5",
+      "full": "歼-5歼击机",
+      "source": "歼-5歼击机",
+      "status": "机构报道用名",
+      "url": "https://photo.81.cn/tsjs/2017-09/08/content_7747667.htm"
+    },
+    "McDonnell F-101 Voodoo": {
+      "short": "F-101 巫毒",
+      "full": "F-101“巫毒”战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Lockheed F-104G Starfighter": {
+      "short": "F-104G 星式",
+      "full": "F-104G“星式”战斗机",
+      "source": "F-104G型機",
+      "status": "官方资料用名",
+      "url": "https://air.mnd.gov.tw/TW/FileService/FileService_3rdWing_02-5-7-3.aspx"
+    },
+    "Aeritalia F-104S Starfighter": {
+      "short": "F-104S 星式",
+      "full": "F-104S“星式”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-104S-ASA Starfighter": {
+      "short": "F-104S-ASA 星式",
+      "full": "F-104S-ASA“星式”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Fiat G.91": {
+      "short": "菲亚特G.91",
+      "full": "菲亚特G.91攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat G.91R/1": {
+      "short": "菲亚特G.91R/1",
+      "full": "菲亚特G.91R/1侦察攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat G.91Y": {
+      "short": "菲亚特G.91Y",
+      "full": "菲亚特G.91Y攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat G.91R/3": {
+      "short": "菲亚特G.91R/3",
+      "full": "菲亚特G.91R/3侦察攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Lockheed F-104 Starfighter": {
+      "short": "F-104 星式",
+      "full": "F-104“星式”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Republic F-105 Thunderchief": {
+      "short": "F-105 雷公",
+      "full": "F-105“雷公”战斗轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sud Aviation Vautour II": {
+      "short": "秃鹰 Ⅱ",
+      "full": "“秃鹰”Ⅱ喷气式战机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "F-106 Delta Dart": {
+      "short": "F-106 三角标枪",
+      "full": "F-106“三角标枪”截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "MiG-21F-13": {
+      "short": "米格-21F-13",
+      "full": "米格-21F-13战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "MiG-21S": {
+      "short": "米格-21S",
+      "full": "米格-21S战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "MiG-21SM": {
+      "short": "米格-21SM",
+      "full": "米格-21SM战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mikoyan-Gurevich MiG-21": {
+      "short": "米格-21",
+      "full": "米格-21战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Su-7B": {
+      "short": "苏-7B",
+      "full": "苏-7B战斗轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sukhoi Su-7": {
+      "short": "苏-7",
+      "full": "苏-7战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "English Electric Lightning": {
+      "short": "闪电",
+      "full": "“闪电”截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "McDonnell Douglas F-4 Phantom II": {
+      "short": "F-4 鬼怪 Ⅱ",
+      "full": "F-4“鬼怪”Ⅱ战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Fuji T-1": {
+      "short": "富士T-1",
+      "full": "富士T-1教练机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault Mirage III": {
+      "short": "幻影 Ⅲ",
+      "full": "“幻影”Ⅲ战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Dassault Mirage IIIC": {
+      "short": "幻影 ⅢC",
+      "full": "“幻影”ⅢC战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-104J Starfighter": {
+      "short": "F-104J 星式",
+      "full": "F-104J“星式”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Sukhoi Su-11": {
+      "short": "苏-11",
+      "full": "苏-11截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sukhoi Su-15": {
+      "short": "苏-15",
+      "full": "苏-15截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Chengdu J-7II": {
+      "short": "歼-7Ⅱ",
+      "full": "歼-7Ⅱ歼击机",
+      "source": "歼-7Ⅱ",
+      "status": "机构报道用名",
+      "url": "https://www.xinhuanet.com/mil/2015-03/03/c_127539216_19.htm"
+    },
+    "McDonnell Douglas F-4E Phantom II": {
+      "short": "F-4E 鬼怪 Ⅱ",
+      "full": "F-4E“鬼怪”Ⅱ战斗机",
+      "source": "F-4E Phantom II",
+      "status": "官方资料用名",
+      "url": "https://www.af.mil/News/Art/igphoto/2000298422/"
+    },
+    "F-4EJ Phantom II": {
+      "short": "F-4EJ 鬼怪 Ⅱ",
+      "full": "F-4EJ“鬼怪”Ⅱ战斗机",
+      "source": "F-4EJ",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/asdf/hyakuri/2-2_aircraft/2-2-2_F4.html"
+    },
+    "F-4EJ Kai Phantom II": {
+      "short": "F-4EJ改 鬼怪 Ⅱ",
+      "full": "F-4EJ改“鬼怪”Ⅱ战斗机",
+      "source": "F-4EJ改",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/asdf/hyakuri/2-2_aircraft/2-2-2_F4.html"
+    },
+    "General Dynamics F-111 Aardvark": {
+      "short": "F-111 土豚",
+      "full": "F-111“土豚”战斗轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Ilyushin Il-38": {
+      "short": "伊尔-38",
+      "full": "伊尔-38反潜巡逻机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Harrier GR.1": {
+      "short": "鹞 GR.1",
+      "full": "“鹞”GR.1攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Harrier GR.3": {
+      "short": "鹞 GR.3",
+      "full": "“鹞”GR.3攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Lockheed P-3C Orion": {
+      "short": "P-3C 猎户座",
+      "full": "P-3C“猎户座”反潜巡逻机",
+      "source": "P-3C Orion",
+      "status": "官方资料用名",
+      "url": "https://www.navair.navy.mil/product/P-3C-Orion"
+    },
+    "MiG-23M": {
+      "short": "米格-23M",
+      "full": "米格-23M战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mikoyan-Gurevich MiG-23": {
+      "short": "米格-23",
+      "full": "米格-23战斗机",
+      "source": "米格-23战斗轰炸机",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/bq_208581/10164957.html?big=fan"
+    },
+    "Mikoyan-Gurevich MiG-25": {
+      "short": "米格-25",
+      "full": "米格-25截击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Nanchang Q-5": {
+      "short": "强-5",
+      "full": "强-5强击机",
+      "source": "强-5强击机",
+      "status": "机构报道用名",
+      "url": "https://rmt-static-publish.81.cn/file/20250905/22af402b59ef3e57d18b4eb953696074.pdf#page=1"
+    },
+    "Nanchang Q-5I": {
+      "short": "强-5Ⅰ",
+      "full": "强-5Ⅰ型强击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Su-22": {
+      "short": "苏-22",
+      "full": "苏-22战斗轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault Mirage 5F": {
+      "short": "幻影 5F",
+      "full": "“幻影”5F攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault Mirage F1": {
+      "short": "幻影 F1",
+      "full": "“幻影”F1战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-4J(UK) Phantom II": {
+      "short": "F-4J（英国型） 鬼怪 Ⅱ",
+      "full": "F-4J（英国型）“鬼怪”Ⅱ战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-4F Phantom II": {
+      "short": "F-4F 鬼怪 Ⅱ",
+      "full": "F-4F“鬼怪”Ⅱ战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-4F Phantom II ICE": {
+      "short": "F-4F 鬼怪 Ⅱ（ICE）",
+      "full": "F-4F“鬼怪”Ⅱ战斗机（ICE改进型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "SEPECAT Jaguar A": {
+      "short": "美洲虎 A型",
+      "full": "“美洲虎”A型攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "SEPECAT Jaguar GR.1": {
+      "short": "美洲虎 GR.1",
+      "full": "“美洲虎”GR.1攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "SEPECAT Jaguar GR.1A": {
+      "short": "美洲虎 GR.1A",
+      "full": "“美洲虎”GR.1A攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sukhoi Su-24": {
+      "short": "苏-24",
+      "full": "苏-24前线轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "F-15A Eagle": {
+      "short": "F-15A 鹰",
+      "full": "F-15A“鹰”式战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-15 Eagle": {
+      "short": "F-15 鹰",
+      "full": "F-15“鹰”式战斗机",
+      "source": "F-15 Eagle",
+      "status": "官方资料用名",
+      "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104501/f-15-eagle/source/f-15-eagle/"
+    },
+    "MiG-27K": {
+      "short": "米格-27K",
+      "full": "米格-27K攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mikoyan MiG-27": {
+      "short": "米格-27",
+      "full": "米格-27攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fairchild Republic A-10 Thunderbolt II": {
+      "short": "A-10 雷电 Ⅱ",
+      "full": "A-10“雷电”Ⅱ攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Dassault/Dornier Alpha Jet": {
+      "short": "阿尔法",
+      "full": "“阿尔法”喷气式教练攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault/Dornier Alpha Jet A": {
+      "short": "阿尔法 A型",
+      "full": "“阿尔法”A型攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mitsubishi F-1": {
+      "short": "三菱F-1",
+      "full": "三菱F-1支援战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "General Dynamics F-16B Fighting Falcon": {
+      "short": "F-16B 战隼",
+      "full": "F-16B“战隼”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-16A Fighting Falcon": {
+      "short": "F-16A 战隼",
+      "full": "F-16A“战隼”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-16 Fighting Falcon": {
+      "short": "F-16 战隼",
+      "full": "F-16“战隼”战斗机",
+      "source": "F-16 Fighting Falcon",
+      "status": "官方资料用名",
+      "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104505/f-16-fighting-falcon/"
+    },
+    "General Dynamics F-16C Fighting Falcon": {
+      "short": "F-16C 战隼",
+      "full": "F-16C“战隼”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "F-16C Fighting Falcon Block 50": {
+      "short": "F-16C 战隼（第50批）",
+      "full": "F-16C“战隼”战斗机（第50批次）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panavia Tornado IDS": {
+      "short": "狂风 IDS",
+      "full": "“狂风”IDS对地攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panavia Tornado IDS (Marineflieger)": {
+      "short": "狂风 IDS（海军航空兵）",
+      "full": "“狂风”IDS攻击机（海军航空兵）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mikoyan MiG-31": {
+      "short": "米格-31",
+      "full": "米格-31截击机",
+      "source": "米格-31",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/bq_208581/10203463.html"
+    },
+    "Mitsubishi F-15J": {
+      "short": "F-15J",
+      "full": "三菱F-15J战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Sukhoi Su-25": {
+      "short": "苏-25",
+      "full": "苏-25攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "F-117A Nighthawk": {
+      "short": "F-117A 夜鹰",
+      "full": "F-117A“夜鹰”隐身攻击机",
+      "source": "Lockheed F-117A Nighthawk",
+      "status": "机构报道用名",
+      "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/198056/lockheed-f-117a-nighthawk/"
+    },
+    "MiG-29S": {
+      "short": "米格-29S",
+      "full": "米格-29S战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mikoyan MiG-29": {
+      "short": "米格-29",
+      "full": "米格-29战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dassault Mirage 2000": {
+      "short": "幻影 2000",
+      "full": "“幻影”2000战斗机",
+      "source": "幻影2000系列战斗机",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/wj_208604/10169847.html"
+    },
+    "Panavia Tornado ADV": {
+      "short": "狂风 ADV",
+      "full": "“狂风”ADV防空截击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panavia Tornado F.3": {
+      "short": "狂风 F.3",
+      "full": "“狂风”F.3截击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Sukhoi Su-27": {
+      "short": "苏-27",
+      "full": "苏-27战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Shenyang J-8B": {
+      "short": "歼-8B",
+      "full": "歼-8B歼击机",
+      "source": "歼-8B型战斗机",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/tp_207717/9924292.html"
+    },
+    "AMX A-11A Ghibli": {
+      "short": "AMX A-11A",
+      "full": "AMX A-11A攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "McDonnell Douglas F-15E Strike Eagle": {
+      "short": "F-15E 攻击鹰",
+      "full": "F-15E“攻击鹰”战斗轰炸机",
+      "source": "F-15E Strike Eagle",
+      "status": "官方资料用名",
+      "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104499/f-15e-strike-eagle/viewType/Print/viewClass/f-15e-strike-eagle/"
+    },
+    "Harrier GR.5": {
+      "short": "鹞 GR.5",
+      "full": "“鹞”GR.5攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Harrier GR.7": {
+      "short": "鹞 GR.7",
+      "full": "“鹞”GR.7攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panavia Tornado ECR": {
+      "short": "狂风 ECR",
+      "full": "“狂风”ECR电子战侦察机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Sukhoi Su-27SK": {
+      "short": "苏-27SK",
+      "full": "苏-27SK战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Bayraktar TB2": {
+      "short": "旗手 TB2",
+      "full": "“旗手”TB2无人机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Beriev Be-6": {
+      "short": "别-6",
+      "full": "别-6水上巡逻机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Beriev Be-10": {
+      "short": "别-10",
+      "full": "别-10水上轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Beriev Be-12": {
+      "short": "别-12 海鸥",
+      "full": "别-12“海鸥”反潜巡逻机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Ilyushin Il-40 (prototype)": {
+      "short": "伊尔-40（原型）",
+      "full": "伊尔-40强击机（原型机）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Nakajima Ki-27": {
+      "short": "Ki-27",
+      "full": "中岛九七式战斗机（Ki-27）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Tu-8": {
+      "short": "图-8（原型）",
+      "full": "图-8轰炸机（原型机）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Ilyushin Il-28": {
+      "short": "伊尔-28",
+      "full": "伊尔-28轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "English Electric Canberra": {
+      "short": "堪培拉",
+      "full": "“堪培拉”轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "English Electric Canberra B(I)": {
+      "short": "堪培拉 B(I)",
+      "full": "“堪培拉”B(I)遮断轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Yakovlev Yak-28": {
+      "short": "雅克-28",
+      "full": "雅克-28喷气式战机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Blackburn Buccaneer S.50": {
+      "short": "掠夺者 S.50",
+      "full": "“掠夺者”S.50攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panavia Tornado A-200A": {
+      "short": "狂风 A-200A",
+      "full": "“狂风”A-200A攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panavia Tornado GR.1": {
+      "short": "狂风 GR.1",
+      "full": "“狂风”GR.1攻击机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Xi’an JH-7": {
+      "short": "歼轰-7 飞豹",
+      "full": "歼轰-7“飞豹”战斗轰炸机",
+      "source": "歼轰-7战斗轰炸机（JH-7）",
+      "status": "官方资料用名",
+      "url": "https://www.mod.gov.cn/gfbw/qwfb/4812715_2.html"
+    },
+    "Blohm & Voss BV 141": {
+      "short": "BV 141（原型）",
+      "full": "BV 141侦察机（原型机）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Convair B-36 Peacemaker": {
+      "short": "B-36 和平缔造者",
+      "full": "B-36“和平缔造者”战略轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Boeing B-47 Stratojet": {
+      "short": "B-47 同温层喷气",
+      "full": "B-47“同温层喷气”轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Tupolev Tu-16": {
+      "short": "图-16",
+      "full": "图-16轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Boeing B-52 Stratofortress": {
+      "short": "B-52 同温层堡垒",
+      "full": "B-52“同温层堡垒”战略轰炸机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Avro Vulcan": {
+      "short": "火神",
+      "full": "“火神”战略轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Myasishchev M-4": {
+      "short": "M-4",
+      "full": "米亚西舍夫M-4战略轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Tupolev Tu-95": {
+      "short": "图-95",
+      "full": "图-95战略轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Handley Page Victor": {
+      "short": "胜利者",
+      "full": "“胜利者”战略轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Boeing B-52H Stratofortress": {
+      "short": "B-52H 同温层堡垒",
+      "full": "B-52H“同温层堡垒”战略轰炸机",
+      "source": "B-52H Stratofortress",
+      "status": "官方资料用名",
+      "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104465/b-52-stratofortress/%20/lang/b-52h-stratofortress/About-Us/b-52h-stratofortress/"
+    },
+    "Tupolev Tu-22": {
+      "short": "图-22",
+      "full": "图-22轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Tupolev Tu-160": {
+      "short": "图-160",
+      "full": "图-160超音速战略轰炸机",
+      "source": "图-160超音速战略轰炸机",
+      "status": "机构报道用名",
+      "url": "https://photo.81.cn/bqtk/2020-03/06/content_9761041.htm"
+    },
+    "Northrop XB-35": {
+      "short": "XB-35（原型）",
+      "full": "XB-35轰炸机（原型机）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Lockheed C-130 Hercules": {
+      "short": "C-130 大力神",
+      "full": "C-130“大力神”运输机",
+      "source": "C-130 Hercules",
+      "status": "官方资料用名",
+      "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1555054/c-130-hercules/"
+    },
+    "Ilyushin Il-76": {
+      "short": "伊尔-76",
+      "full": "伊尔-76运输机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Bell AH-1F Cobra": {
+      "short": "AH-1F 眼镜蛇",
+      "full": "AH-1F“眼镜蛇”武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Bell AH-1J SeaCobra": {
+      "short": "AH-1J 海眼镜蛇",
+      "full": "AH-1J“海眼镜蛇”武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Bell AH-1 Cobra": {
+      "short": "AH-1 眼镜蛇",
+      "full": "AH-1“眼镜蛇”武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Bell AH-1G Cobra": {
+      "short": "AH-1G 眼镜蛇",
+      "full": "AH-1G“眼镜蛇”武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Bell AH-1W SuperCobra": {
+      "short": "AH-1W 超级眼镜蛇",
+      "full": "AH-1W“超级眼镜蛇”攻击直升机",
+      "source": "AH-1W 超級眼鏡蛇攻擊直升機",
+      "status": "官方资料用名",
+      "url": "https://www.mnd.gov.tw/en/File/54290#page=38"
+    },
+    "Mil Mi-8TV": {
+      "short": "米-8TV",
+      "full": "米-8TV武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Bo 105 PAH-1": {
+      "short": "Bo 105 PAH-1",
+      "full": "Bo 105 PAH-1反坦克直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Bo 105 PAH-1A1": {
+      "short": "Bo 105 PAH-1A1",
+      "full": "Bo 105 PAH-1A1反坦克直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mil Mi-24A": {
+      "short": "米-24A",
+      "full": "米-24A武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mil Mi-24D": {
+      "short": "米-24D",
+      "full": "米-24D武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mil Mi-24V": {
+      "short": "米-24V",
+      "full": "米-24V武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mil Mi-24VP": {
+      "short": "米-24VP",
+      "full": "米-24VP武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mil Mi-24": {
+      "short": "米-24 雌鹿",
+      "full": "米-24武装直升机",
+      "source": "米-24“雌鹿”",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/yw_208727/10139782.html"
+    },
+    "SA 341F Gazelle": {
+      "short": "SA 341F 小羚羊",
+      "full": "SA 341F“小羚羊”轻型直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "SA 341M Gazelle": {
+      "short": "SA 341M 小羚羊",
+      "full": "SA 341M“小羚羊”反坦克直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Agusta A109CM (I-TOW)": {
+      "short": "A109CM（改进型陶式）",
+      "full": "A109CM武装直升机（改进型陶式导弹）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Lynx AH 1 TOW": {
+      "short": "山猫 AH.1（陶式）",
+      "full": "“山猫”AH.1武装直升机（陶式）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Lynx AH 7 TOW": {
+      "short": "山猫 AH.7（陶式）",
+      "full": "“山猫”AH.7武装直升机（陶式）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "AH-64A Apache": {
+      "short": "AH-64A 阿帕奇",
+      "full": "AH-64A“阿帕奇”武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Agusta A129 Mangusta": {
+      "short": "A129 猫鼬",
+      "full": "A129“猫鼬”武装直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Z-9 HJ-8": {
+      "short": "直-9（红箭-8）",
+      "full": "直-9武装直升机（红箭-8）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mil Mi-28A": {
+      "short": "米-28A（原型）",
+      "full": "米-28A武装直升机（原型机）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Mil Mi-4": {
+      "short": "米-4",
+      "full": "米-4运输直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mil Mi-6": {
+      "short": "米-6",
+      "full": "米-6重型运输直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "CH-47 Chinook": {
+      "short": "CH-47 支奴干",
+      "full": "CH-47“支奴干”运输直升机",
+      "source": "CH-47 Chinook Helicopter",
+      "status": "官方资料用名",
+      "url": "https://www.army.mil/article/137584/ch_47_chinook_helicopter"
+    },
+    "Boeing Vertol CH-46 Sea Knight": {
+      "short": "CH-46 海骑士",
+      "full": "CH-46“海骑士”运输直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "CH-53G": {
+      "short": "CH-53G",
+      "full": "CH-53G重型运输直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mil Mi-8T": {
+      "short": "米-8T",
+      "full": "米-8T运输直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Mil Mi-8MT (Mi-17)": {
+      "short": "米-8MT（米-17）",
+      "full": "米-8MT运输直升机（米-17）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "SA 330 Puma": {
+      "short": "SA 330 美洲豹",
+      "full": "SA 330“美洲豹”运输直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Kamov Ka-29TB": {
+      "short": "卡-29TB",
+      "full": "卡-29TB舰载突击直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mil Mi-26": {
+      "short": "米-26",
+      "full": "米-26重型运输直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Aérospatiale Alouette III": {
+      "short": "云雀 Ⅲ",
+      "full": "“云雀”Ⅲ轻型直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "UH-1D": {
+      "short": "UH-1D",
+      "full": "UH-1D通用直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "UH-1H": {
+      "short": "UH-1H",
+      "full": "UH-1H通用直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "UH-1N": {
+      "short": "UH-1N",
+      "full": "UH-1N双发通用直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "UH-1H Hiyodori": {
+      "short": "UH-1H 鹎",
+      "full": "UH-1H“鹎”式通用直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "UH-1H Huey": {
+      "short": "UH-1H 休伊",
+      "full": "UH-1H“休伊”通用直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Bo 105 BSH": {
+      "short": "Bo 105 BSH",
+      "full": "Bo 105 BSH观察直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Bo 105M VBH": {
+      "short": "Bo 105M VBH",
+      "full": "Bo 105M VBH联络直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Westland Lynx HAS.2": {
+      "short": "山猫 HAS.2",
+      "full": "“山猫”HAS.2舰载反潜直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Westland Sea Lynx Mk 88": {
+      "short": "海山猫 Mk 88",
+      "full": "“海山猫”Mk 88舰载直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "UH-60A Black Hawk": {
+      "short": "UH-60A 黑鹰",
+      "full": "UH-60A“黑鹰”通用直升机",
+      "source": "UH-60A Black Hawk",
+      "status": "官方资料用名",
+      "url": "https://rdl.train.army.mil/catalog-ws/view/100.ATSC/9132D7F5-95A6-4723-A29E-B1D4B6F8E3CE-1456490341914/tc3_01x80.pdf#page=182"
+    },
+    "SH-60B Seahawk": {
+      "short": "SH-60B 海鹰",
+      "full": "SH-60B“海鹰”舰载反潜直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Z-9C": {
+      "short": "直-9C",
+      "full": "直-9C反潜舰载直升机",
+      "source": "直-9C反潜舰载直升机",
+      "status": "机构报道用名",
+      "url": "https://photo.81.cn/bqtk/2018-02/24/content_7950355_2.htm"
+    },
+    "Kiev": {
+      "short": "基辅号",
+      "full": "“基辅”号航空巡洋舰",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sd.Kfz. 251": {
+      "short": "Sd.Kfz. 251",
+      "full": "Sd.Kfz. 251半履带式装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 1 Ho-Ha": {
+      "short": "一式半履带车",
+      "full": "一式半履带装甲兵车（Ho-Ha）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "BTR-40": {
+      "short": "BTR-40",
+      "full": "BTR-40装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M75 Armored Personnel Carrier": {
+      "short": "M75",
+      "full": "M75装甲输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 60 Armored Personnel Carrier": {
+      "short": "60式装甲输送车",
+      "full": "60式装甲人员输送车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "ZSL-63": {
+      "short": "63式装甲输送车",
+      "full": "63式装甲输送车（ZSL-63）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M113A1 (WS)": {
+      "short": "M113A1（WS）",
+      "full": "M113A1装甲输送车（WS）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M113A3 (WS)": {
+      "short": "M113A3（WS）",
+      "full": "M113A3装甲输送车（WS）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "CM-21": {
+      "short": "CM21",
+      "full": "CM21装步战斗车",
+      "source": "CM21裝步戰鬥車",
+      "status": "官方资料用名",
+      "url": "https://www.mnd.gov.tw/NewUpload/202409/03%E8%A3%9D%E7%94%B2%E5%85%B5%E5%AD%A3%E5%88%8A273%E6%9C%9F-%E5%B4%97%E5%8D%97%E5%B1%8F%E9%9A%9C-%E9%99%B8%E8%BB%8D%E8%A3%9D%E7%94%B2%E7%AC%AC%20564%20%E6%97%85-%E5%B0%91%E5%BA%B7%E9%83%A8%E9%9A%8A_331532.pdf#page=14"
+    },
+    "ZBD-86A": {
+      "short": "ZBD-86A",
+      "full": "86A式步兵战车",
+      "source": "86A式步兵战车",
+      "status": "官方资料用名",
+      "url": "https://www.sastind.gov.cn/n152/n6760142/n6760146/c6807561/content.html"
+    },
+    "ZBD-86": {
+      "short": "ZBD-86",
+      "full": "86式步兵战车",
+      "source": "86式步兵战车",
+      "status": "官方资料用名",
+      "url": "https://www.sastind.gov.cn/n152/n6760142/n6760146/c6807561/content.html"
+    },
+    "BTR-80A": {
+      "short": "BTR-80A",
+      "full": "BTR-80A装甲输送车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 96 Wheeled Armored Personnel Carrier": {
+      "short": "96式轮式输送车",
+      "full": "96式轮式装甲人员输送车",
+      "source": "96式装輪装甲車",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/gsdf/neae/6d/equipment_detail_03.htm"
+    },
+    "Patria AMV": {
+      "short": "帕特里亚AMV",
+      "full": "帕特里亚AMV模块化装甲车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "ZSL-92B": {
+      "short": "ZSL-92B",
+      "full": "92B式轮式步兵战车",
+      "source": "92B轮式步战车",
+      "status": "官方资料用名",
+      "url": "https://www.mod.gov.cn/gfbw/jsxd/wh/4894981.html"
+    },
+    "ZSL-92B (Chinese livery)": {
+      "short": "ZSL-92B（中国涂装）",
+      "full": "92B式轮式步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "CM-32 Clouded Leopard": {
+      "short": "CM32 云豹",
+      "full": "CM32“云豹”指挥车",
+      "source": "CM32指揮車",
+      "status": "官方资料用名",
+      "url": "https://www.mnd.gov.tw/File/54301#page=89"
+    },
+    "CM-34 Clouded Leopard": {
+      "short": "CM34 云豹",
+      "full": "CM34“云豹”装步战斗车",
+      "source": "CM34裝步戰鬥車",
+      "status": "官方资料用名",
+      "url": "https://www.mnd.gov.tw/File/54301#page=89"
+    },
+    "Schützenpanzer Marder 1A5": {
+      "short": "黄鼠狼 1A5",
+      "full": "“黄鼠狼”1A5步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "LAV-25": {
+      "short": "LAV-25",
+      "full": "LAV-25轻型装甲车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M2A1 Bradley": {
+      "short": "M2A1 布雷德利",
+      "full": "M2A1“布雷德利”步兵战车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M2A2 Bradley": {
+      "short": "M2A2 布雷德利",
+      "full": "M2A2“布雷德利”步兵战车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M2A2 Bradley (ERA)": {
+      "short": "M2A2 布雷德利（反应装甲）",
+      "full": "M2A2“布雷德利”步兵战车（反应装甲）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Schützenpanzer Puma": {
+      "short": "美洲狮",
+      "full": "“美洲狮”步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Ascod": {
+      "short": "ASCOD",
+      "full": "ASCOD步兵战车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "VN-17": {
+      "short": "VN-17",
+      "full": "VN17型履带式步兵战车",
+      "source": "VN17型履带式步兵战车",
+      "status": "官方资料用名",
+      "url": "https://www.mod.gov.cn/gfbw/qwfb/yw_214049/4828973.html"
+    },
+    "ZBD-03": {
+      "short": "ZBD-03",
+      "full": "ZBD-03空降战车",
+      "source": "ZBD-03空降战车",
+      "status": "机构报道用名",
+      "url": "https://photo.81.cn/pla/2017-07/13/content_7674627.htm"
+    },
+    "Krupp Protze": {
+      "short": "克虏伯 普罗策",
+      "full": "克虏伯“普罗策”牵引车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 94 Truck": {
+      "short": "九四式货车",
+      "full": "九四式六轮货车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Nissan Model 80": {
+      "short": "日产80型",
+      "full": "日产80型卡车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat 626": {
+      "short": "菲亚特626",
+      "full": "菲亚特626卡车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Ford G917T": {
+      "short": "福特G917T",
+      "full": "福特G917T卡车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Iveco LMV": {
+      "short": "依维柯LMV",
+      "full": "依维柯LMV轻型多用途车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M1151 HMMWV": {
+      "short": "M1151 悍马",
+      "full": "M1151“悍马”高机动车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Vickers Mark E (6-ton)": {
+      "short": "维克斯六吨坦克",
+      "full": "维克斯E型六吨坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-26 Model 1933": {
+      "short": "T-26（1933年型）",
+      "full": "T-26轻型坦克（1933年型）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "T-35": {
+      "short": "T-35",
+      "full": "T-35重型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer I Ausf. A": {
+      "short": "一号A型",
+      "full": "一号A型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer I Ausf. B": {
+      "short": "一号B型",
+      "full": "一号B型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 94 TK": {
+      "short": "九四式轻装甲车",
+      "full": "九四式轻装甲车（TK）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Carro Veloce L3": {
+      "short": "L3",
+      "full": "L3超轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "L3C": {
+      "short": "L3C",
+      "full": "L3C反坦克车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 95 Ha-Go": {
+      "short": "九五式轻战车",
+      "full": "九五式轻战车（Ha-Go）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Hotchkiss H35": {
+      "short": "霍奇基斯H35",
+      "full": "霍奇基斯H35轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzerbefehlswagen 35(t)": {
+      "short": "35(t) 指挥坦克",
+      "full": "35(t)指挥坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Renault R35": {
+      "short": "雷诺R35",
+      "full": "雷诺R35轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer II Ausf. A": {
+      "short": "二号A型",
+      "full": "二号A型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "FCM 36": {
+      "short": "FCM 36",
+      "full": "FCM 36轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Hotchkiss H38": {
+      "short": "霍奇基斯H38",
+      "full": "霍奇基斯H38轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer II Ausf. C": {
+      "short": "二号C型",
+      "full": "二号C型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 97 Te-Ke": {
+      "short": "九七式轻装甲车",
+      "full": "九七式轻装甲车（Te-Ke）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 97 Te-Ke (MG)": {
+      "short": "九七式轻装甲车（机枪型）",
+      "full": "九七式轻装甲车（Te-Ke机枪型）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Hotchkiss H39": {
+      "short": "霍奇基斯H39",
+      "full": "霍奇基斯H39轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzerkampfwagen 38(t) Ausf. A": {
+      "short": "38(t) A型",
+      "full": "38(t) A型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Renault R39": {
+      "short": "雷诺R39",
+      "full": "雷诺R39轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzerjäger I": {
+      "short": "一号歼击车",
+      "full": "一号坦克歼击车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzerkampfwagen 38(t) Ausf. E": {
+      "short": "38(t) E型",
+      "full": "38(t) E型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Carro Armato L6/40": {
+      "short": "L6/40",
+      "full": "L6/40轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M3 Stuart": {
+      "short": "M3 斯图亚特",
+      "full": "M3“斯图亚特”轻型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M3A3 Stuart": {
+      "short": "M3A3 斯图亚特",
+      "full": "M3A3“斯图亚特”轻型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Carro Comando M41": {
+      "short": "M41指挥车",
+      "full": "M41装甲指挥车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer II Ausf. F": {
+      "short": "二号F型",
+      "full": "二号F型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M5A1 Stuart": {
+      "short": "M5A1 斯图亚特",
+      "full": "M5A1“斯图亚特”轻型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Jagdpanzer 38(t)": {
+      "short": "38(t) 歼击车",
+      "full": "38(t)坦克歼击车",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 4 Ke-Nu": {
+      "short": "四式轻战车",
+      "full": "四式轻战车（Ke-Nu）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 89B I-Go Otsu": {
+      "short": "八九式中战车乙型",
+      "full": "八九式中战车乙型（伊号）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "SOMUA S35": {
+      "short": "索玛S35",
+      "full": "索玛S35骑兵坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Renault D2": {
+      "short": "雷诺D2",
+      "full": "雷诺D2坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer IV Ausf. C": {
+      "short": "四号C型",
+      "full": "四号C型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 97 Chi-Ha": {
+      "short": "九七式中战车",
+      "full": "九七式中战车（Chi-Ha）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 97 Shinhōtō Chi-Ha": {
+      "short": "九七式中战车改",
+      "full": "九七式中战车改（新炮塔）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Carro Armato M11/39": {
+      "short": "M11/39",
+      "full": "M11/39中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Matilda II": {
+      "short": "玛蒂尔达 Ⅱ",
+      "full": "“玛蒂尔达”Ⅱ步兵坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Cruiser Tank Mk I (A9)": {
+      "short": "A9 巡洋坦克",
+      "full": "巡洋坦克Mk Ⅰ（A9）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Cruiser Tank Mk III (A13 Mk I)": {
+      "short": "A13 Mk Ⅰ",
+      "full": "巡洋坦克Mk Ⅲ（A13 Mk Ⅰ）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Cruiser Tank Mk IV (A13 Mk II)": {
+      "short": "A13 Mk Ⅱ",
+      "full": "巡洋坦克Mk Ⅳ（A13 Mk Ⅱ）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer III Ausf. E": {
+      "short": "三号E型",
+      "full": "三号E型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Carro Armato M13/40": {
+      "short": "M13/40",
+      "full": "M13/40中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Cruiser Tank Mk II (A10)": {
+      "short": "A10 巡洋坦克",
+      "full": "巡洋坦克Mk Ⅱ（A10）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer III Ausf. H": {
+      "short": "三号H型",
+      "full": "三号H型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M3 Lee": {
+      "short": "M3 李",
+      "full": "M3“李”式中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Carro Armato M14/41": {
+      "short": "M14/41",
+      "full": "M14/41中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer III Ausf. J": {
+      "short": "三号J型",
+      "full": "三号J型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panzer IV Ausf. F": {
+      "short": "四号F型",
+      "full": "四号F型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzerkampfwagen M15/42 (i)": {
+      "short": "M15/42(i)",
+      "full": "M15/42(i)坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sturmgeschütz III Ausf. E": {
+      "short": "三号E型突击炮",
+      "full": "三号E型突击炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sturmgeschütz III Ausf. F": {
+      "short": "三号F型突击炮",
+      "full": "三号F型突击炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sturmgeschütz III Ausf. G": {
+      "short": "三号G型突击炮",
+      "full": "三号G型突击炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sturmgeschütz III Ausf. G (Schürzen)": {
+      "short": "三号G型突击炮（侧裙板）",
+      "full": "三号G型突击炮（侧裙板）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M3 Grant": {
+      "short": "M3 格兰特",
+      "full": "M3“格兰特”中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M3 Lee / Grant": {
+      "short": "M3 李／格兰特",
+      "full": "M3“李”式／“格兰特”中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M4A1 Sherman (late)": {
+      "short": "M4A1 谢尔曼（后期）",
+      "full": "M4A1“谢尔曼”中型坦克（后期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A2 Sherman (mid)": {
+      "short": "M4A2 谢尔曼（中期）",
+      "full": "M4A2“谢尔曼”中型坦克（中期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A4 Sherman": {
+      "short": "M4A4 谢尔曼",
+      "full": "M4A4“谢尔曼”中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A2 (76) Sherman (late)": {
+      "short": "M4A2 谢尔曼（76毫米，后期）",
+      "full": "M4A2“谢尔曼”中型坦克（76毫米炮，后期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4 Sherman (early)": {
+      "short": "M4 谢尔曼（早期）",
+      "full": "M4“谢尔曼”中型坦克（早期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4 Sherman (mid)": {
+      "short": "M4 谢尔曼（中期）",
+      "full": "M4“谢尔曼”中型坦克（中期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A1 Sherman (early)": {
+      "short": "M4A1 谢尔曼（早期）",
+      "full": "M4A1“谢尔曼”中型坦克（早期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A1 Sherman (early) (desert)": {
+      "short": "M4A1 谢尔曼（早期，沙漠）",
+      "full": "M4A1“谢尔曼”中型坦克（早期型，沙漠涂装）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A2 Sherman (early)": {
+      "short": "M4A2 谢尔曼（早期）",
+      "full": "M4A2“谢尔曼”中型坦克（早期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A2 Sherman (late)": {
+      "short": "M4A2 谢尔曼（后期）",
+      "full": "M4A2“谢尔曼”中型坦克（后期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A1 Sherman (early) (sandbags)": {
+      "short": "M4A1 谢尔曼（早期，沙袋）",
+      "full": "M4A1“谢尔曼”中型坦克（早期型，沙袋）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A1 Sherman (late) (camouflage)": {
+      "short": "M4A1 谢尔曼（后期，迷彩）",
+      "full": "M4A1“谢尔曼”中型坦克（后期型，迷彩）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A3 Sherman": {
+      "short": "M4A3 谢尔曼",
+      "full": "M4A3“谢尔曼”中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A3 Sherman (camouflage)": {
+      "short": "M4A3 谢尔曼（迷彩）",
+      "full": "M4A3“谢尔曼”中型坦克（迷彩）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A3 Sherman (sandbags)": {
+      "short": "M4A3 谢尔曼（沙袋）",
+      "full": "M4A3“谢尔曼”中型坦克（沙袋）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A3 Sherman (sandbags) (camouflage)": {
+      "short": "M4A3 谢尔曼（沙袋，迷彩）",
+      "full": "M4A3“谢尔曼”中型坦克（沙袋，迷彩）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A1 (76) Sherman (late)": {
+      "short": "M4A1 谢尔曼（76毫米，后期）",
+      "full": "M4A1“谢尔曼”中型坦克（76毫米炮，后期型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A3 (76) Sherman": {
+      "short": "M4A3 谢尔曼（76毫米）",
+      "full": "M4A3“谢尔曼”中型坦克（76毫米炮）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A3 (76) Sherman (camouflage)": {
+      "short": "M4A3 谢尔曼（76毫米，迷彩）",
+      "full": "M4A3“谢尔曼”中型坦克（76毫米炮，迷彩）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M4A3E8 Sherman": {
+      "short": "M4A3E8 谢尔曼",
+      "full": "M4A3E8“谢尔曼”中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panzer III Ausf. L": {
+      "short": "三号L型",
+      "full": "三号L型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panzer III Ausf. L (Schürzen)": {
+      "short": "三号L型（侧裙）",
+      "full": "三号L型坦克（侧裙板）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panzer III Ausf. N": {
+      "short": "三号N型",
+      "full": "三号N型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panzer III Ausf. N (Schürzen)": {
+      "short": "三号N型（侧裙）",
+      "full": "三号N型坦克（侧裙板）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panzer IV Ausf. F2": {
+      "short": "四号F2型",
+      "full": "四号F2型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer IV Ausf. G": {
+      "short": "四号G型",
+      "full": "四号G型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Semovente da 75/18": {
+      "short": "75/18自行火炮",
+      "full": "75/18自行火炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Semovente da 75/18 (camouflage)": {
+      "short": "75/18自行火炮（迷彩）",
+      "full": "75/18自行火炮（迷彩）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Semovente da 75/18 su scafo M42": {
+      "short": "75/18自行火炮（M42底盘）",
+      "full": "75/18自行火炮（M42底盘）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Semovente da 75/34": {
+      "short": "75/34自行火炮",
+      "full": "75/34自行火炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Semovente da 75/34 su scafo M42 (camouflage)": {
+      "short": "75/34自行火炮（M42底盘，迷彩）",
+      "full": "75/34自行火炮（M42底盘，迷彩）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "T-34-76 Model 1943": {
+      "short": "T-34/76（1943年型）",
+      "full": "T-34/76中型坦克（1943年型）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M15 MODI": {
+      "short": "M15改",
+      "full": "M15改装型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M15 MODI CAMO": {
+      "short": "M15改（迷彩）",
+      "full": "M15改装型坦克（迷彩）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M15 MODI OD": {
+      "short": "M15改（橄榄绿）",
+      "full": "M15改装型坦克（橄榄绿）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M43 75": {
+      "short": "M43（75毫米）",
+      "full": "M43型75毫米自行火炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M43 105": {
+      "short": "M43（105毫米）",
+      "full": "M43型105毫米自行火炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Carro Armato M15/42": {
+      "short": "M15/42",
+      "full": "M15/42中型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Carro Armato M15/42 (V2)": {
+      "short": "M15/42（第二版）",
+      "full": "M15/42中型坦克（第二版）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panther Ausf. A": {
+      "short": "黑豹 A型",
+      "full": "“黑豹”A型中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panther Ausf. A (without side skirts)": {
+      "short": "黑豹 A型（无侧裙）",
+      "full": "“黑豹”A型中型坦克（无侧裙板）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panther Ausf. D": {
+      "short": "黑豹 D型",
+      "full": "“黑豹”D型中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panther Ausf. D (without side skirts)": {
+      "short": "黑豹 D型（无侧裙）",
+      "full": "“黑豹”D型中型坦克（无侧裙板）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panzer IV Ausf. H": {
+      "short": "四号H型",
+      "full": "四号H型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Semovente da 75/34 (camouflage)": {
+      "short": "75/34自行火炮（迷彩）",
+      "full": "75/34自行火炮（迷彩）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sturmgeschütz IV": {
+      "short": "四号突击炮",
+      "full": "四号突击炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Sturmgeschütz IV (Schürzen)": {
+      "short": "四号突击炮（侧裙板）",
+      "full": "四号突击炮（侧裙板）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 1 Chi-He": {
+      "short": "一式中战车",
+      "full": "一式中战车（Chi-He）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Jagdpanther": {
+      "short": "猎豹 歼击车",
+      "full": "“猎豹”坦克歼击车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Jagdpanther (without side skirts)": {
+      "short": "猎豹 歼击车（无侧裙）",
+      "full": "“猎豹”坦克歼击车（无侧裙板）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Jagdpanzer IV": {
+      "short": "四号歼击车",
+      "full": "四号坦克歼击车",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Jagdpanzer IV (Schürzen)": {
+      "short": "四号歼击车（侧裙）",
+      "full": "四号坦克歼击车（侧裙板）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer IV/70": {
+      "short": "四号歼击车（70倍径）",
+      "full": "四号坦克歼击车（70倍径炮）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panzer IV/70 (Schürzen)": {
+      "short": "四号歼击车（70倍径，侧裙）",
+      "full": "四号坦克歼击车（70倍径炮，侧裙板）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Panther Ausf. G": {
+      "short": "黑豹 G型",
+      "full": "“黑豹”G型中型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Panther Ausf. G (without side skirts)": {
+      "short": "黑豹 G型（无侧裙）",
+      "full": "“黑豹”G型中型坦克（无侧裙板）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Sherman Firefly IC": {
+      "short": "萤火虫 ⅠC",
+      "full": "“谢尔曼萤火虫”ⅠC型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Sherman Firefly VC": {
+      "short": "萤火虫 ⅤC",
+      "full": "“谢尔曼萤火虫”ⅤC型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-34-85": {
+      "short": "T-34/85",
+      "full": "T-34/85中型坦克",
+      "source": "T-34/85中型坦克",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/2020zt/2020-06/04/content_9828308.htm"
+    },
+    "Type 3 Chi-Nu": {
+      "short": "三式中战车",
+      "full": "三式中战车（Chi-Nu）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Carro Armato M16/43": {
+      "short": "M16/43（原型）",
+      "full": "M16/43中型坦克（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Panther Ausf. F": {
+      "short": "黑豹 F型（方案）",
+      "full": "“黑豹”F型中型坦克（方案）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Type 4 Chi-To (prototype)": {
+      "short": "四式中战车（原型）",
+      "full": "四式中战车（Chi-To原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Type 5 Chi-Ri (prototype)": {
+      "short": "五式中战车（原型）",
+      "full": "五式中战车（Chi-Ri原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Neubaufahrzeug": {
+      "short": "Nb.Fz.",
+      "full": "多炮塔新型战车（Nb.Fz.）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Char B1 bis": {
+      "short": "B1 bis",
+      "full": "B1 bis重型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Tiger I": {
+      "short": "虎 Ⅰ",
+      "full": "“虎”Ⅰ重型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Tiger I (camouflage)": {
+      "short": "虎 Ⅰ（迷彩）",
+      "full": "“虎”Ⅰ重型坦克（迷彩）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "VK 45.01 (P)": {
+      "short": "VK 45.01（P）（原型）",
+      "full": "VK 45.01（P）重型坦克（原型车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "P26/40": {
+      "short": "P26/40",
+      "full": "P26/40重型坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "P26/40 (camouflage)": {
+      "short": "P26/40（迷彩）",
+      "full": "P26/40重型坦克（迷彩）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "M4A3E2 Sherman": {
+      "short": "M4A3E2 谢尔曼",
+      "full": "M4A3E2“谢尔曼”突击坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Tiger II": {
+      "short": "虎 Ⅱ",
+      "full": "“虎”Ⅱ重型坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Tiger II (early turret)": {
+      "short": "虎 Ⅱ（早期炮塔）",
+      "full": "“虎”Ⅱ重型坦克（早期炮塔）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Tiger II (early turret) (without side skirts)": {
+      "short": "虎 Ⅱ（早期炮塔，无侧裙）",
+      "full": "“虎”Ⅱ重型坦克（早期炮塔，无侧裙板）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Tiger II (without side skirts)": {
+      "short": "虎 Ⅱ（无侧裙）",
+      "full": "“虎”Ⅱ重型坦克（无侧裙板）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M60A2 Starship": {
+      "short": "M60A2 星舰",
+      "full": "M60A2“星舰”主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-62M": {
+      "short": "T-62M",
+      "full": "T-62M主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-72AV": {
+      "short": "T-72AV",
+      "full": "T-72AV主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M48A5": {
+      "short": "M48A5 巴顿",
+      "full": "M48A5“巴顿”坦克",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 74 (searchlight)": {
+      "short": "74式坦克（探照灯）",
+      "full": "74式坦克（探照灯）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 74 Kai (G)": {
+      "short": "74式坦克改（G型）",
+      "full": "74式坦克改（G型）",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Type 75 155 mm self-propelled howitzer": {
+      "short": "75式155毫米自榴炮",
+      "full": "75式155毫米自行榴弹炮",
+      "source": "75式自走155mmりゅう弾砲",
+      "status": "官方资料用名",
+      "url": "https://www.mod.go.jp/gsdf/nae/2d/kuniwomamoru/soubihin/souki/75jisouryuudannpou.htm"
+    },
+    "T-80BVM": {
+      "short": "T-80BVM",
+      "full": "T-80BVM主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M1A2 Abrams (TUSK)": {
+      "short": "M1A2 艾布拉姆斯（TUSK）",
+      "full": "M1A2“艾布拉姆斯”主战坦克（城市作战套件）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "M1A2 Abrams SEPv3": {
+      "short": "M1A2 SEPv3 艾布拉姆斯",
+      "full": "M1A2 SEPv3“艾布拉姆斯”主战坦克",
+      "source": "M1A2 SEP V3“艾布拉姆斯”主战坦克",
+      "status": "机构报道用名",
+      "url": "https://www.81.cn/gfbmap/content/21/2020-06/09/04/2020060904_pdf.pdf#page=1"
+    },
+    "M1A2 Abrams SEPv3 (Trophy)": {
+      "short": "M1A2 SEPv3（战利品）",
+      "full": "M1A2 SEPv3“艾布拉姆斯”主战坦克（战利品主动防护）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 87 self-propelled anti-aircraft gun": {
+      "short": "87式自行高炮",
+      "full": "87式自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "CM-11 Brave Tiger": {
+      "short": "CM11 勇虎",
+      "full": "CM11“勇虎”战车",
+      "source": "CM11戰車",
+      "status": "官方资料用名",
+      "url": "https://www.mnd.gov.tw/NewUpload/202409/03%E8%A3%9D%E7%94%B2%E5%85%B5%E5%AD%A3%E5%88%8A273%E6%9C%9F-%E5%B4%97%E5%8D%97%E5%B1%8F%E9%9A%9C-%E9%99%B8%E8%BB%8D%E8%A3%9D%E7%94%B2%E7%AC%AC%20564%20%E6%97%85-%E5%B0%91%E5%BA%B7%E9%83%A8%E9%9A%8A_331532.pdf#page=14"
+    },
+    "CM-11 Brave Tiger (ERA)": {
+      "short": "CM11 勇虎（反应装甲）",
+      "full": "CM11“勇虎”战车（反应装甲）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Type 90 (A2)": {
+      "short": "90式坦克（A2）",
+      "full": "90式坦克（A2）",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Leopard 2A6": {
+      "short": "豹 2A6",
+      "full": "“豹”2A6主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "T-90S": {
+      "short": "T-90S",
+      "full": "T-90S主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Leopard 2A7": {
+      "short": "豹 2A7",
+      "full": "“豹”2A7主战坦克",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "VT-4": {
+      "short": "VT4",
+      "full": "VT4型主战坦克",
+      "source": "VT4型主战坦克",
+      "status": "官方资料用名",
+      "url": "https://www.sastind.gov.cn/n152/n6750427/n6750520/n6750766/c6751090/content.html"
+    },
+    "M1A2T Abrams": {
+      "short": "M1A2T 艾布兰",
+      "full": "M1A2T“艾布兰”主力战车",
+      "source": "M1A2T",
+      "status": "机构报道用名",
+      "url": "https://www.mnd.gov.tw/en/File/52613#page=5"
+    },
+    "KF51 Panther (demonstrator)": {
+      "short": "KF51 黑豹（验证车）",
+      "full": "KF51“黑豹”主战坦克（技术验证车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Leopard 2A6EX": {
+      "short": "豹 2A6EX（验证车）",
+      "full": "“豹”2A6EX主战坦克（技术验证车）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "PGZ-95": {
+      "short": "PGZ-95",
+      "full": "95式四管25毫米自行高炮",
+      "source": "95式4管25毫米自行高炮",
+      "status": "官方资料用名",
+      "url": "https://www.sastind.gov.cn/n10086200/n10086344/c10171283/content.html"
+    },
+    "PLZ-05": {
+      "short": "PLZ-05",
+      "full": "05式155毫米自行加榴炮",
+      "source": "05式155毫米自行加榴炮",
+      "status": "官方资料用名",
+      "url": "https://www.sastind.gov.cn/n10086200/n10086344/c10171283/content.html"
+    },
+    "ZSU-57": {
+      "short": "ZSU-57",
+      "full": "ZSU-57自行高射炮",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Hawker Hurricane": {
+      "short": "飓风",
+      "full": "“飓风”战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Morane-Saulnier M.S.406": {
+      "short": "M.S.406",
+      "full": "莫拉纳-索尔尼埃M.S.406战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Loire-Nieuport LN.40": {
+      "short": "LN.40",
+      "full": "卢瓦尔-纽波特LN.40俯冲轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Breguet Br.693": {
+      "short": "Br.693",
+      "full": "布雷盖Br.693攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Dewoitine D.520": {
+      "short": "D.520",
+      "full": "德瓦蒂纳D.520战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Hawker Hurricane Mk IIB": {
+      "short": "飓风 Mk ⅡB",
+      "full": "“飓风”Mk ⅡB战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Hawker Hurricane Mk IIC": {
+      "short": "飓风 Mk ⅡC",
+      "full": "“飓风”Mk ⅡC战斗机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Douglas A-1 Skyraider": {
+      "short": "A-1 天袭者",
+      "full": "A-1“天袭者”攻击机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Mikoyan-Gurevich MiG-17": {
+      "short": "米格-17",
+      "full": "米格-17战斗机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Bloch MB.157": {
+      "short": "MB.157（原型）",
+      "full": "布洛赫MB.157战斗机（原型机）",
+      "source": "",
+      "status": "原型或方案",
+      "url": ""
+    },
+    "Bristol Blenheim": {
+      "short": "布伦海姆",
+      "full": "布里斯托尔“布伦海姆”轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Fiat BR.20 Cicogna": {
+      "short": "菲亚特BR.20 鹳",
+      "full": "菲亚特BR.20“鹳”式轰炸机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Boeing AH-64 Apache": {
+      "short": "AH-64 阿帕奇",
+      "full": "AH-64“阿帕奇”武装直升机",
+      "source": "AH-64 Apache",
+      "status": "官方资料用名",
+      "url": "https://rdl.train.army.mil/catalog-ws/view/100.ATSC/9132D7F5-95A6-4723-A29E-B1D4B6F8E3CE-1456490341914/tc3_01x80.pdf#page=154"
+    },
+    "Boeing AH-64D Apache Longbow": {
+      "short": "AH-64D 长弓阿帕奇",
+      "full": "AH-64D“长弓阿帕奇”武装直升机",
+      "source": "",
+      "status": "仅有系列资料",
+      "url": ""
+    },
+    "Eurocopter EC665 Tiger": {
+      "short": "EC665 虎",
+      "full": "EC665“虎”式武装直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Eurocopter Tiger (PAH-2)": {
+      "short": "PAH-2 虎",
+      "full": "PAH-2“虎”式武装直升机",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Luigi di Savoia Duca degli Abruzzi": {
+      "short": "阿布鲁齐公爵号",
+      "full": "“阿布鲁齐公爵路易吉·迪·萨伏依”号轻巡洋舰",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Conte di Cavour": {
+      "short": "加富尔伯爵号",
+      "full": "“加富尔伯爵”号战列舰",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Aquila": {
+      "short": "天鹰号",
+      "full": "“天鹰”号航空母舰",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    },
+    "Unryū": {
+      "short": "云龙号",
+      "full": "“云龙”号航空母舰",
+      "source": "",
+      "status": "全称待核",
+      "url": ""
+    }
+  }
+}

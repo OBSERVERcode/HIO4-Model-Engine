@@ -76,6 +76,15 @@ def scalar(nodes, key):
     return next((v for v in fields(nodes, key) if isinstance(v, str)), None)
 
 
+def attachment_edges(block):
+    """One (slot, joint, child entity) per declared attach binding."""
+    slot=scalar(block,'name')
+    for item in block:
+        joint=item['key']
+        if joint and joint.lower()!='name' and isinstance(item['value'],str):
+            yield slot,joint,item['value']
+
+
 def scan_source(source_path, dependency_roots=None):
     source = Path(source_path).resolve()
     if not source.is_dir():

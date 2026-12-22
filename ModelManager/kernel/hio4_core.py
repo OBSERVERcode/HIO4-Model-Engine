@@ -46,7 +46,7 @@ def known_subranges(state):
 
 def empty_project(name: str, output_dir: str = "") -> dict:
     from hio4_model_import import import_settings
-    state = {"project": {"project_uid": new_uid(), "name": name, "schema_version": SCHEMA_VERSION,
+    state = {"project": {"project_uid": new_uid(), "name": name, "schema_version": SCHEMA_VERSION, "name_template_version": 2,
             "rule_version": RULE_VERSION, "file_prefix": "hio4", "symbol_prefix": "GEO",
             "output_dir": output_dir, "game_root": "", "numbering_mode": "strict", "revision": 0,
             "model_import": import_settings(None)},
@@ -146,9 +146,13 @@ def load(db: sqlite3.Connection) -> dict:
     state=bind_catalog(apply_game_default(apply_defaults(project_layers.read(db,'state',row[0]))))
     from hio4_family_sync import normalize_family_bases
     from hio4_designation import normalize_labels
+    from hio4_symbols import upgrade_name_templates
+    upgrade_name_templates(state['project'])
     normalize_labels(state)
     normalize_family_bases(state)
     sync_bindings(state)
+    from hio4_countries import ensure_source_recipients
+    ensure_source_recipients(state)
     return freeze_symbols(order_state(state))
 
 
@@ -161,7 +165,8 @@ def save(db: sqlite3.Connection, state: dict, action: str, expected_revision: in
     if before["project"]["revision"] != expected_revision:
         raise ValueError("项目修订已变化，请刷新并合并冲突")
     draft = copy.deepcopy(state)
-    from hio4_countries import apply_source_changes
+    draft["project"]["name_template_version"]=2
+    from hio4_countries import apply_source_changes, ensure_source_recipients
     apply_source_changes(draft)
     from hio4_game_install import apply_game_default
     apply_game_default(draft)
@@ -193,6 +198,7 @@ def save(db: sqlite3.Connection, state: dict, action: str, expected_revision: in
         sync_bindings(draft)
     from hio4_catalog_rules import merge_families
     if not changed and action != 'undo' and added:merge_families(draft)
+    ensure_source_recipients(draft)
     from hio4_source_icons import sync_auto_icon_families
     sync_auto_icon_families(draft)
     from hio4_class_locks import validate_class_names
@@ -284,6 +290,8 @@ def _restore_history(db, revision, direction, checkpoint=None):
         project_layers.publish(db,'state',payload)
         db.execute('INSERT INTO changes(revision,action,before_json,after_json) VALUES(?,?,?,?)',
                    (rev,'放弃未保存的项目更改' if direction=='discard' else '@history/'+direction,raw,payload))
+    from hio4_symbols import upgrade_name_templates
+    upgrade_name_templates(restored['project'])
     return restored
 
 
@@ -413,8 +421,9 @@ def validate(state: dict, *, preparation=False) -> list[str]:
                 break
             visited.add(parent)
             parent = appearances[parent].get("inherits_uid")
+    model_ids = _index(state, "models")
     for row in state["deployments"]:
-        if row.get("model_uid") not in _index(state, "models"):
+        if row.get("model_uid") not in model_ids:
             errors.append(f"Deployment {row['binding_uid']}: 型号不存在")
         if not re.fullmatch(r"[A-Z0-9_]+", row.get("game_tag", "")):
             errors.append(f"Deployment {row['binding_uid']}: 游戏国家 tag 无效")
@@ -472,6 +481,10 @@ def validate(state: dict, *, preparation=False) -> list[str]:
                 symbols[symbol] = model["model_uid"]
         except ValueError as exc:
             errors.append(str(exc))
+    if 'tier_preferences' in project:
+        from tier_inheritance import validate_preferences
+        try:validate_preferences(project)
+        except ValueError as exc:errors.append(str(exc))
     if 'plugin_controls' in project:
         from plugin_controls import compile_controls
         try:compile_controls(project)

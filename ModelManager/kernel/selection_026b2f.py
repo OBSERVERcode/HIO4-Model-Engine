@@ -11,7 +11,7 @@ def token(parts):
     return sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:24]
 
 
-def selection(files, bindings, plan, project):
+def selection(files, bindings, plan, project, *, tier_policy=None):
     controls = project.get('plugin_controls', {})
     settings = compile_controls(project)
     table, warnings = source_table(project)
@@ -88,6 +88,9 @@ def selection(files, bindings, plan, project):
            or '\0' in value for entry in records for value in entry):
         raise ValueError('模型过滤表存在不可用的标识')
     scope = controls.get('filter_scope','imported')
+    if tier_policy is not None:
+        if tier_policy['extended']:scope='imported'
+        records.update(('E',eq) for eq in tier_policy['eligible'])
     payload = ''.join('\t'.join(entry)+'\n' for entry in sorted(records))
     marker = 'H4X_F_'+token([stamp,scope,hide_host,hide_official,payload])
     for path, value in list(files.items()):
@@ -96,6 +99,12 @@ def selection(files, bindings, plan, project):
     policy = f'B2F1\t{marker}\t{scope}\t{hide_host}\t{hide_official}\t{len(records)}\n'+payload
     if len(policy.encode())>8388608 or len(records)>100000:
         raise ValueError('模型过滤表超出限制')
+    if tier_policy is not None:
+        # F3 still loads models, defaults, and deduplication. Never let it apply
+        # an unrestricted hide rule when the author explicitly excludes tiers.
+        files['hio4/selection_scoped.tsv'] = 'F5E1'+policy[4:]
+        keep = ''.join(line+'\n' for line in payload.splitlines() if line.startswith('K\t'))
+        policy = f'B2F1\t{marker}\timported\t0\t0\t{len(allow)}\n'+keep
     files['hio4/selection.tsv'] = policy
     files['hio4/buttons.ini'] = settings['buttons']
     files['hio4/model_filter.ini'] = settings['filter026']

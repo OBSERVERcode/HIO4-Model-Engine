@@ -2,13 +2,18 @@
 def sync_bindings(state):
     from hio4_source_build import binding_spec, project_binding
     families={f['family_uid']:f for f in state['families']}
-    from hio4_host_profiles import ensure_profile,effective_routes,roles_by_id
+    from hio4_host_profiles import ensure_profile,effective_routes,roles_by_id,host
     ensure_profile(state)
     routes=effective_routes(state)
     roles=roles_by_id(state['project'])
     by_id={r['route_uid']:r for r in routes}
     by_role={}
+    by_equipment={}
+    host_key=host(state['project'])
+    tier_lookup=None
     for route in routes:
+        if route.get('archetype'):
+            by_equipment.setdefault(route['archetype'],[]).append(route)
         for role in route['reality_roles']:
             by_role.setdefault(role,[]).append(route)
     for model in state['models']:
@@ -23,6 +28,12 @@ def sync_bindings(state):
             # Coalescing by route keeps vanilla's shared target unique.
             roles_for_model=[role,*model.get('additional_roles',[])]
             selected=list({r['route_uid']:r for item in roles_for_model for r in by_role.get(item,[])}.values())
+            # A reviewed model can keep its original host equipment after
+            # correcting its real role. Never guess between duplicate definitions.
+            link=(model.get('model_route_links') or {}).get(host_key)
+            if link and link.get('role')==role and len(roles_for_model)==1:
+                matches=by_equipment.get(link.get('archetype'),[])
+                selected=matches if len(matches)==1 else []
             if role in roles:
                 model.update(reality_major=roles[role]['major'],reality_group=roles[role].get('group',''))
         elif not model.get('source_recipe'):
@@ -33,7 +44,6 @@ def sync_bindings(state):
             selected=[by_id[uid] for uid in dict.fromkeys(ids) if uid in by_id]
         primary=model.get('route_uid')
         if role and selected:
-            host_key=(state['project'].get('model_import') or {}).get('host_kind','vanilla')
             manual=state['project'].get('role_links',{}).get(host_key,{}).get(role,[])
             if manual:
                 primary=manual[0]
@@ -41,6 +51,20 @@ def sync_bindings(state):
         if role and not selected:
             model['host_unmapped']=True
         else:model.pop('host_unmapped',None)
+        if model.get('source_recipe') and (model.get('source_inventory') or {}).get('registration_group'):
+            from registration_groups import projection, tier_index
+            if tier_lookup is None:
+                tier_lookup=tier_index(host_key)
+                unique={k:v[0] for k,v in by_equipment.items() if len(v)==1 and
+                        not project_binding(v[0])['route'].startswith('unsupported:')}
+            links=model.setdefault('registration_links',{})
+            manual=(model.get('model_route_links') or {}).get(host_key) or role in state['project'].get('role_links',{}).get(host_key,{})
+            extra={} if manual or not selected else unique
+            if group:=projection(model,selected,tier_lookup,extra,by_role):
+                links[host_key]=group
+                selected.extend(extra[k] for k in group['extra'])
+            else:
+                links.pop(host_key,None)
         model['route_uids']=[r['route_uid'] for r in selected]
         model['route_uid']=selected[0]['route_uid'] if selected else ''
         if model.get('is_base') and role:
@@ -103,6 +127,8 @@ def switch_preview(db,state,options):
     initial,final=project_plan(state),project_plan(draft)
     tiers=[]
     def describe(value):
+        if value.get('registrations'):
+            return ' / '.join(t['technology']+'/'+t['equipment'] for t in value['registrations'])
         return '/'.join((value['technology'],value['equipment'])) if value.get('technology') and value.get('equipment') else value.get('mode','—')
     for key in sorted(initial.keys()|final.keys()):
         uid,tag,role=key

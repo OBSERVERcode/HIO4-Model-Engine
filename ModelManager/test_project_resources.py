@@ -18,6 +18,9 @@ class ProjectResources(unittest.TestCase):
         graph.effective.side_effect=lambda kind,name:dict(nodes=body if kind=='entity' else mesh)
         with self.assertRaisesRegex(ValueError,'attack → charge_rifle'):
             check_infantry_states(graph,'soldier')
+        body[1]['value'][0]['value']='primary'
+        with self.assertRaisesRegex(ValueError,'attack → charge_rifle'):
+            check_infantry_states(graph,'soldier')
         mesh.extend(parse('animation={id=charge_rifle type=rifle_clip}'))
         check_infantry_states(graph,'soldier')
 
@@ -30,9 +33,99 @@ class ProjectResources(unittest.TestCase):
         self.assertEqual([(t['technology'],t['parent']) for t in spec['tiers'][4:]],
                          [('infantry_cw'+str(i),'infantry_equipment_'+str(i+2)) for i in range(1,6)])
 
+    def test_owned_prefix(self):
+        from owned_assets import namespace
+        project=dict(file_prefix='hio4',symbol_prefix='geo',project_uid='A')
+        prefix=namespace(project)
+        self.assertEqual(prefix, 'VANILLA_HIO4_GEO')
+        self.assertEqual(namespace(dict(project,project_uid='B')),prefix)
+        self.assertEqual(namespace(dict(project,name='Different title')),prefix)
+        self.assertEqual(namespace(dict(project,file_prefix='GEO')), 'VANILLA_GEO')
+        geo=dict(project, file_prefix='majorgeo',symbol_prefix='MAJORGEO',model_import={'host_kind':'utt'})
+        self.assertEqual(namespace(geo),'UTT_GEO')
+        self.assertEqual(namespace(dict(geo,file_prefix='UTT',symbol_prefix='GEO')),'UTT_GEO')
+        self.assertEqual(namespace(dict(geo,model_import={'host_kind':'rt56'})),'RT56_GEO')
+        for value in ('../x','123','a'*49):
+            with self.assertRaises(ValueError):
+                namespace(dict(project,file_prefix=value))
+
+    def test_short_private_declarations(self):
+        from owned_assets import namespace, private_name, rewrite_script
+        source='major9_geo_GER_infantry_rifle_idle_animation'
+        prefix=namespace(dict(file_prefix='F'*40,symbol_prefix='symbol',model_import={'host_kind':'utt'}))
+        self.assertEqual(len(prefix),16)
+        for suffix in ('_animation','_entity','_mesh','.anim'):
+            name=private_name('work1',source,prefix,suffix)
+            self.assertLessEqual(len(name.encode()),63)
+            self.assertTrue(name.startswith(prefix+'_') and name.endswith(suffix))
+            self.assertNotEqual(name,private_name('work2',source,prefix,suffix))
+            self.assertNotEqual(name,private_name('work1',source+'2',prefix,suffix))
+            self.assertEqual(name,private_name('work1',source,prefix,suffix))
+        name=private_name('work1',source,'UTT_GEO','_animation')
+        script=('animation={name="'+source+'" file="idle.anim"} '
+                'pdxmesh={name=tank animation={id=idle type="'+source+'"}}')
+        text=rewrite_script(script,'gfx/a.asset',{'animation':{source:name}},lambda t,r:'gfx/'+t)
+        self.assertIn('name="'+name+'"',text)
+        self.assertIn('id=idle type="'+name+'"',text)
+        self.assertNotIn(source,text)
+
+    def test_colocate_embedded_override(self):
+        import struct
+        from hio4_source_graph import SourceGraph
+        from owned_assets import colocate
+        mesh=self.high/'gfx/model.mesh'
+        token=b'gone.dds\0'
+        mesh.write_bytes(b'@@b@[object\0[[hull\0[[[mesh\0[[[[material\0!\x04diffs'+
+                         struct.pack('<ii',1,len(token))+token)
+        for name in ('one','two'):
+            (self.high/f'gfx/{name}.dds').write_bytes(b'DDS ')
+        def definition(name):
+            return ('pdxmesh={ name='+name+' file="gfx/model.mesh" meshsettings={'
+                    ' texture_diffuse="gfx/'+name+'.dds" } }\n')
+        self.asset.write_text(definition('one'))
+        files=['gfx/model.mesh','gfx/one.dds','gfx/two.dds']
+        groups={files[0]:'USA/MBT/A',files[1]:'USA/MBT/B'}
+        _,images=colocate(self.high,SourceGraph(self.high,asset_mode=True),files,groups)
+        self.assertEqual(images[files[0]]['gone.dds'],files[1])
+        self.assertEqual(set(groups.values()),{'shared'})
+        self.asset.write_text(definition('one')+definition('two'))
+        with self.assertRaisesRegex(ValueError,'唯一的材质覆盖'):
+            colocate(self.high,SourceGraph(self.high,asset_mode=True),files,groups)
+
+    def test_animation_and_override_use_local_files(self):
+        from owned_assets import rewrite_script, colocate
+        from hio4_source_graph import SourceGraph
+        asset='gfx/a.asset'
+        code=('animation={name=idle file="idle.anim"} '
+              'pdxmesh={name=tank file="gfx/a.mesh" meshsettings={texture_diffuse="paint.dds"}}')
+        self.asset.write_text(code)
+        (self.high/'gfx/a.mesh').write_bytes(self.file.read_bytes())
+        (self.high/'gfx/paint.dds').write_bytes(b'DDS ')
+        (self.high/'gfx/idle.anim').write_bytes(b'@@b@')
+        groups={'gfx/a.mesh':'A','gfx/paint.dds':'B'}
+        colocate(self.high,SourceGraph(self.high,asset_mode=True),list(groups),groups)
+        self.assertEqual(set(groups.values()),{'shared'})
+        mapping={'idle.anim':'gfx/safe_idle.anim','gfx/a.mesh':'gfx/shared/tank.mesh',
+                 'paint.dds':'gfx/shared/safe_paint.dds'}
+        def resource(name,context,original=False):
+            return name if original else mapping[name]
+        result=rewrite_script(code,asset,{},resource)
+        self.assertIn('file="safe_idle.anim"',result)
+        self.assertIn('file="gfx/shared/tank.mesh"',result)
+        self.assertIn('texture_diffuse="safe_paint.dds"',result)
+        for key in ['idle.anim','paint.dds']:
+            old=mapping[key]
+            mapping[key]='gfx/other/'+Path(old).name
+            with self.assertRaisesRegex(ValueError,'同一目录'):
+                rewrite_script(code,asset,{},resource)
+            mapping[key]=old
+
     def test_isolate_typed_references(self):
-        from independent_assets import isolate_block
-        aliases={('pdxmesh','body'):'safe_body',('entity','gun'):'safe_gun',('animation','idle'):'safe_idle'}
+        from owned_assets import rewrite_script
+        def isolate_block(code, symbols, paths):
+            return rewrite_script(code,'gfx/units/test.asset',symbols,
+                                  lambda name,context,original=False: name if original else paths.get(name,name))
+        aliases={'pdxmesh':{'body':'safe_body'},'entity':{'gun':'safe_gun'},'animation':{'idle':'safe_idle'}}
         paths={'gfx/units/body.mesh':'gfx/units/mod_body.mesh'}
         entity='entity={name="tank" pdxmesh=body state={name=idle animation=idle} attach={name=gun Right_Hand_node="gun"}}'
         block=isolate_block(entity,aliases,paths)

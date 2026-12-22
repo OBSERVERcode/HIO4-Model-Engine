@@ -30,7 +30,20 @@ def declarations(folders,suffix,kind,match,watch):
                     yield path,node['value']
 
 
-def declared_idle(path,dependencies=(),*,nodes=None,graph=None):
+def idle_id(entity):
+    # State names and local animation IDs need not match. Prefer ordinary idle
+    # over rare variants, otherwise follow the most probable declared branch.
+    states=[s for s in fields(entity,'state') if isinstance(s,list) and scalar(s,'animation')]
+    for name in dict.fromkeys(('idle',scalar(entity,'default_state'))):
+        if not name:continue
+        choices=[s for s in states if scalar(s,'name')==name]
+        if choices:
+            pick=max(choices,key=lambda s:(scalar(s,'animation')==name,float(scalar(s,'chance') or 1)))
+            return scalar(pick,'animation')
+    return 'idle'
+
+
+def declared_idle(path,dependencies=(),*,nodes=None,graph=None,entity=()):
     """Require one exact mesh path, one idle type and one file at the winning layer."""
     path=Path(path).resolve()
     watch=graph.watched if graph is not None else {}
@@ -45,10 +58,18 @@ def declared_idle(path,dependencies=(),*,nodes=None,graph=None):
             if path in [(root/raw).resolve() for root in (file.parent,gfx.parent if gfx else path.parent)]:
                 matches.append(mesh)
     else:matches=[nodes]
+    local=idle_id(entity)
     ids={scalar(a,'type') for mesh in matches for a in fields(mesh,'animation')
-         if isinstance(a,list) and scalar(a,'id')=='idle'}
+         if isinstance(a,list) and scalar(a,'id')==local}
     if len(ids)!=1 or None in ids:return None
     tag=ids.pop()
+    if graph is not None:
+        # Isolated exports move the mesh independently from the .asset file.
+        # Look up the animation in the same layered graph as the parent entity.
+        clip=graph.effective('animation',tag)
+        raw=scalar(clip['nodes'],'file')
+        if not raw or not raw.lower().endswith('.anim'):return None
+        return Path(graph.file(raw,clip['relative'])['path'])
     layers=[(gfx.parent if gfx else path.parent,folders)]
     for root in reversed(dependencies):
         if not root:continue
@@ -78,6 +99,10 @@ def pose(bones,info,*,weighted=None):
     joints={j['name']:j['props'] for j in info['children']}
     # GEO MD uses back_mid_head for the head of the otherwise identical rig.
     names={b['name'] for b in bones}
+    if (names-set(joints)=={'Root_source'} and set(joints)-names=={'Root'}
+            and [b['name'] for b in bones if b['props'].get('pa',[-1])[0]<0]==['Root_source']
+            and info['children'][0]['name']=='Root'):
+        joints['Root_source']=joints.pop('Root')
     if names-set(joints)=={'back_mid_head'} and set(joints)-names=={'head'} and 'back_mid' in names:
         joints['back_mid_head']=joints.pop('head')
     by_index={b['props']['ix'][0]:b for b in bones}
@@ -126,7 +151,9 @@ def skin(node,positions,normals,transforms,*,normalize=False):
         total=0.
         for j in range(k,k+4):
             weight=w[j]
-            if weight==0:continue
+            # Source float32 exporters leave tiny negative residuals on unused
+            # influences. Only the read-only, normalized preview tolerates them.
+            if weight==0 or (normalize and -1e-8<=weight<0):continue
             if not 0<weight<=(1.00001 if normalize else 1) or ix[j] not in transforms:raise ValueError('人物骨骼索引或权重无效')
             r,t,s=transforms[ix[j]]
             p=rotate(r,point)
@@ -158,7 +185,7 @@ def apply_pose(tree,surfaces,animation,read_tree,points=None,*,normalize=False):
             if normalize:
                 weighted={i for mesh in obj['children'] if mesh['name']=='mesh'
                           for n in mesh['children'] if n['name']=='skin'
-                          for i,w in zip(n['props']['ix'],n['props']['w']) if w}
+                          for i,w in zip(n['props']['ix'],n['props']['w']) if w>0}
             transforms,anchors=pose(bones,blocks[0],weighted=weighted)
             sockets.update(anchors)
             meshes=[n for n in obj['children'] if n['name']=='mesh']

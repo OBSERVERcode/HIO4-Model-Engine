@@ -100,6 +100,9 @@ def freeze_symbols(state,before=None):
             registry[uid]={'visual':cursor,'stem':technical_stem(model,numbers.get(uid) or 'T'+str(cursor),country,role)};cursor+=1
         model['technical_ident']='T'+str(registry[uid]['visual'])
         model['technical_stem']=registry[uid]['stem']
+    if before is not None:
+        from semantic_assets import allocate
+        allocate(state,before)
     return state
 
 

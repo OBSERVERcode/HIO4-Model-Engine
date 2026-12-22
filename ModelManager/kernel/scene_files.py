@@ -87,7 +87,7 @@ def from_model(state,uid):
     bones={k[5:] for k in part['anchors'] if k.startswith('bone/')}
     if infantry(bones):
         try:
-            clip=declared_idle(path,graph.dependencies,nodes=mesh['nodes'],graph=graph)
+            clip=declared_idle(path,graph.dependencies,nodes=mesh['nodes'],graph=graph,entity=entity['nodes'])
             if clip and set(joints(clip))==bones:part['animations']=[dict(state='idle',file=str(clip))]
         except (OSError,ValueError,IndexError,TypeError,KeyError):pass
     result['warnings']=['仅提取当前主网格、缩放和贴图。原实体的挂件、动作和特效请另行配置。']

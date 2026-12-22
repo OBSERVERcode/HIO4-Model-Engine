@@ -403,8 +403,10 @@ class CurrentEntityGraph(PreviewGraph):
 
     def definition(self,kind,name):
         if (kind,name) in self.definition_cache:return self.definition_cache[kind,name]
-        if not name or kind not in ('entity','pdxmesh'):raise ValueError('无效的宿主模型引用')
+        if not name or kind not in ('entity','pdxmesh','animation'):raise ValueError('无效的宿主模型引用')
         for i,(folder,files) in enumerate(self.files_by_root):
+            if kind=='animation' and (folder/'hoi4.exe').is_file():
+                files=[*files,*declarations(folder,'gfx/models/units',False,self.watched)]
             for p in files:
                 if p in self.loaded or not p.resolve().is_relative_to(folder):continue
                 if name.encode() not in p.read_bytes():continue
@@ -412,7 +414,7 @@ class CurrentEntityGraph(PreviewGraph):
                 self.watched[str(p)]=stamp(p)
                 for n in walk(preview_nodes(p)):
                     node_kind=(n['key'] or '').lower()
-                    if node_kind not in ('entity','pdxmesh') or not isinstance(n['value'],list):continue
+                    if node_kind not in ('entity','pdxmesh','animation') or not isinstance(n['value'],list):continue
                     k=scalar(n['value'],'name')
                     if k:self.index.setdefault((node_kind,k),[]).append(dict(layer=100000-i,path=str(p),relative=p.relative_to(folder).as_posix(),kind=node_kind,name=k,node=n))
             if (kind,name) in self.index:break

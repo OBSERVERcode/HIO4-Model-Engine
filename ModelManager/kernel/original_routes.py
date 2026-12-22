@@ -236,17 +236,21 @@ def import_rules(model):
     if not selected:return []
     inventory=model['source_inventory']
     if inventory.get('plugin_card'):raise ValueError('已有插件卡不能同时转换原始分配')
-    routes={str(r['index']):r for r in inventory.get('original_routes',[])}
+    routes={str(r['index']):(r,inventory) for r in inventory.get('original_routes',[])}
+    if inventory.get('registration_group',{}).get('decision'):
+        for item in inventory.get('aliases',()):
+            for r in item.get('original_routes',()):
+                routes[f"{item['entity']}:{r['index']}"]=(r,item)
     rules=[]
     modes={}
-    for idx in sorted(selected,key=lambda k:routes.get(k,{}).get('index',-1)):
-        r=routes.get(idx)
+    for idx in sorted(selected,key=lambda k:routes.get(k,({},None))[0].get('index',-1)):
+        r,source=routes.get(idx,(None,None))
         mode=selected[idx]
         if mode not in ('native','managed') or not r or not r[mode]:
             raise ValueError('原始分配已变化或不满足导入条件，请重新确认')
         if modes.setdefault(r['equipment'],mode)!=mode:
             raise ValueError(r['equipment']+' 的原始分配不能混用原生池与插件联动')
-        link=inventory['memberships'][r['index']]
+        link=source['memberships'][r['index']]
         pool=link.get('pool',{})
         scope=r['scope']
         rule=dict(enabled=True,mode=mode,equipment=r['equipment'],scope=scope if scope in SCOPES else 'countries')

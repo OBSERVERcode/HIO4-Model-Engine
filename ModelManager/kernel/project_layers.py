@@ -9,9 +9,9 @@ from hio4_portable import transform
 
 VERSIONS={'model_catalog':1,'host_links':1,'settings':1}
 CLASS_PROJECT=set('project_uid reality_snapshot reality_catalog reality_position_overrides deleted_reality_ids reality_classification_catalog major_branches'.split())
-LINK_PROJECT=set('model_import role_links tier_inheritance host_links_027f cross_native deleted_route_ids official_reality_version'.split())
+LINK_PROJECT=set('model_import role_links tier_inheritance tier_preferences host_links_027f cross_native deleted_route_ids official_reality_version'.split())
 IDENTITY=set('model_uid family_uid appearance_uid source_uid source_entity source_recipe source_mesh_override reuse_model_uid country_uid name_en name_zh author first_service_year year_proof year_reference reality_fact reality_role reality_major reality_group additional_roles role_origin classification_record reality_candidates series_name series_family_label variant_suffix variant_suffix_zh manual_series sort_year_override same_year_order is_base deleted target_family_uid'.split())
-LINKS=set('route_uid route_uids host_routes tech_choices host_unmapped equipment_bindings source_route_role cross_rules routes_unlocked game_card recipient_tag pending_unclassified reference_game_positions mapping_disabled'.split())
+LINKS=set('route_uid route_uids host_routes model_route_links registration_links tech_choices host_unmapped equipment_bindings source_route_role cross_rules routes_unlocked game_card recipient_tag pending_unclassified reference_game_positions mapping_disabled'.split())
 
 
 def digest(raw):

@@ -1,6 +1,7 @@
 import {t as uiText,uiName} from './i18n';
 import {useState} from 'react';
 import {Button} from '@fluentui/react-components';
+import {Add16Regular,Settings16Regular} from '@fluentui/react-icons';
 import {CountryIdentity} from './CountryLanguage';
 import {hostId} from './hostCatalog';
 import {chain} from './TechnologyLinks';
@@ -28,20 +29,35 @@ export function sourceTag(state:State,m:Row){
  return state.countries.find(x=>x.country_uid===f?.country_uid)?.source_tag||'GEN';
 }
 
+// Project load/save enforces home use. Mirror it for unsaved source changes,
+// including a move to a country that already has its own overrides.
+function homeTag(state:State,model:Row){
+ const origin=model._sourceChange?.tag||sourceTag(state,model);
+ if(origin==='GEN'||model.registration_record?.类别==='海军通用池')return '';
+ const tag=state.countries.find(c=>c.source_tag===origin)?.game_tag||origin;
+ return tag==='GEN'?'':tag;
+}
+
+function recipientRows(state:State,model:Row):Row[]{
+ const id=model.model_uid;
+ const rows:Row[]=model._deployments??state.deployments.filter(d=>d.model_uid===id&&!d.deleted);
+ const tag=homeTag(state,model);
+ if(!tag||!model.enabled||model.deleted)return rows;
+ const home=rows.find(r=>r.game_tag===tag);
+ if(!home)return [...rows,{model_uid:id,game_tag:tag,enabled:true}];
+ return home.enabled===false?rows.map(r=>r===home?{...r,enabled:true}:r):rows;
+}
+
 export function applyRecipients(state:State,model:Row){
  const id=model.model_uid;
  if(model._countryGroups){
    state.project.country_groups=model._countryGroups;
    delete model._countryGroups;
  }
- const rows:Row[]|undefined=model._deployments;
- const initial=String(model._game_tag||'').trim().toUpperCase();
+ const edited=model._deployments!==undefined;
+ const rows=recipientRows(state,model);
  delete model._game_tag;delete model._deployments;delete model._recipient;
- if(!rows){
-    if(initial&&!state.deployments.some(d=>d.model_uid===id&&!d.deleted))
-      state.deployments.push({binding_uid:crypto.randomUUID(),model_uid:id,game_tag:initial,enabled:true});
-    return;
- }
+ if(!edited&&rows.every(d=>d.binding_uid))return;
  const seen=new Set<string>();
  for(const d of rows){
    if(!/^[A-Z0-9_]+$/.test(d.game_tag)||seen.has(d.game_tag)||d.model_uid!==id)throw Error('使用国家无效或重复');
@@ -49,7 +65,8 @@ export function applyRecipients(state:State,model:Row){
    const error=issue(d.game_card||{},state.icons);
    if(error)throw Error(d.game_tag+' · '+error);
  }
- state.deployments=state.deployments.filter(d=>d.model_uid!==id||d.deleted).concat(rows);
+ state.deployments=state.deployments.filter(d=>d.model_uid!==id||d.deleted)
+   .concat(rows.map(d=>d.binding_uid?d:{...d,binding_uid:crypto.randomUUID()}));
 }
 
 export function Flag({tag,project}:{tag:string;project:Row}){
@@ -59,13 +76,18 @@ export function Flag({tag,project}:{tag:string;project:Row}){
 export function SharingPanel({state,model,update,updateRules,updateGroups,changeOrigin,source}:{changeOrigin:(value:Row|undefined)=>void;state:State;model:Row;update:(rows:Row[])=>void;updateRules:(rows:Row[])=>void;updateGroups:(groups:Row)=>void;source:()=>void}){
  const uid=model.model_uid,original=sourceTag(state,model),origin=model._sourceChange?.tag||original;
  const host=hostId(state.project),project=useProjectId();
- const rows:Row[]=model._deployments??state.deployments.filter(d=>d.model_uid===uid&&!d.deleted);
+ const rows=recipientRows(state,model);
+ const home=homeTag(state,model);
+ const other=rows.filter(r=>r.game_tag!==home);
+ const otherCount=other.filter(r=>r.enabled!==false).length;
+ const showList=other.length>0||!!model.cross_rules?.length;
  const [active,pick]=useState<string>(model._recipient||'');
  const [dialog,setDialog]=useState(false);
  const [query,search]=useState('');
  const [confirm,remove]=useState('');
  const tags=Array.from(new Set<string>([...Object.keys(names),...state.countries.flatMap(c=>[c.source_tag,c.game_tag]),...(state.project.custom_countries||[]).map((c:Row)=>c.tag),...state.deployments.map(d=>d.game_tag)])).filter(t=>t&&/^[A-Z0-9]{3}$/.test(t)&&t!=='GEN'&&!rows.some(d=>d.game_tag===t)).sort();
  const d=rows.find(d=>d.game_tag===active);
+ const domestic=!!home&&active===home;
  const override=canonical(d?.game_card||{});
  const icons=state.icons.filter(enabledIcon);
  const icon=icons.find(i=>i.icon_uid===override.icon);
@@ -91,8 +113,7 @@ export function SharingPanel({state,model,update,updateRules,updateGroups,change
  const inherited=mergedCard(model.game_card);
  const factTitle=model.reality_fact?.model;
  const sameTitle=typeof factTitle==='string'&&factTitle.toLowerCase()===model.name_en?.toLowerCase();
- const shared=rows.some(r=>r.enabled!==false&&r.game_tag!==origin&&r.game_tag!=='GEN'&&r.cross?.enabled!==false&&(r.cross?.mode||'managed')==='managed');
- const included=d?.cross?.enabled??(shared||active!==origin);
+ const included=d?.cross?.enabled??true;
  return <section className="country-share">
    <div className="share-body">
      {Array.isArray(model.reality_fact?.countries)&&model.reality_fact.countries.length>0&&
@@ -102,20 +123,28 @@ export function SharingPanel({state,model,update,updateRules,updateGroups,change
          <small>{uiName({name_en:factTitle,name_zh:sameTitle?model.name_zh:undefined})}{model.reality_fact.year ? " · "+model.reality_fact.year : ""}</small>
        </div>}
      <div className="share-head"><strong>{uiText("来源国家")}</strong><CountryIdentity tag={origin} project={state.project}/>
-       <SourceCountry state={state} model={model} original={original} change={changeOrigin}/>
+       <div className="source-actions">
+         <SourceCountry state={state} model={model} original={original} change={changeOrigin}/>
+         {home&&rows.some(r=>r.game_tag===home)&&
+           <Button size="small" icon={<Settings16Regular/>} data-domestic-settings aria-expanded={domestic}
+             title={uiText("来源国配置")} aria-label={uiText("来源国配置")} onClick={()=>choose(domestic?'':home)}/>}
+           <Button size="small" icon={<Add16Regular/>} data-add-country title={uiText("添加使用国家")}
+             aria-label={uiText("添加使用国家")} onClick={()=>setDialog(true)}/>
+       </div>
        {model._recipient&&<Button size="small" data-source-country onClick={source}>{uiText("源型号")}</Button>}
      </div>
-     <div className="share-head"><strong>{uiText("使用国家")}</strong><small>{rows.filter(r=>r.enabled!==false).length} {uiText("国 ·")} {model.cross_rules?.length||0} {uiText("条范围规则")}</small>
-       <Button size="small" data-add-country onClick={()=>setDialog(true)}>{uiText("＋ 添加")}</Button></div>
-     {dialog&&<SharingDialog groupData={groups} state={state} tags={tags} rows={rows} defaults={defaults} close={()=>setDialog(false)} apply={add}/>}
-     <div className="share-list">{rows.map(item=><button key={item.binding_uid} type="button" data-share-tag={item.game_tag} aria-pressed={item===d} onClick={()=>choose(item===d?'':item.game_tag)}>
+     {showList&&<div className="share-head" data-recipient-count={otherCount}>
+       <strong>{home?uiText("其他使用国家"):uiText("使用国家")}</strong>
+       <small>{otherCount} {uiText("国 ·")} {model.cross_rules?.length||0} {uiText("条范围规则")}</small></div>}
+     {dialog&&<SharingDialog home={home} groupData={groups} state={state} tags={tags} rows={rows} defaults={defaults} close={()=>setDialog(false)} apply={add}/>}
+     {other.length>0&&<div className="share-list">{other.map(item=><button key={item.game_tag} type="button" data-share-tag={item.game_tag} aria-pressed={item===d} onClick={()=>choose(item===d?'':item.game_tag)}>
        <CountryIdentity tag={item.game_tag} project={state.project}/>
        <small>{item.enabled===false?uiText('停用'):Object.keys(item.game_card||{}).length||Object.values(item.tech_choices||{}).some(x=>Object.keys(x as Row).length)?uiText('独立配置'):uiText('跟随源型号')}</small>
-     </button>)}</div>
+     </button>)}</div>}
      {!!model.cross_rules?.length&&<ScopeRules groupData={groups} rules={model.cross_rules} update={updateRules}/>}
      {d&&<div className="share-fields" data-sharing={active}>
-       <div className="share-head"><CountryIdentity tag={active} project={state.project}/><strong>{uiText("独立配置")}</strong>
-       <label><input type="checkbox" checked={d.enabled!==false} onChange={e=>patch({enabled:e.target.checked})}/>{uiText("启用")}</label></div>
+       <div className="share-head">{!domestic&&<CountryIdentity tag={active} project={state.project}/>}<strong>{domestic?uiText("来源国配置"):uiText("独立配置")}</strong>
+       {!domestic&&<label><input type="checkbox" checked={d.enabled!==false} onChange={e=>patch({enabled:e.target.checked})}/>{uiText("启用")}</label>}</div>
        <small>{uiText("仅对")} {active} {uiText("生效。留空跟随源型号，游戏界面中的单档覆盖优先。")}</small>
        {(['zh','en','key'] as const).map(k=><label key={k}>{k==='zh'?uiText("简中名称"):k==='en'?uiText('英文名称'):uiText('本地化键')}
          <input data-share-name={k} value={override[k]||''} placeholder={k==='key'?uiText("可选，优先使用此键"):inherited[k]||model['name_'+k]} onChange={e=>setCard(k==='key'?{key:e.target.value}:{[k]:e.target.value,key:''})}/>
@@ -139,16 +168,16 @@ export function SharingPanel({state,model,update,updateRules,updateGroups,change
            {tiers.map(t=><option key={t.technology+'/'+t.equipment} value={t.technology+'/'+t.equipment}>{t.year} · {t.equipment} · {t.technology}</option>)}
           </select></label>
        })}
-       {active!=='GEN'&&<div className="cross-scopes">
+       {!domestic&&active!=='GEN'&&<div className="cross-scopes">
          <label><input type="checkbox" data-cross-enabled checked={included} onChange={e=>patch({cross:{...d.cross,enabled:e.target.checked}})}/> {uiText("纳入 0.9.27 跨国导出")}</label>
          {included&&<CrossFields fixed value={d.cross||{}} change={cross=>patch({cross})}/>}
        </div>}
        <div className="share-head"><Button size="small" onClick={()=>patch({game_card:{},tech_choices:{...d.tech_choices,[host]:{}}})}>{uiText("恢复跟随")}</Button>
-         <Button size="small" data-unshare onClick={()=>{
+         {!domestic&&<Button size="small" data-unshare onClick={()=>{
            if(confirm!==active){remove(active);return;}
            update(rows.filter(r=>r!==d));choose('');
-         }}>{confirm===active?uiText("确认移除")+active:uiText("移除引用")}</Button></div>
-       {confirm===active&&<small>{uiText("只移除此国的使用关系与独立配置，保留源型号。保存后生效。")}</small>}
+         }}>{confirm===active?uiText("确认移除")+active:uiText("移除引用")}</Button>}</div>
+       {!domestic&&confirm===active&&<small>{uiText("只移除此国的使用关系与独立配置，保留源型号。保存后生效。")}</small>}
      </div>}
    </div>
  </section>

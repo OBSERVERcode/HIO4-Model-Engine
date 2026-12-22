@@ -5,7 +5,7 @@ from auto_weights import family_weights
 from datetime import datetime
 import json,sys,re,hashlib,tempfile
 from hio4_core import validate
-from hio4_tier_plan import project_plan
+from hio4_tier_plan import project_plan,entries as tier_entries
 from interface_config import config,stage_lines,card_id,export_config
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'))
 import appearance
@@ -80,7 +80,7 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
         if icon.get('game_tag') not in (country,'',None,origin.get(icon.get('model_uid'))):continue
         if icon.get('relative_path'):icons[icon.get('model_uid')].append(icon)
     groups=defaultdict(dict)
-    for (uid,tag,role),slot in plan.items():
+    for (uid,tag,role),slot in tier_entries(plan):
         if uid not in expected or tag!=country:continue
         eq=slot.get('equipment')
         if not eq and unmapped is not None:
@@ -98,7 +98,8 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
     elif missing:raise ValueError('缺少装备映射：'+'、'.join(str(models[m].get('name_zh') or m) for m in sorted(missing)[:8]))
     if inherit:
         from tier_inheritance import expand
-        expand(state['project'],country,models,groups,inherit)
+        from hio4_countries import home_tags
+        expand(state['project'],country,models,groups,inherit,homes=home_tags(state))
     lines=['国家 = '+country,'命名空间 = H4MM']
     report=[]
     from interface_config import role_data
@@ -148,8 +149,10 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
             if not ent:raise ValueError('缺少源实体：'+str(m.get('name_zh') or uid))
             zh=(m.get('linked_names') or {}).get(role) or m.get('name_zh') or m.get('name_en') or ent
             en=m.get('name_en') or zh
-            candidates=[i for i in icons[uid] if i.get('game_tag') in (country,'',None)]
-            candidates=candidates or icons[uid]
+            available=[i for i in icons[uid] if not i.get('registration_only') or
+                       (i.get('game_tag')==country and i.get('equipment')==equipment)]
+            candidates=[i for i in available if i.get('game_tag') in (country,'',None)]
+            candidates=candidates or available
             matches=[i for i in candidates if not i.get('equipment') or i.get('equipment')==equipment or i.get('archetype')==role]
             if not matches and candidates:
                 # Repeated registrations for a single model can all reference one DDS.

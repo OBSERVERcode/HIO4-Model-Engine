@@ -3,12 +3,39 @@ from test_scan_relations import fixture,Path,tempfile,os,open_db,initialize,load
 
 
 def check(work):
+    from hio4_bindings import sync_bindings
+    from project_layers import LINKS, IDENTITY
+    assert 'model_route_links' in LINKS and 'model_route_links' not in IDENTITY
+    unit=dict(family_uid='f',reality_role='recon_vehicle',
+              model_route_links={'utt':dict(role='recon_vehicle',archetype='wheeled_tank_chassis')})
+    other=dict(family_uid='f',reality_role='recon_vehicle')
+    config=dict(model_import=dict(host_kind='utt'))
+    test=dict(project=config,models=[unit,other],families=[dict(family_uid='f')],routes=[
+        dict(route_uid='usual',archetype='armored_car_equipment',definition_verified=True,reality_roles=['recon_vehicle']),
+        dict(route_uid='saved',archetype='wheeled_tank_chassis',definition_verified=True,reality_roles=[])])
+    config['role_links']={h:{'recon_vehicle':['usual']} for h in ['utt','vanilla']}
+    for kind in ['utt','vanilla','utt']:
+        config['model_import']['host_kind']=kind
+        sync_bindings(test)
+        assert unit['route_uid']==('saved' if kind=='utt' else 'usual')
+        assert other['route_uid']=='usual' and unit['reality_role']=='recon_vehicle'
+    test['routes'].append(dict(test['routes'][1],route_uid='collision'))
+    sync_bindings(test)
+    assert unit['host_unmapped'] and not unit['route_uid']
+    test['routes']=[test['routes'][0]]
+    config['deleted_route_ids']=[r['route_uid'] for r in __import__('hio4_host_profiles').PROFILES['utt']['routes']]
+    sync_bindings(test)
+    assert unit['host_unmapped'] and not unit['route_uid']
+    unit.pop('model_route_links')
+    sync_bindings(test)
+    assert unit['route_uid']=='usual'
     from hio4_designation import normalize_labels
     titles=['B1 bis重型坦克','B1“半人马座”轮式突击炮','A109CM武装直升机','A129武装直升机',
+            'B1 半人马座','A9 巡洋坦克','A10 巡洋坦克','A13 Mk Ⅰ','A13 Mk Ⅱ',
             'F9F舰载战斗机','F2H舰载战斗机','SU-122-54自行火炮']
-    labels=dict(models=[dict(name_zh=z) for z in titles+['F16战斗机','B1轰炸机','Su27战斗机']])
+    labels=dict(models=[dict(name_zh=z) for z in titles+['F16战斗机','A10 雷电 Ⅱ','B1轰炸机','Su27战斗机']])
     normalize_labels(normalize_labels(labels))
-    assert [m['name_zh'] for m in labels['models']]==titles+['F-16战斗机','B-1轰炸机','Su-27战斗机']
+    assert [m['name_zh'] for m in labels['models']]==titles+['F-16战斗机','A-10 雷电 Ⅱ','B-1轰炸机','Su-27战斗机']
     os.environ['HIO4_STUDIO_DATA']=str(work)
     root=work/'source'
     fixture(root)

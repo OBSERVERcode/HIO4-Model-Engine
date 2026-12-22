@@ -88,6 +88,8 @@ const allowed = new Set(['discard_changes','check_saved','find_rt56','find_tech6
 allowed.add('sharing_options');
 allowed.add('project_resources');
 allowed.add('tier_tree');
+allowed.add('export_effects');
+allowed.add('export_presets');
 allowed.add('host_switch_preview');
 export async function startServer(port = 4318) {
   mkdirSync(projectFolder,{recursive:true});
@@ -289,11 +291,15 @@ const server = http.createServer(async (req, res) => {
       const suggestion = await analyzeHostIssue(data, conflict, skill, query.api_key, query.automatic === true);
       return send(res, 200, {ok: true, result: {kind: conflict.kind, suggestion, skill}});
     }
-    if(['project_library','open_library','from_project','saved_models'].includes(query.action)){
+    if(['project_library','open_library','from_project','saved_models','joint_export'].includes(query.action)){
       if(!/^application\/json(?:\s*;|$)/i.test(req.headers['content-type']||''))throw Error('请求格式无效');
       mkdirSync(projectFolder,{recursive:true});
       const saved=tabs.list();
       const excluded=[...saved.fresh,...saved.items.filter(item=>item.kind==='batch').map(item=>item.id)];
+      if(query.action==='joint_export'){
+        const result=await callBridge({action:'joint_export',db,excluded,revision:query.revision,list:query.list===true,keys:query.keys});
+        return send(res,result.ok?200:400,result);
+      }
       if(query.action==='saved_models'){
         const result=await callBridge({action:'saved_models',db,excluded,revision:query.revision,list:query.list===true,
           keys:query.keys,commit:query.commit===true});

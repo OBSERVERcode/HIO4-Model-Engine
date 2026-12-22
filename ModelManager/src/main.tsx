@@ -18,6 +18,7 @@ import './scrollbars.css';
 import {applyScrollbarPalette} from './scrollbars';
 import './dialogs.css';
 import './workspace.css';
+import './exportSettings.css';
 
 declare global { interface Window { desktopTheme?: { setColors: (background:string,foreground:string) => void } } }
 

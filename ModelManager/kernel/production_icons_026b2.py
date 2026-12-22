@@ -19,10 +19,14 @@ def sprites(roots):
     return result
 
 
-def choices(project, data, roots):
-    gfx = sprites(roots)
-    tiers = {t['equipment']:t for route in catalog(host(project)).values()
-             for t in route.get('tiers',[]) if t.get('equipment')}
+def host_tiers(project):
+    return {t['equipment']:t for route in catalog(host(project)).values()
+            for t in route.get('tiers',[]) if t.get('equipment') and t.get('technology')}
+
+
+def choices(project, data, roots, *, gfx=None, tiers=None):
+    if gfx is None:gfx = sprites(roots)
+    if tiers is None:tiers = host_tiers(project)
     groups = defaultdict(list)
     for tag, row in assignments(data):
         eq = row['equipment']

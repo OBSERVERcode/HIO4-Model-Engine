@@ -81,9 +81,10 @@ def report_tabs(state,kind,language):
                 trigger=settings.get('trigger','') if method in ('auxiliary','hybrid') else ''
                 if trigger=='event':trigger+=' / '+settings.get('event_timing','startup')
                 pick=schedule.get((uid,'GEN' if method=='default_pool' else recipient,target.get('archetype')),{})
-                result.append(base+[recipient,yn((m.get('enabled') or method=='default_pool') and d and d.get('enabled',True)),target.get('name') or pending,
-                    target.get('archetype'),method,trigger,yn(m.get('preferred_default') and target.get('route_uid')==m.get('route_uid')),m.get('source_entity'),uid,pick.get('mode'),pick.get('year'),pick.get('technology'),pick.get('equipment')]+
-                    [rec.get(k,'') for k in ('科技年','科技','具体装备','母型','sprite','视觉等级','weight','实际解锁项','隐藏科技','新别名','本地化键','原登记或文件及行号')])
+                for slot in pick.get('registrations') or (pick,):
+                    result.append(base+[recipient,yn((m.get('enabled') or method=='default_pool') and d and d.get('enabled',True)),target.get('name') or pending,
+                        target.get('archetype'),method,trigger,yn(m.get('preferred_default') and target.get('route_uid')==m.get('route_uid')),m.get('source_entity'),uid,slot.get('mode'),slot.get('year'),slot.get('technology'),slot.get('equipment')]+
+                        [rec.get(k,'') for k in ('科技年','科技','具体装备','母型','sprite','视觉等级','weight','实际解锁项','隐藏科技','新别名','本地化键','原登记或文件及行号')])
     # Stable within-country ordering comes from the kernel's catalog order.
     result.sort(key=lambda r:(r[1]!='GEN',r[1] or ''))
     tabs={l('分类','Classification') if kind=='classification' else l('模型链路','Model routes'):[header,*result]}

@@ -310,8 +310,9 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  const researchChoice=(draft[researchScope]??saved[researchScope])?.科技?.名称??baseConfig.科技?.名称;
  const researchFields={...baseConfig.科技,名称:researchChoice};
  const rawProduction=preset?.fields||baseConfig.生产||{};
- const followsResearch=!preset&&rawProduction.名称?.mode==='跟随科研';
+ const titleFollow=state.project.interface_name_follow||{};
  const autoProduction=!preset&&(!rawProduction.名称?.mode||['定位年份','自动'].includes(rawProduction.名称.mode));
+ const followsResearch=!preset&&rawProduction.名称?.mode==='跟随科研'||titleFollow.Name3===true&&autoProduction;
  const follows=(key:string)=>rawProduction[key]==='跟随科研'||(!rawProduction[key]&&
     (key!=='模型'||!!baseConfig.科技?.模型&&baseConfig.科技.模型!==original));
  const inheritProduction=follows('图标');
@@ -424,15 +425,16 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
     if(Object.keys(clean).length)next[id]=clean;else delete next[id];
     change(next,nameScope(national,short),true);
  };
- const names=resolveNames({titleWork:data.titleWork,autoTitle:autoType&&!manual[slot]?.[lang]?slot:undefined,overrides,tier,base,tech,tag,lang,translations:data.native.translations,settings:researchFields,
+ const names=resolveNames({titleWork:data.titleWork,followProduction:titleFollow.Name3===true,autoTitle:autoType&&!manual[slot]?.[lang]?slot:undefined,overrides,tier,base,tech,tag,lang,translations:data.native.translations,settings:researchFields,
      production:rawProduction,subtitle:subtitleFields,model:model||def,groups,cardIds:data.cardIds,
      modelKey:(u,id)=>mergedCard(countryCard(u),configAt(id).cards?.[u]).key,config:configAt,simple,hasPreset:!!preset});
  const typeText=overrides[slot]?.[lang]||names.type.value||titleOf(tier)+'（'+tier.year+'）';
- const subtitle=autoType?typeText:renderText(subtitleFields.副标题,typeText);
  const nativeText=names.production.value||titleOf(base)+'（'+base.year+'）';
  const researchText=renderText(researchChoice?.mode==='自动'?undefined:researchChoice,
     researchChoice?.mode==='原版'?names.technology.value||titleOf(base):
     base.research_defaults?.[lang]||names.technology.value||titleOf(base));
+ const followsType=autoType&&titleFollow.Name4===true&&!manual[slot]?.[lang]&&!preset;
+ const subtitle=followsType?researchText:autoType?typeText:renderText(subtitleFields.副标题,typeText);
  const productionText=followsResearch?researchText:autoProduction?base.production_defaults?.[lang]||nativeText:
     renderText(productionFields.名称,nativeText);
  const useProductionName=restoreName||design.选模换名===false||design.覆盖原版型号名===false;
@@ -596,7 +598,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
        {titleDefault&&step===1&&field==='名称'&&<option value="跟随科研">{uiText("跟随科研名称 Name1")}</option>}
        <option value={original}>{uiText("沿用原版 / 宿主")}</option>{!titleDefault&&<option value="自动">{uiText("自动")}</option>}<option value="text">{uiText("自定义多语言")}</option><option value="key">{uiText("本地化键")}</option>
      </select></label>
-     {titleDefault&&<small>{field==='副标题'?uiText("Name4 使用当前细分定位，同装备共用。"):step===0?uiText("Name1 按科技保存，所有国家和该科技的解锁项共用。"):uiText("Name3 按国家和装备保存，仅用于空白生产卡。")} {uiText("在设置 → 项目配置 → 编辑中修改默认格式。")}</small>}
+     {titleDefault&&<small>{(field==='副标题'?followsType:step===1&&followsResearch)?uiText("跟随科研名称 Name1"):field==='副标题'?uiText("Name4 使用当前细分定位，同装备共用。"):step===0?uiText("Name1 按科技保存，所有国家和该科技的解锁项共用。"):uiText("Name3 按国家和装备保存，仅用于空白生产卡。")} {en?'Edit defaults in Export Mod → Names & display → Default name formats.':'在 Mod 导出 → 名称与显示 → 项目默认名称格式中编辑。'}</small>}
      {nameSettings.mode==='text'&&(['zh','en'] as const).map(k=><label key={k}>{k==='zh'?uiText("简体中文"):'English'}<input data-name={k} placeholder={advanced?diag:fieldText('Name'+part)} value={nameSettings[k]||''} onChange={e=>update({[field]:{...nameSettings,[k]:e.target.value}})}/></label>)}
      {nameSettings.mode==='key'&&<label>{uiText("本地化键")}<input placeholder={advanced?diag:fieldText('Name'+part)} value={nameSettings.key||''} onChange={e=>update({[field]:{...nameSettings,key:e.target.value}})}/></label>}
      <small hidden={!advanced}>{uiText("诊断编号不写入翻译。国家专名、预设和已保存设计可能优先。")}</small>

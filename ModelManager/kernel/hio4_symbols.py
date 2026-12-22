@@ -27,17 +27,32 @@ def label_language(options, language):
     return choice if choice in ('en','zh') else language
 
 
-DEFAULT_NAME_FORMAT='[year] {name}'
-TOKEN=re.compile(r'\[([^\[\]{}]*)\]|\{([^\[\]{}]*)\}')
+DEFAULT_NAME_FORMAT='[{year}] {name}'
+TOKEN=re.compile(r'\{([^{}]*)\}')
 FIELDS={'author','country','year','name'}
+
+
+def upgrade_name_templates(project):
+    # Convert only the persisted legacy syntax. Newly typed [year] is plain text.
+    if project.get('name_template_version',1)>=2:return
+    def upgrade(value,allowed):
+        if not isinstance(value,str):return value
+        return re.sub(r'\[(\w+)\]',lambda m:'[{'+m[1]+'}]' if m[1] in allowed else m[0],value)
+    options=project.get('model_import') or {}
+    if 'name_format' in options:options['name_format']=upgrade(options['name_format'],FIELDS)
+    titles=project.get('interface_name_formats')
+    if isinstance(titles,dict):
+        for field in titles:titles[field]=upgrade(titles[field],{'role','year'})
+    project['name_template_version']=2
+
 
 def check_name_format(template):
     if not isinstance(template,str) or len(template)>160 or re.search(r'[\x00-\x1f"\\]',template):
         raise ValueError('名称格式最多 160 个字符，不支持双引号、反斜杠或控制字符')
-    if re.search(r'[\[\]{}]',TOKEN.sub('',template)):
+    if re.search(r'[{}]',TOKEN.sub('',template)):
         raise ValueError('名称格式的括号未配对')
     for match in TOKEN.finditer(template):
-        if (match[1] or match[2]) not in FIELDS:
+        if match[1] not in FIELDS:
             raise ValueError('未知名称字段 '+match[0])
     return template
 
@@ -48,11 +63,11 @@ def localized_name(model, country, language='zh', *, year=None, options=None):
     values={'author':str(model.get('author') or 'GEO').strip(), 'country':country, 'year':year,'name':str(name).strip()}
     template=check_name_format(settings.get('name_format',DEFAULT_NAME_FORMAT))
     def substitute(match):
-        value=values[match[1] or match[2]]
+        value=values[match[1]]
         if not value:return ''
-        return f'[{value}]' if match[1] else str(value)
+        return str(value)
     rendered=TOKEN.sub(substitute,template)
-    if '{name}' not in template and '[name]' not in template:
+    if '{name}' not in template:
         rendered=rendered.rstrip()+' '+values['name']
     return rendered.strip()
 

@@ -19,7 +19,7 @@ def identity(tier):
     return tier['technology']+'/'+tier['equipment']
 
 
-def assign(requests, host_key, strict=True, locked=()):
+def assign(requests, host_key, strict=True, locked=(), occupied=()):
     """Requests are keyed by persistent model id, receiving tag and canonical role."""
     result={}
     buckets=defaultdict(lambda:defaultdict(dict))
@@ -46,7 +46,7 @@ def assign(requests, host_key, strict=True, locked=()):
         if (tag,role) in locked or ('*',role) in locked:continue
         for lower,upper in zip(years,years[1:]):
             rows=group.get(lower,{})
-            if len(rows)<2 or group.get(upper):continue
+            if len(rows)<2 or group.get(upper) or (tag,role,upper) in occupied:continue
             movable=[(y,k) for k,y,pinned in rows.values() if not pinned and lower<y<upper]
             if movable:
                 _,key=min(movable,key=lambda item:(-item[0],item[1]))
@@ -77,6 +77,7 @@ def project_plan(state, draft=None, live=None, strict=False):
         models[uid]=draft
         pairs=[(i,t) for i,t in pairs if i!=uid]+[(uid,draft.get('recipient_tag') or 'GEN')]
     requests={}
+    registered={}
     for uid,tag in pairs:
         m=models.get(uid)
         if not m or (live is not None and tag=='GEN' and m.get('registration_record',{}).get('类别')=='海军通用池'):continue
@@ -86,10 +87,36 @@ def project_plan(state, draft=None, live=None, strict=False):
         if pins:
             m={**m,'tech_choices':{key:{**m.get('tech_choices',{}).get(key,{}),**pins}}}
         year=m.get('first_service_year') or families.get(m.get('family_uid'),{}).get('first_service_year')
-        for rid in [m.get('route_uid'),*m.get('route_uids',[])]:
+        link=m.get('registration_links',{}).get(key,{})
+        targets=link.get('targets',{}).get(tag,{}) if link.get('role')==m.get('reality_role') else {}
+        scoped=link.get('scoped',{}).get(tag,()) if link.get('role')==m.get('reality_role') else ()
+        for rid in dict.fromkeys([m.get('route_uid'),*m.get('route_uids',[])]):
             role=roles.get(rid)
             if role:
-                requests[uid,tag,role]=(m,year,table.get(role,{}).get('tiers',[]))
+                tiers=table.get(role,{}).get('tiers',[])
+                manual=m.get('tech_choices',{}).get(key,{}).get(role)
+                if role in link.get('extra',()) and role not in targets and role not in scoped and role not in binding.get('tech_choices',{}).get(key,{}):
+                    continue
+                if (targets or scoped) and not manual and role not in targets and role not in scoped:
+                    continue
+                if role in targets and not manual:
+                    options={identity(t):t for t in tiers}
+                    pins=targets[role]
+                    if not pins or any(pin not in options for pin in pins):
+                        if strict:raise ValueError(f'{tag} · {role} 的原登记档位已失效，请核对宿主')
+                        registered[uid,tag,role]=dict(mode='invalid')
+                        continue
+                    ordered=sorted((options[pin] for pin in pins),key=lambda t:(t['year'],identity(t)))
+                    slots=[dict(mode='host',year=t['year'],technology=t['technology'],equipment=t['equipment'])
+                           for t in ordered]
+                    registered[uid,tag,role]=dict(slots[0],registrations=slots)
+                    continue
+                # A secondary sprite cannot open a future chassis alongside a
+                # proven tier. Keep its scope so a later date or pin can use it.
+                if (not manual and targets and role in scoped and role in link.get('extra',())
+                        and isinstance(year,int) and tiers and year<min(t['year'] for t in tiers)):
+                    continue
+                requests[uid,tag,role]=(m,year,tiers)
     # IV is an actual host technology/equipment pair. Do not shift dated
     # family members into an empty future tier. Explicit choices stay local.
     # A disabled base can still provide the family's preferred technology.
@@ -124,8 +151,35 @@ def project_plan(state, draft=None, live=None, strict=False):
             m={**m,'tech_choices':{key:{role:pin}}}
             reasons[target]='family' if inherited else ('host' if match else 'service')
         requests[target]=(m,year,tiers)
-    locked={(r.get('tag'),r.get('role')) for r in state['project'].get('tier_inheritance',{}).get(key,[])}
-    result=assign(requests,key,strict=strict,locked=locked)
+    if key=='utt' and live is None:
+        from registration_match import grouped_fallback
+        # Disambiguate the two 1936 trucks before gap filling. Otherwise
+        # the random model UID decides which 1939 vehicle jumps to 1950.
+        for target,(m,year,tiers) in requests.items():
+            uid,tag,role=target
+            if (role!='motorized_equipment' or not m.get('registration_links',{}).get(key)
+                    or m.get('tech_choices',{}).get(key,{}).get(role)):continue
+            t=grouped_fallback(m,tag,role,tiers,year,'ambiguous')
+            if t:
+                requests[target]=({**m,'tech_choices':{key:{role:identity(t)}}},year,tiers)
+                reasons[target]='host'
+    from tier_inheritance import effective_rules
+    locked={(r.get('tag'),r.get('role')) for r in effective_rules(state['project'])}
+    occupied={(tag,role,s['year']) for (_,tag,role),v in registered.items() for s in v.get('registrations',())}
+    result=assign(requests,key,strict=strict,locked=locked,occupied=occupied)
+    if key=='utt' and live is None:
+        from registration_match import grouped_fallback
+        from special_export import registered_grants
+        for target,(m,year,tiers) in requests.items():
+            uid,tag,role=target
+            if not m.get('registration_links',{}).get(key) or m.get('tech_choices',{}).get(key,{}).get(role):
+                continue
+            if not tiers and role=='ballistic_missile_equipment':
+                slots=registered_grants(state['project'],m,tag,role)
+                if slots:result[target]=dict(slots[0],registrations=slots)
+            elif target in result:
+                t=grouped_fallback(m,tag,role,tiers,year,result[target]['mode'])
+                if t:result[target]=dict(mode='host',year=t['year'],equipment=t['equipment'],technology=t['technology'])
     for target,mode in reasons.items():
         if result[target].get('mode')=='manual':result[target]['mode']=mode
     # Keep unpinned members on the final tier, including a base moved to fill a gap.
@@ -136,7 +190,15 @@ def project_plan(state, draft=None, live=None, strict=False):
         slot=result.get((parent,tag,role))
         if parent and parent!=uid and slot and slot.get('equipment'):
             result[target]=dict(slot,mode='family')
+    result.update(registered)
     return result
+
+
+def entries(plan):
+    """All bound tiers, keeping project_plan's single-key editor API compatible."""
+    for key,slot in plan.items():
+        for item in slot.get('registrations') or (slot,):
+            yield key,item
 
 
 def editor_choices(state,draft):

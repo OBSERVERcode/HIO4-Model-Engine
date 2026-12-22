@@ -1,11 +1,12 @@
 import {t} from './i18n';
 import {Assembly} from './SourceComponents';
+import RegistrationDetails from './RegistrationDetails';
 import {classificationLabel,needsReview,tentative,reviewed} from './classificationReview';
 import RoleReview from './RoleReview';
 import LevelLabel from './LevelLabel';
 import {displayCode} from './displayCodes';
 import CodeName from './CodeName';
-import {hostId} from './hostCatalog';
+import {hostId,modelRoutes} from './hostCatalog';
 import {gamePositions,gamePositionName} from './gamePositions';
 import {useState} from 'react';
 import {Button,Field,Text,Combobox,Option,Switch} from '@fluentui/react-components';
@@ -29,13 +30,30 @@ export default function FamilyRoutes({row,state,onChange,defaultGame=false}:{def
  const classifications=positionCatalogue(state,'game');
  const gamePath=(r:Row)=>{const c=classifications.find(c=>c.code===r.major_class),m=c?.children.find((m:Row)=>m.key===r.subrange);return [c?`${c.code} ${t(c.name)}`:r.major_class,m?`${m.code} ${t(m.name)}`:r.subrange,`${r.code||r.archetype||''} ${gamePositionName(r)}`].filter(Boolean).join(' / ');};
  const label=(r:Row)=>`${displayCode(r.code||r.id.toUpperCase())} ${realityRoleLabel(r)}`;
- const selected:string[]=active?routes.filter(r=>[active.id,...(row.additional_roles||[])].some(id=>r.reality_roles.includes(id))).map(r=>r.route_uid):(row.route_uids||(row.route_uid?[row.route_uid]:[]));
  const activeIds=active?[active.id,...(row.additional_roles||[])]:[];
- const mappedRoutes=routes.filter(r=>activeIds.some(id=>r.reality_roles.includes(id)));
- function match(id:string,origin='manual'){const role=roles.find(r=>r.id===id)!;const matches=routes.filter(r=>(r.reality_roles||[r.reality_role]).includes(id));const mapped=matches.find(r=>r.route_uid===row.route_uid)||matches[0];onChange({role_origin:origin,additional_roles:(row.additional_roles||[]).filter((other:string)=>other!==id),reality_role:id,reality_major:role.major,reality_group:role.group,route_uids:matches.map(r=>r.route_uid),route_uid:mapped?.route_uid||'',routes_unlocked:false,mapping_disabled:false,host_unmapped:!mapped,major_class:role.major,subrange:role.subrange||role.group});setQuery(null);}
+ const pinned=modelRoutes(state,row,active?.id,routes);
+ const registrations=row.registration_links?.[hostId(state.project)];
+ const defaults=routes.filter(r=>activeIds.some(id=>r.reality_roles.includes(id))||
+    (registrations?.role===active?.id&&registrations?.extra?.includes(r.archetype)));
+ const mappedRoutes=pinned??defaults;
+ const selected:string[]=active?mappedRoutes.map(r=>r.route_uid):(row.route_uids||(row.route_uid?[row.route_uid]:[]));
+ function resetLink(){
+   const links={...row.model_route_links};
+   delete links[hostId(state.project)];
+   onChange({model_route_links:links,route_uids:defaults.map(r=>r.route_uid),route_uid:defaults[0]?.route_uid||'',host_unmapped:!defaults.length});
+ }
+ function match(id:string,origin='manual'){
+   const role=roles.find(r=>r.id===id)!;
+   const matches=modelRoutes(state,row,id,routes)??routes.filter(r=>(r.reality_roles||[r.reality_role]).includes(id));
+   const mapped=matches.find(r=>r.route_uid===row.route_uid)||matches[0];
+   onChange({role_origin:origin,additional_roles:(row.additional_roles||[]).filter((other:string)=>other!==id),reality_role:id,reality_major:role.major,reality_group:role.group,route_uids:matches.map(r=>r.route_uid),route_uid:mapped?.route_uid||'',routes_unlocked:false,mapping_disabled:false,host_unmapped:!mapped,major_class:role.major,subrange:role.subrange||role.group});
+   setQuery(null);
+ }
  return <div className="asset-fields">
   <div className="position-display-toggles"><Text weight={!showGame?'semibold':'regular'}>{t("现实定位")}</Text><Switch aria-label={t("切换现实定位和游戏定位")} checked={showGame} onChange={(_,d)=>setShowGame(d.checked)}/><Text weight={showGame?'semibold':'regular'}>{t("游戏定位")}</Text></div>
   <Assembly state={state} row={row}/>
+  <RegistrationDetails state={state} row={row}/>
+  {pinned&&<div>{t('沿用当前宿主的原装备入口')}{row.model_uid&&<Button size="small" onClick={resetLink}>{t('恢复定位默认映射')}</Button>}</div>}
   {row.reference_game_positions?.length>0&&<Text size={200}>{t('原始游戏定位')} · {row.reference_game_positions.join(' / ')}</Text>}
   {record&&<div className="asset-fields">
    <Text weight="semibold">{t(classificationLabel(row))}{tentative(row)&&record.conflicts?' · '+t('暂定分类'):''}</Text>

@@ -14,7 +14,7 @@ UTT_WORKSHOP_ID = '3413890094'
 LANGUAGES = ('english', 'simp_chinese')
 DEFAULTS = dict(package_mode='patch', shield_game_models=False, shield_game_icons=False,
                 designer_scope='selected', blank_designer=False, joint_medium_mask=False, joint_medium_tag='USA', shield_shared=True, add_icons=True, method='auxiliary', trigger='technology', event_timing='startup',
-                add_models=True, shield_host=False, shield_icons=False, name_language='auto', name_format='[year] {name}',
+                add_models=True, shield_host=False, shield_icons=False, name_language='auto', name_format='[{year}] {name}',
                 debug_names=False, host_kind='vanilla', host_path='')
 
 

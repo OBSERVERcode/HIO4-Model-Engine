@@ -1,0 +1,20 @@
+.name-pattern{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.name-pattern .pattern-toolbar{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.name-pattern .pattern-toolbar label{font-size:14px;font-weight:500}
+.name-pattern .pattern-toolbar .fui-Select{width:112px;max-width:100%;color:var(--colorBrandForeground1)}
+.name-pattern .pattern-toolbar .fui-Select:lang(en){width:124px}
+.name-pattern .pattern-toolbar select{width:100%;font-size:13px}
+.name-pattern .fui-Input{min-width:0}
+.name-pattern .fui-Input input{color:var(--colorBrandForeground1);min-width:0}
+.name-pattern small{font-size:12px;color:var(--colorNeutralForeground3);overflow-wrap:anywhere}
+.name-pattern small strong{color:var(--colorNeutralForeground1);font-weight:500}
+.pattern-caption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px}
+.project-title-patterns .name-pattern{border-top:1px solid var(--colorNeutralStroke2);padding-top:10px}
+.project-title-patterns>header{line-height:34px}
+.project-title-patterns label.export-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.project-title-patterns .pattern-caption label.export-toggle{width:auto;min-height:26px;margin-inline-start:auto;font-size:13px;white-space:nowrap}
+.project-title-patterns .pattern-caption small{flex:1 1 125px}
+.editor-scroll>.project-title-patterns{flex:none}
+.editor-scroll .project-title-patterns .setting-body{padding-inline:12px}
+.editor-scroll .project-title-patterns .export-toggle{font-size:13px}
+.editor-scroll .project-title-patterns .fui-Select{width:108px}

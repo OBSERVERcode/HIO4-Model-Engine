@@ -3,7 +3,7 @@ import sys,unittest
 from copy import deepcopy
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parent/'kernel'))
-from hio4_countries import apply_source_changes
+from hio4_countries import apply_source_changes, ensure_source_recipients
 from hio4_core import calculate_numbers
 
 class SourceCountry(unittest.TestCase):
@@ -49,5 +49,43 @@ class SourceCountry(unittest.TestCase):
 
     def test_invalid_country(self):
         with self.assertRaises(ValueError):self.move(self.base,'model','MISSING')
+
+    def test_home_is_required_alongside_foreign_and_scope(self):
+        self.move(self.base,'family')
+        self.base.update(enabled=True,cross_rules=[dict(scope='default')])
+        self.variant.update(enabled=True)
+        home,foreign=self.state['deployments']
+        home.update(binding_uid='home',enabled=False,cross=dict(enabled=False,mode='managed'),
+                    tech_choices={'utt':{'armor':'tech/tank_1'}})
+        foreign.update(binding_uid='foreign',enabled=False)
+        original=deepcopy(self.state)
+        ensure_source_recipients(self.state)
+        self.assertEqual(home,{**original['deployments'][0],'enabled':True,'cross':{'mode':'managed'}})
+        self.assertEqual(foreign,original['deployments'][1])
+        self.assertEqual(self.state['deployments'][-1]['game_tag'],'ENG')
+        self.assertEqual(len(self.state['deployments']),3)
+        ensure_source_recipients(original)
+        ensure_source_recipients(self.state)
+        self.assertEqual(original,self.state)
+
+    def test_home_does_not_revive_deleted_binding_or_enable_drafts(self):
+        self.state['deployments']=[]
+        self.base['enabled']=True
+        ensure_source_recipients(self.state)
+        self.assertFalse(self.state['deployments'])  # GEN is not a country.
+        self.move(self.base,'family')
+        self.state['project']['project_kind']='batch'
+        ensure_source_recipients(self.state)
+        self.assertFalse(self.state['deployments'])
+        del self.state['project']['project_kind']
+        ensure_source_recipients(self.state)
+        old,=self.state['deployments']
+        old['deleted']=True
+        ensure_source_recipients(self.state)
+        original,new=self.state['deployments']
+        self.assertTrue(original['deleted'])
+        self.assertNotEqual(new['binding_uid'],old['binding_uid'])
+        self.assertEqual(new['model_uid'],'base')
+        self.assertTrue(new['enabled'])
 
 if __name__=='__main__':unittest.main()

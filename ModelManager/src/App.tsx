@@ -1,3 +1,4 @@
+import {ProjectTitlePatterns,titleSettings} from './NamePattern';
 import {t as uiText} from './i18n';
 import {PanelHistory,useProjectHistory,type Draft,type GamePoint} from './ProjectHistory';
 import {DisplayToggle} from './DisplayMode';
@@ -12,7 +13,7 @@ import {ProjectTabs,useSpace,useSaveHandler} from './ProjectTabs';
 import {useProjectId} from './api';
 import {PluginExport} from './PluginExport';
 import ModelTechnology from './TechnologyLinks';
-import {hostRoutes} from './hostCatalog';
+import {hostRoutes,modelRoutes} from './hostCatalog';
 import {ModPicker} from './ModPicker';
 import {localizeMessage, t, uiLanguage} from './i18n';
 import {variantNames} from './variantNames';
@@ -92,6 +93,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
   const [snap, setSnap] = useState<Snapshot | null>(null);
   const [checkpoint,setCheckpoint]=useState<{revision:number;head?:number|null}>();
   const [removal,setRemoval]=useState<DeleteTarget>();
+  const [leaveExport,setLeaveExport]=useState<Page>();
   const [closingEditor,setClosingEditor]=useState(false);
   const position=(snapshot:Snapshot)=>({revision:snapshot.state.project.revision,head:snapshot.history?.undo});
   const modified=!!(snap&&checkpoint&&snap.state.project.revision!==checkpoint.revision&&
@@ -125,7 +127,9 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
   const fileRef = useRef<HTMLInputElement>(null);
   const {request,rename,fileAction,busy:workspaceBusy,newBatch,tabs,choose}=useSpace();
   useEffect(()=>{
-    const navigate=(event:Event)=>{if(!prepare&&!editor&&!document.getElementById('session-'+projectId)?.querySelector('.gi[data-project-dirty=true]'))setPage((event as CustomEvent).detail);};
+    const navigate=(event:Event)=>{
+      if(document.getElementById('session-'+projectId)?.querySelector('[data-export-page][data-project-dirty=true],[data-export-page][data-project-busy=true]'))return;
+      if(!prepare&&!editor&&!document.getElementById('session-'+projectId)?.querySelector('.gi[data-project-dirty=true]'))setPage((event as CustomEvent).detail);};
     window.addEventListener('manager-page-'+projectId,navigate);
     return ()=>window.removeEventListener('manager-page-'+projectId,navigate);
   },[projectId,prepare,editor]);
@@ -204,9 +208,10 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
   const previewCard=selectedUse?mergedCard(selectedModel?.game_card,selectedUse.game_card):undefined;
   const importModel:Row|undefined = page==='models'&&editor?.kind==='model'&&state?.models.some(m=>m.model_uid===editor.row.model_uid)?{...editor.row,game_tag:editor.row._game_tag||countryMap.get(familyMap.get(editor.row.family_uid)?.country_uid)?.game_tag||countryMap.get(familyMap.get(editor.row.family_uid)?.country_uid)?.source_tag,archetype:state.routes.find(r=>r.route_uid===editor.row.route_uid)?.archetype,first_service_year:familyMap.get(editor.row.family_uid)?.first_service_year}:undefined;
 
-  async function save(next: State, label: string) {
+  async function save(next: State, label: string,checkpointSave=false) {
     const result = await bridge<Snapshot>('save', { state: next, revision: state!.project.revision, label });
-    setSnap(result); setEditor(null); setSelected(label==='web_model'?editor?.row.model_uid||null:null);  setNotice(t("已应用修改，按 Ctrl+S 保存项目。"));
+    if(checkpointSave)setCheckpoint(position(result));
+    setSnap(result); setEditor(null); setSelected(label==='web_model'?editor?.row.model_uid||null:null);  setNotice(t(checkpointSave?"项目已保存":"已应用修改，按 Ctrl+S 保存项目。"));
     return result;
   }
   async function editorPayload(){
@@ -216,7 +221,8 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
       if(editor.kind==='model'||editor.kind==='family'){
         const realityRole=editor.row.reality_role||(editor.kind==='model'?next.families.find(f=>f.family_uid===editor.row.family_uid)?.reality_role:'');
         if(realityRole){
-          const matches=hostRoutes(next).filter(r=>(r.reality_roles||[r.reality_role]).includes(realityRole));
+          const available=hostRoutes(next);
+          const matches=modelRoutes(next,editor.row,realityRole,available)??available.filter(r=>(r.reality_roles||[r.reality_role]).includes(realityRole));
           if(matches.length&&editor.row.route_uid&&!matches.some(r=>r.route_uid===editor.row.route_uid))throw new Error('所选游戏定位与现实定位未建立链路');
         }
       }
@@ -364,7 +370,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
     const game_tag=countryMap.get(family.country_uid)?.game_tag||'';
     const model_uid=uid();
     const _deployments=game_tag?[{game_tag,model_uid,binding_uid:uid(),enabled:true}]:[];
-    setEditor({ kind:'model', fresh:true, row:{ ...clone(template), game_card:{}, tech_choices:{}, original_registrations:[], linked_names:{}, independent_variant_name:false, model_uid, _deployments, cross_rules:[], family_uid:family.family_uid, name_en:'', name_zh:'', variant_suffix:'', symbol_slug:'', enabled:false, deleted:false, numbering_member:true, is_base:false, _game_tag:game_tag } });
+    setEditor({ kind:'model', fresh:true, row:{ ...clone(template), game_card:{}, tech_choices:{}, registration_links:{}, original_registrations:[], linked_names:{}, independent_variant_name:false, model_uid, _deployments, cross_rules:[], family_uid:family.family_uid, name_en:'', name_zh:'', variant_suffix:'', symbol_slug:'', enabled:false, deleted:false, numbering_member:true, is_base:false, _game_tag:game_tag } });
   }
   function askRemoval(kind:DeleteTarget['kind'],row:Row){
     if(!state||busy||removal)return;
@@ -456,6 +462,12 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
       });
     }
   });
+  const exportDraft=panelDraft?.scope==='export'&&panelDraft.dirty;
+  function showPage(p:Page){
+    if(p==='game')setJump(selected?gameTarget(selected):undefined);
+    setPage(p);setNavFilter('all');setEditor(null);setCreatingPosition(false);setCreatingLink(false);
+    setLeaveExport(undefined);
+  }
   return <PanelHistory.Provider value={reportPanel}><div className="shell" data-project-busy={!!busy} data-project-revision={state?.project.revision} data-saved-revision={checkpoint?.revision} data-project-modified={modified} data-project-dirty={!!(edited||pendingSave||modified)} data-has-content={!!state&&(state.models.length>0||state.project.revision>0)} onChangeCapture={e=>{
     const panel=(e.target as HTMLElement).closest('.editor')?.querySelector<HTMLElement>('[data-panel-save]');
     if(panel&&!panel.hasAttribute('data-panel-edited'))panel.dataset.panelEdited='true';
@@ -475,6 +487,20 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
         </svg>
       } aria-label={t('保存项目')} title={t('保存项目')+' (Ctrl+S)'} disabled={!state||!!busy||workspaceBusy} onClick={()=>void fileAction(projectId,'save')}/>{!prepare&&history.toolbar}<DisplayToggle/><ProjectTabs disabled={!!busy}/></div>
     {state&&removal&&<DeleteModelDialog target={removal} state={state} close={()=>setRemoval(undefined)} confirm={confirmRemoval}/>}
+    {leaveExport&&<Dialog open onOpenChange={(_,d)=>{if(!d.open&&!workspaceBusy)setLeaveExport(undefined)}}>
+     <DialogSurface className="dialog-compact" data-editor-prompt data-export-leave><DialogBody>
+      <DialogTitle>{uiLanguage()==='en'?'Save the project before leaving Export Mod?':'离开导出页前保存项目？'}</DialogTitle>
+      <DialogContent>{uiLanguage()==='en'?'Discard only drops unsaved export settings. Other project changes stay open.':'选择“不保存”只放弃导出页草稿，其他项目修改仍保留。'}</DialogContent>
+      <DialogActions>
+       <Button disabled={workspaceBusy} data-leave-save appearance="primary" onClick={async()=>{
+        if(await fileAction(projectId,'save'))showPage(leaveExport);
+        else setLeaveExport(undefined);
+       }}>{t('保存')}</Button>
+       <Button disabled={workspaceBusy} data-leave-discard onClick={()=>showPage(leaveExport)}>{t('不保存')}</Button>
+       <Button disabled={workspaceBusy} data-leave-cancel onClick={()=>setLeaveExport(undefined)}>{t('取消')}</Button>
+      </DialogActions>
+     </DialogBody></DialogSurface>
+    </Dialog>}
     {closingEditor&&<Dialog open onOpenChange={(_,d)=>{if(!d.open)setClosingEditor(false)}}>
       <DialogSurface className="dialog-compact" data-editor-prompt><DialogBody>
         <DialogTitle>{t("保存当前编辑？")}</DialogTitle>
@@ -516,8 +542,11 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
           }else request({kind:'new',source:projectId});
           return;
         }
-        if(p==='game')setJump(selected?gameTarget(selected):undefined);
-        setPage(p);setNavFilter('all');setEditor(null);setCreatingPosition(false);setCreatingLink(false);}} contextFilter={navFilter} onContextFilter={value=>{setNavFilter(value);setCreatingPosition(false);setCreatingLink(false);}} state={page==='preparation'?(preparedState||state):state} country={country} branch={branch} onFilter={(c,b)=>{if(edited)return;if(page==='models')setSelected(null);setCountry(c);setBranch(b);setMajor('all');}} />
+        if(page==='build'&&p!==page){
+          if(workspaceBusy||panelDraft?.busy)return;
+          if(exportDraft){setLeaveExport(p);return}
+        }
+        showPage(p);}} contextFilter={navFilter} onContextFilter={value=>{setNavFilter(value);setCreatingPosition(false);setCreatingLink(false);}} state={page==='preparation'?(preparedState||state):state} country={country} branch={branch} onFilter={(c,b)=>{if(edited)return;if(page==='models')setSelected(null);setCountry(c);setBranch(b);setMajor('all');}} />
 
       {page==='assets'&&<main className="main"><AssetWorkspace gameRoot={state?.project.game_root}/></main>}
       {page==='game'&&state&&<GameInterface reportGame={reportGame} restoreGame={restoreGame} jump={jump} openSource={target=>{
@@ -551,10 +580,10 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
           {page === 'ordering' && navFilter==='countries'&&<CountryManager state={state} onSave={async next=>{await save(next,'保存国家管理');setCountry('all');setBranch('all');}}/>}
           {page === 'ordering' && navFilter!=='countries'&& <ClassificationOrder state={state} onSave={async next=>{await save(next,'调整全局分类顺序');}}/>}
           {page === 'build' && <>
-            <PluginExport key={state.project.project_uid} state={state} disabled={!!busy||!!editor} save={save}
+            <PluginExport confirmSaved={async()=>{await bridge('check_saved',{revision:state.project.revision});setCheckpoint(position(snap!))}} assetPrefix={snap?.asset_prefix} key={state.project.project_uid} state={state} disabled={!!busy||!!editor||!!importPreview} save={save}
               onOpen={uid=>{
                 const model=state.models.find(m=>m.model_uid===uid&&!m.deleted);
-                if(!model||edited)return;
+                if(!model||edited||exportDraft)return;
                 setUsage(false);setReturnSlot(undefined);setSelected(uid);setCountry(sourceTag(state,model));
                 setMajor('all');setBranch('all');setSearch('');setPage('models');setNavFilter('all');editModel(model);
               }}/>
@@ -571,7 +600,7 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
               <Toolbar>
                 <ToolbarButton icon={<ArrowUndo24Regular/>} disabled={!!busy||!history.can('undo')} onClick={()=>void history.edit('undo')}>{t("撤销上次修改")}</ToolbarButton>
                 <ToolbarButton icon={<ArrowDownload24Regular/>} disabled={!!busy} onClick={()=>void run('导出维护数据表',async()=>{const r=await bridge<{path:string}>('export');setNotice(r.path)})}>{t("导出维护数据表")}</ToolbarButton>
-                <ToolbarButton icon={<ArrowUpload24Regular/>} onClick={()=>fileRef.current?.click()}>{t("导入 XLSX")}</ToolbarButton>
+                <ToolbarButton icon={<ArrowUpload24Regular/>} disabled={!!busy||exportDraft||!!panelDraft?.busy} onClick={()=>fileRef.current?.click()}>{t("导入 XLSX")}</ToolbarButton>
               </Toolbar>
               <input hidden type="file" accept=".xlsx" ref={fileRef} onChange={e=>{const f=e.target.files?.[0];if(f)void importFile(f);e.target.value=''}}/>
               {snap!.errors.length>0&&<ul>{snap!.errors.map((err,i)=><li key={i}>{localizeMessage(err)}</li>)}</ul>}
@@ -666,24 +695,15 @@ export default function App({ mode, onMode,prepare }: { prepare:boolean; mode: s
         </>}
         {editor.kind === 'settings' && <>
           <Field label={t("项目名称")}><Input value={editor.row.name || ''} onChange={(_, d) => updateEditor('name', d.value)} /></Field>
-          <fieldset data-title-formats style={{display:'grid',gap:8,border:'1px solid var(--colorNeutralStroke2)',borderRadius:6,minWidth:0}}>
-            <legend>{t("项目默认名称格式")}</legend>
-            {([['Name1','科研名称'],['Name3','空白生产卡'],['Name4','装备类型 · 细分定位']] as const).map(([id,label])=>{
-              const formats=editor.row.interface_name_formats||{};
-              const pattern=String(formats[id]??'{role} [year]');
-              const role=id==='Name4'?'自行火炮':'现代坦克';
-              const sample=pattern.replaceAll('{role}',role).replaceAll('[role]','['+role+']').replaceAll('{year}','1980').replaceAll('[year]','[1980]');
-              return <Field key={id} label={id+' · '+t(label)} hint={sample}>
-                <Input aria-label={id+uiText("格式")} maxLength={160} value={pattern} onChange={(_,d)=>updateEditor('interface_name_formats',{...formats,[id]:d.value})}/>
-              </Field>;
-            })}
-            <small>{t("用 {role} 表示定位，[year] 保留中括号，{year} 只填年份。手动设置的名称优先。")}</small>
-            <Button type="button" onClick={()=>updateEditor('interface_name_formats',{})}>{t("恢复三个默认格式")}</Button>
-          </fieldset>
+          <ProjectTitlePatterns value={titleSettings(editor.row)} change={next=>{
+            setPendingSave(null);
+            setEditor(current=>current&&({...current,row:{...current.row,...next}}));
+          }}/>
           <Field label={t("游戏根目录")}><Input value={editor.row.game_root || ''} onChange={(_, d) => updateEditor('game_root', d.value)} /></Field>
           <PathField directory label={t("维护数据表输出目录")} value={editor.row.maintenance_output_dir || ''} onChange={value=>updateEditor('maintenance_output_dir',value)}/>
           <Field label={t("文件前缀")}><Input value={editor.row.file_prefix || ''} onChange={(_, d) => updateEditor('file_prefix', d.value)} /></Field>
           <Field label={t("符号前缀")}><Input value={editor.row.symbol_prefix || ''} onChange={(_, d) => updateEditor('symbol_prefix', d.value)} /></Field>
+          <small>{t("补丁和独立版按宿主与项目来源生成前缀，如 UTT_GEO。仅用英文字母、数字和下划线，以字母开头。合并去重后最多 48 个字符，输出前缀最多 16 个字符。同时加载的作品请使用不同前缀。")}</small>
           <HostSelection value={editor.row.model_import||importDefaults} onChange={patch => updateEditor('model_import', {...(editor.row.model_import||importDefaults),...patch})}/>
           <div className="uuid">{t("项目 UUID ·")}{" "}{editor.row.project_uid}</div>
         </>}

@@ -22,6 +22,7 @@ export type State = {
   icons: Row[];
 };
 export type Snapshot = {
+  asset_prefix?: string | null;
   history?: {undo:number|null;redo:number|null};
   state: State;
   numbers: Record<string, string>;

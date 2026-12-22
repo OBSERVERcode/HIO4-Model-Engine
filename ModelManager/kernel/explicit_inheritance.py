@@ -2,7 +2,7 @@
 from collections import defaultdict
 from decimal import Decimal
 
-from tier_inheritance import host, route_choices
+from tier_inheritance import effective_rules, route_choices
 
 
 def signature(card, rule):
@@ -16,9 +16,8 @@ def weight(card, rule):
     return Decimal(card['weight'])
 
 
-def fill_equipment(project, pending, library, recipients, public_pools=()):
-    rules = {(r['tag'],r['role']): r
-             for r in project.get('tier_inheritance', {}).get(host(project), [])}
+def fill_equipment(project, pending, library, recipients, public_pools=(), *, homes):
+    rules = {(r['tag'],r['role']): r for r in effective_rules(project)}
     if not any(r.get('fill') or r.get('history') or r.get('start') for r in rules.values()):
         return pending
     occupied = defaultdict(list)
@@ -49,6 +48,7 @@ def fill_equipment(project, pending, library, recipients, public_pools=()):
                 continue
             # Each bucket represents an original unlock, never a derived copy.
             lower = []
+            domestic = []
             early = []
             boundary = options.get('start')
             collecting = False
@@ -57,37 +57,45 @@ def fill_equipment(project, pending, library, recipients, public_pools=()):
                 current = occupied.get((tag,eq),[])
                 if eq in reserved and not current:
                     lower.clear()
+                    domestic.clear()
                     early.clear()
                     boundary,collecting = None,False
                     continue
                 if boundary and tier.get('id')==boundary:
                     collecting = True
                 if current:
-                    boundary,collecting = None,False
                     replaced.add((tag,eq))
                     direct = [(card,rule) for card,rule in current
                               if rule.get('equipment') and not card.get('project_unlock')
                               and not (library[card['uid']].get('source_inventory') or {}).get('special_projects')]
                     if not direct:
                         lower.clear()
+                        domestic.clear()
                         early.clear()
+                        boundary,collecting = None,False
                         continue
                     direct.sort(key=lambda pair: -weight(*pair))
-                    for earlier in early:
-                        copy_tier(earlier,role,tag,[],[direct],'early',result)
-                        replaced.add((tag,earlier['equipment']))
-                    early.clear()
+                    local=[(c,r) for c,r in direct if all(
+                        homes.get(library[uid].get('family_uid'))==tag
+                        for uid in {c['uid'],c.get('model_uid') or c['uid']})]
+                    if local:
+                        boundary,collecting = None,False
+                        for earlier in early:
+                            copy_tier(earlier,role,tag,[],[local],'early',result)
+                            replaced.add((tag,earlier['equipment']))
+                        early.clear()
+                        domestic.insert(0,local)
                     if limit and lower:
                         copy_tier(tier,role,tag,current,lower if limit<0 else lower[:limit],'history',result)
                     lower.insert(0,direct)
-                elif lower and options.get('fill'):
+                elif domestic and options.get('fill'):
                     replaced.add((tag,eq))
-                    copy_tier(tier,role,tag,[],lower if limit<0 else lower[:limit+1],'gap',result)
+                    copy_tier(tier,role,tag,[],domestic if limit<0 else domestic[:limit+1],'gap',result)
                 elif collecting:
                     early.append(tier)
 
     return [(card, rule) for card, rule in pending
-            if card.get('inherit_kind')!='gap' or
+            if card.get('inherit_kind') not in ('gap','early') or
             (rule.get('countries'),card['equipment']) not in replaced] + result
 
 

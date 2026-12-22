@@ -1,5 +1,5 @@
 """Static preview only: lazy visual dependencies and validated JSON caches.
-Never used by export or full dependency validation. Animation clones are ignored.
+Never used by export or full dependency validation. Only named clips are indexed.
 """
 from contextvars import ContextVar
 import hashlib
@@ -7,8 +7,8 @@ import json
 import os
 import tempfile
 from pathlib import Path
-from hio4_source_graph import SourceGraph, game_resource_path
-from hio4_source_scan import parse, scalar, walk
+from hio4_source_graph import SourceGraph, game_resource_path, read_declarations
+from hio4_source_scan import scalar
 
 CACHE = Path(os.environ.get('HIO4_STUDIO_DATA',str(Path(__file__).resolve().parents[1]/'data')))/'preview_cache_v1'
 
@@ -55,7 +55,7 @@ class PreviewGraph(SourceGraph):
         if str(root) in self.loaded:return
         if not root.is_dir():raise ValueError('Missing source directory: '+str(root))
         self.loaded.add(str(root))
-        path=cache_path('index',str(root));saved=read_cache(path)
+        path=cache_path('index','clips-v4:'+str(root));saved=read_cache(path)
         if not saved or not valid(saved['stamps']):
             stamps={str(root):stamp(root)};records=[]
             # Only visual declaration files. No animation/particle dependency traversal.
@@ -69,14 +69,12 @@ class PreviewGraph(SourceGraph):
                         if p.suffix.lower() not in ('.asset','.gfx'):continue
                         if not p.resolve().is_relative_to(root):continue
                         stamps[str(p)]=stamp(p)
-                        try:nodes=parse(p.read_text('utf-8-sig'))
-                        except (ValueError,UnicodeError,RecursionError):continue
+                        # Use the importer's complete, balanced declarations.
+                        declarations,_=read_declarations(p)
                         relative=('gfx/' if root.name.lower()=='gfx' else '')+p.relative_to(root).as_posix()
-                        for node in walk(nodes):
-                            kind=(node['key'] or '').lower()
-                            if kind not in ('entity','pdxmesh') or not isinstance(node['value'],list):continue
-                            name=scalar(node['value'],'name')
-                            if name:records.append(dict(path=str(p),relative=relative,kind=kind,name=name,node=node))
+                        for kind,symbol,node in declarations:
+                            if kind in ('entity','pdxmesh','animation'):
+                                records.append(dict(path=str(p),relative=relative,kind=kind,name=symbol,node=node))
             saved=dict(stamps=stamps,records=records);write_cache(path,saved)
         self.watched.update(saved['stamps'])
         for record in saved['records']:
@@ -105,7 +103,7 @@ class PreviewGraph(SourceGraph):
         return candidates
 
     def definition(self,kind,name):
-        if kind not in ('entity','pdxmesh'):raise ValueError('Not a static visual dependency: '+kind)
+        if kind not in ('entity','pdxmesh','animation'):raise ValueError('Not a static visual dependency: '+kind)
         try:return super().definition(kind,name)
         except ValueError as exc:
             if not str(exc).startswith('Missing definition:') or self.fallback_loaded:raise
@@ -143,6 +141,10 @@ class PreviewGraph(SourceGraph):
                         p=Path(folder,name)
                         if p.resolve().is_relative_to(root):candidates.append(p)
             if not candidates:return None
+            from resource_evidence import model_textures
+            prefix='gfx/' if root.name.lower()=='gfx' else ''
+            candidates=[v['path'] for v in model_textures(
+                [dict(path=p,relative=prefix+p.relative_to(root).as_posix()) for p in candidates],context)]
             if len({hashlib.sha256(p.read_bytes()).hexdigest() for p in candidates})>1:raise ValueError('Ambiguous texture basename: '+raw)
             for p in candidates:self.used[str(p)]=stamp(p)
             p=candidates[0];return dict(path=str(p),relative=('gfx/' if root.name.lower()=='gfx' else '')+p.relative_to(root).as_posix())

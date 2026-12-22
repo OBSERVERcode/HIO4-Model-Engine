@@ -2,13 +2,17 @@
 from collections import defaultdict
 import json
 import re
+from hio4_symbols import TOKEN
 
-DEFAULT_FORMAT='{role} [year]'
+DEFAULT_FORMAT='{role} [{year}]'
 FIELDS=('Name1','Name3','Name4')
-TOKEN=re.compile(r'\[([^\[\]{}]*)\]|\{([^\[\]{}]*)\}')
 
 
 def formats(project):
+    follow=project.get('interface_name_follow',{})
+    if (not isinstance(follow,dict) or set(follow)-{'Name3','Name4'}
+            or any(type(value)!=bool and value!="format" for value in follow.values())):
+        raise ValueError('只有 Name3 和 Name4 可以设置是否跟随 Name1')
     raw=project.get('interface_name_formats',{})
     if not isinstance(raw,dict) or set(raw)-set(FIELDS):
         raise ValueError('界面名称格式需要 Name1、Name3 或 Name4')
@@ -16,19 +20,24 @@ def formats(project):
     for field in FIELDS:
         value=raw.get(field,DEFAULT_FORMAT)
         if (not isinstance(value,str) or not value.strip() or len(value)>160 or
-            re.search(r'["$\\\x00-\x1f]',value) or re.search(r'[\[\]{}]',TOKEN.sub('',value)) or
-            any((m[1] or m[2]) not in ('role','year') for m in TOKEN.finditer(value))):
-            raise ValueError(field+' 名称格式无效，请使用 {role}、[role]、{year} 或 [year] 和单行纯文本')
+            re.search(r'["$\\\x00-\x1f]',value) or re.search(r'[{}]',TOKEN.sub('',value)) or
+            any(m[1] not in ('role','year') for m in TOKEN.finditer(value))):
+            raise ValueError(field+' 名称格式无效，请使用 {role}、{year} 和单行纯文本')
         result[field]=value.strip()
+    for field,mode in follow.items():
+        if mode=='format':result[field]=result['Name1']
     return result
+
+
+def follows_research(project,field,setting=None):
+    mode=(setting or {}).get('mode')
+    if field=='Name3' and mode=='跟随科研':return True
+    return mode in (None,'定位年份','自动') and project.get('interface_name_follow',{}).get(field,False) is True
 
 
 def caption(pattern,role,year):
     values={'role':role,'year':str(year)}
-    def expand(m):
-        value=values[m[1] or m[2]]
-        return '['+value+']' if m[1] else value
-    return TOKEN.sub(expand,pattern).strip()
+    return TOKEN.sub(lambda m:values[m[1]],pattern).strip()
 
 
 def role_label(t,lang,table):
@@ -66,7 +75,10 @@ def research_names(tiers,translations,project=None):
     for group in by_tech.values():
         base=min(group,key=lambda r:(r['base']!=r['equipment'],r['role'].startswith('cv_'),
                                      len(r['role']),r['equipment']))
-        for t in group:t['research_defaults']=base['research_defaults']
+        for t in group:
+            t['research_defaults']=base['research_defaults']
+            if follows_research(project or {},'Name3'):t['production_defaults']=t['research_defaults']
+            if follows_research(project or {},'Name4'):t['defaults']=t['research_defaults']
 
 
 def title_value(setting,default):
@@ -102,14 +114,16 @@ def bilingual(setting):
     return dict(zh=zh or en,en=en or zh)
 
 
-def compile_titles(state,files,work):
+def compile_titles(state,files,work,*,catalogue=None):
     from interface_config import role_data
-    host,tiers,_=role_data(state)
-    configs=state['project'].get('interface_configs',{})
+    host,tiers,_=catalogue or role_data(state)
+    project=state['project']
+    configs=project.get('interface_configs',{})
     titles={}
     loc={'zh':{},'en':{}}
     defaults={}
     manual={}
+    linked_types={}
     def native(field,key,default,setting):
         key=checked(key)
         value=native_value(key,title_value(setting,default))
@@ -130,13 +144,19 @@ def compile_titles(state,files,work):
             labels=t.get('defaults',{})
             full=configs.get(f'{host}/*/@full',{}).get(eq,{})
             if full and not name4:name4=dict(mode='text',**{**labels,**full})
-            native('Name4',eq,labels,name4)
+            linked=follows_research(project,'Name4',name4)
+            if linked:
+                if eq!=t['technology']:linked_types[checked(eq)]=checked(t['technology'])
+            else:native('Name4',eq,labels,name4)
+            # A derived-only stage must not introduce a new research override.
             if t['base']!=eq:continue
             tech=checked(t['technology'])
             shared=configs.get(f'{host}/*/@tech/{tech}',{})
             name1=shared.get('科技',{}).get('名称') or cfg.get('科技',{}).get('名称')
             native('Name1',tech,t.get('research_defaults',{}),name1)
-            name3=title_value(prod.get('名称'),t.get('production_defaults'))
+            name3=prod.get('名称')
+            name3=({'mode':'跟随科研'} if follows_research(project,'Name3',name3)
+                   else title_value(name3,t.get('production_defaults')))
             mode=name3['mode']
             if mode=='text':
                 key=production_key(work,tag,eq)
@@ -145,6 +165,13 @@ def compile_titles(state,files,work):
             elif mode=='跟随科研':key=tech
             else:key=''
             titles[tag+'/'+eq]=key
+    # Keep the equipment key. A research title can itself point back to a
+    # native equipment key, so avoid emitting circular localisation aliases.
+    for eq,tech in linked_types.items():
+        if ('Name4',eq) in manual:continue
+        source=manual.get(('Name1',tech),defaults.get(('Name1',tech),{}))
+        if source.get('zh')=='$'+eq+'$':continue
+        defaults['Name4',eq]=source or dict.fromkeys(('zh','en'),'$'+tech+'$')
     # Some hosts give the unlock and its equipment exactly the same native key.
     resolved={}
     for (_,key),value in {**defaults,**manual}.items():

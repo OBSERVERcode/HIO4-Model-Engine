@@ -53,6 +53,16 @@ def registered_sprite(index, name):
 
 
 def resolve(index,row,result,conflicts,aliases):
+    # Require an actual source sprite and matching unit need before using
+    # a repurposed chassis. A custom entity name need not match the sprite.
+    source_needs = {}
+    for sprite, (need, mapped) in MD.items():
+        if mapped not in index.roles:
+            continue
+        for entry in getattr(index.graph, 'source_unit_sprites', {}).get(sprite, ()):
+            if need in entry.get('equipment_candidates', ()):
+                source_needs[need] = (mapped, sprite, entry)
+                break
     def role(key):
         key=key.lower()
         return aliases.get(key,key)
@@ -61,6 +71,12 @@ def resolve(index,row,result,conflicts,aliases):
         for raw in keys:
             if not raw:continue
             key=re.sub(r'_\d+$','',raw)
+            if key in source_needs:
+                mapped, sprite, entry = source_needs[key]
+                found.add(mapped)
+                result.setdefault('source_needs', {})[key] = dict(role=mapped, sprite=sprite,
+                    file=entry['file'], line=entry['line'], unit=entry['unit'])
+                continue
             mapped=EQUIPMENT.get(key) or aliases.get(key.lower())
             if mapped:found.add(mapped)
             elif len(index.source_roles.get(key,()))==1:found.update(index.source_roles[key])

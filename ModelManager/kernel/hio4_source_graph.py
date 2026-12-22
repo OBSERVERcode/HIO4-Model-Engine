@@ -11,8 +11,9 @@ import json
 import re
 import struct
 from pathlib import Path
-from hio4_source_scan import TOKEN, parse, scalar, walk, fields
+from hio4_source_scan import TOKEN, parse, scalar, walk, fields, attachment_edges
 from hio4_source_cache import source_index_cache
+from resource_evidence import hand_alias, model_textures, motion_variant, unique_complete, reviewed_resource
 
 
 def pdx_records(data):
@@ -202,6 +203,9 @@ def read_declarations(path):
     for node in walk(nodes):
         kind = (node['key'] or '').lower()
         if kind in _DECLARATIONS and isinstance(node['value'], list) and (name := scalar(node['value'], 'name')):
+            if kind=='animation' and not (scalar(node['value'],'file') or scalar(node['value'],'clone')):
+                # Named light curves (e.g. "fade") are local to the light.
+                continue
             category = 'particle' if kind == 'pdxparticle' else 'spritetype' if kind in _SPRITE_DECLARATIONS else kind
             records.append((category, name, node))
     return records, diagnostic
@@ -211,7 +215,8 @@ def parse_declaration_batch(paths, total_bytes):
     # Only actual file-based app/CLI entry points can start Windows spawn workers.
     main = getattr(sys.modules.get('__main__'), '__file__', None)
     workers = min(8, os.cpu_count() or 1, len(paths))
-    if workers >= 2 and len(paths) >= 96 and total_bytes >= 2_000_000 and main and Path(main).is_file():
+    if (workers >= 2 and len(paths) >= 96 and total_bytes >= 2_000_000 and main and Path(main).is_file()
+            and '__main__' in Path(main).read_text('utf-8-sig',errors='ignore')):
         try:
             with ProcessPoolExecutor(max_workers=workers) as executor:
                 return list(executor.map(read_declarations, paths, chunksize=3)), workers
@@ -222,7 +227,8 @@ def parse_declaration_batch(paths, total_bytes):
 
 
 class SourceGraph:
-    def __init__(self, source, dependencies=(), *, index_path=None, asset_mode=False, track_overrides=False):
+    def __init__(self, source, dependencies=(), *, index_path=None, asset_mode=False, track_overrides=False,
+                 physical_dependencies=False):
         self.roots = [Path(p).resolve() for p in dependencies] + [Path(source).resolve()]
         self.files, self.index, self.errors = {}, {}, []
         self.shadowed_assets = {}
@@ -298,6 +304,8 @@ class SourceGraph:
             if key.endswith(('.dds', '.tga')):
                 self.texture_index[key.rsplit('/', 1)[-1]].append(info)
             if key.endswith(('.asset', '.gfx')) or (asset_mode and key.endswith('.sfx')):
+                if physical_dependencies and info['layer']!=len(self.roots)-1:
+                    continue
                 assets.append(info)
         paths = [Path(info['path']) for info in assets]
         with source_index_cache(index_path) as declarations:
@@ -339,6 +347,16 @@ class SourceGraph:
 
     def _definition(self, kind, name):
         records = self.index.get((kind,name), [])
+        if not records and kind=='entity':
+            original=hand_alias(self,name)
+            method='attachment_pose'
+            if not original:
+                original=reviewed_resource(self,kind,name,[])
+                method='source_review'
+            if original:
+                note=dict(kind=method,requested=name,declared=original['name'],file=original['path'])
+                if note not in self.resolution_notes:self.resolution_notes.append(note)
+                return dict(original,name=name,reference_repair=note)
         if not records and kind == 'pdxmesh':
             # Some source entities use the exact physical filename stem instead of the declared mesh key.
             candidates = self.mesh_alias_candidates(name)
@@ -360,6 +378,20 @@ class SourceGraph:
                 self.self_clone_base(kind, name, overlays[-1])
                 chosen = overlays
             elif len({declaration_signature(r['node']['value']) for r in chosen}) > 1:
+                motion=motion_variant(self,chosen) if kind=='pdxmesh' else None
+                method='animation_coverage'
+                if kind=='entity':
+                    motion=unique_complete(self,name,chosen)
+                    method='unique_complete'
+                if not motion and kind in ('pdxmesh','entity'):
+                    motion=reviewed_resource(self,kind,name,chosen)
+                    method='source_review'
+                if motion:
+                    self.check_content_collision(motion)
+                    note=dict(kind=method,requested=name,declared=name,
+                              file=motion['path'],line=motion['node']['line'])
+                    if note not in self.resolution_notes:self.resolution_notes.append(note)
+                    return dict(motion,reference_repair=note)
                 if kind not in ('particle', 'soundeffect', 'light') or rank != 0:
                     raise ValueError('Ambiguous definition: '+kind+' '+name)
                 # The game itself still provides this effect. Its tokens are never copied or renamed.
@@ -429,7 +461,7 @@ class SourceGraph:
                 self.file_cache[lookup] = found
                 return found
         if '/' not in raw and raw.lower().endswith(('.dds','.tga')):
-            candidates = self.texture_index.get(raw.lower(), [])
+            candidates = model_textures(self.texture_index.get(raw.lower(), []),context)
             if candidates and len({file_digest(*file_stamp(v['path'])) for v in candidates}) == 1:
                 chosen = min(candidates, key=lambda v: (-v['layer'], v['relative']))
                 self.check_content_collision(chosen)
@@ -502,9 +534,8 @@ class SourceGraph:
                     ref = scalar(val,'type')
                     if ref: visit('animation',ref)
                 elif field == 'attach':
-                    for attachment in val:
-                        if (attachment['key'] or '').lower() != 'name' and isinstance(attachment['value'],str):
-                            visit('entity',attachment['value'])
+                    for _,_,target in attachment_edges(val):
+                        visit('entity',target)
             active.remove(key)
         try:
             visit('entity',name)

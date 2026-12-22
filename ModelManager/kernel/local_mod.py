@@ -78,8 +78,17 @@ def latest(base,data,key):
 
 
 def normalized(text):
-    # Launcher may re-indent the tags and dependencies blocks.
-    return re.findall(r'"[^"]*"|[^\s"]+',text.lstrip('\ufeff'))
+    # Launcher may move supported_version past dependencies and re-indent
+    # both lists. Preserve list order, duplicates and every field value.
+    tokens=re.findall(r'"[^"]*"|[^\s"]+',text.lstrip('\ufeff'))
+    if tokens.count('supported_version=')==tokens.count('dependencies={')==1:
+        i=tokens.index('supported_version=')
+        j=tokens.index('dependencies={')
+        if (j<i and i+1<len(tokens) and tokens[i+1].startswith('"')
+                and tokens[j+1:i][-1:]==['}']
+                and all(v.startswith('"') for v in tokens[j+1:i-1])):
+            tokens[j:i+2]=tokens[i:i+2]+tokens[j:i]
+    return tokens
 
 
 def manage(project,base,data,request):

@@ -21,10 +21,35 @@ import Select from './SearchSelect';
 import ModelHierarchy from './ModelHierarchy';
 import {preparationView,preparationFamilies} from './preparationView';
 import {ComponentLibrary} from './SourceComponents';
+import PhysicalLookup from './PhysicalLookup';
 import {needsReview,tentative,conflict} from './classificationReview';
 import FamilyRoutes from './FamilyRoutes';
 
 type Draft={state:State;revision:number;catalog:Row|null;recheck_summary?:{resolved:number;total:number}};
+
+function IconReview({items,uid,choose}:{items:Row[];uid:string;choose:(path:string)=>void}){
+ const project=useProjectId();
+ const [index,setIndex]=useState(-1);
+ const [error,setError]=useState('');
+ const item=items[index];
+ // Ask the bridge for one image only when the user chooses to inspect it.
+ return <details onToggle={e=>{if(!e.currentTarget.open)setIndex(-1);}}>
+  <summary>{t('预览候选，不改变选择')}</summary>
+  {items.map((o,i)=><button key={o.icon_path} type="button" title={o.icon_path}
+   aria-pressed={index===i} onClick={()=>{setError('');setIndex(i);}}>
+   {i+1} · {t(o.reason||o.stage||'登记')} · {o.icon_path.split('/').pop()}
+  </button>)}
+  {item&&<div style={{display:'grid',gap:6}}>
+   {error===item.icon_path?<small>{t('图标图片预览失败')}</small>:<img key={item.icon_path}
+     src={'/api/preparation-icon?project='+encodeURIComponent(project)+'&uid='+encodeURIComponent(uid)+'&choice='+encodeURIComponent(item.icon_path)}
+     onError={()=>setError(item.icon_path)} alt={item.icon_path} style={{width:'100%',height:100,objectFit:'contain'}}/>}
+   <small>{item.icon_path}</small>
+   <small>{item.entity} · {item.key||item.icon} {item.file&&<>{item.file} #{item.line}</>}</small>
+   {item.fallback&&<small>{t('这张图来自装备或科技，可能是通用图标。')}</small>}
+   <Button size="small" onClick={()=>choose(item.icon_path)}>{t('采用此图标')}</Button>
+  </div>}
+ </details>;
+}
 import {batchIcon as iconPath,batchIcons,unclassified,unmapped,pendingByCountry} from './preparationView';
 const labels:Record<string,string>={independent_entry:'默认独立型号',assembly:'原始挂接组合',attachment_choice:'attach 装配待选择'};
 const evidenceLabels:Record<string,string>={
@@ -38,12 +63,13 @@ const evidenceLabels:Record<string,string>={
  sprite:'单位或装备精灵',entity:'实体名称',equipment:'装备链路',sub_units:'模型池兵种'
 };
 function Evidence({inventory,audit}:{inventory:Row;audit?:Row}){
- const label=(key:string)=>t(evidenceLabels[key]||key);
+ const label=(key:string)=>key==='source_needs'?t('来源部队装备需求'):t(evidenceLabels[key]||key);
  const c=inventory.classification;
  if(!c)return null;
  const entries=Object.entries(c).filter(([key,v])=>key!=='conflicts'&&(!Array.isArray(v)||v.length));
  return <details open={c.conflicts?true:undefined}><summary>{t('自动分类依据')}</summary>
    {entries.map(([key,value])=><div key={key} style={{overflowWrap:'anywhere'}}>{label(key)} · {
+     key==='source_needs'?Object.entries(value as Row).map(([need,e])=>need+' → '+e.role+' · '+e.sprite+' · '+e.file+' ('+e.line+')').join(' / '):
      key==='chains'?(value as number[]).map(n=>t(audit?.chains[n-1]?.name||String(n))).join(' / '):
      key==='sprite_link'?[c.sprite_link.sprite,c.sprite_link.unit,c.sprite_link.file+' ('+c.sprite_link.line+')',c.sprite_link.need.join(' / ')].join(' · '):
      Array.isArray(value)?value.join(' / '):key.endsWith('_by')?label(String(value)):String(value)}</div>)}
@@ -120,10 +146,25 @@ export default function Preparation({path,setPath,main,onMerged,onState,countryF
  }
  const editorHost=document.getElementById('preparation-editor-host-'+projectId);
  const state=draft.state,families=preparationFamilies(state,main.state),model=state.models.find(m=>m.model_uid===selected),family=families.find(f=>f.family_uid===(model?.target_family_uid||model?.pending_family?.family_uid))||model?.pending_family;
+ const inv=model?.source_inventory;
+ const sources:Row[]=inv?[inv,...(inv.registration_group?.decision?inv.aliases||[]:[])]:[];
+ const sourceRoutes=sources.flatMap(source=>(source.original_routes||[]).map((r:Row)=>({
+   ...r,source,index:source===inv?r.index:source.entity+':'+r.index,local:r.index
+ })));
  const choices:Row=draft.catalog?.icon_choices||{};
  const used=new Set(state.models.filter(m=>!m.deleted).flatMap(batchIcons));
  const remaining=Object.keys(choices).filter(p=>!choices[p].dependency&&!used.has(p));
  const relation=model?.source_inventory.relation;
+ const review=inv?.review_candidates;
+ const candidates:Row[]=(review?.icons??relation?.options??[]).slice(0,6);
+ const names:Row[]=review?.labels??relation?.labels?.slice(0,6)??[];
+ const hints:Row[]=review?.variables??[];
+ const picked=model&&iconPath(model);
+ const current=candidates.find(o=>o.icon_path===picked);
+ const variant=model?.family_mode==='existing'||!!model?.target_family_uid;
+ function useName(field:string,value:string){
+   if(!variant)patchModel({[field]:value,pending_family:{...model!.pending_family,[field]:value}});
+ }
  const discoveredPositions:Row[]=draft.catalog?.named_position_candidates||[];
  const dependencyIssues:Row[]=draft.catalog?.dependency_issues||[];
  const familyIndex=new Map(families.map(f=>[f.family_uid,f]));
@@ -216,6 +257,7 @@ export default function Preparation({path,setPath,main,onMerged,onState,countryF
        appearance={mode===k?'primary':'subtle'} disabled={!!busy} onClick={()=>{setMode(k);setSelected(null);}}>
        {k==='units'?t('装备型号'):k==='models'?t('模型资源'):t('图标资源')} · {k==='units'?unitCount:inventory.entries.filter((e:Row)=>(['image','spritetype'].includes(e.kind))===(k==='icons')).length}
      </Button>)}
+     {draft.catalog&&<PhysicalLookup catalog={draft.catalog} state={state} locate={id=>{setMode('units');openEditor(id);}}/>}
    </div>}
    {inventory&&<div className="batch-assets" hidden={!resourceMode}>
      <AssetWorkspace onLocate={name=>{setSearch(name);setMode('units');setKind('all');}} batch={draft.catalog as any} section={mode==='icons'?'icons':'models'}/>
@@ -229,6 +271,7 @@ export default function Preparation({path,setPath,main,onMerged,onState,countryF
      </details>}
      <ComponentLibrary state={state}/>
      <span>{t('自动去重')} · {draft.catalog?.duplicates||0}</span>
+     {draft.catalog?.registration_summary&&<span>{t('其中分类合并')} · {draft.catalog.registration_summary.folded}　{t('外国共享关系')} · {draft.catalog.registration_summary.foreign}</span>}
      {!!draft.catalog?.knowledge_review?.applied&&<span>{t('知识库命中')} · {draft.catalog.knowledge_review.applied}</span>}
      <span>{t('暂定分类')} · {view.models.filter(m=>!m.deleted&&tentative(m)).length}</span>
      <span>{t('分类冲突')} · {view.models.filter(m=>!m.deleted&&conflict(m)).length}</span>
@@ -279,8 +322,8 @@ export default function Preparation({path,setPath,main,onMerged,onState,countryF
      {model.source_inventory.plugin_card&&<small>{model.source_inventory.plugin_card.equipment} · {model.source_inventory.plugin_card.technology}<br/>{model.source_inventory.plugin_card.icon}</small>}
    </div>
    <section className="icon-choice">
-    {(!!model.source_inventory.original_routes?.length||!!model.source_inventory.special_projects?.length)&&<details>
-     <summary>{t('原始链路与使用范围')} · {model.source_inventory.original_routes.length+(model.source_inventory.special_projects?.length||0)} · {t('已选')} {Object.keys(model.original_choices||{}).length}</summary>
+    {(!!sourceRoutes.length||!!model.source_inventory.special_projects?.length)&&<details>
+     <summary>{t('原始链路与使用范围')} · {sourceRoutes.length+(model.source_inventory.special_projects?.length||0)} · {t('已选')} {Object.keys(model.original_choices||{}).length}</summary>
      <small>{t('使用范围来自原始登记。来源国家单独指定，大洲和全球条件由游戏判断。')}</small>
      {(model.source_inventory.entity_chain||[]).map((d:Row)=><small key={d.entity}>{d.entity} {d.clone&&'← '+d.clone} {d.mesh} · {d.file} ({d.line})</small>)}
      {model.source_inventory.special_projects?.map((p:Row,i:number)=><small key={'sp'+i} title={[p.file+' ('+p.line+')',...(p.conditions||[]),...(p.output?.limits||[]),...[...(p.output?.path||[]),...(p.context?.path||[]),...(p.call?.path||[])].flatMap((a:Row)=>a.guards?.map((g:Row)=>g.code)||[])].join('\n')}>
@@ -288,17 +331,17 @@ export default function Preparation({path,setPath,main,onMerged,onState,countryF
       {p.zh?.[0]?.value&&' · '+p.zh[0].value}{p.en?.[0]?.value&&' · '+p.en[0].value}
      </small>)}
      {!model.source_inventory.plugin_card&&<small>{t('默认只保留证据。选择原生池或插件联动后，导入项目时添加对应的共享规则。联动采用管理器权重，预设转为候选卡。')}</small>}
-     {!model.source_inventory.plugin_card&&model.source_inventory.original_routes.some((r:Row)=>r.native)&&
+     {!model.source_inventory.plugin_card&&sourceRoutes.some((r:Row)=>r.native)&&
       <div style={{display:'flex',gap:4,flexWrap:'wrap'}}>
-       <Button size="small" onClick={()=>patchModel({original_choices:Object.fromEntries(model.source_inventory.original_routes.filter((r:Row)=>r.native).map((r:Row)=>[r.index,'native']))})}>{t('改用全部可转换原生池')}</Button>
+       <Button size="small" onClick={()=>patchModel({original_choices:Object.fromEntries(sourceRoutes.filter((r:Row)=>r.native).map((r:Row)=>[r.index,'native']))})}>{t('改用全部可转换原生池')}</Button>
        <Button size="small" onClick={()=>patchModel({original_choices:{}})}>{t('清空分配选择')}</Button>
       </div>}
-     {model.source_inventory.original_routes.map((r:Row)=>{
-       const links=model.source_inventory.memberships,link=links[r.index],pool=link.pool||{};
+     {sourceRoutes.map((r:Row)=>{
+       const links=r.source.memberships,link=links[r.local],pool=link.pool||{};
        const mode=model.original_choices?.[r.index]||'off';
        return <div key={r.index} style={{borderTop:'1px solid var(--colorNeutralStroke2)',padding:'8px 0',display:'grid',gap:4}}>
         <strong>{r.scope||t('使用国家待核对')} · {r.equipment}</strong>
-        <small>{r.evidence} · {link.file} ({link.line})</small>
+        <small>{r.source.entity} · {r.evidence} · {link.file} ({link.line})</small>
         {r.context.map((n:number)=><small key={n}>{links[n].unscoped_count?t('待判定授予')+' × '+links[n].unscoped_count+' · ':''}{links[n].duplicate_of&&links[n].duplicate_of+' → '}{links[n].technology||links[n].archetype||links[n].kind} · {links[n].file} ({links[n].line})</small>)}
         {['ideologies','cultures','sub_units','limit','weight','models_weight','icons_weight','unsupported'].map(k=>pool[k]!=null&&<small key={k}>{k} = {Array.isArray(pool[k])?pool[k].join(' ')||'{}':pool[k]}</small>)}
         {pool.models?.length>1&&<small>{t('共用模型池')} · {pool.models.join(' / ')}</small>}
@@ -319,21 +362,33 @@ export default function Preparation({path,setPath,main,onMerged,onState,countryF
        </div>;
      })}
     </details>}
-    <strong>{t('剩余图标')} · {remaining.length}</strong>
+    <strong>{t('当前型号的候选图标')} · {candidates.length}</strong>
     <small>{iconPath(model)||(batchIcons(model).length?t('使用原始分配中的图标'):t('暂无图标，可直接导入'))}</small>
     {model.source_inventory.plugin_card?.icon_warning&&<small>{model.source_inventory.plugin_card.icon_warning}</small>}
-    {relation?.ambiguous&&model.manual_icon==null&&<small>{t('同级候选不唯一，请手动选择')}</small>}
-    <Select aria-label={t('指定图标')} value={model.manual_icon??'auto'} onChange={e=>patchModel({manual_icon:e.target.value==='auto'?undefined:e.target.value})}>
+    {current&&<small style={{overflowWrap:'anywhere'}}>{t(current.reason||current.stage||'登记')} · {current.key||current.icon} {current.file&&<>{current.file} #{current.line}</>}</small>}
+    {current?.fallback&&<small>{t('这张图来自装备或科技，可能是通用图标。')}</small>}
+    {relation?.ambiguous&&candidates.length>0&&model.manual_icon==null&&<small>{t('同级候选不唯一，请手动选择')}</small>}
+    <Select key={model.model_uid} aria-label={t('指定图标')} value={model.manual_icon??'auto'} onChange={e=>patchModel({manual_icon:e.target.value==='auto'?undefined:e.target.value})}>
       <option value="auto">{t('自动匹配')}</option>
       <option value="">{t('不使用图标')}</option>
-      {remaining.map(p=><option value={p} key={p}>{p}</option>)}
-      {Object.keys(choices).filter(p=>used.has(p)).map(p=><option value={p} key={p}>{t('复用')} · {p}</option>)}
+      {model.manual_icon&&!current&&<option value={model.manual_icon}>{t('保留手选')} · {model.manual_icon}</option>}
+      {candidates.map(o=><option value={o.icon_path} key={o.icon_path}>{t(o.reason||o.stage||'登记')} · {o.icon_path.split('/').pop()} {o.fallback?t('通用候选'):''} {o.dependency?t('来自依赖'):''}</option>)}
     </Select>
-    {!!relation&&(!!relation.options.length||!!relation.labels.length)&&<details><summary>{t('图标与名称来源')}</summary>
-      {relation.options.map((o:Row)=><button type="button" key={o.icon_path} onClick={()=>patchModel({manual_icon:o.icon_path})}>{o.stage} · {o.icon}</button>)}
-      {relation.labels.map((l:Row,i:number)=><small key={i}>{l.key} · {l.value}</small>)}
-    </details>}
+    {!!candidates.length&&<IconReview key={model.model_uid} items={candidates} uid={model.model_uid} choose={p=>patchModel({manual_icon:p})}/>}
    </section>
+   {!!(names.length||hints.length)&&<details key={'labels-'+model.model_uid} style={{overflowWrap:'anywhere'}}>
+     <summary>{t('名称候选与来源')} · {names.length+hints.length}</summary>
+     {names.map((l,i)=><div key={i} style={{marginTop:8}}>
+       <small>{t(l.reason||'本地化键')} · {l.key} {l.file&&<>{l.file} #{l.line}</>}</small>
+       <div>{l.lang==='english'?t('英文'):t('中文')} · {l.value}</div>
+       {!variant&&<Button size="small" onClick={()=>useName(l.lang==='english'?'name_en':'name_zh',l.value)}>{l.lang==='english'?t('采用英文名'):t('采用中文名')}</Button>}
+     </div>)}
+     {hints.map((h,i)=><div key={i} style={{marginTop:8}}>
+       <small>{t('变量名线索')} · {h.key}</small><div>{h.value}</div>
+       {!variant&&<><Button size="small" onClick={()=>useName('name_en',h.value)}>{t('采用英文名')}</Button>
+       <Button size="small" onClick={()=>useName('name_zh',h.value)}>{t('采用中文名')}</Button></>}
+     </div>)}
+   </details>}
    {model.source_inventory.host_tier&&<small>{model.source_inventory.host_tier.technology} · {model.source_inventory.host_tier.equipment}</small>}
    <details><summary>{t('模型登记路径')} · {model.source_inventory.paths?.join(' / ')||t('未匹配登记路径')}</summary>
    {(model.source_inventory.memberships||[]).map((item:Row,i:number)=><div key={i} style={{overflowWrap:'anywhere'}}>{item.kind||'graphic_db.models'} · {item.country} {item.equipment||item.equipment_candidates?.join(', ')} · {item.technology} · {item.file} ({item.line})</div>)}

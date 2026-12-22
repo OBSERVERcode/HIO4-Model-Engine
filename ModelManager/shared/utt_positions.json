@@ -4375,5 +4375,111 @@
       ]
     },
     "weight": 0.0001
+  },
+  "transport_plane_equipment": {
+    "family": "transport_plane_equipment",
+    "sprite": "heavy_plane",
+    "tiers": [
+      {
+        "year": 1933,
+        "technology": "bba_early_transport_plane",
+        "equipment": "transport_plane_equipment_1",
+        "base": "transport_plane_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1933,
+        "technology": "early_transport_plane",
+        "equipment": "transport_plane_equipment_1",
+        "base": "transport_plane_equipment_1",
+        "parent": "",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "bba_improved_transport_plane",
+        "equipment": "transport_plane_equipment_2",
+        "base": "transport_plane_equipment_2",
+        "parent": "transport_plane_equipment_1",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1940,
+        "technology": "improved_transport_plane",
+        "equipment": "transport_plane_equipment_2",
+        "base": "transport_plane_equipment_2",
+        "parent": "transport_plane_equipment_1",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "bba_strategic_airlifter",
+        "equipment": "transport_plane_equipment_3",
+        "base": "transport_plane_equipment_3",
+        "parent": "transport_plane_equipment_2",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1945,
+        "technology": "strategic_airlifter",
+        "equipment": "transport_plane_equipment_3",
+        "base": "transport_plane_equipment_3",
+        "parent": "transport_plane_equipment_2",
+        "level": "",
+        "tech_file": "air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1950,
+        "technology": "bba_jet_transport",
+        "equipment": "transport_plane_equipment_4",
+        "base": "transport_plane_equipment_4",
+        "parent": "transport_plane_equipment_3",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1955,
+        "technology": "bba_jet_transport_2",
+        "equipment": "transport_plane_equipment_5",
+        "base": "transport_plane_equipment_5",
+        "parent": "transport_plane_equipment_4",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1970,
+        "technology": "bba_jet_transport_3",
+        "equipment": "transport_plane_equipment_6",
+        "base": "transport_plane_equipment_6",
+        "parent": "transport_plane_equipment_5",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      },
+      {
+        "year": 1990,
+        "technology": "bba_jet_transport_4",
+        "equipment": "transport_plane_equipment_7",
+        "base": "transport_plane_equipment_7",
+        "parent": "transport_plane_equipment_6",
+        "level": "",
+        "tech_file": "bba_air_techs.txt",
+        "equipment_file": "transport_plane.txt"
+      }
+    ]
   }
 }

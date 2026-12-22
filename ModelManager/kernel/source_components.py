@@ -11,7 +11,7 @@ POSE = re.compile(r'_(long_idle|idle|left|right)_entity$', re.I)
 def has_entry(row):
     return bool(row.get('entry_category') == 'independent_entry' or
                 row.get('auxiliary_refs') or any(row.get(k) for k in ('memberships','entry_confirmation','plugin_card',
-                                         'original_routes','special_projects','card_entry')) or
+                                         'original_routes','special_projects','card_entry','registration_group')) or
                 any(x.get('kind') == 'graphic_db.models' for x in row.get('source_relinks', [])))
 
 

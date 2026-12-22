@@ -51,7 +51,8 @@ class DeclarationIndex:
             try:
                 stat = path.stat()
                 size = stat.st_size
-                key = (str(path), stat.st_mtime_ns, stat.st_ctime_ns, size)
+                # The current parser distinguishes named light curves from cloned clips.
+                key = ('clips-v4:'+str(path), stat.st_mtime_ns, stat.st_ctime_ns, size)
                 row = self.db.execute(
                     'SELECT payload FROM declarations WHERE path=? AND mtime=? AND ctime=? AND size=?', key
                 ).fetchone()

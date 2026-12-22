@@ -6,12 +6,12 @@ Both tools share the `HIO4-Model-Engine` repository and the `v0.9.27` release. I
 
 ## Changes in this revision
 
-**Manager revision 133 · Plugin revision 31**. Players who already use plugin revision 31 can keep their installation.
+**Manager revision 158 and plugin engine revision 35** are available as source. The standard build and installer still use F3. Equipment-specific filtering requires the optional F5 development build. This update includes no new binaries.
 
-- **Edit a source country.** In a model’s details, select Edit next to the source country. Search by name or tag. Compare the original and selected countries above the scrolling list. For a family with several models, choose whether to split off this model or move the entire family. Apply the change and save the model. Recipient countries keep their settings.
-- **Save a project.** Removing a model or family requires confirmation. A dot on the tab marks unsaved changes. Press Ctrl+S to save the project. When closing multiple tabs, review each pending change before saving or discarding it.
-- **Check model details.** When supplied by the project, development countries and reference years appear as read-only data. The source country describes the model or paint scheme. Recipients specify who can use it in game.
-- **Review infantry.** UTT supports equipment tiers 0 through 8. Independent exports check rifle animation references. The right-hand weapon preview is static. Check hand changes, weapons on the back and firing animations in game.
+- Trace registrations to physical assets. Keep distinct paint schemes, attachments and foreign users. Patch exports reference dependency files, while standalone exports carry their own assets. Both regenerate definitions.
+- Use export presets, save drafts and preview equipment names and filters. Use braces for fields, as in `[{year}] {name}`. One switch controls gap filling for all countries. Each country draws only on its own models.
+- In Review & export, add projects for the same host and compare the selected order with its reverse. Inspect default models, production names, icon content, filters and resource conflicts without changing the playset.
+- Run `python -B -X utf8 ModelPlugin/build.py --f5` to build and test F5. F3 can load these works and retains candidates when it encounters tier-specific filters. See [Development](CONTRIBUTING.md).
 
 ## Authors
 

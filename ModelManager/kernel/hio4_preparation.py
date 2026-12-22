@@ -36,11 +36,16 @@ def import_identity(model,country,keep):
     inv=model.get('source_inventory') or {}
     key=inv.get('model_key')
     if not key:return None
+    # Compare the labels that will actually survive save/load. Source entity
+    # IDs and physical registration keys must retain their original spelling.
+    from hio4_designation import spelling, designation_first
+    en=spelling(model.get('name_en'))
+    zh=designation_first(spelling(model.get('name_zh')),en)
     assignment=(model.get('reality_role'),model.get('additional_roles',[]),
                 None if model.get('reality_role') else sorted(model.get('route_uids') or [model.get('route_uid')]) if keep else None,
                 model.get('tech_choices'))
     return (key,country,json.dumps(assignment,sort_keys=True),model.get('recipient_tag'),(selected_icon(model) or {}).get('icon_path'),
-            model.get('name_en'),model.get('name_zh'))
+            en,zh)
 
 
 def source_index_path():
@@ -53,6 +58,15 @@ def compact_inventory(inventory):
     # read-only installation paths and runtime dependency records on every edit.
     result = {key: value for key, value in inventory.items()
               if key not in ('runtime_dependencies', 'attached_to', 'physical_files')}
+    if inventory.get('registration_group',{}).get('decision'):
+        # Keep raw sites in the scan. The model editor also needs every grant
+        # available to the folded aliases, once per identical grant.
+        projects={}
+        for row in (inventory,*inventory.get('aliases',())):
+            for project in row.get('special_projects',()):
+                projects[json.dumps(project,sort_keys=True)]=project
+        if projects:
+            result['special_projects']=list(projects.values())
     result['physical_files'] = [
         {key: file[key] for key in ('relative', 'layer') if key in file}
         for file in inventory.get('physical_files', [])
@@ -224,6 +238,8 @@ def read(db, main):
     row = db.execute('SELECT payload FROM preparation WHERE id=1').fetchone()
     if row:
         draft = project_layers.read(db,'preparation',row[0])
+        from hio4_symbols import upgrade_name_templates
+        upgrade_name_templates(draft['state']['project'])
         from hio4_game_install import apply_game_default
         apply_game_default(draft['state'])
         draft['state']['routes']=copy.deepcopy(main['routes'])
@@ -316,11 +332,13 @@ def dispatch_preparation(db, q, *, incoming=None):
             mounted[m['source_uid']]=graphs[key]
             result=graphs[key].resolve({'entity':recipe['entity'],**({'mesh':m['source_mesh_override']} if m.get('source_mesh_override') else {})}, include_declarations=False, reference_only=True)
             old_status=m['source_inventory']['status'];recipe['dependency_roots']=deps
+            for field in ('physical_id','mesh_file'):
+                m['source_inventory'].pop(field,None)
             m['source_inventory'] = compact_inventory({
                 **m['source_inventory'], 'status': result['status'], 'issues': result['unresolved'],
                 'physical_files': result['files'],
             })
-            if m['source_inventory'].get('attachments'):
+            if m['source_inventory'].get('attachments') and not m['source_inventory'].get('registration_group'):
                 from source_components import assembly_key
                 inv=m['source_inventory']
                 inv.pop('model_key',None)
@@ -336,6 +354,10 @@ def dispatch_preparation(db, q, *, incoming=None):
                 result=graph.resolve({'entity':node['entity']},include_declarations=False,reference_only=True)
                 node.update(status=result['status'],issues=result['unresolved'])
         draft['state']['project']['game_root']=roots[0]
+        catalog=draft.get('catalog') or {}
+        if catalog.pop('physical_index',None):
+            catalog.pop('physical_summary',None)
+            catalog['physical_stale']=True
         draft['recheck_summary']={'resolved':resolved,'total':sum(not m.get('deleted') for m in draft['state']['models'])}
         return write(db,draft,q['preparation_revision'])
     if action == 'preparation_scan':
@@ -439,6 +461,9 @@ def dispatch_preparation(db, q, *, incoming=None):
                 elif users:suggested=users[0]
                 elif not tags:suggested=source_tag
             confirmed=infer_origin(item,known_tags)
+            if group:=item.get('registration_group'):
+                suggested=group['country']
+                confirmed=None
             if confirmed is not None and not evidence_info.get('country'):source_tag=suggested=confirmed
             if not item.get('plugin_card') and (scope:=origins.get(item['entity'])):
                 source_tag=scope if scope in known_tags else 'GEN'
@@ -458,7 +483,7 @@ def dispatch_preparation(db, q, *, incoming=None):
             if inferred_role:
                 selected=role_routes.get(inferred_role,[])
                 compatible=[r for r in matches if inferred_role in r.get('reality_roles',[])]
-                if matches and not compatible:
+                if matches and not compatible and not item.get('registration_group',{}).get('decision'):
                     from source_keys import shared_registration
                     structural_share=(evidence_info.get('role_by')=='source_key' and (
                         (inferred_role in ('apc','ifv') and set(references)<={'light_tank_chassis','modern_tank_chassis','mechanized_equipment'}) or
@@ -478,6 +503,8 @@ def dispatch_preparation(db, q, *, incoming=None):
                 pending_family['first_service_year']=min(dates)
                 item['suggested_year']=min(dates)
             item['paths']=sorted({x.get('kind','graphic_db.models') for x in item['memberships']})
+            if item.get('registration_group') and not item['paths'] and evidence_info.get('sprite_link'):
+                item['paths'].append('unit.sprite')
             if item.get('special_projects'):item['paths'].append('special_project')
             if item.get('entry_confirmation'):item['paths'].append('confirmed')
             if item.get('source_relinks') and any(r.get('kind')=='graphic_db.models' for r in item['source_relinks']) and not item['paths']:
@@ -496,6 +523,11 @@ def dispatch_preparation(db, q, *, incoming=None):
             if references:model['reference_game_positions']=references
             if evidence_info.get('candidates'):model['reality_candidates']=evidence_info['candidates']
             if inferred_role:model.update(reality_role=inferred_role,role_origin='local')
+            if decision:=item.get('registration_group',{}).get('decision'):
+                if decision in ('review','knowledge'):
+                    model['role_origin']='ai_review'
+                if decision=='provisional':
+                    model['classification_record']=dict(tentative=True,method='appearance_provisional')
             apply_card(state['models'][-1],indexed.get(item.get('plugin_card',{}).get('route_uid')))
         from scan_inference import infer_batch,review_queue
         infer_batch(state,available_routes,main['models'],[*query['dependency_roots'],source_mod])
@@ -590,6 +622,8 @@ def dispatch_preparation(db, q, *, incoming=None):
     source_tags={c['country_uid']:c['source_tag'] for c in prepared['countries']}
     used={f['country_uid'] for f in prepared['families'] if f.get('country_uid') in source_tags}
     register_tags(next_state,{source_tags[uid] for uid in used})
+    from registration_groups import active_group
+    register_tags(next_state,{tag for m in chosen if (group:=active_group(m)) for tag in group['users']})
     dest_tags={c['source_tag']:c['country_uid'] for c in next_state['countries']}
     for family in prepared['families']:
         if family.get('country_uid') in used:
@@ -667,11 +701,25 @@ def dispatch_preparation(db, q, *, incoming=None):
         next_state['models'].append(m)
         c = next(c for c in next_state['countries'] if c['country_uid'] == family['country_uid'])
         game_tag = m.get('recipient_tag') or c.get('game_tag') or c['source_tag']
+        auto_group=active_group(original)
+        if auto_group and game_tag==auto_group['country']:
+            game_tag=c.get('game_tag') or c['source_tag']
+            m['recipient_tag']=game_tag
         deployment=dict(binding_uid=new_uid(),model_uid=m['model_uid'],game_tag=game_tag,enabled=keep)
         if original_rules:deployment['cross']={'enabled':False}
         next_state['deployments'].append(deployment)
+        if auto_group:
+            for tag in sorted(set(auto_group['users'])-{game_tag}):
+                next_state['deployments'].append(dict(binding_uid=new_uid(),model_uid=m['model_uid'],
+                    game_tag=tag,enabled=True,from_registration=True))
         from scan_relations import selected_icon
         chosen_icon=selected_icon(m)
+        if auto_group and 'manual_icon' not in m:
+            from registration_groups import bind_icons
+            from hio4_host_profiles import host
+            count=bind_icons(m,family,graph,icon_registrar,host(next_state['project']))
+            icons_bound+=count
+            if count:continue
         if chosen_icon is not None and not chosen_icon.get('icon_path'):continue
         if chosen_icon:
             from hio4_source_icons import resolve_designer_icon

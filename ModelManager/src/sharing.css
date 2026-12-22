@@ -34,6 +34,7 @@
 .share-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .country-share .share-body{padding-top:0}
 .share-head>:last-child{margin-left:auto}
+.source-actions{display:flex;align-items:center;gap:4px;margin-left:auto}
 .share-list{display:grid;gap:4px;max-height:190px;overflow:auto}
 .share-list button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid transparent;cursor:pointer;background:var(--colorNeutralBackground2);border-radius:6px;color:inherit;padding:7px 8px}
 .share-list button:hover{background:var(--colorNeutralBackground3Hover);border-color:var(--colorNeutralStroke1)}

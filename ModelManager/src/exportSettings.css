@@ -1,0 +1,61 @@
+/* Shared switch treatment. Keep the native input and its keyboard behavior. */
+:root{--mm-switch-on:#28b85b;--mm-switch-off:#f0443e}
+.export-toggle input[type=checkbox],.fui-Switch .fui-Switch__indicator{
+ box-sizing:border-box;width:42px!important;height:24px!important;flex:none;
+ border:0!important;border-radius:999px!important;background:var(--mm-switch-off)!important;
+ position:relative;transition:background-color .16s ease;box-shadow:inset 0 0 0 1px #0001;
+}
+.export-toggle input[type=checkbox]{appearance:none;margin:0;cursor:pointer}
+.export-toggle input:checked,.fui-Switch input:checked~.fui-Switch__indicator{background:var(--mm-switch-on)!important}
+.export-toggle input[type=checkbox]::after,.fui-Switch .fui-Switch__indicator::after{
+ content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;
+ border-radius:50%;background:white;box-shadow:0 1px 3px #0004;transition:transform .16s ease;
+}
+.fui-Switch .fui-Switch__indicator>*{display:none}
+.export-toggle input:checked::after,.fui-Switch input:checked~.fui-Switch__indicator::after{transform:translateX(18px)}
+.export-toggle input[type=checkbox]:indeterminate{background:var(--colorNeutralForeground3)!important}
+.export-toggle input:indeterminate::after{transform:translateX(9px)}
+.export-toggle input:focus-visible,.fui-Switch input:focus-visible~.fui-Switch__indicator{outline:2px solid var(--colorBrandStroke1);outline-offset:3px}
+.export-toggle:has(input:disabled),.fui-Switch input:disabled~.fui-Switch__indicator{opacity:.5;cursor:default}
+.export-toggle input:disabled{cursor:default}
+.fui-Switch .fui-Switch__input{z-index:1}
+@media(prefers-reduced-motion:reduce){.export-toggle input[type=checkbox],.export-toggle input::after,.fui-Switch .fui-Switch__indicator,.fui-Switch .fui-Switch__indicator::after{transition:none}}
+@media(forced-colors:active){.export-toggle input[type=checkbox],.fui-Switch .fui-Switch__indicator{outline:1px solid CanvasText}.export-toggle input[type=checkbox]::after,.fui-Switch .fui-Switch__indicator::after{background:CanvasText}}
+
+.cross-export .export-settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start;gap:16px;margin-block:18px}
+.export-stack{display:grid;align-content:start;gap:12px;min-width:0}
+.settings-block{min-width:0;overflow-wrap:anywhere;border-radius:12px;border:1px solid var(--colorNeutralStroke2);background:var(--colorNeutralBackground1)}
+.settings-block>header{padding:6px 16px;background:var(--colorNeutralBackground2);border-radius:12px 12px 0 0;font-size:15px;font-weight:600}
+.settings-block .setting-body,.settings-block fieldset{display:grid;gap:8px;min-width:0;margin:0;border:none;border-radius:0;padding:10px 16px}
+.settings-block .setting-body:not(fieldset):not(div){display:block}
+.settings-block fieldset.depth-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,74px),1fr));padding:3px;border-radius:9px;gap:3px;background:var(--colorNeutralBackground3)}
+.depth-options label{position:relative;cursor:pointer}
+.depth-options input{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:inherit}
+.depth-options span{display:block;text-align:center;padding:7px 1px;border-radius:7px;font-size:13px}
+.depth-options input:checked+span{color:var(--colorBrandForeground1);background:var(--colorNeutralBackground1);font-weight:600;box-shadow:0 1px 4px #0002}
+.depth-options input:focus-visible+span{outline:2px solid var(--colorBrandStroke1)}
+.depth-options:disabled label{opacity:.55;cursor:default}
+.settings-block small,.delivery-options small{font-size:12px;line-height:1.55;color:var(--colorNeutralForeground3)}
+.cross-export label.export-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;line-height:1.45;cursor:pointer}
+.export-toggle>span{min-width:0}
+.export-toggle small:not(.export-count){display:block;font-weight:400}
+.settings-block summary,.mod-delivery summary{cursor:pointer;padding-block:4px;font-weight:600}
+.settings-block summary small,.export-toggle .export-count{margin-inline-start:6px;font-weight:400;font-variant-numeric:tabular-nums}
+.settings-block .export-scroll{max-height:300px;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-gutter:stable;padding:3px 8px 4px 2px;overscroll-behavior:auto}
+.settings-block .option-section{border-top:1px solid var(--colorNeutralStroke2);padding-top:6px}
+.settings-block .option-section>.export-toggle,.tier-filters>.export-toggle{font-weight:600}
+.settings-block .option-children{padding-inline-start:14px;margin-bottom:4px}
+.settings-block .option-children>.export-toggle+.export-toggle,.fill-details .export-scroll>.export-toggle+.export-toggle{border-top:1px solid var(--colorNeutralStroke3)}
+.settings-block .setting-select{display:grid;gap:6px;font-weight:600}
+.setting-select select,.tier-route-panel select{min-width:0;max-width:100%;width:100%}
+.setting-select select{background:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);border-radius:7px;border:1px solid var(--colorNeutralStroke1);padding:7px}
+.settings-block .tier-route-panel{padding:8px 0}
+.settings-block .tier-filters,.fill-details{border-top:1px solid var(--colorNeutralStroke2);padding-top:6px}
+.settings-block .tier-filters .option-section:first-child{border:0}
+.cross-export .delivery-options{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.cross-export .delivery-options label.export-toggle{width:auto}
+.cross-export .delivery-options small{flex:1 1 230px}
+.cross-export .mod-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.cross-export .mod-fields>*{grid-column:auto}
+.cross-export .mod-actions{position:sticky;bottom:0;z-index:4;padding:12px 2px;background:var(--colorNeutralBackground1);border-top:1px solid var(--colorNeutralStroke2)}
+.dirty-export{margin-inline-end:auto;color:var(--colorBrandForeground1);font-size:13px}

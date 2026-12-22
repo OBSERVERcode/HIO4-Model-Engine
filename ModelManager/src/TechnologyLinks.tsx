@@ -5,7 +5,7 @@ import {Field,Text} from '@fluentui/react-components';
 import {useProjectBridge,type State,type Row} from './api';
 import {gamePositions,gamePositionName} from './gamePositions';
 import {positionCatalogue} from './positionCatalog';
-import {hostBadge,hostId,hostMarks} from './hostCatalog';
+import {hostBadge,hostId,hostMarks,modelRoutes} from './hostCatalog';
 import {t} from './i18n';
 import CodeName from './CodeName';
 import vanilla from '../shared/vanilla_positions.json';
@@ -97,12 +97,16 @@ export default function ModelTechnology({state,row,onChange}:{state:State;row:Ro
  const family=state.families.find(f=>f.family_uid===row.family_uid);
  const roles=[row.reality_role??family?.reality_role,...(row.additional_roles||[])].filter(Boolean);
  const ids=[row.route_uid,...(row.route_uids||[])];
- const routes=gamePositions(state).filter(r=>roles.length?r.reality_roles.some((id:string)=>roles.includes(id)):ids.includes(r.route_uid));
+ const available=gamePositions(state);
+ const links=row.registration_links?.[key];
+ const routes=modelRoutes(state,row,roles[0],available)??available.filter(r=>roles.length?r.reality_roles.some((id:string)=>roles.includes(id))||
+  (links?.role===roles[0]&&links?.extra?.includes(r.archetype)):ids.includes(r.route_uid));
  const year=row.first_service_year??family?.first_service_year;
  const [result,setResult]=useState<Row[]>([]),[error,setError]=useState('');
  const payload=JSON.stringify({revision:state.project.revision,model:{
   family_uid:row.family_uid,is_base:row.is_base,model_uid:row.model_uid,first_service_year:year,recipient_tag:row._game_tag||row.recipient_tag,
-  route_uids:routes.map(r=>r.route_uid),tech_choices:choices,
+  route_uids:routes.map(r=>r.route_uid),tech_choices:choices,reality_role:roles[0],
+  registration_links:{[key]:row.registration_links?.[key]},
   original_registrations:row.original_registrations,registration_record:{定位:row.registration_record?.定位,具体装备:row.registration_record?.具体装备,UTT原装备:row.registration_record?.UTT原装备,UTT原科技:row.registration_record?.UTT原科技}}});
  useEffect(()=>{
   let stale=false;
@@ -132,7 +136,7 @@ export default function ModelTechnology({state,row,onChange}:{state:State;row:Ro
       {pin&&!tiers.some(x=>token(x)===pin)&&<option value={pin}>{t('档位失效')}</option>}
       {tiers.map(x=><option key={token(x)} value={token(x)}>{x.year} · {x.equipment} · {x.technology}</option>)}
     </select>
-    <Text size={200} data-tier-preview={name}>{pick?.equipment?
+    <Text size={200} data-tier-preview={name}>{pick?.registrations?.length?pick.registrations.map((s:Row)=>[s.year,s.equipment,s.technology].join(' · ')).join(' / '):pick?.equipment?
      [pick.mode==='manual'?t('手动指定'):pick.mode==='family'?t('跟随基本款'):pick.mode==='host'?t('UTT 原档'):pick.mode==='service'?t('按服役年'):pick.mode==='fill'?t('补空档'):t('自动匹配'),pick.year,pick.equipment,pick.technology].join(' · ')
      :pick?.mode==='early'?t('早于首个科技档，请核对'):pick?.mode==='invalid'?t('档位失效'):pick?.mode==='ambiguous'?t('同年多条链路，请手动选择'):'…'}</Text>
    </Field>

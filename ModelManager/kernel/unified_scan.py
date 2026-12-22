@@ -73,10 +73,12 @@ def group_models(rows,graph):
             payload.extend([row.get('special_projects'),row.get('special_modules')])
         key=sha256(json.dumps(payload,sort_keys=True,default=str).encode()).hexdigest()
         row['model_key']=key
-        leader=seen.setdefault(key,row)
+        leader=seen.setdefault((key,row.get('physical_id')),row)
         if leader is not row:
-            alias=dict(entity=row['entity'],source=row.get('source'),source_relinks=row.get('source_relinks',[]))
-            if sprite_only:alias['memberships']=row['memberships']
+            alias={k:row[k] for k in ('entity','source','source_relinks','memberships','original_routes',
+                'pdxmesh','mesh_file','entity_chain','special_projects','special_modules','inherited_visual') if row.get(k)}
+            if c.get('sprite_link') and not row.get('memberships') and not row.get('original_routes'):
+                alias['sprite_evidence']={k:c[k] for k in ('sprite_link','entity_tag','users','role','scopes') if k in c}
             leader.setdefault('aliases',[]).append(alias)
             for field in ('users','scopes'):
                 leader['classification'][field]=sorted(set(leader['classification'][field])|set(c[field]))
@@ -91,7 +93,12 @@ def group_models(rows,graph):
 
 
 def scan(query, index_path, project, routes, notes, countries=()):
-    graph=SourceGraph(query['source_path'],query['dependency_roots'],index_path=index_path,asset_mode=True)
+    physical=query.get('group_models') and not query.get('game_entity')
+    graph=SourceGraph(query['source_path'],query['dependency_roots'],index_path=index_path,asset_mode=True,
+                      track_overrides=bool(physical))
+    if physical:
+        from physical_index import PhysicalIndex,finish
+        index=PhysicalIndex(graph)
     catalog=catalog_source(dict(query,trace_relationships=True),graph=graph)
     cards,names=registry(query['source_path'],graph.roots[:-1],graph.errors)
     host=project.get('model_import',{}).get('host_kind','vanilla')
@@ -183,15 +190,25 @@ def scan(query, index_path, project, routes, notes, countries=()):
     catalog['counts']=dict(Counter(r['category'] for r in catalog['rows']))
     catalog['selected_entries']=[dict(entity=r['entity']) for r in catalog['rows'] if r['default_selected']]
     catalog['entry_audit']=classifier.report()
+    if physical:
+        index.link(catalog)
     if query.get('group_models'):
         rows=catalog['rows']
         catalog['rows']=group_models(rows,graph)
+        if physical:
+            from registration_groups import fold
+            fold(catalog)
+            from appearance_groups import consolidate
+            consolidate(catalog,graph.roots,project)
         catalog['duplicates']=len(rows)-len(catalog['rows'])
+        if physical:finish(catalog)
     projects=graph.special_sources
     catalog['special_summary']=dict(source_projects=sum(p['layer']==projects.rank for p in projects.projects.values()),
         source_linked=sorted({p['project'] for r in catalog['rows'] for p in r.get('special_projects',[]) if p['layer']==projects.rank}),
         linked_projects=sorted({p['project'] for r in catalog['rows'] for p in r.get('special_projects',[])}),
         models=sum(bool(r.get('special_projects')) for r in catalog['rows']))
+    from review_candidates import build
+    build(catalog['rows'],names,choices_by_path,lookup,graph)
     catalog['icon_choices']=choices_by_path
     catalog['resources']=dict(entries=inventory,issues=sum(x['issues'] for x in inventory),
         counts=dict(Counter(x['kind'] for x in entries)),parse_errors=len(graph.errors),
@@ -208,7 +225,7 @@ def scan(query, index_path, project, routes, notes, countries=()):
 def apply_card(model, route):
     card=model['source_inventory'].get('plugin_card')
     if not card:
-        if tier:=model['source_inventory'].get('host_tier'):
+        if (tier:=model['source_inventory'].get('host_tier')) and not model['source_inventory'].get('registration_group'):
             model['tech_choices']={tier['host']:{tier['archetype']:tier['pin']}}
         rel=model['source_inventory'].get('relation',{})
         for field in ('name_en','name_zh'):

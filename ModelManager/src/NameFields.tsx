@@ -9,7 +9,7 @@ function sourceNote(value=''){
  return value.split(' · ').map(label=>uiText(label)).join(' · ');
 }
 type Ref={key:string;code:string;path:string;value?:string;note:string;short?:string};
-type Scope={titleWork?:string;autoTitle?:string;overrides:Row;tier:Tier;base:Tier;tech:Tier[];tag:string;lang:'zh'|'en';translations:Record<string,Record<string,Row>>;
+type Scope={titleWork?:string;followProduction?:boolean;autoTitle?:string;overrides:Row;tier:Tier;base:Tier;tech:Tier[];tag:string;lang:'zh'|'en';translations:Record<string,Record<string,Row>>;
     settings:Row;production:Row;subtitle:Row;model:string;groups:Map<string,string[]>;cardIds:Record<string,string>;
     modelKey:(uid:string,slot:string)=>string;config:(slot:string)=>Row;simple:boolean;hasPreset:boolean};
 
@@ -104,8 +104,8 @@ export function resolveNames(p:Scope){
     const key=hostKey(id);
     const preset=primary&&p.hasPreset;
     const setting=primary?p.production.名称:p.config(id).生产?.名称;
-    const follow=!preset&&setting?.mode==='跟随科研';
     const auto=!preset&&(!setting?.mode||['定位年份','自动'].includes(setting.mode))&&r.production_defaults?.[lang];
+    const follow=!preset&&setting?.mode==='跟随科研'||auto&&p.followProduction;
     productions.set(id,follow?technology:configured(3,auto?{mode:'text'}:setting,preset?'':key,preset?'项目预设没有指定键':'宿主生产名候选，具名设计优先',id));
  }
  const production=productions.get(base.equipment)!;

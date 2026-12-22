@@ -1,5 +1,6 @@
 """Build the editable model plugin, without touching a game installation."""
 from pathlib import Path
+import argparse
 import hashlib
 import subprocess
 import shutil
@@ -11,16 +12,22 @@ flags=['g++','-std=c++20','-Wall','-Wextra','-Werror','-O2','-static','-Wl,--no-
 reference='8a89d25b36b70f51c1a9c67342879b4ea736697bf2fb74b6daf3eab453a475a6'
 
 
-def build(target):
+f5_reference='3f173629aa8980d9b18c73b1e914f11945da9146f4cbc951ab1799c5e4ecba0e'
+
+def build(target,*,f5=False):
     with tempfile.TemporaryDirectory(prefix='h4-build-') as tmp:
         folder=Path(tmp)
         for source in root.iterdir():
             if source.suffix in ('.h','.hpp','.inc','.cpp'):
                 shutil.copyfile(source,folder/source.name)
+        if f5:
+            for source in (root/'F5').iterdir():
+                if source.suffix in ('.cpp','.inc'):shutil.copyfile(source,folder/source.name)
         def run(*args):subprocess.run(args,check=True,cwd=folder)
         run(*flags,'-include','test_trace.hpp','test_flow.cpp','-o',folder/'test_flow.exe')
         run(folder/'test_flow.exe')
         run(*flags,'test_multi.cpp','-lz','-o',folder/'test_multi.exe')
+        if f5:run(folder/'test_multi.exe')
         objects=[]
         for name in ('buffer','hook','trampoline','hde/hde64'):
             obj=Path(name).name+'.o'
@@ -33,9 +40,13 @@ def build(target):
             (target/('hio4_model_plugin.dll' if name=='hio4_names.dll' else name)).write_bytes((folder/name).read_bytes())
     sha=hashlib.sha256((target/'hio4_model_plugin.dll').read_bytes()).hexdigest()
     print(target/'hio4_model_plugin.dll',sha)
-    if sha!=reference:print('Different compiler or modified sources. The HIO4 Model Plugin installer only accepts the original DLL.')
+    if f5 and sha!=f5_reference:raise SystemExit('Unexpected F5 build digest')
+    if not f5 and sha!=reference:print('Different compiler or modified sources. The HIO4 Model Plugin installer only accepts the original DLL.')
 
 
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Enable assertions for the tests.')
-    build(root/'build')
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--f5',action='store_true',help='Build and test scoped equipment filters')
+    args=parser.parse_args()
+    build(root/'build'/('F5' if args.f5 else ''),f5=args.f5)

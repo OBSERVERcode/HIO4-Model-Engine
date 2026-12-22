@@ -36,7 +36,12 @@ def snapshot(db):
     names = country_names(Path(root), 'simp_chinese', 'base') if root and Path(root).is_dir() else {}
     from hio4_defaults import preview
     defaults=preview(state)
-    return {'history':history_heads(db),'chassis_preview':defaults,'visual_preview':{}, 'state': state, 'numbers': calculate_numbers(state), 'errors': validate(state),
+    from owned_assets import namespace
+    try:
+        asset_prefix=namespace(state['project'])
+    except (ValueError,KeyError):
+        asset_prefix=None  # Old projects must still open to edit their prefixes.
+    return {'asset_prefix':asset_prefix,'history':history_heads(db),'chassis_preview':defaults,'visual_preview':{}, 'state': state, 'numbers': calculate_numbers(state), 'errors': validate(state),
             'country_names': names, 'model_labels': model_labels(state, calculate_numbers(state)),
             'country_flags': country_flags(Path(root), {c.get('game_tag') for c in state['countries'] if c.get('game_tag')}) if root and Path(root).is_dir() else {},
             'builds': [dict(zip(('build_uid','revision','created_at'), r)) for r in db.execute(
@@ -79,6 +84,9 @@ def dispatch(q):
         from hio4_source_scan import scan_source
         return scan_source(q['source_path'], q.get('dependency_roots', []))
     path = Path(q['db']).resolve()
+    if action=='joint_export':
+        from joint_export import dispatch as review
+        return review(Path(os.environ['HIO4_MANAGER_DATA']),path,q)
     if action in ('backup_list','backup_restore'):
         from project_recovery import snapshots
         root=Path(os.environ['HIO4_MANAGER_DATA'])
@@ -223,6 +231,12 @@ def dispatch(q):
         s = load(db)
         if action not in ('export', 'scan', 'route_inspect', 'route_discover', 'host_preview', 'host_review') and q.get('revision') != s['project']['revision']:
             raise ValueError('项目修订已变化，请刷新后重新操作')
+        if action=='export_effects':
+            from export_effects import preview
+            return preview(s,q)
+        if action=='export_presets':
+            from export_presets import manage
+            return manage(s['project'],q,Path(os.environ['HIO4_MANAGER_DATA']))
         if action=='project_resources':
             from project_resources import inspect
             return inspect(s)

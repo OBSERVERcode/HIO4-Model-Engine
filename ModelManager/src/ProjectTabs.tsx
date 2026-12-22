@@ -24,7 +24,7 @@ function dirty(id:string){
 type Request={kind:'recover'|'new'|'open'|'close';source:string};
 const Space=createContext<{
  markSaved:(id:string)=>Promise<void>;newBatch:(id:string,source?:Row)=>void;register:(key:string,handler:Handler)=>()=>void;
- fileAction:(id:string,op:Operation,closing?:boolean)=>Promise<void>;
+ fileAction:(id:string,op:Operation,closing?:boolean)=>Promise<boolean|void>;
  tabs:Tabs;modified:string[];busy:boolean;request:(r:Request)=>void;choose:(id:string)=>void;
  importBatch:(source:string,batch:Batch)=>Promise<void>;rename:(id:string,name:string)=>void;close:(id:string)=>void;
 }>(null!);
@@ -273,6 +273,7 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
     }else notify(t('项目已保存'));
     setTabs(await session('saved',id));
     if(closing)await finishClose(id);
+    return true;
    }catch(e){
     const msg=e instanceof Error?e.message:String(e);
     if(closing)setError(msg);else notify(msg,'error');

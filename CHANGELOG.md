@@ -6,6 +6,15 @@
 
 ## English release notes
 
+**Manager revision 158 and plugin engine revision 35** are available as source. The standard build and installer still use F3. Equipment-specific filtering requires the optional F5 development build. This update includes no new binaries.
+
+- Trace registrations to physical assets. Keep distinct paint schemes, attachments and foreign users. Patch exports reference dependency files, while standalone exports carry their own assets. Both regenerate definitions.
+- Use export presets, save drafts and preview equipment names and filters. Use braces for fields, as in `[{year}] {name}`. One switch controls gap filling for all countries. Each country draws only on its own models.
+- In Review & export, add projects for the same host and compare the selected order with its reverse. Inspect default models, production names, icon content, filters and resource conflicts without changing the playset.
+- Run `python -B -X utf8 ModelPlugin/build.py --f5` to build and test F5. F3 can load these works and retains candidates when it encounters tier-specific filters. See [Development](CONTRIBUTING.md).
+
+### Previous update
+
 **Manager revision 133** includes the following changes since revision 128. **Plugin revision 31** is unchanged. No plugin reinstall is needed.
 
 - Edit the source country of one model or a whole family without changing recipients. The picker keeps the search field, country comparison and scope controls visible while the list scrolls.
@@ -18,6 +27,15 @@ HIO4 Model Manager Pro and HIO4 Model Plugin share this release. Authors can map
 Use the complete repository for source development. If Windows downloads are provided, choose `HIO4-Model-Manager-Pro-0.9.27-win64.zip` for authoring or `HIO4-Model-Plugin-0.9.27-win64.zip` for game integration. Back up userdata and external assets before upgrading. Close the game before changing the plugin. Keep the installation records for rollback. A manager-only update does not require reinstalling a compatible plugin.
 
 ## 中文发布说明
+
+**管理器 158 · 插件引擎 35**　当前更新为联合源码。默认构建和标准安装工具仍使用 F3，分档屏蔽需要另行构建的 F5 开发版。未提供新的安装包。
+
+- 从物理文件追溯登记，按外观合并重复项，保留不同涂装、挂接组合和跨国使用关系。补丁引用依赖的物理文件，独立作品携带资源，两种方式都重新生成定义。
+- 在 Mod 导出中管理预设、保存草稿、预览实际装备名称和屏蔽结果。名称字段使用花括号，例 `[{year}] {name}`。所有国家共用补缺开关，只从本国来源的型号补缺。
+- 在“检查与导出”中添加同宿主项目，比较正序与倒序下的默认型号、生产名称、图标内容、筛选和资源冲突。检查不会修改播放集。
+- 开发者可运行 `python -B -X utf8 ModelPlugin/build.py --f5` 构建并测试 F5。已有 F3 可继续读取作品，遇到分档规则会保留候选。详见[开发指南](CONTRIBUTING.md)。
+
+### 上一轮更新
 
 **管理器 133**　自 128 以来的变更如下。
 

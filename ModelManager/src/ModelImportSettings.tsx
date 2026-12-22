@@ -10,7 +10,7 @@ export const importDefaults = {
   designer_scope: 'selected', blank_designer: false, joint_medium_mask: false, joint_medium_tag: 'USA',
   package_mode: 'patch', shield_game_models: false, shield_game_icons: false, shield_shared: true, add_icons: true,
   method: 'auxiliary', trigger: 'technology', event_timing: 'startup',
-  add_models: true, shield_host: false, shield_icons: false, name_language:'auto', name_format:'[year] {name}',
+  add_models: true, shield_host: false, shield_icons: false, name_language:'auto', name_format:'[{year}] {name}',
   debug_names: false, host_kind: 'vanilla', host_path: '',
 };
 

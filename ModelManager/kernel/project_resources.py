@@ -188,13 +188,15 @@ def inspect(state, used=None, cards=()):
     return dict(total=total,counts=dict(Counter(row['kind'] for row in result)),rows=result)
 
 
-def export_checks(state,audit):
+def export_checks(state,audit,*,preview_issues=None):
     used={row.get('model_uid') or row['uid'] for row in audit if row.get('export_mode')!='icons'}
     rows,failures=inspect(state,used,[r for r in audit if r.get('icon_resource_uid')])
     errors=[r for r in rows if r['kind'] in ('source','dependency','blocked')]
     if errors:
         row=errors[0]
-        raise ValueError(f"{len(errors)} 项模型依赖异常，请运行资源诊断。{row['name']} · {row['path']} · {row['detail']}")
+        message=f"{len(errors)} 项模型依赖异常，请运行资源诊断。{row['name']} · {row['path']} · {row['detail']}"
+        if preview_issues is None:raise ValueError(message)
+        preview_issues.append(message)
     labels={'texture':'缺少材质贴图','override':'同名覆盖','unknown':'来源未核实','masked':'目录被屏蔽'}
     counts=Counter(row['kind'] for row in rows)
     warnings=[f"资源诊断 · {labels[kind]} {count} 项，请核对来源" for kind,count in counts.items() if kind in labels]

@@ -1,3 +1,4 @@
+import {ExportSwitch,GroupSwitch} from './ExportSwitch';
 import {Field,Input,Select,Textarea,Text} from '@fluentui/react-components';
 import PathField from './PathField';
 import {useUiLanguage} from './i18n';
@@ -19,8 +20,8 @@ export function defaults(state:State){
 }
 export type Options=ReturnType<typeof defaults>;
 
-export function ModOptions({value:v,update,disabled,utt,host,multi=false,experiment=false}:{
- multi?:boolean; experiment?:boolean;
+export function ModOptions({assetPrefix,value:v,update,disabled,utt,host,multi=false,experiment=false}:{
+ assetPrefix?:string|null; multi?:boolean; experiment?:boolean;
  value:Options;update:(delta:Partial<Options>)=>void;disabled:boolean;utt:boolean;host:string
 }){
  const en=useUiLanguage()==='en';
@@ -41,28 +42,34 @@ export function ModOptions({value:v,update,disabled,utt,host,multi=false,experim
     <option value="enhanced">{en?'Plugin enhanced':'插件增强 Mod'}</option><option value="native" disabled={stage}>{en?'Native only':'纯原生 Mod'}</option>
    </Select></Field>
    <Field label={en?'Assets':'资源方式'}><Select disabled={experiment} data-mod-assets value={v.standalone?'copy':'reference'} onChange={(_,d)=>update({standalone:d.value==='copy'})}>
-    <option value="reference">{en?'Reference source Mods':'引用来源 Mod'}</option>
+    <option value="reference">{stage||experiment?(en?'Reference source Mods':'引用来源 Mod'):(en?'Reference files · rebuild definitions':'引用物理文件 · 重建定义')}</option>
     <option data-export-independent value="copy" disabled={v.scope!=='project'}>{en?'Include assets · project only':'独立资源 · 仅整个项目'}</option>
    </Select></Field>
   </div>
-  <div className="mod-note">
+  <details className="mod-help"><summary>{en?'Host and asset details':'宿主与资源说明'} · {host.toUpperCase()}</summary><div className="mod-note">
    <Text weight="semibold">{en?'Host':'科技宿主'} · {host.toUpperCase()}</Text>
-   <span>{v.standalone?(en?'Include models and textures. Keep the host and required DLC.':'收集模型、图标和贴图，仍需宿主和相关 DLC。请确认素材授权。'):(en?'Keep source Mods enabled. Check to see dependencies.':'保留来源 Mod，检查后可核对依赖。缺图时只导出模型并记录异常。')}</span>
+   {v.standalone?<span data-asset-prefix style={{overflowWrap:'anywhere'}}>
+    {en?'Private asset prefix':'独立资源前缀'} · <strong>{assetPrefix||(en?'Check project settings':'请检查项目配置')}</strong><br/>
+    {en?'Copied files and declarations use this prefix. Keep the host and required DLC. Check asset permissions.':'复制的资源文件和声明使用此前缀。仍需科技宿主和相关 DLC，请确认素材授权。'}
+   </span>:<span data-asset-reference>{stage||experiment?(en?'Preserve source and host names. Keep the required Mods enabled.':'保留宿主和来源资源的原名与路径，请启用依赖 Mod。'):(en?'Preserve source file paths. Rebuild definitions in this Mod. Keep all providers enabled.':'保留依赖物理文件的原名与路径，在补丁内重建定义。请启用所有资源提供方。')} {!stage&&!experiment&&<strong>{assetPrefix}</strong>}</span>}
    <span>{enhanced?(en?'Native pools work without the plugin. One shared plugin reads the enabled Mods.':'无插件时使用原生国家池。所有作品共用一个通用模型插件，按启用顺序读取各自的联动规则。'):(en?'Includes native pools and localisation only.':'保留原生国家池和本地化，不生成插件联动数据。')}</span>
    {multi&&<span>{en?'Assets are independent of their source, but years and equipment follow the selected host. Re-export after switching hosts.':'独立资源仍按当前科技宿主映射年份和装备。更换宿主后请重新核对分配并导出。'}</span>}
-   {multi&&<span>{en?'Project settings control research, blank production and equipment type formats. The type uses the selected role.':'项目设置分别控制科研名、空白生产卡和装备类型的默认格式。Name4 使用当前细分定位。单项名称可在游戏界面配置中修改。'}</span>}
+   {multi&&<span>{en?'Default name formats control research, blank production cards and equipment types.':'在下方“项目默认名称格式”编辑科研名、空白生产卡和装备类型。单项名称可在游戏界面配置中修改。'}</span>}
    {utt&&!multi&&<span>{stage?(en?'Uses saved USA stage settings.':'使用已保存的美国科技、生产和设计器设置。同一项目只启用一种导出。'):(en?'Stage tables require enhanced UTT USA export.':'科研和生产阶段表仅在插件增强的 UTT 美国范围生成。')}</span>}
-  </div>
+  </div></details>
   <details><summary>{en?'Cover and description':'工坊封面与作品简介'}</summary>
    <PathField label={en?'Cover · PNG / JPEG':'封面 · PNG / JPEG'} kind="cover" value={v.cover} onChange={cover=>update({cover})}/>
    <Field label={en?'Description · saved with author notes':'简介 · 与作者信息一同保存到作品说明.txt'}><Textarea rows={3} maxLength={5000} value={v.intro} onChange={(_,d)=>update({intro:d.value})}/></Field>
   </details>
   <PathField directory label={en?'Destination · blank for default':'输出目录 · 留空使用默认位置'} value={v.folder} onChange={folder=>update({folder})}/>
-  <div className="export-tools">
+  <div className="delivery-options">
    {experiment&&<small>{en?'B-2f · reference export. Requires the separate test plugin.':'B-2f 仅引用来源，使用单独安装的测试插件。'}</small>}
-   {multi&&<small>{en?'0.9.27 F3 · One shared HIO4 Model Plugin. No installer included.':'0.9.27 F3 · 全部作品共用同一个 HIO4 Model Plugin，当前导出不附安装工具。'}</small>}
-   {enhanced&&!multi&&!experiment&&<label><input type="checkbox" data-mod-tools checked={v.installer} onChange={e=>update({installer:e.target.checked})}/> {en?'Include shared installer and uninstaller outside the Mod':'在 Mod 外附带通用插件及安装、卸载 CMD'}</label>}
-   <label><input type="checkbox" checked={v.instructions} onChange={e=>update({instructions:e.target.checked})}/> {en?'Installation guide':'生成安装说明'}</label>
+   {multi&&<small>{en?'One shared plugin. Tier and category filters require F5. No installer included.':'全部作品共用一个插件，分档和分类屏蔽需要 F5。当前导出不附安装工具。'}</small>}
+   {enhanced&&!multi&&!experiment&&<>
+    <GroupSwitch label={en?'All extras':'全部附加文件'} data-extras-all values={[v.installer,v.instructions]} onChange={on=>update({installer:on,instructions:on})}/>
+    <ExportSwitch label={en?'Plugin setup tools':'附带插件安装与卸载工具'} data-mod-tools checked={v.installer} onChange={installer=>update({installer})}/>
+   </>}
+   <ExportSwitch label={en?'Installation guide':'生成安装说明'} checked={v.instructions} onChange={instructions=>update({instructions})}/>
   </div>
   {enhanced&&v.installer&&<small>{en?'Only included when there are linked assignments. No automatic installation.':'有联动数据时才附带工具。已装同版插件的玩家无需重复安装。导出不会修改游戏。'}</small>}
  </fieldset>;

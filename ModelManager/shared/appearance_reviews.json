@@ -1,0 +1,1289 @@
+{
+  "version": 1,
+  "records": {
+    "8f607a2da9c89cb9ad374fd534a5043ac878468bcc24b401c94fe07cba10e83c": {
+      "mesh": "USA_F84_mesh",
+      "country": "USA",
+      "role": "fighter_bomber",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "c3c6bd96af12b487de014008122c38f484427e2eef9de9208d987da41cb12a9b": {
+      "mesh": "USA_F84F_mesh",
+      "country": "USA",
+      "role": "fighter_bomber",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "1ad5e5acfbda51c6dfe7efb0b2948e2d3687962a43a67f9df46059a23c384b9e": {
+      "mesh": "USA_F86_mesh",
+      "country": "USA",
+      "role": "fighter",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "44bfb082ab1ca49bda8e6116f8c05e1d5326f0b4793d089fa227967ca1cab834": {
+      "mesh": "USA_F100_mesh",
+      "country": "USA",
+      "role": "fighter_bomber",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "302de085ba68d7fe5363838de08446d7b4a5160fc0704066666b4fb0ee24f4e3": {
+      "mesh": "USA_F16A_mesh",
+      "country": "USA",
+      "role": "multirole",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "1cb75c662e63374ff250a4378ce9b756384a0fa0a9eb6fd6e30d093288acd112": {
+      "mesh": "USA_F16C_mesh",
+      "country": "USA",
+      "role": "multirole",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "ea8e807aa3705ac2fa9a76347db9be718967d4a25958a2999d6417dbced61421": {
+      "mesh": "USA_F102_mesh",
+      "country": "USA",
+      "role": "interceptor",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "c36bf84e8acfa2d38aa2c5599a1c0f80dda55023c5432b104c8cf8ab7701309a": {
+      "mesh": "USA_B47_mesh",
+      "country": "USA",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "bfca2547a9278bdfab482c4c468164e0023dd8fcf44edb697802078e4a0cddb9": {
+      "mesh": "TUR_F104_mesh",
+      "country": "USA",
+      "role": "fighter",
+      "split": false,
+      "reason": "same_airframe"
+    },
+    "15db39e761b44ed7c37376bc77b4c21d8780976fba100a95c45deb4747839c6c": {
+      "mesh": "ENG_CANBERRA_mesh",
+      "country": "ENG",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "origin"
+    },
+    "8244470f9014a1731f7466ea6bbb5146a602a6c26982944d0193fdecbd2e7a83": {
+      "mesh": "JAP_P3C_mesh",
+      "country": "USA",
+      "role": "patrol_aircraft",
+      "split": false,
+      "reason": "origin"
+    },
+    "e9d8b2a21e0b216dd30b6df800297e7b3357f1bd1cb440c8cb1963490a94f247": {
+      "mesh": "PRC_TU16_mesh",
+      "country": "SOV",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "origin"
+    },
+    "3fbf6abefac5844f52f4bffb423e281e72680dad3daa6c90d832cd69e3a6cf25": {
+      "mesh": "PRC_TU95_mesh",
+      "country": "SOV",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "origin"
+    },
+    "54fa15fa52f1a412b830e1d805dac14571f08cb3192e14018bc00c081f888be0": {
+      "mesh": "PRC_TU22_mesh",
+      "country": "SOV",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "origin"
+    },
+    "415b727b5ef099e9604dc19df46ccb77536b6ce196dff3137f2f3cc1608c7680": {
+      "mesh": "PRC_IL28_mesh",
+      "country": "SOV",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "origin"
+    },
+    "6fac90002a4d0db71da52fa7718bf8f32a2baefccbade8760f73d514820a75cb": {
+      "mesh": "PRC_YAK28_mesh",
+      "country": "SOV",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "origin"
+    },
+    "a44992838ccdebae6d4abe0eaeb938c2fb1369287a100d587007563631b01625": {
+      "mesh": "geo_m3lee_mesh",
+      "country": "USA",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "origin"
+    },
+    "e8a7f5e776ae51fce8359b98b60d6dbc8014370e4b57b98a2e9501ae189c936e": {
+      "mesh": "PRC_TU2_mesh",
+      "country": "PRC",
+      "role": "naval_bomber",
+      "split": true,
+      "reason": "distinct_aircraft"
+    },
+    "db131cda82e395dada19b24b0e382553739150f8e2f88a871970e795f613c3c4": {
+      "mesh": "PRC_BE6_mesh",
+      "country": "PRC",
+      "role": "naval_bomber",
+      "split": true,
+      "reason": "distinct_aircraft"
+    },
+    "51a473c414d842ddf9e8b1dac13e4de6d7ba2e87ee070d702b1700c6cb4169bb": {
+      "mesh": "USA_F105_mesh",
+      "country": "USA",
+      "role": "fighter_bomber",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "498f933b8093a9235b81de6cc18c6b190ece6f356641a5724daa010cecfc3c71": {
+      "mesh": "USA_A10_mesh",
+      "country": "USA",
+      "role": "cas",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "4386b46551174351e4ffbf961c4719b8eca03a724c06b500a7d4f7bdcc55df9a": {
+      "mesh": "USA_F4_mesh",
+      "country": "USA",
+      "role": "multirole",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "bf6e55aa294c0d99ca447ad80dcef0b483c1c1f6997c7aeb220a8c63de83a588": {
+      "mesh": "USA_F106_mesh",
+      "country": "USA",
+      "role": "interceptor",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "886802d1fb80457a3b10d8d00ede17596a8fc1dda3e99f72de1a3e2fe6e6556a": {
+      "mesh": "USA_B36_mesh",
+      "country": "USA",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "245e919044fb4287062389d7e92e70d6a375171975fb8906b46344373f67551e": {
+      "mesh": "USA_B52_mesh",
+      "country": "USA",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "0cc9a3de319f9338aa7c7e8ccabcded048bbe4aca22487b3c2de68a1f48061ee": {
+      "mesh": "USA_B52H_mesh",
+      "country": "USA",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "2dc1224faf8d0eec68d483951c98a6fdd8fc9513d379feab2b3de6144e56c121": {
+      "mesh": "USA_F15E_mesh",
+      "country": "USA",
+      "role": "fighter_bomber",
+      "split": false,
+      "reason": "tier_labels"
+    },
+    "7f0b733b6820f51fcd953fef59223c21d2ca94952118fdb06e8436c97b03ad5a": {
+      "mesh": "USA_F9F_mesh",
+      "country": "USA",
+      "role": "carrier_fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "426b2ba8595882630a53e3283455f0689bccaea2bca2b02865f4a51b54e5255c": {
+      "mesh": "USA_A4_mesh",
+      "country": "USA",
+      "role": "carrier_attack",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "9f790ac84780f67b7e44bb06d8c835cb8a44482c487b31812088be5d0f9e59fb": {
+      "mesh": "USA_F18C_mesh",
+      "country": "USA",
+      "role": "carrier_fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "2c7a49ed4d6c63e06fc81d5ebeda6214e85a873bbdbcdeaef80c4a7fe1c6f9cb": {
+      "mesh": "USA_F4_mesh",
+      "country": "USA",
+      "role": "multirole",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "6ba07732a07d1590170bf11e26e2fec02ebb5c9ae51fc3c43c1457c03139ab2f": {
+      "mesh": "USA_F111_mesh",
+      "country": "USA",
+      "role": "fighter_bomber",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "d66ed29d75baef94ba70ff59c65e22f1d9f9d723c3577f970d41303d326c7894": {
+      "mesh": "AST_plane_bomber_woomera_mesh",
+      "country": "AST",
+      "role": "cas",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "868f2980e38c35e28e76720daed518ca2a94a5f939c1a47dd00919da92343f20": {
+      "mesh": "FRA_MIRAGE3E_mesh",
+      "country": "FRA",
+      "role": "interceptor",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "75c57802bb2d5780af176d69789085a20a875226dfcc87cd8278943b9b248532": {
+      "mesh": "FRA_MIRAGE2000_mesh",
+      "country": "FRA",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "eaf940444f8c9b77be9d3251fc6687a59eebca7641a9b0ec0018576c973aa529": {
+      "mesh": "USA_F105_mesh",
+      "country": "USA",
+      "role": "fighter_bomber",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "2dc6739b419c6999488e42dce7d1cbc4e02ea292701aa58b480bd11bb88462a4": {
+      "mesh": "USA_A10_mesh",
+      "country": "USA",
+      "role": "cas",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "dea2e201bc3cc133bbcca605a50410293bb216d6ac3eaa4d4cb289d36f91def1": {
+      "mesh": "USA_F106_mesh",
+      "country": "USA",
+      "role": "interceptor",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "7c51ec81d210f15c751a2da29651fdcf63eca61db8236bf67d91fcce24ea894b": {
+      "mesh": "SOV_MIG9_mesh",
+      "country": "SOV",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "43fb410c257b35238ff7fc04da2954bd51551629b6c26de65ce1c5f2515856b5": {
+      "mesh": "SOV_SU7_mesh",
+      "country": "SOV",
+      "role": "fighter_bomber",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "678659030c6bc3e1a73516558221dc5709a6e1822651a205231750ae7114df8e": {
+      "mesh": "SOV_MIG19_mesh",
+      "country": "SOV",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "165c635eb30f83c9301d8eaacc38984ec6361bcb02242139979ad0d9fe4e9245": {
+      "mesh": "SOV_MIG21_mesh",
+      "country": "SOV",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "205228444b1f8d5b23da3ad7649b75eaa44b0848e2aa8150a015b1f78611d4ff": {
+      "mesh": "ENG_VAMPIREC_mesh",
+      "country": "ENG",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "d47db2726c5ec5f06bd4e8eed44096b56a1e7db1f2b849457da534a9bb2be3f9": {
+      "mesh": "ENG_BUCCANEER_mesh",
+      "country": "ENG",
+      "role": "carrier_attack",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "da0e87f4c8f3877bcd5b859a75658a3502a8b9382d590fa0296bf09118173f74": {
+      "mesh": "ENG_VAMPIRE_mesh",
+      "country": "ENG",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "68f7227186fc0d1bf38684ad2369d89254a9616ddb30a68c377862bd3e10e901": {
+      "mesh": "ENG_F4_mesh",
+      "country": "ENG",
+      "role": "carrier_fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "a62c36fe7f34a687238feaac85e526edd8aa3afe7c33d9a0f4eff7b31549adf2": {
+      "mesh": "ENG_LIGHTNING_mesh",
+      "country": "ENG",
+      "role": "interceptor",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "db8205a4c63a839e35147903630e301aaa639c71c7d46b46e35ba04d4e5d3a69": {
+      "mesh": "ENG_VICTOR_mesh",
+      "country": "ENG",
+      "role": "strategic_bomber",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "df64e222d91a0ae9b4045ece282c05550a6e44ce9f6ef30b17e37b633271186e": {
+      "mesh": "FRA_OURAGAN_mesh",
+      "country": "FRA",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "6118514cb682535cea273a187520fd1b7f3cb38816c01694df86eaf315757fd8": {
+      "mesh": "FRA_SUPERETENDARD_mesh",
+      "country": "FRA",
+      "role": "carrier_attack",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "611cc532bd2ae7e56c41e50cd34778d1c2b566448bb9f576469a9eafaa19dbf3": {
+      "mesh": "FRA_MIV_mesh",
+      "country": "FRA",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "57c07129d029a683e82d559956408838811eca27f9a99047ada47d1eb4ef3b96": {
+      "mesh": "FRA_VAUTOUR_mesh",
+      "country": "FRA",
+      "role": "interceptor",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "b514dfbe1a29f25538b0247fad88376848b634fe92487cf5c073873ed61db1b5": {
+      "mesh": "FRA_MIRAGEF1_mesh",
+      "country": "FRA",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "8344a869b370cd139914e721e79bf16d67212e20b641325e30bde4fc88c2c8f3": {
+      "mesh": "FRA_F111_mesh",
+      "country": "FRA",
+      "role": "fighter_bomber",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "60d52db9c88828bb4490a9e4c92e2091db34e2cd48908769d399e0eab2227952": {
+      "mesh": "ITA_TORNADO_mesh",
+      "country": "ITA",
+      "role": "interceptor",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "1d8352bc88ee266f07f793ef47874c91ed54b65281b3df1a339ed940de4df19a": {
+      "mesh": "ITA_G91_mesh",
+      "country": "ITA",
+      "role": "attack_aircraft",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "933cb70d1686ffd8b0f01a889fc0fbe81cc5592ad985320512f3ceedfa3e6240": {
+      "mesh": "JAP_F4_mesh",
+      "country": "JAP",
+      "role": "multirole",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "d475c1f12cff98bc7e52ec839ac13a4acc4cb4b335c88a66a224d9e5f878ad5a": {
+      "mesh": "PRC_Q5_mesh",
+      "country": "PRC",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "b42f7ad2f9b622c71f11d2b726833812159b37d6525e3ead978374b335642d66": {
+      "mesh": "SOV_IL40_mesh",
+      "country": "SOV",
+      "role": "attack_aircraft",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "f4dac89b8b063c5cbace4e36b290db7be9319b509e6c95dd05dd1d0b090e8011": {
+      "mesh": "SOV_MIG15_mesh",
+      "country": "SOV",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "e580d4135abbaa565fb4fe6266896a615a1ff35af1fb5461594d47a3df84ee42": {
+      "mesh": "SOV_MIG23_mesh",
+      "country": "SOV",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "fae3df6e6c3ae5c0a1f544528c6efc2aec7aa58393909b090a57fa4b053c8961": {
+      "mesh": "SOV_SU27_mesh",
+      "country": "SOV",
+      "role": "fighter",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "ad70bc3eba72bc549603e4e9462b38ba75bf744187a5f9ffdab0740ecbb00939": {
+      "mesh": "AST_nav_bomber_equipment_3_mesh",
+      "country": "AST",
+      "role": null,
+      "split": true,
+      "reason": "beaufort_seaford"
+    },
+    "963c84ed2d4a5dab12c9a9e4aa2caca8cf84fa7eaeaac0855780c681b7e4038e": {
+      "mesh": "GER_plane_medium_mesh",
+      "country": "GER",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "named"
+    },
+    "543ec83871016a5ac43627a58a35c011bacb7f873cc157325edc5b1649a97ad6": {
+      "mesh": "SOV_tank_light_mesh",
+      "country": "SOV",
+      "role": "light_tank",
+      "split": false,
+      "reason": "named"
+    },
+    "757e747ca78d48106fafe277cf05334fd84642471bff2ae9a8248a0232a40e06": {
+      "mesh": "geo_l3_mesh",
+      "country": "ITA",
+      "role": "light_tank",
+      "split": false,
+      "reason": "named"
+    },
+    "9ccf88b0f6923b606241b82322718f04f55eed26dde46fed1aa66a1484b05172": {
+      "mesh": "geo_type95_Hago_mesh",
+      "country": "JAP",
+      "role": "light_tank",
+      "split": false,
+      "reason": "named"
+    },
+    "6caff49a2e1b8692869626b0a593f1d25e4f293aaff0a0aee8e0c097ab2050b3": {
+      "mesh": "geo_m1340_mesh",
+      "country": "ITA",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "named"
+    },
+    "4df8bdbb9bb660912770bf282482b94e30e22ab4c29a601e5554e7011f517f54": {
+      "mesh": "SWE_J32_mesh",
+      "country": "SWE",
+      "role": "multirole",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "2a0fb757a2dec7a7c7ca053efe113df3c03e43415d45553e25ab48d58015d7e6": {
+      "mesh": "SWE_J37_mesh",
+      "country": "SWE",
+      "role": "multirole",
+      "split": true,
+      "reason": "separate_designations"
+    },
+    "463df091cdc7f66a58db1f928800016db47d29f693e34f936e93686b23ce9d8d": {
+      "mesh": "SOV_MIG29_mesh",
+      "country": "SOV",
+      "role": "fighter",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "e28e9a3fa175999139d5cf3a05cee4e2da6e889a85ec0ad3d81a34a61f369ac6": {
+      "mesh": "FRA_MIRAGE3C_mesh",
+      "country": "FRA",
+      "role": "interceptor",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "d5dba129cb79e5ca81fdca801d72c060ae90f2c198e71258ff73f733f1c3fc01": {
+      "mesh": "ITA_F104_mesh",
+      "country": "ITA",
+      "role": "fighter",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "9bddc55467f4193b5e07922f0a00ab191e2ed21c37d2ef90c4f0dd5a4d308b71": {
+      "mesh": "SOV_SU11_mesh",
+      "country": "SOV",
+      "role": "interceptor",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "ce2f69c555abdb3eca052a6a2169fd9f7d4fa8fa88d7a8c9a497a01ffa0e2c45": {
+      "mesh": "SPA_plane_light_mesh",
+      "country": "GER",
+      "role": "fighter",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "bcfc90cf003a7efd873fe2064e9d627b489a663f6ddaf64d9ad439a8aecd353b": {
+      "mesh": "SWE_HUNTER_mesh",
+      "country": "SWE",
+      "role": "fighter",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "039ba4313caa5ebe89a39b329fbe8a2c52016dc2b11e8286d4c115fd9a186315": {
+      "mesh": "geo_35t_SLO_CMD_mesh",
+      "country": "SLO",
+      "role": "light_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "36cd7251f7c4297b8b45d7f7eed0a69e5d6e4167afdd825b0ab129b70d19b808": {
+      "mesh": "GRE_communism_heavy_armor_mesh",
+      "country": "GRE",
+      "role": "heavy_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "9c9331ea08ed55a106f299ae9053417ff02b51a8eb87111d255dcb55607b1e73": {
+      "mesh": "GRE_communism_medium_armor_mesh",
+      "country": "GRE",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "28880e1f4502331852241e2e38aa12839ed8efba56b35565c91d89b3f91780ca": {
+      "mesh": "GRE_communism_modern_armor_mesh",
+      "country": "GRE",
+      "role": "mbt",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "9b57c38370c949270357f77291a3439ba740cfca782032deb9ce07c952a4f05d": {
+      "mesh": "GRE_democratic_medium_armor_mesh",
+      "country": "GRE",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "3978cab26bd0fc98f4f028544dd2d9f38f7e7b220a9028d2c829c05ebf0593df": {
+      "mesh": "GRE_democratic_modern_armor_mesh",
+      "country": "GRE",
+      "role": "mbt",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "004d9d1c98a18269340795db49e9a965621d72ae64d476865a944d25c28170ff": {
+      "mesh": "JAP_armored_car_1_mesh",
+      "country": "JAP",
+      "role": "armored_car",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "05b1c8146ca57687d656207300a5d124ebc4fa1224cf60a0271340dbad3721ce": {
+      "mesh": "JAP_armored_car_3_mesh",
+      "country": "JAP",
+      "role": "armored_car",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "ac8d0921de90f1fee66b1251647751794f7f0ba2f511d4e3610c42389e03cb60": {
+      "mesh": "JAP_tank_heavy_mesh",
+      "country": "JAP",
+      "role": "heavy_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "c39cb893c3062b1a173c7fef0591a346ff9cc199c64c3c0dc62434cc05a99364": {
+      "mesh": "asian_infantry_mg_mesh",
+      "country": "JAP",
+      "role": "infantry",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "4c4cb367be296ae107aef800f0af9c92864942c585426d04296942a1e81229cf": {
+      "mesh": "TUR_communism_heavy_armor_mesh",
+      "country": "TUR",
+      "role": "heavy_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "da62a685cf89a56d7e1c25937f222d22079686868ad2208bcd20eb4baab72b21": {
+      "mesh": "TUR_communism_light_armor_mesh",
+      "country": "TUR",
+      "role": "light_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "951f7205ce5fe34e5160b3b471d45d7dd21f10dd5a4f3922040ed93d898937d2": {
+      "mesh": "TUR_communism_medium_armor_mesh",
+      "country": "TUR",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "c671ea54640bda826e162e6160cedfe300750794879861bf414b505e13b81898": {
+      "mesh": "TUR_democratic_light_armor_mesh",
+      "country": "TUR",
+      "role": "light_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "cc9a4c4eb686e4a1bc50d14382f92d3892fa60723ca427baa27e0db2696559af": {
+      "mesh": "TUR_democratic_medium_armor_mesh",
+      "country": "TUR",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "b10be5b0e467a8f125456671f77ac670ff090fcde3b23afa33144a65d3acbf85": {
+      "mesh": "TUR_neutrality_light_armor_mesh",
+      "country": "TUR",
+      "role": "light_tank",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "c31322c506d5c832d56ae1414ca4d967bf09e6cedb6472d81cf4bc29ee590c4c": {
+      "mesh": "geo_br693_mesh",
+      "country": "FRA",
+      "role": "attack_aircraft",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "d28a3fff89693c6208bc752d7b20d66e0e6e80f6fadf5fb653962322052c6e68": {
+      "mesh": "IRQ2000_infantry_mesh",
+      "country": "IRQ",
+      "role": "infantry",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "ea008bf1377e8a604873dced67565d1bdc8bea31b9d0fe5db9174af7601239ec": {
+      "mesh": "IRQ2000RG_infantry_mesh",
+      "country": "IRQ",
+      "role": "commando",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "641fc7c1954b1d6acf68a2498e559b2c010354534f10333ba1208eac1741f552": {
+      "mesh": "UKR_infantry_ttsko_mesh",
+      "country": "UKR",
+      "role": "marine",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "88c2a29bf1c707c03d7da4b58d3370681aca919fa68a6cffb71b416264962417": {
+      "mesh": "UKR_infantry_marine_mesh",
+      "country": "UKR",
+      "role": "marine",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "ec301d67409e2d3de706fbb0d1d1cf2514f39b7f0e1c1432b11567dbd08ac4ce": {
+      "mesh": "geo_t64bv_mod2017_mesh",
+      "country": "UKR",
+      "role": "mbt",
+      "split": false,
+      "reason": "same_source_asset"
+    },
+    "363e714b1bc49baecd95e08b02636fdfc41eae9f460dcc366e47557533d68dc2": {
+      "mesh": "CHI_plane_light_mesh",
+      "country": "CHI",
+      "role": "fighter",
+      "split": false,
+      "reason": "owner"
+    },
+    "7a6aef2b097146d5baac528844a71f3eb30e76dc3d83f3634141831e34a9dee0": {
+      "mesh": "RAJ_plane_fighter_hawkerhart_mesh",
+      "country": "RAJ",
+      "role": "fighter",
+      "split": false,
+      "reason": "roles"
+    },
+    "65e7d7da95491a1daacffd2a6d603da8bf02d82fbcf2d3e33da65b239bf26e33": {
+      "mesh": "ENG_HUNTERC_mesh",
+      "country": "ENG",
+      "role": "fighter",
+      "split": false,
+      "reason": "mesh"
+    },
+    "95c1319c2fe42a48665879fb7bc7a63766da68acad460d442a2ef35a5eb7aa78": {
+      "mesh": "FIN_light_plane_0_mesh",
+      "country": "FIN",
+      "role": "fighter",
+      "split": false,
+      "reason": "roles"
+    },
+    "07ce6917c099967c232497290b633581bb3fa262797fc565147fc256640783f1": {
+      "mesh": "geo_hurricane_FIN_mesh",
+      "country": "FIN",
+      "role": "fighter",
+      "split": false,
+      "reason": "roles"
+    },
+    "af6405e2cbb04bdb542bbffbbdc050965ca2cadb81dc50fc51ed85e98c18b6c0": {
+      "mesh": "pol_plane_light_plz_p11_mesh",
+      "country": "POL",
+      "role": "fighter",
+      "split": false,
+      "reason": "roles"
+    },
+    "4dc34fb845551258eb2742c55cd93f522417ad73d0d8bb0a62f6e7d64663d642": {
+      "mesh": "MEX_heavy_plane_azcarate_oe1_mesh",
+      "country": "MEX",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "owner"
+    },
+    "361ab38e944addb446ac54c3962278e49063f87893a405bbd03206eb58a0138a": {
+      "mesh": "frame_artillery_mesh",
+      "country": "POL",
+      "role": "field_gun",
+      "split": false,
+      "reason": "owner"
+    },
+    "d401be459ab7ae12798b1fdcc673a53bdf5e6eee2a6040b2067fbae166585e6a": {
+      "mesh": "japan_ah_1f_cobra_mesh",
+      "country": "JAP",
+      "role": "attack_helicopter",
+      "split": false,
+      "reason": "helicopter_mesh"
+    },
+    "5b569cd9251354ddf9ff9964a3e019d009e4de9879cd8ffd57a528c8ee6817a7": {
+      "mesh": "sov_mi_24d_mesh",
+      "country": "SOV",
+      "role": "attack_helicopter",
+      "split": false,
+      "reason": "helicopter_mesh"
+    },
+    "7099f78fa0767b85671f3399c2b35be0a6a1da3ee84514de667b85777a66480b": {
+      "mesh": "usa_ah_1s_cobra_mesh",
+      "country": "USA",
+      "role": "attack_helicopter",
+      "split": false,
+      "reason": "helicopter_mesh"
+    },
+    "badd0185422ba84ddfb8d318a6e1665dc9e793b0afc9fa992f4011607d91327c": {
+      "mesh": "ZTZ96_mesh",
+      "country": "PRC",
+      "role": "mbt",
+      "split": false,
+      "reason": "ztz96"
+    },
+    "fc750f8539704a2a4bc28e068c84345b44f023f3645f9035b2e836f7c8b73b13": {
+      "mesh": "FIN_marine_mg_mesh",
+      "country": "FIN",
+      "role": "marine",
+      "split": false,
+      "reason": "designation"
+    },
+    "82b59a6d026a6d50a5d467e29b2dd8ac40c9ef64209a64a5b25fe6bb1be9aed1": {
+      "mesh": "UKR_infantry_M_mesh",
+      "country": "UKR",
+      "role": "infantry",
+      "split": false,
+      "reason": "designation"
+    },
+    "299fe9135ca45c456167dd390f06a4b597553d06d5cbb3d4991ca617d66b6da6": {
+      "mesh": "UKR_infantry_SF_mesh",
+      "country": "UKR",
+      "role": "commando",
+      "split": false,
+      "reason": "designation"
+    },
+    "32fde8edbd2d9a6b1b9b8c3217e38aed924d8954af23e57b2838b9d0b5723c2d": {
+      "mesh": "italy_b1_centauro_mesh",
+      "country": "ITA",
+      "role": "tank_destroyer",
+      "split": false,
+      "reason": "conflict"
+    },
+    "e4e9cc85fb8afa9026b282124521a126819c6112f1d658f88d780f6ee636cdfa": {
+      "mesh": "FRA_ALPHAJET_mesh",
+      "country": "FRA",
+      "role": "trainer",
+      "split": false,
+      "reason": "roles"
+    },
+    "3e50d241b2b52a5f3ba2bf30c4594e47be6257d81c26af106d6068143dad7efa": {
+      "mesh": "SWE_SK60_mesh",
+      "country": "SWE",
+      "role": "trainer",
+      "split": false,
+      "reason": "roles"
+    },
+    "733449fed400ca0f6e150ce6f35c772c7f85648959140f8cbaf03f1722b5e019": {
+      "mesh": "sov_mi_8tv_mesh",
+      "country": "SOV",
+      "role": "utility_helicopter",
+      "split": false,
+      "reason": "roles"
+    },
+    "6d0d52e3df41112ae66c7a8a2b82579bab5ef9936ebfd2659d7bf568ae30281d": {
+      "mesh": "geo_m1441_CMD_mesh",
+      "country": "ITA",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "roles"
+    },
+    "bec3c2b836e8af118ad5536e0de777191ab6832b19af26426ff102c55a0a21c2": {
+      "mesh": "TUR_F4C_mesh",
+      "country": "USA",
+      "role": "multirole",
+      "split": false,
+      "reason": "mesh"
+    },
+    "bca5993044afb2a0dff4d8fcd68b2d11fbb6a16aa850a9f9fed533d943a703a2": {
+      "mesh": "amx13_mesh",
+      "country": "FRA",
+      "role": "light_tank",
+      "split": false,
+      "reason": "unknown"
+    },
+    "4845e658bc5d3a601c5584366776fa00f945ab5dc7ccb42f239df84826667724": {
+      "mesh": "geo_r35_mesh",
+      "country": "FRA",
+      "role": "light_tank",
+      "split": false,
+      "reason": "unknown"
+    },
+    "1b0a2092bb9fd732f4720e99e5a685d616a9ec516880b4d17db29790553f862e": {
+      "mesh": "geo_r39_mesh",
+      "country": "FRA",
+      "role": "light_tank",
+      "split": false,
+      "reason": "unknown"
+    },
+    "6a45a801a0cc7251be27363dffeb9cf8f5ae5925f9ffe3e9c444512bc3349cf3": {
+      "mesh": "uttnh_ru251_mesh",
+      "country": "GER",
+      "role": "light_tank",
+      "split": false,
+      "reason": "unknown"
+    },
+    "7afe8e7beaed3d6534645b4e3f49c1c9b907b200e4c026a73ed0d5a2e8508268": {
+      "mesh": "uttnh_bmp1_mesh",
+      "country": "SOV",
+      "role": "ifv",
+      "split": false,
+      "reason": "unknown"
+    },
+    "b8882e62b0fdfb063ae9ae0f41038566bbf4f666005281c9219525d1f3c789fd": {
+      "mesh": "uttnh_bmp2_mesh",
+      "country": "SOV",
+      "role": "ifv",
+      "split": false,
+      "reason": "unknown"
+    },
+    "19b69a94da949f12d31946d0714204b604f4a1450bec625e013a187783b8cc61": {
+      "mesh": "geo_bmp1_mesh",
+      "country": "SOV",
+      "role": "ifv",
+      "split": false,
+      "reason": "unknown"
+    },
+    "a81d6a4e694612f32182de122933c1ce46aa26c47aa51d5b958741985e550e96": {
+      "mesh": "uttnh_m41_mesh",
+      "country": "USA",
+      "role": "light_tank",
+      "split": false,
+      "reason": "unknown"
+    },
+    "f909bcc5764d786186df0b4d8201408f3c64d3b0b18fb77539c5ae83d44bab81": {
+      "mesh": "uttnh_m163_mesh",
+      "country": "USA",
+      "role": "modern_spaa",
+      "split": false,
+      "reason": "unknown"
+    },
+    "ee096a50d3d3e70d71ec74e32c5a9cfc626212e48d51b4d7b992c18a21dfadfc": {
+      "mesh": "missile_default_mesh",
+      "country": "GER",
+      "role": "official_ballistic_missile_equipment",
+      "split": false,
+      "reason": "unknown"
+    },
+    "22d2a92cef68029261ac8d12b89c7cb0d522ac619ee860584df79c3bcb297a9a": {
+      "mesh": "generic_plane_light_mesh",
+      "country": "GEN",
+      "role": "fighter",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "926d0b1c5dbf95b38fd564e99ca09a13dad348431565a099a280b8c3d022d67e": {
+      "mesh": "generic_tank_heavy_mesh",
+      "country": "GEN",
+      "role": "heavy_tank",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "d9ba08824245719d45c086cf383df605fd869be1b341d3cbda7d8e2a39db6d38": {
+      "mesh": "generic_plane_medium_mesh",
+      "country": "GEN",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "5e54596a96d2b9771ccc81ff01226eae3addad4793d558e6924a6dc076c8295f": {
+      "mesh": "generic_plane_heavy_mesh",
+      "country": "GEN",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "9c06419e02b07915297b016bb6b44eaa073f8c8b88c329eb36f98c31a0b5ea0c": {
+      "mesh": "generic_tank_light_mesh",
+      "country": "GEN",
+      "role": "light_tank",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "e55c8e4c5ddcb061583f2b4f1d27cba7fe5d5ebec48de14ed524af30a65b7203": {
+      "mesh": "generic_tank_medium_mesh",
+      "country": "GEN",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "7df3c0a9fd23a08fbf7928c10d76e8677d3a64e2963192d33fa6d5e24625a4c5": {
+      "mesh": "generic_western_european_mg_infantry_mesh",
+      "country": "GEN",
+      "role": "infantry",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "31d2cc8ad1ac43bae69c0726a1ad67f085e6d9234f46a3a968624d2536327945": {
+      "mesh": "generic_western_european_mg_infantry_mesh",
+      "country": "GEN",
+      "role": "infantry",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "3580d8222b1e029b7984883bca812ef19acd2c9ed5d9e464ab2e5353c6d3438c": {
+      "mesh": "SPA_infantry_mg_mesh",
+      "country": "GEN",
+      "role": "infantry",
+      "split": false,
+      "reason": "generic_pool"
+    },
+    "52fb038ce328f1514acba0cbc720882cd16400edfd1dcbd7448906cc25662c2a": {
+      "mesh": "geo_m3lee_grand_mesh",
+      "country": "ENG",
+      "role": "medium_tank",
+      "split": false,
+      "reason": "unknown"
+    },
+    "b2cfe345f9d4ced0a0e6f0c44588b35abd837652eaf119c418aeb785d3efe62f": {
+      "mesh": "Generic_infantry_SF_mesh",
+      "country": null,
+      "role": "commando",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "62685eed516954e1e59aea6f88e94de289aefee13729d3d5493a0c4238143dbd": {
+      "mesh": "Generic_infantry_SF_mesh",
+      "country": null,
+      "role": "commando",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "d21005641206ff3b365bf6d6feb74bd85bdd1a8a11d0b8f9252c5260daa9af09": {
+      "mesh": "Generic_infantry_SF_mesh",
+      "country": null,
+      "role": "commando",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "5a6711c50174f634944ed1130b5df02b0e2b5a2cebf917009c38b72806ba288c": {
+      "mesh": "Generic_infantry_SF_mesh",
+      "country": null,
+      "role": "commando",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "76c6ba4afe07672ec1a0c9ec1f6820eb98d3139d8c4e1fd78053d508b9a887d8": {
+      "mesh": "geo_motorized_frame_mesh",
+      "country": "USA",
+      "role": "light_tactical",
+      "split": false,
+      "reason": "unknown"
+    },
+    "bca6d035313d7833b5edb1c6ef14f8d2e36f02967a12c677a0ebb1bc54f70269": {
+      "mesh": "geo_m60_mesh",
+      "country": "USA",
+      "role": "mbt",
+      "split": false,
+      "reason": "unknown"
+    },
+    "61c85e804a1661415da70ed2c57768fa553d7116822ee85172db5bb2409cd847": {
+      "mesh": "geo_m60_desert_mesh",
+      "country": "USA",
+      "role": "mbt",
+      "split": false,
+      "reason": "unknown"
+    },
+    "06395bc6a58508d4e643c4ae0dceeea9b307ea1676d690c09b4da1350bbedcb3": {
+      "mesh": "geo_m1a1_desert_mesh",
+      "country": "USA",
+      "role": "mbt",
+      "split": false,
+      "reason": "unknown"
+    },
+    "959f49aa71c1d10a8c50d85760dfc0b348b3293c5960708914dbf4d800cb53ba": {
+      "mesh": "geo_m1a1_od_mesh",
+      "country": "USA",
+      "role": "mbt",
+      "split": false,
+      "reason": "unknown"
+    },
+    "a090fcb31ccdec21d002d16124bbb046f0d94b09f73b07ef62f31bde8e03545d": {
+      "mesh": "geo_leo2a4_mesh",
+      "country": "GER",
+      "role": "mbt",
+      "split": false,
+      "reason": "unknown"
+    },
+    "02c5da0771f465fa52613336bf563b9f0776d0280bc6fe08de4909f8cadabdc9": {
+      "mesh": "geo_leo1a5_mesh",
+      "country": "GER",
+      "role": "mbt",
+      "split": false,
+      "reason": "unknown"
+    },
+    "6c09541d2ce7dc795de9ac6ac9fd42d977d3ea7e6cb7089a715ecc86339673de": {
+      "mesh": "geo_leo1_mesh",
+      "country": "GER",
+      "role": "mbt",
+      "split": false,
+      "reason": "unknown"
+    },
+    "1c1a30c588fe66d262129fa809b79e2af4c3a8e9b34b87d89b2150e3392d4654": {
+      "mesh": "geo_m109_mesh",
+      "country": "USA",
+      "role": "sp_howitzer",
+      "split": false,
+      "reason": "unknown"
+    },
+    "c125ab437d849f06f6b5abdb3d3a225463ce131da510f192386a15f3d9a80a62": {
+      "mesh": "geo_ee9_mesh",
+      "country": "BRA",
+      "role": "recon_vehicle",
+      "split": false,
+      "reason": "unknown"
+    },
+    "3600cc1a9c5e94cbfde9563a8a309519c0f1f01ea7248b15802f26b9705add62": {
+      "mesh": "geo_dana_mesh",
+      "country": "CZE",
+      "role": "sp_howitzer",
+      "split": false,
+      "reason": "unknown"
+    },
+    "432a531cd260dfdc8b1e1978c2f035372b92f26aa9ac5ad8dcc4ed0b49e1f5a2": {
+      "mesh": "geo_motorized_frame_mesh",
+      "country": "PRC",
+      "role": "wheeled_apc",
+      "split": false,
+      "reason": "unknown"
+    },
+    "390818db4389c1f94529e7c9a36197ddb9d4620f37477e73accda7e864426a83": {
+      "mesh": "geo_2s19_mesh",
+      "country": "SOV",
+      "role": "sp_howitzer",
+      "split": false,
+      "reason": "unknown"
+    },
+    "df564763d0c8895552e0c9aa9e567438fa810f8d60c341e0148ab883c104b963": {
+      "mesh": "CZE_plane_medium_mesh",
+      "country": "CZE",
+      "role": "light_bomber",
+      "split": false,
+      "reason": "aero_304"
+    },
+    "390836235b43a14f343245185142b8af8692d63644c5b0296f0930ef89b7f326": {
+      "mesh": "FIN_heavy_plane_mesh",
+      "country": "FIN",
+      "role": "strategic_bomber",
+      "split": false,
+      "reason": "national_mission_sprite"
+    },
+    "1d31c84533d93393370979c798ae40b933ed965f6d156d219a95008c74a5f471": {
+      "mesh": "FIN_light_plane_0_mesh",
+      "country": "FIN",
+      "role": "fighter",
+      "split": false,
+      "reason": "national_mission_sprite"
+    },
+    "ce2718eb8e572503571ca53037e672fb8fce9b2996f6b7a7f4ca42ad048e3320": {
+      "mesh": "FIN_medium_plane_mesh",
+      "country": "FIN",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "national_mission_sprite"
+    },
+    "92ad06c3aa90f666a8fa0f0285bc8d2ce33732c964f782a17aa53a8d9f6d2606": {
+      "mesh": "HOL_light_plane_fokker_d_xxi_mesh",
+      "country": "HOL",
+      "role": "fighter",
+      "split": false,
+      "reason": "aircraft_mesh_and_mission"
+    },
+    "c4fb0993183d8dd08d36d3c9e179c27cf00a6521ffdaaa0e01c9a6a5efc2f6cb": {
+      "mesh": "HUN_plane_light_heja2_mesh",
+      "country": "HUN",
+      "role": "fighter",
+      "split": false,
+      "reason": "aircraft_mesh_and_mission"
+    },
+    "5389ee1227473167cef00c265698465cee362bd13fdb26cc246c9c2fbc2f3c68": {
+      "mesh": "HUN_plane_medium_mesh",
+      "country": "HUN",
+      "role": "dive_bomber",
+      "split": false,
+      "reason": "rmi_3_dive_bomber_trainer"
+    },
+    "303297847bd20fb4ad72274973ce62c455721669e6f84f27427c8fbefbdf0295": {
+      "mesh": "JAP_light_plane_1_mesh",
+      "country": "JAP",
+      "role": "carrier_naval_bomber",
+      "split": false,
+      "reason": "single_carrier_naval_bomber_pool"
+    },
+    "d412f09092908259835f4ce01b3deb3c463eb41a3b2ba0ac3b215dc3ceeb9239": {
+      "mesh": "JAP_light_plane_3_mesh",
+      "country": "JAP",
+      "role": "fighter",
+      "split": false,
+      "reason": "land_and_carrier_fighter_pools"
+    },
+    "c18944363ccaaf897a1ad7fdddd252ec9ac717bd00ff7e390becd6f45bfb5d85": {
+      "mesh": "MEX_light_plane_spartan_8w_zeus_mesh",
+      "country": "MEX",
+      "role": "fighter",
+      "split": false,
+      "reason": "zeus_multirole_fighter_sprite"
+    },
+    "13eae260ea8108ce77b66174cb2d2880e4a8a9611c9f66669a7a9e28e848dc0c": {
+      "mesh": "PRC_plane_light_mesh",
+      "country": "PRC",
+      "role": "fighter",
+      "split": false,
+      "reason": "aircraft_mesh_and_mission"
+    },
+    "f0593d60864b5e2e54a588996cf471e93c40ca3f772398bf504b5ad2036bee8b": {
+      "mesh": "ROM_plane_light_iar80_mesh",
+      "country": "ROM",
+      "role": "fighter",
+      "split": false,
+      "reason": "aircraft_mesh_and_mission"
+    },
+    "83338a214a47ebb8951320724ff8947291413fad9b99471fad7cec0a7a4d42f7": {
+      "mesh": "ROM_plane_medium_mesh",
+      "country": "ROM",
+      "role": "medium_bomber",
+      "split": false,
+      "reason": "aircraft_mesh_and_mission"
+    },
+    "784934c97243a280e4d2fa2fc219c94595c530df05e9a3e7f9ede8eaac246666": {
+      "mesh": "SWE_light_plane_2_mesh",
+      "country": "SWE",
+      "role": "cas",
+      "split": false,
+      "reason": "single_cas_equipment_alias"
+    },
+    "edcff4834a59f3cce751b04b177259773c7a2268c983c2450589b52a51ea4643": {
+      "mesh": "YUG_plane_light_mesh",
+      "country": "YUG",
+      "role": "fighter",
+      "split": false,
+      "reason": "aircraft_mesh_and_mission"
+    },
+    "21925a091ef181988c4c573f50a587af5b5cfdd65831dc860ad2f46242a1dd73": {
+      "mesh": "YUG_plane_medium_mesh",
+      "country": "YUG",
+      "role": "light_bomber",
+      "split": false,
+      "reason": "orkan_light_bomber"
+    },
+    "01214b815d73c8e77c6b16d923c32c6db559009dd678d21332ac8204d53eb8c1": {
+      "mesh": "ENG_plane_light_mesh",
+      "country": "ENG",
+      "role": "fighter",
+      "split": false,
+      "reason": "aircraft_mesh_and_mission"
+    },
+    "6c1ae6af9b107c6225f0f9dc95b1fc7e545d6282fa21561450c7d596ee6e32ef": {
+      "mesh": "generic_western_european_mg_infantry_mesh",
+      "country": "",
+      "role": "infantry",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "dc17b13db2430b64d7db135960333d40bb47daed08e051262390d3a16682d8ae": {
+      "mesh": "geo_bmp1_mesh",
+      "country": "SOV",
+      "role": "ifv",
+      "split": false,
+      "reason": "same_vehicle_and_sockets"
+    },
+    "ffca0f9d51684279fea1d132c5241ab0116abc07f931e4ae4039ddecd8e0be5e": {
+      "mesh": "generic_western_european_mg_infantry_mesh",
+      "country": "",
+      "role": "infantry",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "f0c4a3098af859052cd6ec2cfaf50e32e8ed2d26c7c1958bded5e690b7954674": {
+      "mesh": "geo_motorized_frame_mesh",
+      "country": "SOV",
+      "role": "ifv",
+      "split": false,
+      "reason": "same_vehicle_and_sockets"
+    },
+    "62cf11cd98ff3e9eae8f3a8971826619b4dc7de4707c537de2d5c949054773ec": {
+      "mesh": "generic_western_european_mg_infantry_mesh",
+      "country": "",
+      "role": "infantry",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "ed799b0b66d7c5e51a4cbc24f4a99a072b3eca851a86b4e96eeaf6678b0c7aa5": {
+      "mesh": "geo_motorized_frame_mesh",
+      "country": "SOV",
+      "role": "ifv",
+      "split": false,
+      "reason": "same_vehicle_and_sockets"
+    },
+    "04dba9674d296d466a2c94042ff81536104809640b192b12f5ff03cad173279e": {
+      "mesh": "geo_motorized_frame_mesh",
+      "country": "SOV",
+      "role": "ifv",
+      "split": false,
+      "reason": "same_vehicle_and_sockets"
+    },
+    "441307a12687b9b6ac21b814be5f8570d59cdb215b91ad9c7f0565c606b859ab": {
+      "mesh": "generic_western_european_mg_infantry_mesh",
+      "country": "",
+      "role": "infantry",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "9f87e7d6f7992badf9357ad9cbfcf26bed2b7bd1453b9bb9b1fc12adcfac50b8": {
+      "mesh": "generic_western_european_mg_infantry_mesh",
+      "country": "",
+      "role": "infantry",
+      "split": true,
+      "reason": "no_shared_national_origin"
+    },
+    "8fba9011519ce4a7b4c43dcd991cf24d2e5ec6e38c5ed8cebfc3773046b0670a": {
+      "mesh": "US_mechanized_mesh",
+      "country": "USA",
+      "role": "apc",
+      "split": false,
+      "reason": "explicit_generic_sprite_clone",
+      "home_missions": [
+        "armored_car"
+      ]
+    }
+  }
+}

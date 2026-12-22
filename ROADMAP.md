@@ -1,5 +1,9 @@
 # HIO4 Model Engine · 后续计划 · Roadmap
 
+**自动渲染图标（提案）**　尝试从选定的三维模型及涂装生成透明图标，先对比并确认，再用于缺图型号。保留手动选择和空底盘科技图。尚未实现。
+
+**Proposed model icons**　Render transparent previews from the selected mesh, attachments and paint scheme. Review before applying to missing icons. Preserve manual choices and blank chassis technology art. This feature is still a proposal.
+
 管理器和插件共用发布说明，分别记录变更和兼容要求。每次更新会说明玩家是否需要更新插件。
 
 Each release will list manager and plugin changes separately and say whether players need to update the plugin.

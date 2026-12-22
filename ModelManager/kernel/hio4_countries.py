@@ -1,8 +1,52 @@
 """Validate custom country metadata; official identities remain immutable."""
 import base64
+import hashlib
 import json
 import re
+import uuid
 from pathlib import Path
+
+def home_tags(state):
+    """Map a family to its home recipient, including remapped country codes."""
+    tags = {c['country_uid']: c.get('game_tag') or c['source_tag']
+            for c in state['countries'] if c['source_tag'] != 'GEN'}
+    return {f['family_uid']: tags.get(f['country_uid'])
+             for f in state['families'] if not f.get('deleted')}
+
+
+def ensure_source_recipients(state):
+    """Materialize home use on full project snapshots, never on filtered export views."""
+    if state['project'].get('project_kind') == 'batch':
+        return
+    homes = home_tags(state)
+    rows = state['deployments']
+    assigned = {(r['model_uid'], r['game_tag']): r for r in rows if not r.get('deleted')}
+    used = {r['binding_uid'] for r in rows}
+    for m in state['models']:
+        if not m.get('enabled') or m.get('deleted') or (m.get('registration_record') or {}).get('类别') == '海军通用池':
+            continue
+        tag = homes.get(m['family_uid'])
+        if not tag or tag == 'GEN':
+            continue
+        uid = m['model_uid']
+        row = assigned.get((uid, tag))
+        if row is None:
+            # Repeated read-only opens of a legacy project must agree, including
+            # when a deleted relationship still owns an earlier binding ID.
+            seed = f'hio4/home/{uid}/{tag}'
+            while True:
+                digest = hashlib.sha256(seed.encode()).digest()
+                binding = str(uuid.UUID(bytes=digest[:16], version=4))
+                if binding not in used:
+                    break
+                seed = binding
+            used.add(binding)
+            rows.append(dict(binding_uid=binding, model_uid=uid, game_tag=tag, enabled=True))
+        else:
+            row['enabled'] = True
+            if (row.get('cross') or {}).get('enabled') is False:
+                row['cross'].pop('enabled')
+
 
 def apply_source_changes(state):
     """Consume editor drafts before numbering. Recipients and import evidence are independent."""
