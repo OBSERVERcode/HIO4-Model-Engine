@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {t as uiText} from './i18n';
 import {usePanelHistory} from './ProjectHistory';
 import SidebarResize,{CloseEditorIcon} from './SidebarResize';
@@ -49,5 +50,5 @@ export default function PositionLinkPanel({state,initial,onSave,onClose,defaults
  <RouteContractFields row={draft} onChange={patch=>setDraft({...draft,...patch})}/>
  <Text size={200}>{t("按科技档位导出插件配置。按装备族导入，不选择单项科技型号。适配器、角色和 sprite 由已验证模板匹配；模型文件与接收国家在单位中设置。")}</Text>
  {draft.configuration_status==='needs_adapter'&&<Text size={200}>{t("此定位尚无已验证模板，保存后仍需适配。")}</Text>}</>}
- </div><div className="editor-foot">{!readonly&&initial&&<DeleteScope state={state} scope={{kind:'route',id}} onSave={async next=>{await onSave(next);onClose();}}/>}<Button disabled={busy} onClick={onClose}>{readonly?t("关闭"):t("取消")}</Button>{!readonly&&<Button appearance="primary" disabled={!id||busy} data-panel-save data-panel-edited={JSON.stringify(draft)!==JSON.stringify(state.routes.find(r=>r.route_uid===id)||{})} onClick={save}>{busy?t("保存中…"):t("保存")}</Button>}</div></aside></div>;
+ </div><div className="editor-foot">{!readonly&&initial&&<DeleteScope state={state} scope={{kind:'route',id}} onSave={async next=>{await onSave(next);onClose();}}/>}<Button disabled={busy} onClick={onClose}>{readonly?t("关闭"):t("取消")}</Button>{!readonly&&<Button appearance="primary" disabled={!id||busy} data-panel-save data-panel-edited={JSON.stringify(draft)!==JSON.stringify(state.routes.find(r=>r.route_uid===id)||{})} onClick={save}>{busy&&<LoadingRing/>}{busy?t("保存中…"):t("保存")}</Button>}</div></aside></div>;
 }

@@ -1,13 +1,12 @@
 """Cascade project records only; never remove shared physical files or country definitions."""
-import copy,json
-from pathlib import Path
+import copy
 
 def cascade(state,scope):
     s=copy.deepcopy(state);p=s['project'];kind=scope['kind'];ident=scope['id'];major=scope.get('major');mode=scope.get('mode','game')
-    if kind=='major' and ident in list('IVTAHS'):raise ValueError('内置装备类别不能删除')
+    if kind=='major' and (ident in list('IVTAHS') or (mode=='reality' and ident=='M')):raise ValueError('内置装备类别不能删除')
     if kind not in ('country','major','middle','route','reality'):raise ValueError('删除范围无效')
-    roles=json.loads((Path(__file__).resolve().parents[1]/'shared/reality_catalog.json').read_text('utf8'))+p.get('reality_catalog',[])
-    roles=[{**r,**p.get('reality_position_overrides',{}).get(r['id'],{})} for r in roles]
+    from hio4_host_profiles import roles_by_id
+    roles=roles_by_id(p).values()
     role_ids={r['id'] for r in roles if (kind=='reality' and r['id']==ident) or (kind=='major' and r.get('major')==ident) or (kind=='middle' and mode=='reality' and r.get('major')==major and r.get('group')==ident)}
     target=next((r for r in s['routes'] if r['route_uid']==ident),{})
     route_ids={r['route_uid'] for r in s['routes'] if (kind=='route' and (r['route_uid']==ident or target.get('official_catalog_key') and r.get('official_catalog_key') and r.get('archetype')==target.get('archetype'))) or (kind=='major' and r.get('major_class')==ident) or (kind=='middle' and mode=='game' and r.get('major_class')==major and r.get('subrange')==ident)}

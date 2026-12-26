@@ -1,3 +1,4 @@
+import {useIllustratedImport} from './illustratedImport';
 import {t as uiText} from './i18n';
 import type {ImportPane} from './ModelImportDialog';
 import {TextureImage} from './ImportTextures';
@@ -20,6 +21,7 @@ const marked=(label:string,required=false)=><span>{labelFields[label]?<FieldHelp
 
 export default function DeclarationPanel({active,busy,setBusy,onClose,revision,onImported,snapshot,model,toScene}:ImportPane&{toScene:(r:Row)=>void}){
  const bridge=useProjectBridge();
+ const illustrated=useIllustratedImport();
  const[config,setConfig]=useState<Row>({mode:'base',files:{},animations:[],declaration_files:[]});
  const[sourceMode,setSourceMode]=useState<'directory'|'files'>('directory');
  const[errors,setErrors]=useState<Record<string,string>>({}),[error,setError]=useState('');
@@ -43,7 +45,7 @@ export default function DeclarationPanel({active,busy,setBusy,onClose,revision,o
    try{toScene(await bridge<Row>('scene_inspect',{revision,convert:payload().config}));}
    catch(e){setError(String(e));}finally{setBusy(false);}
  }
- async function submit(){if(!validate())return;setBusy(true);setError('');try{const result=await bridge<{snapshot:Snapshot;report:Row}>('physical_import',payload());onImported(result.snapshot,result.report);onClose();}catch(e){setError(String(e));}finally{setBusy(false);}}
+ async function submit(){if(!validate())return;setBusy(true);setError('');try{const result=await illustrated.run('physical_import',payload());onImported(result.snapshot,result.report);onClose();}catch(e){setError(String(e));}finally{setBusy(false);}}
  const file=(key:string,required=false,errorKey=key)=><PathField key={key} kind={['diffuse','normal','specular'].includes(key)?'texture':key==='mesh'?'mesh':undefined} label={t(fieldNames[key])} value={files[key]||''} onChange={value=>updateFile(key,value)} required={required} error={errors[errorKey]}/>;
  return <><DialogContent><fieldset disabled={busy} className="scene-layout">
    <div className="scene-left">

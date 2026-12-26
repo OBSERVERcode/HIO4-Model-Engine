@@ -1,3 +1,4 @@
+import {savePreference} from './preferences';
 import {useLayoutEffect,useRef} from 'react';
 import {t} from './i18n';
 
@@ -16,8 +17,7 @@ function restore(pane:Pane){
   const raw=Number(localStorage.getItem(pane.key));
   draw(pane,Number.isFinite(raw)&&raw>0?raw:null);
 }
-restore(left);
-restore(right);
+
 
 // The shared preference stays intact when a smaller window temporarily limits a pane.
 export default function SidebarResize({editor=false}:{editor?:boolean}){
@@ -34,11 +34,12 @@ export default function SidebarResize({editor=false}:{editor?:boolean}){
     return Math.max(right.min,Math.min(right.max,window.innerWidth-reserved));
   }
   function commit(value:number|null){
-    if(value===null)localStorage.removeItem(pane.key);
-    else localStorage.setItem(pane.key,String(clamp(value,pane,limit())));
+    if(value===null)savePreference(pane.key,null);
+    else savePreference(pane.key,String(clamp(value,pane,limit())));
     restore(pane);
   }
   useLayoutEffect(()=>{
+    restore(pane);
     const el=handle.current!, parent=panel();
     const rail=parent.closest('.body')!.querySelector<HTMLElement>('.project-nav')!;
     function update(){

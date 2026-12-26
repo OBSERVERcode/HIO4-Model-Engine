@@ -16,13 +16,18 @@ function Results({catalog,state,locate}:Props){
    if(inv)for(const item of [inv,...(inv.aliases||[])])
     byEntity.set(item.entity,{item,leader:m.source_entity,id:m.deleted?null:m.model_uid,visual:inv.physical_id});
   }
+  for(const row of catalog.excluded_appearances||[]){
+   for(const item of [row,...(row.aliases||[])])
+    byEntity.set(item.entity,{item,leader:row.entity,excluded:row.appearance_origin,reference:row.official_reference});
+  }
   return byEntity;
- },[state.models]);
+ },[state.models,catalog.excluded_appearances]);
  const files=useMemo(()=>Object.entries(index.files) as [string,Row][],[index]);
  const matches=useMemo(()=>{
   const q=query.trim().toLowerCase().replaceAll('\\','/');
   return files.filter(([key,f])=>{
    if(mode==='source'&&f.layer!==index.layers.length-1)return false;
+   if(mode==='excluded'&&!f.entities?.some((name:string)=>origins.get(name)?.excluded))return false;
    if(mode==='unlinked'&&!f.unlinked)return false;
    if(mode==='overrides'&&!f.overrides)return false;
    if(mode==='copies'&&!index.copies[f.sha256])return false;
@@ -32,7 +37,7 @@ function Results({catalog,state,locate}:Props){
     ||f.entity_candidates?.some((s:Row)=>s.name.toLowerCase().includes(q))
     ||f.references?.some((name:string)=>name.toLowerCase().includes(q));
   });
- },[files,query,mode,index]);
+ },[files,query,mode,index,origins]);
  const key=selected||matches[0]?.[0],file=index.files[key];
  const names=useMemo(()=>{
   const linked=new Set<string>([...file?.entities||[],...file?.references||[]]);
@@ -45,7 +50,7 @@ function Results({catalog,state,locate}:Props){
   return Array.from(linked);
  },[file,index]);
  const layer=(record:Row)=>[index.layers[record.layer]?.name,index.layers[record.layer]?.author,record.package].filter(Boolean).join(' · ');
- const modes=[['source',t('来源文件')],['unlinked',t('未关联网格')+' · '+summary.unlinked],['copies',t('同内容文件')],['overrides',t('覆盖记录')],['all',t('含依赖')]];
+ const modes=[['source',t('来源文件')],...(catalog.excluded_appearances?.length?[['excluded',t('已排除')]]:[]),['unlinked',t('未关联网格')+' · '+summary.unlinked],['copies',t('同内容文件')],['overrides',t('覆盖记录')],['all',t('含依赖')]];
  return <>
   <div className="toolbar-row">
    <Input aria-label={t('查找文件、定义、实体或 SHA-256')} placeholder={t('查找文件、定义、实体或 SHA-256')} style={{minWidth:260,flex:1}}
@@ -93,6 +98,7 @@ function Entities({names,origins,catalog,locate}:{names:string[];origins:Map<str
    <Button appearance="subtle" size="small" aria-expanded={name===active} onClick={()=>expand(name===active?'':name)}>
     {name===active?'▾':'▸'} {name}{owner&&name!==owner.leader?' → '+owner.leader:''}</Button>
    {name===active&&<div className="card">
+    {owner?.excluded&&<div>{t('已排除')} · {owner.excluded==='official'?t('官方已有外观'):owner.excluded==='official_mesh'?t('含官方网格'):t('待核对外观')} {owner.reference}</div>}
     {owner?.id&&<Button size="small" onClick={()=>locate(owner.id)}>{t('编辑单位')}</Button>}
     {item?.source&&<div>{item.source.file} ({item.source.line}) · {item.pdxmesh}</div>}
     {item?.direct_mesh_site&&<div>{t('仅确认网格引用，实体链仍有阻断')} · {item.direct_mesh_site.pdxmesh}</div>}

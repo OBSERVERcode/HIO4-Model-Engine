@@ -1,3 +1,7 @@
+import {revealTreeItem} from './revealTreeItem';
+import {flushSync} from 'react-dom';
+import {blueprintAlpha,HighBlueprint} from './HighBlueprint';
+import LoadingRing,{LoadingImage} from './LoadingRing';
 import {autoWeights} from './autoWeights';
 import {t as uiText} from './i18n';
 import SpecialProjectMark,{projectSearch} from './SpecialProjectMark';
@@ -19,36 +23,49 @@ import InlineEditor from './InlineEditor';
 import {ProjectActive,useProjectBridge,useProjectId,type Row,type State} from './api';
 import {useSaveHandler,useSpace} from './ProjectTabs';
 import SidebarResize,{CloseEditorIcon} from './SidebarResize';
-import AssetPreview from './AssetPreview';
+import AssetPreview,{artworkProfile} from './AssetPreview';
+import {sourceYear} from './flagYears';
+import {useIconFlag} from './ModelIcons';
+import IconFrame from './IconFrame';
+import {nativeIconCanvas} from './RenderedIcons';
+import HighModel from './HighModel';
+import ArtworkPicker from './ArtworkPicker';
+import IconPanel from './IconImportDialog';
+import type {PreviewSource} from './Artwork';
+import type {Snapshot} from './api';
+import type {ArtKind} from './ArtworkPanel';
 import './gameInterface.css';
 import FieldTree,{type Native} from './NativeFields';
 
 import {PluginFields,RoleInfo} from './RoleInfo';
 import {NameMatrix,labelData,resolveNames} from './NameFields';
 import {issue,labelFor,mergedCard,type Jump,type Tier} from './GameBinding';
-type Catalog={titleWork?:string;hostTags?:string[];native:Native;cardIds:Record<string,string>;host:string;tiers:Tier[];links:[string,string,string][]};
+type Link=[string,string,string];
+type Catalog={titleWork?:string;hostTags?:string[];native:Native;cardIds:Record<string,string>;host:string;tiers:Tier[];links:Link[];preview:Link[]};
+function locate(data:Catalog,target:Jump){
+ const matches=[...data.links,...data.preview].filter(([,,uid])=>uid===target.uid);
+ const local=matches.filter(([tag])=>tag===target.tag);
+ return local.find(([,eq])=>eq===target.slot)||local[0]||matches[0];
+}
 const stages=['科技','生产','设计器'];
 const examples=['modern_tank_chassis_7','heavy_tank_chassis_3','motorized_equipment_1'];
 const titleOf=(t:Tier)=>uiText(t.equipment==='heavy_tank_chassis_3'?'先进重型坦克':t.name);
 const original='原版', best='最高权重';
 
+function ModelArt({src,flag,high,live}:{src:string;flag?:string;high?:boolean;live?:boolean}){
+ return <IconFrame flag={flag}><img data-high-image={high?'icon':undefined} data-live-icon={live||undefined} data-saved-side={!high&&!live||undefined}
+    src={src} alt={uiText('装备图标')}/></IconFrame>;
+}
 function Art({icon}:{icon?:Row}){
+ return <IconFrame><ResourceArt icon={icon}/></IconFrame>;
+}
+function ResourceArt({icon}:{icon?:Row}){
  const project=useProjectId();
  const [failed,setFailed]=useState('');
  const id=icon?.resource_uid;
- if(icon?.url&&failed!==icon.url)return <img data-host-icon={icon.key} src={icon.url} alt={uiText("宿主图标")} onError={()=>setFailed(icon.url)}/>;
+ if(icon?.url&&failed!==icon.url)return <LoadingImage data-host-icon={icon.key} src={icon.url} alt={uiText("宿主图标")} onError={()=>setFailed(icon.url)}/>;
  if(!id||failed===id)return <span className="gi-placeholder"><Image24Regular/>{icon?uiText("资源未连接"):uiText("沿用宿主")}</span>;
- return <img data-host-icon={icon?.key} src={'/api/resource?project='+encodeURIComponent(project)+'&uid='+encodeURIComponent(id)+'&preview=1'} alt={uiText("装备图标")} onError={()=>setFailed(id)}/>;
-}
-function PrintPicker({label,caption,value,items,choose}:{label:string;caption:string;value:string;items:[string,string][];choose:(id:string)=>void}){
- const dialog=useRef<HTMLDialogElement>(null);
- return <>
-   <button type="button" aria-haspopup="dialog" aria-label={label} value={value} onClick={()=>dialog.current?.showModal()}>{caption}</button>
-   <dialog className="gi-print-picker" ref={dialog} aria-label={caption} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
-     <div className="gi-caption"><strong>{uiText(caption)}</strong><button aria-label={uiText("关闭")} onClick={()=>dialog.current?.close()}>×</button></div>
-     <div className="gi-picker-options">{items.map(([id,text])=><button key={id} value={id} aria-pressed={value===id} onClick={()=>{dialog.current?.close();choose(id)}}>{text}</button>)}</div>
-   </dialog>
- </>;
+ return <LoadingImage data-host-icon={icon?.key} src={'/api/resource?project='+encodeURIComponent(project)+'&uid='+encodeURIComponent(id)+'&preview=1'} alt={uiText("装备图标")} onError={()=>setFailed(id)}/>;
 }
 function TechnologyNavigation({state,tiers,current,groups,searching,select}:{
  state:State;tiers:Tier[];current:string;groups:Map<string,string[]>;searching:boolean;select:(id:string)=>void
@@ -98,7 +115,8 @@ function TechnologyNavigation({state,tiers,current,groups,searching,select}:{
    </details>;
  })}</div>;
 }
-export default function GameInterface({state,selected,onSave,busy,openSource,jump,reportGame,restoreGame}:{reportGame:(point:GamePoint)=>void;restoreGame?:Row;openSource:(target:Jump)=>void;jump?:Jump;state:State;selected:string|null;onSave:(next:State)=>Promise<unknown>;busy:boolean}){
+export default function GameInterface({state,onIconImported,selected,onSave,busy,openSource,jump,reportGame,restoreGame}:{onIconImported:(s:Snapshot,r:Row)=>void;reportGame:(point:GamePoint)=>void;restoreGame?:Row;openSource:(target:Jump)=>void;jump?:Jump;state:State;selected:string|null;onSave:(next:State)=>Promise<unknown>;busy:boolean}){
+ const iconFlag=useIconFlag();
  const bridge=useProjectBridge(),project=useProjectId();
  const {fileAction,busy:locked}=useSpace();
  const advanced=useAdvanced(),en=useUiLanguage()==='en';
@@ -179,11 +197,18 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  const hostKey=[project,state.project.revision,data?.host,state.project.game_root,state.project.model_import?.host_path,tag,lookup?.equipment].join('|');
  const hostArt=art.id===hostKey?art:{};
  // Keep host inspection out of project drafts, route history and export.
+ const [previewSource,setPreviewSource]=useState<PreviewSource>();
+ const [temporary,setTemporary]=useState<{uid:string;url:string}>();
+ const [renders,setRenders]=useState<{scope:string;icon?:string;blueprint?:string}>();
+ const [contourTarget,setContourTarget]=useState<HTMLDivElement|null>(null);
  const [hostTrial,setHostTrial]=useState('');
  useEffect(()=>{setHostTrial('');},[hostKey,eq,step,visible]);
  const activeConfig=draft[[data?.host,tag,lookup?.equipment].join('/')]??state.project.interface_configs?.[[data?.host,tag,lookup?.equipment].join('/')];
  const stageOptions=activeConfig?.[stages[step]]||{};
- const needsHost=/(chassis|airframe|ship_hull)/.test(lookup?.role||'')||step!==2||!stageOptions.模型||stageOptions.图标===original||stageOptions.模型===original||stageOptions.装备匹配===original||!!iconTrial||!data?.links.some(x=>x[0]===tag&&x[1]===lookup?.equipment);
+ const needsHost=/(chassis|airframe|ship_hull)/.test(lookup?.role||'')||step!==2||
+   (activeConfig?.blueprintPicture||'host')==='host'||(activeConfig?.blueprintTheme||'host')==='host'||
+   !stageOptions.模型||stageOptions.图标===original||stageOptions.模型===original||stageOptions.装备匹配===original||!!iconTrial||!data?.links.some(x=>x[0]===tag&&x[1]===lookup?.equipment);
+ const hostPending=!!(visible&&tag&&lookup&&needsHost&&!hostArt.id);
  useEffect(()=>{
    if(!visible||!tag||!lookup||!needsHost)return;
    const cached=cache.current.get(hostKey);
@@ -218,9 +243,10 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
    bridge<Catalog>('interface_catalog',{revision:rev}).then(next=>{
      if(!live)return;
      setData(next);
-     const match=next.links.find(x=>x[2]===jump?.uid&&x[0]===jump.tag&&(!jump.slot||x[1]===jump.slot))
-       ||next.links.find(x=>x[2]===(jump?.uid||selected));
-     if(!data&&jump){
+     if(data||restoreGame)return;
+     const match=jump?locate(next,jump):next.links.find(x=>x[2]===selected);
+     if(jump){
+        if(match)tryModel(match[2]);
         if(!match){setError(uiText("该型号没有可用的国家与科技部署，请先在模型管理中关联定位。"));go(0);}
         else if(jump.slot&&jump.slot!==match[1]){setProduction('');setError(uiText("原部署已改变，已定位至当前可用档位。"));}
      }
@@ -230,27 +256,41 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
    }).catch(e=>{if(live)setError(e.message);});
    return ()=>{live=false;};
  },[bridge,rev]);
+ // Apply the same preview as clicking the row, once on entry. A catalog
+ // refresh after saving must not undo a later selection or history restore.
+ useLayoutEffect(()=>{
+    if(!jump||!data?.tiers.length||restoreGame||!designer||cardId!==jump.uid)return;
+    simulate(cardId);
+ },[!!data]);
  useEffect(()=>{
-    if(!jump||!data||!cardId)return;
+    if(!jump||!data||!cardId||!designer)return;
     const pending=requestAnimationFrame(()=>{
+      revealTreeItem(document.getElementById('gi-nav-'+project)?.querySelector('[data-role][aria-pressed=true]'));
       document.getElementById('session-'+project)?.querySelector('.gi-match.is-current')?.scrollIntoView({block:'center'});
     });
     return ()=>cancelAnimationFrame(pending);
  },[!!data,jump,project]);
  const models=useMemo(()=>new Map<string,Row>(state.models.map(m=>[m.model_uid,m])),[state.models]);
- const groups=useMemo(()=>{
-   const map=new Map<string,string[]>();
-   for(const [c,e,u] of data?.links||[])if(c===tag&&models.get(u)?.enabled){
-     if(!map.has(e))map.set(e,[]);
-     if(!map.get(e)!.includes(u))map.get(e)!.push(u);
+ const {groups,pending,listed}=useMemo(()=>{
+   function collect(links:Link[]=[]){
+     const map=new Map<string,string[]>();
+     for(const [c,e,u] of links)if(c===tag&&models.get(u)?.enabled){
+       if(!map.has(e))map.set(e,[]);
+       if(!map.get(e)!.includes(u))map.get(e)!.push(u);
+     }
+     return map;
    }
-   return map;
+   const groups=collect(data?.links),pending=collect(data?.preview);
+   const listed=new Map(groups);
+   for(const [eq,ids] of pending)listed.set(eq,[...groups.get(eq)||[],...ids]);
+   return {groups,pending,listed};
  },[data,tag,models]);
  const saved=state.project.interface_configs||{};
  const dirty=Object.keys(draft).length>0;
  async function persist(copy:boolean){
    if(busy||moving)throw Error('请等待项目读取完成');
-   if(dirty)for(const [key,config] of Object.entries(draft)){
+   const {'@highIcons':pins={},...settings}=draft;
+   if(dirty)for(const [key,config] of Object.entries(settings)){
      if(key.endsWith('/@short')||key.endsWith('/@full')){
        for(const [id,values] of Object.entries(config) as [string,Row][]){
           if(!/^[A-Za-z0-9_.-]+$/.test(id)||key.endsWith("/@short")!==id.endsWith("_short")||Object.values(values).some(v=>/["$\r\n]/.test(String(v))))throw Error(id+' · 名称请输入纯文本，不含双引号、美元符号或换行');
@@ -275,16 +315,22 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
        if(n?.mode==='text'&&!n.zh?.trim()&&!n.en?.trim())throw Error(key+' · '+stage+' 请填写自定义名称');
      }
    }
-   const all={...saved,...draft};
+   const all={...saved,...settings};
    for(const k of Object.keys(all))if(!Object.keys(all[k]).length)delete all[k];
-   const next={...state,models:state.models.map(m=>models.get(m.model_uid)!),project:{...state.project,interface_schema:3,interface_configs:all}};
+   const next={...state,models:state.models.map(m=>{
+     if(!Object.hasOwn(pins,m.model_uid))return m;
+     const copy={...m};
+     if(pins[m.model_uid])copy.high_icon_png=pins[m.model_uid];
+     else delete copy.high_icon_png;
+     return copy;
+   }),project:{...state.project,interface_schema:3,interface_configs:all}};
    if(copy)return {revision:rev,state:dirty?next:undefined};
    if(dirty){await onSave(next);setDraft({});}
    else await bridge('check_saved',{revision:rev});
    return true;
  }
  useSaveHandler('draft',persist);
- if(!data||!data.tiers.length)return <main className="main"><div className="card">{error||(data?uiText("当前宿主没有可用的科技目录。"):uiText("读取科技与装备…"))}</div></main>;
+ if(!data||!data.tiers.length)return <main className="main"><div className="card">{error||(data?uiText("当前宿主没有可用的科技目录。"):<><LoadingRing/> {uiText("读取科技与装备…")}</>)}</div></main>;
  const tags=[...new Set([...(data.hostTags||[]),...data.links.map(x=>x[0]),...state.deployments.map(d=>d.game_tag).filter(t=>t&&t!=='GEN'),tag])].sort();
  const active=data.tiers.find(t=>t.equipment===eq)||data.tiers[0];
  const tech=data.tiers.filter(t=>t.technology===active.technology);
@@ -321,6 +367,8 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
    模型:follows('模型')?baseConfig.科技?.模型||original:rawProduction.模型||original};
  const fields=step===1?rawProduction:step===0?researchFields:cfg[stage]||{};
  const ids=groups.get(slot)||[];
+ const waiting=pending.get(slot)||[];
+ const candidates=listed.get(slot)||[];
  const deployments=new Map(state.deployments.filter(d=>!d.deleted&&d.enabled!==false&&d.game_tag===tag).map(d=>[d.model_uid,d]));
  const countryCard=(u:string)=>mergedCard(models.get(u)?.game_card,deployments.get(u)?.game_card);
  const row=(u:string)=>mergedCard(countryCard(u),cfg.cards?.[u]);
@@ -328,7 +376,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  const def=weights.keys().next().value||'';
  const weight=(u:string)=>weights.get(u)||'—';
  const iconWeight=weight;
- const current=ids.includes(cardId)?cardId:def;
+ const current=candidates.includes(cardId)?cardId:def;
  const design=cfg.设计器||{};
  // The family owns the source model even when its deployment has a local name or icon.
  function originOf(uid:string){
@@ -339,7 +387,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
    const origin=originOf(uid);
    if(!compact&&(!origin||origin==='GEN'||origin===tag))return null;
    return <small className="gi-origin" data-origin={origin||'GEN'}>
-     {!compact&&(en?'Source country':'来源国')}<CountryIdentity tag={origin||'GEN'} project={state.project} size="small"/>
+     {!compact&&(en?'Source country':'来源国')}<CountryIdentity tag={origin||'GEN'} year={sourceYear(state,models.get(uid))} project={state.project} size="small"/>
    </small>;
  }
  const simple=!/(chassis|airframe|ship_hull)/.test(role);
@@ -353,7 +401,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
     const family=state.families.find(f=>f.family_uid===models.get(uid)?.family_uid);
     const origin=state.countries.find(c=>c.country_uid===family?.country_uid)?.source_tag;
     const pool=local.length?local:all.filter(i=>i.game_tag===origin);
-    const score=(i:Row)=>Number(i.equipment===slot)*4+Number(i.game_tag===tag)*2+Number(!!i.default_for_chassis);
+    const score=(i:Row)=>Number(i.auto_binding===false)*16+Number(!!i.prefer_pool_icon)*8+Number(i.equipment===slot)*4+Number(i.game_tag===tag)*2+Number(!!i.default_for_chassis);
     return pool.filter(i=>pool.length===1||!i.equipment||i.equipment===slot||i.archetype===role).sort((a,b)=>score(b)-score(a)||String(a.icon_uid).localeCompare(b.icon_uid))[0];
  };
  const cardName=(u:string)=>names.shortText(row(u).key)||labelFor(models.get(u)!,row(u),lang,role);
@@ -380,9 +428,9 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
      {visual:'视觉等级 '+entry.visualLevel,registry:'登记匹配',pool:'资源池权重推选',sprite:'实体名匹配',declaration:'文件指定',technology:'科技名匹配'};
    return entry.models?[entry.previewUnit==='battleship'?(en?'Battleship preview':'战列舰预览'):'',source[entry.via],entry.models,entry.artScope==='installed'?(en?'Installed assets incl. DLC':'本机资源含 DLC'):''].filter(Boolean).join(' · '):(en?'Host':'沿用宿主');
  }
- const model=trial||resolve(initial('模型'));
+ const model=candidates.includes(trial)?trial:resolve(initial('模型'));
  const sourceUid=model||def;
- const physical=model&&(row(model).model||model);
+ const physical=model&&(waiting.includes(model)?model:row(model).model||model);
  const fromHost=!model&&(!ids.length||initial('模型')===original);
  const evidence:Record<string,Row>=stageHost.previewOptions||{};
  const alternatives:string[]=fromHost?[...new Set<string>([...(stageHost.models_candidates||[]),...Object.keys(evidence)])].filter(name=>name!==stageHost.models):[];
@@ -399,9 +447,9 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
    poolSource?[poolSource.layer,poolSource.file+' L'+poolSource.line,
    (en?'Weight ':'权重 ')+poolSource.weight].join(' · '):'';
  const libraryModel=fromHost&&!inspecting&&stageHost.libraryUid?models.get(stageHost.libraryUid):undefined;
- const modelResource=libraryModel||(hostEntity?{model_uid:'@host:'+hostEntity,source_recipe:{entity:hostEntity,source_path:'host'},source_inventory:{},name_zh:hostEntity}:ids.includes(physical)?models.get(physical):undefined);
+ const modelResource=libraryModel||(hostEntity?{model_uid:'@host:'+hostEntity,source_recipe:{entity:hostEntity,source_path:'host'},source_inventory:{},name_zh:hostEntity}:candidates.includes(physical)?models.get(physical):undefined);
  const iconChoice=iconTrial||initial('图标');
- const iconId=resolve(iconChoice,true);
+ const iconId=waiting.includes(iconTrial)?iconTrial:resolve(iconChoice,true);
  const direct=iconChoice==='图库';
  const hostPicture=!designer||(simple&&inheritProduction)?hostArt.tech:hostArt.production;
  const icon=direct?icons.find(i=>i.icon_uid===(iconTrial==='图库'?productionFields.图片:previewFields.图片)):iconOf(iconId)||hostPicture;
@@ -470,6 +518,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  function select(id:string){if(step===1)go(0);setEq(id);setCard('');focus('');clearTrial();setBinding('');setError('');setProduction('');}
  function switchRole(id:string){select(id);setProduction(production);if(field==='定位详情'&&step===2)focus('定位详情');}
  function stageTo(i:number){
+    if(i===2&&designer)return;
     if(i===0)setProduction('');
     if(i===1)setReturnToUnlock(true);
     go(i);focus('');clearTrial();
@@ -484,6 +533,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  }
  function source(u:string){
     if(dirty||busy||moving||locked)return;
+    if(waiting.includes(u))return openSource({uid:u,tag,slot,production});
     openSource({uid:u,tag,slot,production,binding:{key,role,weight:weight(u),
       options:ids.map(uid=>({uid,name:models.get(uid)?.name_zh||uid}))}});
  }
@@ -493,12 +543,12 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  const projectName=(t:Tier)=>t.projectOnly?data!.native.translations[lang]?.[t.technology]?.text||t.technology:titleOf(t);
  const projectList=(t:Tier)=>(t.special||[]).map(p=>data!.native.translations[lang]?.[p.project]?.text||p.project).join(' / ');
 
- const matches=data.tiers.filter(t=>!filter||[t.name,titleOf(t),t.year,t.equipment,t.technology,projectSearch(t.special),projectList(t),...(groups.get(t.equipment)||[]).map(u=>labelFor(models.get(u)!,mergedCard(countryCard(u),configAt(t.equipment).cards?.[u]),lang,t.role))].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
- const order=(e:string)=>examples.includes(e)?examples.indexOf(e):groups.has(e)?3:4;
+ const matches=data.tiers.filter(t=>!filter||[t.name,titleOf(t),t.year,t.equipment,t.technology,projectSearch(t.special),projectList(t),...(listed.get(t.equipment)||[]).map(u=>labelFor(models.get(u)!,mergedCard(countryCard(u),configAt(t.equipment).cards?.[u]),lang,t.role))].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
+ const order=(e:string)=>examples.includes(e)?examples.indexOf(e):listed.has(e)?3:4;
  matches.sort((a,b)=>order(a.equipment)-order(b.equipment)||a.name.localeCompare(b.name,'zh')||Number(!!a.projectOnly)-Number(!!b.projectOnly)||a.year-b.year);
  const nav=document.getElementById('gi-nav-'+project);
  const common=(uid:string)=> <option key={uid} value={uid}>{cardName(uid)}</option>;
- const affected=data.links.filter(x=>x[2]===current);
+ const affected=[...data.links,...data.preview].filter(x=>x[2]===current);
  
  const missing=Object.keys(cfg.cards||{}).filter(u=>!ids.includes(u));
  function editUnlock(f:string){go(1);inspect(f)}
@@ -517,8 +567,78 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  const directIcons=icons.filter(i=>/^(GFX_\w+|gfx\/[\w./-]+\.dds)$/.test(i.relative_path.replaceAll('\\','/')));
  const chosenIcon=icons.find(i=>i.icon_uid===fields.图片);
  const choices=(field==='图标'?directIcons:icons).filter(i=>i===chosenIcon||(i.relative_path+' '+(models.get(i.model_uid)?.name_zh||'')).toLowerCase().includes(iconSearch.toLowerCase()));
- const cardIcon=<button className="gi-picture" aria-label={uiText("编辑图标")} disabled={designer&&(!sourceUid||dirty||busy)} onClick={()=>designer?source(iconId||sourceUid):editPreview('图标')}><Art icon={icon}/><small {...(step===2&&iconId?labelData(names.forModel(iconId),"图标名称"):{})}>{direct?uiText("独立图标"):iconId?cardName(iconId):uiText("宿主图标")}<i className="gi-name-hint"/></small></button>;
- const modelView=<div className="gi-scene" data-via={libraryModel?'library':hostEntity?'host':model?'selection':'none'}>
+ const scope=JSON.stringify([key,sourceUid,modelResource?.model_uid]);
+ const target=fromHost?undefined:modelResource&&models.get(modelResource.model_uid);
+ const importTarget=target||models.get(sourceUid);
+ const flagYear=sourceYear(state,target);
+ const uid=target?.model_uid;
+ const pinned=uid&&Object.hasOwn(draft['@highIcons']||{},uid)?draft['@highIcons'][uid]:target?.high_icon_png;
+ const high=designer&&renders?.scope===scope?renders:undefined;
+ const pinnedPrint=cfg.blueprintPicture==='high-model'&&cfg.highBlueprint;
+ async function saveHigh(kind:ArtKind,image:HTMLCanvasElement){
+   if(!uid||busy||locked||moving)throw Error(en?'Wait for the project to finish loading.':'请等待项目读取完成。');
+   const alpha=kind==='blueprint'?await blueprintAlpha(image):undefined;
+   flushSync(()=>{
+     if(kind==='icon'){
+       pinIcon(image);
+       if(!automatic){
+         const next:Row={...design,图标:ids.includes(model)?model:best};
+         delete next.图片;
+         tryIcon('');change({...cfg,设计器:next},key,true);
+       }
+     }
+     else{
+       const next:Row={...cfg,blueprintPicture:'high-model',highBlueprint:{uid,role,alpha}};
+       delete next.contourModel;
+       change(next,key,true);
+       previewHigh('blueprint');
+     }
+   });
+   await fileAction(project,'save');
+ }
+ const automatic=designer&&uid&&!direct&&iconChoice!==original&&(!iconId||iconId===model)&&!row(model).icon;
+ const liveIcon=automatic&&temporary?.uid===uid?temporary?.url:undefined;
+ const side=automatic&&target?.side_icon_png;
+ const displayIcon=high?.icon||automatic&&pinned||side||liveIcon;
+ function matchingArt(u:string){
+   const m=models.get(row(u).model||u);
+   const pin=m&&(Object.hasOwn(draft['@highIcons']||{},m.model_uid)?draft['@highIcons'][m.model_uid]:m.high_icon_png);
+   const saved=!row(u).icon&&(pin||m?.side_icon_png);
+   return saved?<ModelArt src={saved} flag={iconFlag(state,m)} high={!!pin}/>:<Art icon={iconOf(u)}/>;
+ }
+ function pinIcon(image?:HTMLCanvasElement){
+   if(!uid)return;
+   const png=image?nativeIconCanvas(image,artworkProfile(state,target,role).iconWidth).toDataURL():'';
+   const pins={...draft['@highIcons'],[uid]:png};
+   if(png===(target?.high_icon_png||''))delete pins[uid];
+   change(pins,'@highIcons',true);
+   previewHigh('icon');
+ }
+ function previewHigh(kind:ArtKind,image?:string){
+   setRenders({...high,scope,[kind]:image});
+ }
+ function chooseIcon(id:string,local?:HTMLCanvasElement){
+   if(local){previewHigh('icon',local.toDataURL());return}
+   const next:Row={...design,图标:id==='host'?original:'图库'};
+   if(next.图标==='图库')next.图片=id;else delete next.图片;
+   tryIcon('');previewHigh('icon');
+   change({...cfg,设计器:next},key,true);
+ }
+ function renderEditor(kind:ArtKind,current:boolean,close:()=>void){
+   return <HighModel kind={kind} current={current?previewSource:undefined} {...artworkProfile(state,modelResource,role)}
+    pin={target&&!target.pending_family?async image=>{await saveHigh(kind,image);close()}:undefined}
+    apply={url=>{previewHigh(kind,url);close()}}/>;
+ }
+ const artContent=displayIcon?<ModelArt src={displayIcon} flag={iconFlag(state,target)} high={!!(high?.icon||pinned)} live={displayIcon===liveIcon}/>:<Art icon={icon}/>;
+ const iconSource=high?.icon?(en?'Render preview':'渲染预览'):automatic&&pinned?(en?'High-poly export':'指定高模'):
+   side?(en?'Saved side view':'已存侧视图'):liveIcon?(en?'Model render':'模型渲染'):
+   direct?(en?'Existing icon':'选现有图标'):iconId&&icon?(en?'Model icon':'型号图标'):(en?'Host':'跟随宿主');
+ const cardIcon=designer?<div className="gi-picture">{artContent}
+   {iconId&&<small {...labelData(names.forModel(iconId),"图标名称")}><i className="gi-name-hint"/></small>}
+ </div>:<button className="gi-picture" aria-label={uiText("编辑图标")} onClick={()=>editPreview('图标')}>
+   {artContent}<small><span>{direct?uiText("独立图标"):iconId?cardName(iconId):uiText("宿主图标")}</span></small>
+ </button>;
+ const modelView=<div className="gi-scene" data-preview-uid={modelResource?.model_uid} data-via={libraryModel?'library':hostEntity?'host':model?'selection':'none'}>
    {alternatives.length>0&&<label className="gi-host-trial" title={poolHint}>
      <span>{en?'Preview only':'仅预览'}</span>
      <select aria-label={en?'Preview host candidate':'预览宿主候选'} value={inspecting} onChange={e=>setHostTrial(e.target.value)}>
@@ -526,7 +646,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
        {alternatives.map(entity=><option key={entity} value={entity}>{trialLabel(entity)}</option>)}
      </select>
    </label>}
-   {modelResource?<><AssetPreview key={modelResource.model_uid} state={state} model={modelResource}/><span className="gi-loading">{uiText("正在读取模型…")}</span></>:<div className="gi-placeholder"><Box24Regular/>{fromHost?(hostArt.error||(!hostArt.id?uiText("正在查找宿主模型…"):stageHost.models_tie?hostLabel(stageHost):uiText("宿主模型未解析"))):uiText("尚无候选型号")}</div>}
+   {modelResource?<AssetPreview onSource={setPreviewSource} key={modelResource.model_uid} state={state} model={target?{...modelResource,high_icon_png:pinned}:modelResource} onIcon={(uid,url)=>setTemporary({uid,url})} roleHint={role} contourTarget={contourTarget}/>:<div className="gi-placeholder"><Box24Regular/>{fromHost?(hostArt.error||(hostPending?<><LoadingRing/> {uiText("正在查找宿主模型…")}</>:stageHost.models_tie?hostLabel(stageHost):uiText("宿主模型未解析"))):uiText("尚无候选型号")}</div>}
    {!designer&&<button title={fromHost?poolHint:undefined} onClick={()=>editPreview('模型')}><Edit16Regular/><span>{model?cardName(model):hostEntity?(en?'Research · ':'科研 · ')+(inspecting?trialLabel(inspecting):hostLabel(stageHost)):uiText("指定模型")}</span></button>}
  </div>;
  const fullTitle=<button className="gi-title" {...labelData(titleRef,titlePart)} title={names.info(titlePart)} disabled={designer&&(!sourceUid||dirty||busy)} onClick={()=>designer?source(sourceUid):editPreview('名称')}><span>{name()}</span><Edit16Regular/><i className="gi-name-hint"/></button>;
@@ -542,9 +662,9 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
 
  const showRow=(u:string)=><div key={u} data-binding={u} className={'gi-match'+(u===current?' is-current':'')}
     onClick={e=>{if(!(e.target as Element).closest('button'))simulate(u)}}>
-    <button aria-label={uiText("设为默认")} title={uiText("设为默认型号")} aria-pressed={def===u} onClick={()=>{simulate(u);change({...cfg,默认:u});}}>{def===u?'★':'☆'}</button>
-    <button data-model={u} aria-pressed={current===u} title={names.info(6,names.forModel(u))} onClick={()=>simulate(u)}><span {...labelData(names.forModel(u),6)}>{cardName(u)}<i className="gi-name-hint"/></span><small data-auto-weight={weight(u)}>{uiText("自动权重")} {weight(u)}</small></button>
-    <div className="gi-row-icon"><Art icon={iconOf(u)}/>{originBadge(u,true)}</div>
+    {waiting.includes(u)?<span/>:<button aria-label={uiText("设为默认")} title={uiText("设为默认型号")} aria-pressed={def===u} onClick={()=>{simulate(u);change({...cfg,默认:u});}}>{def===u?'★':'☆'}</button>}
+    <button data-model={u} aria-pressed={current===u} title={names.info(6,names.forModel(u))} onClick={()=>simulate(u)}><span {...labelData(names.forModel(u),6)}>{cardName(u)}<i className="gi-name-hint"/></span>{waiting.includes(u)?<small data-preview-only>{en?'Preview only · unassigned':'仅预览 · 待关联科技'}</small>:<small data-auto-weight={weight(u)}>{uiText("自动权重")} {weight(u)}</small>}</button>
+    <div className="gi-row-icon">{matchingArt(u)}{originBadge(u,true)}</div>
     <button data-source disabled={dirty||busy} title={dirty?uiText("请先保存配置"):uiText("打开模型管理中的源型号")} onClick={()=>source(u)}>{en?'Edit':'编辑'}<ArrowRight16Regular/></button>
  </div>;
  function simulate(u:string){
@@ -562,7 +682,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
    try{
      if(!deployment)throw Error('当前国家未使用此型号');
      await onSave({...state,deployments:state.deployments.map(item=>item===deployment?{...item,tech_choices:picks}:item)});
-     select(binding);setCard(current);
+     select(binding);setCard(current);tryModel(current);
    }catch(e){setError(String(e));}finally{setMoving(false);}
  }
  const bindingSource={tag,tier,simple,primary:def,ids:data.cardIds,icons,names,
@@ -636,13 +756,13 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
     </Button>
     {sharedPolicy&&<Button size="small" data-clear-names onClick={()=>change({},policyKey,true)}>{en?'Use national settings':'恢复按各国配置'}</Button>}
    </>}
-   {field==='科技档位'&&current&&<label>{uiText("当前型号")}<select value={current} onChange={e=>{setCard(e.target.value);setBinding('')}}>{ids.map(common)}</select></label>}
+   {field==='科技档位'&&candidates.length>0&&<label>{uiText("当前型号")}<select value={current} onChange={e=>{simulate(e.target.value);setBinding('')}}>{!current&&<option value="" disabled>{uiText("选择型号")}</option>}{candidates.map(common)}</select></label>}
    {field==='科技档位'&&<>
      <div className="gi-tier-list">{siblings.map(tierButton)}</div>
      {!!current&&!tier.projectOnly&&<>
-       <label>{uiText("将型号关联到")}<select value={binding||slot} aria-label={uiText("将型号关联到")} onChange={e=>setBinding(e.target.value)}>{siblings.filter(t=>!t.projectOnly).map(t=><option value={t.equipment} key={t.equipment}>{t.year} · has_tech = {t.technology}</option>)}</select></label>
+       <label>{uiText("将型号关联到")}<select value={binding||(waiting.includes(current)?'':slot)} aria-label={uiText("将型号关联到")} onChange={e=>setBinding(e.target.value)}>{waiting.includes(current)&&<option value="" disabled>{en?'Choose a tier':'选择科技档位'}</option>}{siblings.filter(t=>!t.projectOnly).map(t=><option value={t.equipment} key={t.equipment}>{t.year} · has_tech = {t.technology}</option>)}</select></label>
        <small>{uiText("只更新")} {tag} {uiText("在本宿主、该定位下的科技选择。原档位的界面配置留在原处。")}{pin?uiText("当前已指定科技。"):''}</small>
-       <Button disabled={!binding||slot===binding||dirty||busy} onClick={move}>{moving?uiText("正在保存科技关联…"):uiText("保存科技关联")}</Button>
+       <Button disabled={!binding||slot===binding&&!waiting.includes(current)||dirty||busy} onClick={move}>{moving&&<LoadingRing/>}{moving?uiText("正在保存科技关联…"):uiText("保存科技关联")}</Button>
        {dirty&&<small>{uiText("请先保存界面配置。")}</small>}
      </>}
    </>}
@@ -651,15 +771,46 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
    sourceUid?(en?'Open in Model Manager · ':'在模型管理中打开 · ')+cardName(sourceUid):(en?'No linked model':'当前定位没有关联型号');
  // Background follows the base chassis. A main picture belongs to the selected role.
  const theme=baseConfig.blueprintTheme||'host';
+ function background(id:string){
+   const original=id==='vanilla';
+   const resource=original?hostArt.vanillaBackdrop:id==='host'?hostArt.backdrop:undefined;
+   if(resource?.url)return <img className="gi-print-bg" data-art-origin={id} alt="" src={resource.url}/>;
+   if(original&&!hostPending)return <small className="gi-background-missing">{en?'Base game background unavailable':'未找到游戏原版背景'}</small>;
+   return null;
+ }
  const picture=cfg.blueprintPicture||'host';
- const nativePicture=picture==='host'&&hostArt.blueprint?.url;
- const printArt=nativePicture?hostArt.blueprint:picture==='production'?productionArt:
-   picture==='icon'?icon:picture==='host'?productionArt||icon:icons.find(i=>i.icon_uid===picture);
- const printTitle=uiText(picture==='host'?(nativePicture?'宿主蓝图':hostArt.id?'未找到蓝图，使用装备图标':'读取宿主蓝图…'):
-   picture==='icon'?'跟随设计器图标':picture==='production'?'跟随生产图标':printArt?.relative_path||'主图资源缺失');
- const setBlueprint=(keyName:'blueprintTheme'|'blueprintPicture',value:string)=>{
+ const nativePicture=!high?.blueprint&&picture==='host'&&hostArt.blueprint?.url;
+ // Host fallback must never read project icon overrides or the selected model.
+ const contour=!high?.blueprint&&picture==='model-contour';
+ const printArt=high?.blueprint||picture==='high-model'||contour?undefined:
+   picture==='local'?{url:cfg.blueprintImage}:
+   picture==='host'?(nativePicture?hostArt.blueprint:hostArt.production||hostArt.tech):
+   picture==='production'?productionArt:picture==='icon'?(displayIcon?{url:displayIcon}:icon):icons.find(i=>i.icon_uid===picture);
+ const highLabel=en?'Follow high-poly render':'跟随高模渲染';
+ const contourLabel=en?'Auto-rendered icon (outlines)':'图标自动渲染（线框）';
+ const contourSource=cfg.contourModel;
+ const contourHint=contourSource===undefined?(en?'Select again to use the current model for Mod export':'重新选择可指定当前型号用于 Mod 导出'):
+   !contourSource?(en?'Preview only. Select a project model for export.':'仅预览。要导出线框，请选项目型号后重新选择此项。'):
+   !models.has(contourSource)?(en?'Source missing. Select the contour again.':'原型号已失效，请重新选择线框。'):
+   contourSource===uid&&waiting.includes(model)?(en?'Link technology before exporting this blueprint':'请先关联科技档位，再导出此蓝图'):
+   (en?'Mod blueprint · ':'Mod 蓝图 · ')+(models.get(contourSource)?.name_zh||contourSource)+
+   (contourSource===uid?' · 508 × 248':en?' · Select again to use this model':' · 重新选择此项可换成当前型号');
+ const hostTitle=nativePicture?uiText('宿主蓝图'):hostPending?uiText('读取宿主蓝图…'):
+   printArt?(en?'No host blueprint. Showing the original host icon.':'宿主没有蓝图，显示宿主原图标'):
+   (en?'No host artwork available':'宿主未提供蓝图或图标');
+ const printTitle=high?.blueprint?(en?'High-poly preview':'高模预览'):
+   picture==='high-model'?(pinnedPrint?highLabel:(en?'Open Artwork to save a Mod blueprint':'请在主图的高模渲染中保存为 Mod 蓝图')):
+   contour?contourLabel:picture==='local'?(en?'Local image':'本地图片'):picture==='host'?hostTitle:uiText(picture==='icon'?'跟随设计器图标':picture==='production'?'跟随生产图标':printArt?.relative_path||'主图资源缺失');
+ const setBlueprint=(keyName:'blueprintTheme'|'blueprintPicture',value:string,image?:HTMLCanvasElement)=>{
    const backdrop=keyName==='blueprintTheme';
+   if(!backdrop&&high?.blueprint)previewHigh('blueprint');
    const next={...(backdrop?baseConfig:cfg)};
+   const fileKey=backdrop?'blueprintBackground':'blueprintImage';
+   if(image){next[fileKey]=image.toDataURL();value='local'}else delete next[fileKey];
+   if(!backdrop){
+     if(value==='model-contour')next.contourModel=uid||'';
+     else delete next.contourModel;
+   }
    if(value==='host')delete next[keyName];else next[keyName]=value;
    change(next,backdrop?[data.host,tag,base.equipment].join('/'):key,true);
  }
@@ -675,19 +826,19 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
  return <>
  {nav&&createPortal(<div className="gi-nav" inert={moving||locked}>
    <Dropdown className="gi-country-picker" aria-label={uiText("接收国家")} positioning={selectPositioning}
-     selectedOptions={[tag]} value={tag} button={{value:tag,children:<CountryIdentity tag={tag} project={state.project}/>}}
+     selectedOptions={[tag]} value={tag} button={{value:tag,children:<CountryIdentity tag={tag} project={state.project} year={flagYear}/>}}
      listbox={{className:'gi-country-options',style:{maxHeight:320,overflowY:'auto'}}}
      onOptionSelect={(_,d)=>{if(d.optionValue&&d.optionValue!==tag){setTag(d.optionValue);select(slot);search('')}}}>
      {tags.map(t=><Option key={t} data-gi-country={t} value={t} text={countryLabel(t,en?'en':'zh',state.project)}>
-       <CountryIdentity tag={t} project={state.project}/>
+       <CountryIdentity tag={t} project={state.project} year={flagYear}/>
      </Option>)}
    </Dropdown>
    <Input contentBefore={<Search20Regular/>} placeholder={en?"Equipment, year or special project":"装备、年份、型号或特殊项目"} value={filter} onChange={(_,d)=>search(d.value)}/>
    <small>{data.host.toUpperCase()} · {matches.length} / {data.tiers.length} {en?'entries':'个档位'}</small>
-   <TechnologyNavigation state={state} tiers={matches} current={active.equipment} groups={groups} searching={!!filter.trim()} select={id=>{select(id);go(0)}}/>
+   <TechnologyNavigation state={state} tiers={matches} current={active.equipment} groups={listed} searching={!!filter.trim()} select={id=>{select(id);go(0)}}/>
  </div>,nav)}
  <main ref={mainPane} onScroll={e=>{scroll.current[currentView]=e.currentTarget.scrollTop}} className="main gi" data-view-mode={currentView} data-advanced={advanced} data-slot={slot} onClickCapture={e=>{anchor.current=(e.target as Element).closest('button');}} data-project-dirty={dirty} data-project-busy={moving} inert={moving||locked}>
-   <div className="pagehead"><div><Text size={700} weight="semibold">{uiText("游戏界面配置")}</Text><p>{tag}　/　{titleOf(tier)}　/　{tier.year}　·　{ids.length} {uiText("款共享")}</p></div>
+   <div className="pagehead"><div><Text size={700} weight="semibold">{uiText("游戏界面配置")}</Text><p>{tag}　/　{titleOf(tier)}　/　{tier.year}　·　{ids.length} {en&&ids.length===1?'shared model':uiText("款共享")}{waiting.length>0&&(' · '+waiting.length+(en?' awaiting assignment':' 款待关联'))}</p></div>
      <div className="actions">
        <select aria-label={uiText("预览语言")} value={lang} onChange={e=>setLang(e.target.value as 'zh'|'en')}><option value="zh">{uiText("简体中文")}</option><option value="en">English</option></select>
        <Button disabled={!dirty||busy||locked} onClick={()=>{setDraft({});clearTrial();}}>{uiText("撤销未保存")}</Button>
@@ -771,7 +922,7 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
      <div className="gi-caption"><strong>{simple?uiText("创建衍生型"):uiText("装备设计器")}</strong>
      <button data-back-production className="gi-back" onClick={()=>stageTo(1)}>‹ {advanced?(base.projectOnly?'':'has_tech = ')+base.technology:researchText}　/　{productionText} {uiText("· 科研解锁")}</button>
      {affected.length>1&&<label className="gi-roles" title={uiText("源型号的其他部署")}><select aria-label={uiText("型号部署")} value={tag+'/'+slot} onChange={e=>{
-        const [country,id]=e.target.value.split('/');setTag(country);select(id);setCard(current);search('');
+        const [country,id]=e.target.value.split('/');setTag(country);select(id);setCard(current);tryModel(current);search('');
      }}>{affected.map(([country,id])=><option key={country+'/'+id} value={country+'/'+id}>{country} · {id}</option>)}</select></label>}
      <div className="gi-designer-actions">
        <Button data-model-manager={sourceUid||''} appearance="subtle" disabled={!sourceUid||dirty||busy||locked||moving}
@@ -783,35 +934,60 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
      <div className="gi-design-fields">
      <div className="gi-model-heading">{titleButton}{sourceUid&&originBadge(sourceUid)}</div>
      <div className="gi-position-row">
-     {simple&&<button type="button" data-type-name className="gi-subtitle gi-type-name" {...labelData(names.type,4)} onClick={()=>inspect('副标题')}>
-       <span>{subtitle}</span><Edit16Regular/><i className="gi-name-hint"/>
-     </button>}
      {sameTech.length>1&&<label className="gi-roles"><span className="gi-role-choice" {...labelData(names.position,5)}><select aria-label={uiText("当前定位")} value={slot} onChange={e=>switchRole(e.target.value)}>{sameTech.map(t=><option key={t.equipment} value={t.equipment}>{titleOf(t)} · {groups.get(t.equipment)?.length||0} {uiText("款")}</option>)}</select><i className="gi-name-hint"/></span></label>}
      </div>
-     {!simple&&cardIcon}
+     <div className="gi-icon-block">{cardIcon}
+      <small className="gi-icon-source">{iconSource}</small>
+      <ArtworkPicker kind="icon" caption={en?'Edit':'编辑'} label={uiText('编辑图标')}
+       value={direct?icon?.icon_uid:iconChoice===original?'host':pinned?'high-model':'render'}
+       items={[['host',en?'Host':'跟随宿主'],['render',en?'Render again':'重新渲染'],['high-model',en?'High-poly render':'高模渲染'],['import',en?'Import icon':'图标导入']]}
+       choose={chooseIcon} icons={icons} models={models} preview={()=> <Art icon={hostPicture}/>}
+       render={(current,close)=>renderEditor('icon',current,close)}
+       clear={high?.icon||pinned?()=>high?.icon?previewHigh('icon'):pinIcon():undefined}
+       upload={(saving,setSaving,close)=>
+        <IconPanel state={state} model={{...(!importTarget?.pending_family?importTarget:undefined),game_tag:tag,archetype:role,year:tier.year}} busy={saving} setBusy={setSaving}
+          onClose={close} onImported={(snapshot,report)=>{
+           onIconImported(snapshot,report);
+           const imported=snapshot.state.icons.find(i=>i.source_uid===report.source_uid);
+           if(imported)chooseIcon(imported.icon_uid);
+          }}/>}/>
      </div>
-     {deploymentNotice}
+     </div>
+     {waiting.includes(model)?<p className="gi-note">{en?'Preview only. Use Link technology to assign a tier before export.':'仅预览。该型号尚未确定科技档位，可在「关联科技」中指定。'}</p>:deploymentNotice}
      <div className="gi-design-art">
-     {simple&&<div className="gi-hero">{cardIcon}</div>}
-     {!simple&&<section className="gi-blueprint" aria-label={uiText("蓝图预览")}>
+     <section className="gi-blueprint" aria-label={uiText("蓝图预览")}>
        <div className="gi-print-tools">
-         <PrintPicker label={uiText("蓝图背景")} caption={en?'Background':'背景'} value={theme} choose={id=>setBlueprint('blueprintTheme',id)}
-           items={ [['host',en?'Host':'跟随宿主'],['blue',en?'Grid':'蓝图网格'],['graphite',en?'Graphite':'石墨网格'],['plain',en?'Plain':'纯色背景']] }/>
-         <PrintPicker label={uiText("蓝图主图")} caption={en?'Artwork':'主图'} value={picture} choose={id=>setBlueprint('blueprintPicture',id)}
-           items={[['host',en?'Host':'跟随宿主'],['icon',en?'Designer icon':'设计器图标'],['production',en?'Production icon':'生产图标'],
-             ...icons.map((i):[string,string]=>[i.icon_uid,i.game_tag+' · '+i.relative_path.split(/[\\/]/).pop()])]}/>
+         <ArtworkPicker kind="background" label={uiText("蓝图背景")} caption={en?'Background':'背景'} value={theme}
+           choose={(id,image)=>setBlueprint('blueprintTheme',id,image)}
+           preview={id=><div className={'gi-print '+id}> {background(id)}
+             <div className="gi-print-art">{high?.blueprint?<img src={high.blueprint} alt=""/>:pinnedPrint?<HighBlueprint alpha={pinnedPrint.alpha} label={printTitle}/>:printArt?<ResourceArt icon={printArt}/>:contour?<small>{contourLabel}</small>:null}</div>
+           </div>}
+           items={ [['host',en?'Host':'跟随宿主'],['vanilla',en?'Base game':'游戏原版'],['blue',en?'Grid':'蓝图网格'],['graphite',en?'Graphite':'石墨网格'],['plain',en?'Plain':'纯色背景']] }/>
+         <ArtworkPicker kind="blueprint" label={uiText("蓝图主图")} caption={en?'Artwork':'主图'} value={picture}
+           choose={(id,image)=>setBlueprint('blueprintPicture',id,image)} icons={icons} models={models}
+           items={[['host',en?'Host':'跟随宿主'],['high-model',en?'High-poly render':'高模渲染'],['model-contour',contourLabel],
+             ['icon',en?'Designer icon':'设计器图标'],['production',en?'Production icon':'生产图标']]}
+           preview={id=>id==='model-contour'?<span>{contourLabel} · {target?.name_en||hostEntity||'—'}</span>:
+            <Art icon={id==='production'?productionArt:id==='icon'?(displayIcon?{url:displayIcon}:icon):hostArt.blueprint||hostArt.production||hostArt.tech}/>}
+           saved={!!cfg.highBlueprint} render={(current,close)=>renderEditor('blueprint',current,close)}
+           clear={high?.blueprint||pinnedPrint?()=>{
+             if(high?.blueprint)return previewHigh('blueprint');
+             const next={...cfg};delete next.highBlueprint;delete next.blueprintPicture;change(next,key,true);
+           }:undefined}/>
        </div>
        <div className={'gi-print '+theme+(role.includes('ship_hull')?' naval':'')}>
-         {theme==='host'&&hostArt.backdrop?.url&&<img className="gi-print-bg" alt="" src={hostArt.backdrop.url}/>}
-         <div className={'gi-print-art'+(nativePicture?' native':'')} title={printTitle}>
-           {printArt?<Art icon={printArt}/>:<small>{printTitle}</small>}
+         {theme==='local'&&baseConfig.blueprintBackground&&<img className="gi-print-bg" alt="" src={baseConfig.blueprintBackground}/>}
+         {background(theme)}
+         <div ref={contour&&modelResource?setContourTarget:null} className={'gi-print-art'+(nativePicture?' native':'')} title={printTitle}>
+           {high?.blueprint?<img data-high-image="blueprint" data-model-contour src={high.blueprint} alt={printTitle}/>:pinnedPrint?<HighBlueprint alpha={pinnedPrint.alpha} label={printTitle}/>:contour?(modelResource?null:<small>{en?'No model selected':'暂无可用模型'}</small>):printArt?<ResourceArt icon={printArt}/>:<small>{!advanced&&picture==='host'&&hostPending&&<LoadingRing/>} {printTitle}</small>}
          </div>
          <button data-blueprint data-type-name {...labelData(names.type,4)} title={names.info(4)} onClick={()=>inspect('副标题')}><span>{subtitle}</span><Edit16Regular/><i className="gi-name-hint"/></button>
        </div>
-       {(advanced||picture==='host'&&hostArt.id&&!nativePicture||!printArt&&hostArt.id)&&<small className="gi-print-info">
-         {printTitle}{advanced&&' · '+[theme==='host'?hostArt.backdrop?.key:theme,printArt?.key||printArt?.icon_uid,'项目预览'].filter(Boolean).join(' · ')}
+       {contour&&<small className="gi-print-info" data-contour-source={contourSource}>{contourHint}</small>}
+       {!contour&&(advanced||picture==='host'&&!high?.blueprint&&!nativePicture&&printArt)&&<small className="gi-print-info">
+         {picture==='host'&&hostPending&&<LoadingRing/>} {printTitle}{advanced&&' · '+[theme==='host'?hostArt.backdrop?.key:theme,printArt?.key||printArt?.icon_uid,'项目预览'].filter(Boolean).join(' · ')}
        </small>}
-     </section>}
+     </section>
      </div>
    </section>
    <div className="card gi-right">
@@ -821,9 +997,10 @@ export default function GameInterface({state,selected,onSave,busy,openSource,jum
      <div className="gi-caption">{en?'Model matching':'型号匹配'} <button onClick={()=>inspect('默认型号')}>{uiText("默认型号 ·")} {def?cardName(def):uiText("未指定")}</button></div>
      {pool.length>0&&<small>{uiText("此处显示当前分配，继承和动态范围合并后的权重见导出检查。")}</small>}
      {!!overflow&&<small role="alert">{overflow} · {uiText("同年代型号超过 100 款，请拆分装备或调整分配")}</small>}
-     {pool.length?<div className="gi-table">
-       <div className="gi-columns"><span>{uiText("默认")}</span><span>{uiText("型号名称")}</span><span>{uiText("图标")}</span><span>{uiText("模型管理")}</span></div>
+     {pool.length||waiting.length?<div className="gi-table">
+       <div className="gi-columns"><span>{uiText("默认")}</span><span>{uiText("型号名称")}</span><span>{uiText("图标")}</span><span data-short={uiText('编辑')}>{uiText("模型管理")}</span></div>
        {pool.map(showRow)}
+       {waiting.map(showRow)}
      </div>:<small>{uiText("当前定位暂无部署，沿用宿主。不会借用同底盘其他定位的型号。")}</small>}
      {dirty&&<small>{uiText("保存配置后可打开源型号。")}</small>}
      {cfg.默认&&!ids.includes(cfg.默认)&&<p role="alert">{uiText("原默认型号已移出，请重设默认型号。")}</p>}

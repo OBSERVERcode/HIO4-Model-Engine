@@ -48,7 +48,10 @@ def export_state(state, destination, options):
         plan = appearance.compile_input(source / 'equipment.txt', allow_cross=True)
         bindings = json.loads((source / 'bindings.json').read_text('utf8'))
         model_first(plan, bindings, state)
-        textures = separate_textures(plan['跨国'], bindings, roots)
+        generated = source/'mod'/key
+        textures = separate_textures(plan['跨国'], bindings, [*roots,generated])
+        for image in (generated/'gfx/interface/equipmentdesigner/mmp_auto').glob('*.dds'):
+            textures[image.relative_to(generated).as_posix()]=image
         if not plan['跨国']['deployments']:
             raise ValueError('没有 026 联动卡')
         production = production_icons_026b2.choices(state['project'],plan['跨国'],roots)
@@ -81,9 +84,9 @@ def export_state(state, destination, options):
         # Retain skipped rows and deliberate native warnings from the manager.
         promoted = {(r['uid'],r['equipment']) for r in bindings
                     if r['export_mode']=='managed' and r['icon_issue']}
-        with (source / '异常清单.csv').open(encoding='utf-8-sig', newline='') as f:
+        with (source / 'issues.csv').open(encoding='utf-8-sig', newline='') as f:
             issues = list(csv.reader(f))
-        with (stage / '异常清单.csv').open('w', encoding='utf-8-sig', newline='') as f:
+        with (stage / 'issues.csv').open('w', encoding='utf-8-sig', newline='') as f:
             writer = csv.writer(f)
             for issue in issues:
                 if issue[-1] == '原生模型和图标，停用名称联动':
@@ -91,10 +94,14 @@ def export_state(state, destination, options):
                 if issue[-1] == '仅导出模型' and (issue[2],issue[4]) in promoted:
                     issue[-1] = '保留模型和名称，图标沿用游戏'
                 writer.writerow(issue)
+        from designer_blueprints import export_blueprints
+        blueprint_info={}
+        export_blueprints(stage,mod,state['project'],bindings,blueprint_info)
         finish_export(stage, destination)
     warnings = [f'{len(promoted)} 条分配保留模型和名称，缺失图标沿用游戏。详见异常清单。'] if promoted else []
     return dict(path=str(destination),enhanced=True,preview=False,scope='project',installer=False,
-                dependencies=result['dependencies'],selection=counts,warnings=warnings)
+                dependencies=result['dependencies'],selection=counts,warnings=warnings+blueprint_info.get('warnings',[]),
+                blueprints=blueprint_info.get('blueprints',0))
 
 
 def publish(state, folder, options, preview):

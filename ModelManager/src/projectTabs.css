@@ -53,16 +53,29 @@
 
 .project-nav{flex-direction:column}
 .window-titlebar .title-logo{flex:none;margin-left:2px;user-select:none}
-.window-titlebar :is(.sidebar-toggle,.quick-save).fui-Button{color:var(--colorNeutralForeground3);padding:0}
-.window-titlebar :is(.sidebar-toggle,.quick-save).fui-Button:hover{color:var(--colorNeutralForeground1)}
+.window-titlebar :is(.sidebar-toggle,.quick-save,.quick-refresh).fui-Button{color:var(--colorNeutralForeground3);padding:0}
+.window-titlebar :is(.sidebar-toggle,.quick-save,.quick-refresh).fui-Button:hover{color:var(--colorNeutralForeground1)}
 .shell{--pane-action-size:14px}
-.window-titlebar :is(.sidebar-toggle,.quick-save) svg{display:block;width:var(--pane-action-size);height:var(--pane-action-size);fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
+.window-titlebar :is(.sidebar-toggle,.quick-save,.quick-refresh) svg{display:block;width:var(--pane-action-size);height:var(--pane-action-size);fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round}
 .sidebar-panels{display:flex;flex:1;min-height:0;overflow:hidden}
 
-.window-titlebar .quick-save.fui-Button{margin-left:-8px}
+.window-titlebar :is(.quick-save,.quick-refresh).fui-Button{margin-left:-8px}
 
 @media(max-width:960px){
  .window-titlebar .project-strip{margin-right:14px}
 }
 
 .project-tab .unsaved-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--colorBrandForeground1)}
+
+.fui-DialogSurface.knowledge-view{width:min(900px,94vw);max-width:94vw}
+.knowledge-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.knowledge-bar .fui-Input,.knowledge-bar>span:first-child:not(.fui-Select){flex:1;min-width:160px}
+.knowledge-results{height:min(49vh,530px);overflow:auto;scrollbar-gutter:stable;border-block:1px solid var(--colorNeutralStroke2)}
+.knowledge-results details{border-bottom:1px solid var(--colorNeutralStroke2);overflow-wrap:anywhere}
+.knowledge-results summary{cursor:pointer;padding:9px 8px}
+.knowledge-results summary:hover,.knowledge-results details[open]{background:var(--colorNeutralBackground2)}
+.knowledge-results small{display:block;margin-left:15px;color:var(--colorNeutralForeground2);font-size:12px}
+.knowledge-results pre,.knowledge-path{user-select:text;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;padding:0 12px}
+
+.document-warning{position:fixed;z-index:1000;top:48px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:6px;color:#573500;background:#fff4ce;box-shadow:0 2px 8px #0002;max-width:85vw}
+.document-warning button{flex:none}

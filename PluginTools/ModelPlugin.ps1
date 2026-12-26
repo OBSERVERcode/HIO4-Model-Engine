@@ -4,7 +4,7 @@ $ErrorActionPreference='Stop'
 Set-StrictMode -Version Latest
 $exeHash='D4584FDAF6593CA08696715C8FB773A87BDE28727C92B6B7F796C9B01AAB16FE'
 $loaderHash='8A450EEE6CC76A43848689F18A22ABFDFCCC53D0BD2F5AA7CFE6E2122E1784F0'
-$legacyHash='98A696251A5811950FB916C37FBFE1E5E53DB2630BD09D5FED292D7859D2B46A'
+$legacyHash='67979E08F9712712038127F9882BBF8839673C21106EFA975F97362D6A8A2C76'
 $previousBuild='3CA279A898FB5290EE2B93D25317C9148E8B52BB16AC63D8D5B36848D2A01924'
 $older=@($previousBuild,'236E5F0693E8BDB58A45C51DD6057873B7FA945DC5A88380C62C57AC0BD609A9',
  '155e9ce640007ec513a3d33c42cee92cc25da7ce8389165547041554d78fa6fa',
@@ -72,25 +72,27 @@ function Invoke-ModelSetup {
     # Never accept that installer as an upgrade for a multi-work installation.
     $legacy=$LegacyPayload.IsPresent
     if ($legacy -and $sourceTree) {throw (Get-SetupText '仅旧版单作品工具可选用旧插件。' "Only legacy single-mod tools may select the old plugin.")}
-    $modelHash='8A89D25B36B70F51C1A9C67342879B4EA736697BF2FB74B6DAF3EAB453A475A6'
-    $version='0.9.27 F3 (F4)'
+    $modelHash='D429C08BFECD8BD7A6F5E666013AC36A68F8A41F12138A34DBE4938522AA69EB'
+    $version='0.9.27 F3.1 (F4)'
     Write-Host 'HIO4 Model Plugin'
-    $known=@($previousBuild)
+    $known=@($previousBuild,'98A696251A5811950FB916C37FBFE1E5E53DB2630BD09D5FED292D7859D2B46A')
     if ($legacy) {
         $modelHash=$legacyHash
-        $version='0.9.27 (legacy)'
+        $version='0.9.27.1 (legacy)'
+        $older=$script:older+$known
     } else {
         $known+=@($legacyHash,
+            '8A89D25B36B70F51C1A9C67342879B4EA736697BF2FB74B6DAF3EAB453A475A6',
             'B1A67D07AB8EC3491F51AD2FCFD71CCC7049755D6F95EB63BEFE70A3CA45F20F',
             '0F70227C72417B375A38E3D8042238DAC39DAD332A8DD01909DBAEB9501FA41A')
         $older=$script:older+$known+@('73A483F7C9955390844F8B6AD4D59C994A79BE07637658549639EB49BEF803C8')
     }
     if ($DevelopmentF5) {
         if (!$sourceTree -or $legacy) {throw (Get-SetupText 'F5 仅用于开发源码目录。' "F5 requires the development source tree.")}
-        $older+=@($modelHash)
-        $known+=@($modelHash)
-        $modelHash='3F173629AA8980D9B18C73B1E914F11945DA9146F4CBC951AB1799C5E4ECBA0E'
-        $version='0.9.27 F5'
+        $older+=@($modelHash,'3F173629AA8980D9B18C73B1E914F11945DA9146F4CBC951AB1799C5E4ECBA0E')
+        $known+=@($modelHash,'3F173629AA8980D9B18C73B1E914F11945DA9146F4CBC951AB1799C5E4ECBA0E')
+        $modelHash='FC08174807C6A41F9AB9605643C312A7BC1201E2EF392BF253F09B9E3524A0AE'
+        $version='0.9.27 F5.1'
     }
     $known+=@($modelHash)
     $preview=$Target -eq 'check'
@@ -207,8 +209,8 @@ function Invoke-ModelSetup {
     if ($sourceTree) {
         $root=Split-Path (Split-Path $PSScriptRoot)
         $loaderSrc=Join-Path (Split-Path $root) 'HOI4-Perf-Accelerator-main\release\version.dll'
-        $modelSrc=Join-Path $root 'local\Offline027F\F3\build1\hio4_names.dll'
-        if ($DevelopmentF5) {$modelSrc=Join-Path $root 'local\Offline027F\F5\build1\hio4_names.dll'}
+        $modelSrc=Join-Path $root 'local\Offline027F\F3\hoi4-v1\hio4_names.dll'
+        if ($DevelopmentF5) {$modelSrc=Join-Path $root 'local\Offline027F\F5\hoi4-v1\hio4_names.dll'}
     } else {
         $loaderSrc=Join-Path $PSScriptRoot 'version.dll'
         $payload=if ($legacy) {'hio4_names.dll'} else {'hio4_model_plugin.dll'}
@@ -220,11 +222,13 @@ function Invoke-ModelSetup {
     if ($preview) {return}
     [void][IO.Directory]::CreateDirectory($data)
     [void][IO.Directory]::CreateDirectory($plugins)
+    $createdBackup=$false
     if (!$tracked) {
         if ($before -in $older) {
             $existing=Read-Digest $backup
             if ($existing -notin @('absent',$before)) {throw (Get-SetupText '已有备份异常。' "The existing backup is invalid.")}
             Set-VerifiedFile $backup $existing $model $before
+            $createdBackup=$existing -eq 'absent'
         }
         $json=@{previousLegacyName=$restoreOld;game=$game;installed=$modelHash;previous=$before;addedLoader=$added} | ConvertTo-Json
         $draft=$receipt+'.'+[guid]::NewGuid()
@@ -247,6 +251,10 @@ function Invoke-ModelSetup {
         if ($l -eq 'absent' -and (Read-Digest $loader) -eq $loaderHash) {Set-VerifiedFile $loader $loaderHash $null 'absent'}
         if (!$tracked -and (Read-Digest $model) -eq $before -and (Read-Digest $loader) -eq $l) {
             [IO.File]::Delete($receipt)
+            # Only discard our own new copy after both live files are restored.
+            if ($createdBackup -and (Read-Digest $backup) -eq $before) {
+                Set-VerifiedFile $backup $before $null 'absent'
+            }
         }
         throw
     }

@@ -99,7 +99,7 @@ DWORD WINAPI start(void*) {
         workshopRoot=game.parent_path().parent_path()/"workshop/content/394360";
     }catch(...){return 0;}
     logPath=home/"hio4_names.log";
-    logLine("HIO4 model names 0.9.27-F5+12021 | loaded");
+    logLine("HIO4 model names 0.9.27-F5.1+12021 | loaded");
     if(!exactBuild(file)){ logLine("disabled | unknown game build"); return 0; }
     auto base=reinterpret_cast<unsigned char*>(GetModuleHandleW(nullptr));
     // CEquipmentModelListItem receives name, model identifier and priority separately.
@@ -129,14 +129,14 @@ DWORD WINAPI start(void*) {
     logLine("ready | equipment model labels | native order");
     const bool ready=button::attach(base);
     logLine(ready && button::division::attachPicker(base) ? "ready | division picker B-2f" : "disabled | division picker");
-    logLine(ready?"ready | ordinary model + default icon, production subtitle, default checkbox 0.9.27-F5+12021":"disabled | upgrade adapter, labels still active");
+    logLine(ready?"ready | ordinary model + default icon, production subtitle, default checkbox 0.9.27-F5.1+12021":"disabled | upgrade adapter, labels still active");
     const bool matchReady=ready && button::attachMatch(base);
-    logLine(matchReady?"ready | designer equipment match + localized icon names 0.9.27-F5+12021":"disabled | designer equipment match");
+    logLine(matchReady?"ready | designer equipment match + localized icon names 0.9.27-F5.1+12021":"disabled | designer equipment match");
     const bool links=matchReady && button::bridge::install();
-    logLine(links?"ready | model to icon 0.9.27-F5+12021":"disabled | model to icon");
-    logLine(links && button::bridge::installNames()?"ready | draft name policy 0.9.27-F5+12021":"disabled | draft name policy");
-    logLine(links && button::bridge::installViews()?"ready | stage previews 0.9.27-F5+12021":"disabled | stage previews");
-    logLine(links && button::bridge::installOrdinary()?"ready | ordinary live preview and save 0.9.27-F5+12021":"disabled | ordinary live preview and save");
+    logLine(links?"ready | model to icon 0.9.27-F5.1+12021":"disabled | model to icon");
+    logLine(links && button::bridge::installNames()?"ready | draft name policy 0.9.27-F5.1+12021":"disabled | draft name policy");
+    logLine(links && button::bridge::installViews()?"ready | stage previews 0.9.27-F5.1+12021":"disabled | stage previews");
+    logLine(links && button::bridge::installOrdinary()?"ready | ordinary live preview and save 0.9.27-F5.1+12021":"disabled | ordinary live preview and save");
     logLine(links && button::bridge::installRefresh()?"ready | C2 after designer refresh":"disabled | C2 end refresh");
     return 0;
 }

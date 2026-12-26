@@ -1,4 +1,5 @@
 import {deflateSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
 
 function color565(value) {
   const r=(value>>11)&31,g=(value>>5)&63,b=value&31;
@@ -25,7 +26,32 @@ function png(width,height,rgba) {
   for(let y=0;y<height;y++)rgba.copy(raw,y*(1+width*4)+1,y*width*4,(y+1)*width*4);
   return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
 }
+// Image content is the cache key. A replaced DDS at the same path must change
+// immediately, even if its length and modification time are unchanged.
+const decoded=new Map();
+const limit=48*1024*1024;
+let used=0;
 export function ddsToPng(bytes) {
+  const key=createHash('sha256').update(bytes).digest('hex');
+  const hit=decoded.get(key);
+  if(hit){
+    decoded.delete(key);
+    decoded.set(key,hit);
+    return hit;
+  }
+  const value=decode(bytes);
+  if(value.length<=limit){
+    while(used+value.length>limit||decoded.size>=512){
+      const oldest=decoded.keys().next().value;
+      used-=decoded.get(oldest).length;
+      decoded.delete(oldest);
+    }
+    decoded.set(key,value);
+    used+=value.length;
+  }
+  return value;
+}
+function decode(bytes) {
   if(bytes.length<128||bytes.toString('ascii',0,4)!=='DDS ')throw Error('图标不是有效 DDS');
   const height=bytes.readUInt32LE(12),width=bytes.readUInt32LE(16);
   if(!width||!height||width>4096||height>4096)throw Error('DDS 图标尺寸无效');
@@ -36,7 +62,11 @@ export function ddsToPng(bytes) {
     const bgra=r===0xff0000 && b===0xff;
     if(g!==0xff00 || !(bgra || (r===0xff && b===0xff0000)) ||
         ((flags&1) && a!==0xff000000))throw Error('不支持该 DDS 通道掩码');
-    const pitch=(bytes.readUInt32LE(8)&8)?bytes.readUInt32LE(20):width*4;
+    const declared=(bytes.readUInt32LE(8)&8)?bytes.readUInt32LE(20):width*4;
+    // Some single-level icons store total pixel bytes in dwPitchOrLinearSize
+    // with DDSD_PITCH set. Accept only an exact, tightly packed payload.
+    const pitch=declared===width*height*4 && bytes.length===128+declared &&
+      bytes.readUInt32LE(28)<=1 ? width*4 : declared;
     if(pitch<width*4 || bytes.length<128+pitch*height)throw Error('DDS 图标数据不完整');
     const rgba=Buffer.alloc(width*height*4);
     for(let y=0;y<height;y++)for(let x=0;x<width;x++){

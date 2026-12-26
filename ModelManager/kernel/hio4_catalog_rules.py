@@ -20,10 +20,16 @@ def start(row):
 def series_key(f):
     return canonical(f.get('series_name') or f.get('name_en') or f.get('name_zh'))
 
-def merge_families(state):
-    """Combine exact family identities without deleting any model or source."""
+def family_names(f):
+    label = (f.get('series_family_label') or '').strip() or f.get('name_en') or f.get('name_zh')
+    return series_key(f), canonical(label)
+
+
+def merge_families(state, touched=None, preferred=()):
+    """Merge only equal IV + V paths, retaining every distinct model and binding."""
     from hio4_tier_plan import project_plan,identity
     from hio4_host_profiles import host
+    from hio4_family_sync import family_scope
     members=defaultdict(list)
     targets=defaultdict(set)
     for d in state.get('deployments',[]):
@@ -33,35 +39,39 @@ def merge_families(state):
     for f in state['families']:
         fid=f['family_uid']
         group=members[fid]
-        if f.get('deleted') or not group or any(m.get('deleted') for m in group):continue
-        bases=[m for m in group if m.get('is_base')]
+        if f.get('deleted') or not f.get('country_uid'):continue
+        bases=[m for m in group if m.get('is_base') and not m.get('deleted')]
         if len(bases)!=1:continue
         base=bases[0]
-        code=canonical(base.get('name_en') or base.get('name_zh'))
-        role=base.get('reality_role') or f.get('reality_role')
-        rid=base.get('route_uid')
-        # Ambiguous labels and unclassified drafts are not evidence of identity.
-        if not code or not role or not rid or not f.get('country_uid') or not any(c.isdigit() for c in code):continue
-        key=(f['country_uid'],base.get('recipient_tag'),frozenset(targets[base['model_uid']]),
-             role,rid,frozenset(base.get('route_uids') or []),f.get('major_class'),f.get('subrange'),
-             series_key(f),canonical(f.get('series_family_label')),code)
-        groups[key].append((f,base))
+        scope=family_scope(f,base)
+        names=family_names(f)
+        if not all(names):continue
+        # Unclassified drafts must have explicit labels to be combined automatically.
+        if not scope[1][1] and not (f.get('manual_series') and f.get('series_family_label')):continue
+        if any(family_scope(f,m)!=scope for m in group if not m.get('deleted')):continue
+        groups[scope,names].append((f,base))
     moves={}
     plan=None
     routes={r['route_uid']:r.get('archetype') for r in state['routes']}
     for candidates in groups.values():
         if len(candidates)<2:continue
-        if sum(len(members[f['family_uid']]) for f,b in candidates)>10:continue
-        candidates.sort(key=lambda pair:(not pair[1].get('preferred_default'),start(pair[1]),
+        if touched is not None and not any(f['family_uid'] in touched for f,b in candidates):continue
+        if state['project'].get('export_mode')!='plugin' and sum(
+                not m.get('deleted') and m.get('numbering_member',True)
+                for f,b in candidates for m in members[f['family_uid']])>10:continue
+        candidates.sort(key=lambda pair:(pair[0]['family_uid'] not in preferred,
+                                        pair[0]['family_uid'] in (touched or ()),
+                                        not pair[1].get('preferred_default'),start(pair[1]),
                                         pair[0]['family_uid']))
         winner,base=candidates[0]
         for f,other in candidates[1:]:
             old=f['family_uid']
             # Preserve independent defaults at their own technology even after
             # changing the family base. Explicit user pins always take priority.
-            if plan is None:plan=project_plan(state)
+            if plan is None:plan=project_plan(state) if targets else {}
             pins=[]
             for m in members[old]:
+                if m.get('deleted'):continue
                 role=routes.get(m.get('route_uid'))
                 for tag in targets[m['model_uid']]:
                     tier=plan.get((m['model_uid'],tag,role),{})

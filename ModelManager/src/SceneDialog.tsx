@@ -1,3 +1,5 @@
+import {uiLanguage} from './i18n';
+import {useIllustratedImport} from './illustratedImport';
 import {t as uiText} from './i18n';
 import {useEffect,useState} from 'react';
 import {Button,DialogContent,DialogActions,Field,Input,Spinner} from '@fluentui/react-components';
@@ -20,6 +22,7 @@ function suggested(role:string,parent?:Row){
 }
 export default function SceneDialog({model,snapshot,revision,onClose,onImported,busy,setBusy,active,transfer,consume}:ImportPane&{transfer?:Row;consume:()=>void}){
  const bridge=useProjectBridge();
+ const illustrated=useIllustratedImport();
  const [parts,setParts]=useState<Row[]>(()=>model.source_recipe?.scene?.parts||[empty('body',-1)]);
  const [index,select]=useState(0),[mode,setMode]=useState('file'),[folder,setFolder]=useState('');
  const [meshes,setMeshes]=useState<string[]>([]),[error,setError]=useState('');
@@ -74,30 +77,32 @@ export default function SceneDialog({model,snapshot,revision,onClose,onImported,
  async function save(){
    setBusy(true);setError('');
    try{
-     const r=await bridge<{snapshot:Snapshot;report:Row}>('scene_save',{revision,model_uid:model.model_uid,scene:{parts}});
+     const r=await illustrated.run('scene_save',{revision,model_uid:model.model_uid,scene:{parts}});
      onImported(r.snapshot,r.report);onClose();
    }catch(e){setError(String(e));}finally{setBusy(false);}
  }
+ const canPreview=active&&parts.every(p=>p.materials.length&&(!p.anchor||parts[p.parent]?.anchors.includes(p.anchor)));
  useEffect(()=>{
-   if(!active||!parts.every(p=>p.materials.length&&(!p.anchor||parts[p.parent]?.anchors.includes(p.anchor))))return;
+   if(!canPreview)return;
    const id=setTimeout(()=>preview({bind_pose:bindPose,parts:parts.map(p=>({...p,animations:p.animations.filter((a:Row)=>a.state&&a.file)}))}),350);
    return ()=>clearTimeout(id);
- },[active,parts,bindPose]);
+ },[canPreview,parts,bindPose]);
  const name=(i:number)=>(i+1)+' · '+uiText(roles[parts[i].role])+' '+(parts[i].label||basename(parts[i].mesh)||uiText('待选择'));
  const updateClip=(n:number,value:Row)=>patch({animations:part.animations.map((a:Row,i:number)=>n===i?{...a,...value}:a)});
  return <>
    <DialogContent>
-    <fieldset disabled={busy} className="scene-layout">
+    <fieldset disabled={busy} className="scene-layout scene-sources">
+      <div className="mode-segments import-sources">{[['file','逐项选文件'],['folder','整个文件夹'],['model','已有型号']].map(([key,label])=><button key={key} aria-pressed={mode===key} className={mode===key?'active':''} onClick={()=>setMode(key)}>{key==='file'&&uiLanguage()==='en'?'Select files':uiText(label)}</button>)}</div>
      <div className="scene-left">
       <div className="mode-segments">{parts.map((p,i)=><button key={i} title={p.mesh} className={i===index?'active':''} onClick={()=>focus(i)}>{name(i)}</button>)}</div>
       <div className="scene-row">{['crew','weapon','extra'].map(role=><Button key={role} disabled={!part.mesh||parts.length>=24} onClick={()=>add(role)}>＋ {uiText(roles[role])}</Button>)}
        {index>0&&<Button disabled={parts.some(p=>p.parent===index)} onClick={remove}>{uiText("移除部件")}</Button>}
       </div>
-      <div className="mode-segments">{[['file','逐项选文件'],['folder','整个文件夹'],['model','已有型号']].map(([key,label])=><button key={key} className={mode===key?'active':''} onClick={()=>setMode(key)}>{uiText(label)}</button>)}</div>
+
       {mode==='model'?<>
        <Field label={uiText("选择来源型号")}><select value={source} onChange={e=>setSource(e.target.value)}>
         <option value="">{uiText("选择带有网格来源的型号")}</option>
-        {snapshot.state.models.filter(m=>!m.deleted&&m.source_recipe).map(m=><option key={m.model_uid} value={m.model_uid}>{m.name_zh||m.name_en} · {m.source_entity}</option>)}
+        {snapshot.state.models.filter(m=>!m.deleted&&m.source_recipe).map(m=><option key={m.model_uid} value={m.model_uid}>{uiLanguage()==='en'?m.name_en||m.name_zh:m.name_zh||m.name_en} · {m.source_entity}</option>)}
        </select></Field>
        <Button disabled={!source} onClick={()=>inspect({from_uid:source})}>{uiText("读取外观副本")}</Button>
        <small>{uiText("单独的主体可载入完整自建组合。作为部件导入时只取主网格和材质。原有声明的挂件需重新配置。")}</small>
@@ -139,7 +144,7 @@ export default function SceneDialog({model,snapshot,revision,onClose,onImported,
        {!image&&hasIdle&&<Button size="small" data-bind-pose aria-pressed={bindPose} onClick={()=>{preview(undefined);setBindPose(!bindPose);}}>{t(bindPose?'返回待机首帧':'查看绑定姿势')}</Button>}
        {image&&part.materials.length>0&&<Button size="small" onClick={()=>show(undefined)}>{uiText("返回组合")}</Button>}</div>
       {active&&image?<TextureImage {...image}/>:active&&draft?<AssetPreview state={snapshot.state} model={model} draft={draft}/>:
-       <div className="scene-placeholder">{part.materials.length?'正在更新预览，请检查各部件网格与挂点。':'选择 .mesh、文件夹或已有型号。也可以先导入贴图，点击缩略图查看原图。'}</div>}
+       <div className="scene-placeholder">{canPreview?<Spinner size="tiny" label={uiText("正在读取模型…")}/>:part.materials.length?uiText('请检查各部件网格与挂点。'):uiLanguage()==='en'?'Select a .mesh, folder or existing model. Select a texture thumbnail to inspect it.':'选择 .mesh、文件夹或已有型号。也可以先导入贴图，点击缩略图查看原图。'}</div>}
       {waiting&&<small role="status">{uiText("预选贴图尚未绑定，请选中对应部件和材质槽后应用。")}</small>}
       {!!missing&&<small role="status">{uiText("组合缺少")} {missing} {uiText("项必填贴图，补齐后可保存。")}</small>}
       <small>{uiText("拖动旋转，滚轮缩放。先选车体再加乘员，选中乘员后加武器。没有合适的挂点时，请用自由坐标调整位置。")}</small>

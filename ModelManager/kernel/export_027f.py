@@ -18,10 +18,17 @@ from local_mod import identity
 from utt_stages import native_production_title, textures as tech_texture
 
 
-def numbered(files, plan, key, defaults, platform_icon):
+def numbered(files, plan, key, defaults, platform_icon, *, stems=None, prefix=None):
     """Names are independent of playset order. Keep the B-2f parser's key shapes."""
-    def digest(name):
-        return sha256((key + '/' + name).encode()).hexdigest()[:16]
+    from semantic_assets import Names, clean
+    stems=stems or {}
+    names=Names()
+    inherited={}
+    def inherited_alias(match):
+        old=match[0]
+        if old not in inherited:
+            inherited[old]=names.take(clean(match[1]),head=(prefix or 'MMP')+'_',budget=166)
+        return 'H4F_'+inherited[old]
 
     codes, models = {}, {}
     safe = defaultdict(set)
@@ -30,8 +37,10 @@ def numbered(files, plan, key, defaults, platform_icon):
         model = data['models'][row['model']]
         eq = row['equipment']
         old = f"H4X_{model['origin']}_{row['model']}_{eq}"
-        code = f"H4X_{key[3:]}_{digest(old)}_{eq}"
-        codes[old] = code
+        if old not in codes:
+            stem=stems.get(row['model']) or clean(model['entity'].removesuffix('_entity')) or 'Model'
+            codes[old]=names.take(stem,head='H4X_'+key[3:]+'_',tail='_'+eq,budget=169)
+        code = codes[old]
         alias = 'H4M_' + code + '_entity'
         if len(alias) > 180:
             raise ValueError('实体标识过长 ' + eq)
@@ -49,8 +58,7 @@ def numbered(files, plan, key, defaults, platform_icon):
         rel = rel.replace('h4_cross', key)
         content = re.sub(r'^ H4_CROSS_26:.*\n', '', content, flags=re.M)
         content = re.sub(r'H4X_\w+?(?=_entity\b|:)', lambda m: codes.get(m[0], m[0]), content)
-        content = re.sub(r'(H4F_\w+_)([a-f0-9]{16})(?=_entity\b)',
-                         lambda m: m[1]+digest(m[0]), content)
+        content = re.sub(r'H4F_(\w+)_([a-f0-9]{16})(?=_entity\b)', inherited_alias, content)
         result[rel] = content.replace('h4_b2_air/', key + '/')
     stamp, *owners = result['hio4/owners.tsv'].splitlines()
     if defaults:
@@ -77,7 +85,7 @@ def numbered(files, plan, key, defaults, platform_icon):
 
 def read_issues(src):
     # cross_export only creates this optional file when there are issues.
-    path = src/'异常清单.csv'
+    path = src/'issues.csv'
     if not path.exists():
         return [['来源国','名称','型号 UID','实体','装备','分配条件','原图标','原因','处理']]
     with path.open(encoding='utf-8-sig',newline='') as f:
@@ -86,7 +94,7 @@ def read_issues(src):
 
 def publish(state, folder, options, preview):
     if options['scope'] != 'project' or options['installer']:
-        raise ValueError('0.9.27 F3 需要整个项目，开发阶段请关闭附带安装工具')
+        raise ValueError('0.9.27 F3.1 需要整个项目，开发阶段请关闭附带安装工具')
     project = state['project']
     key = identity(project)
     controls = project.get('plugin_controls', {})
@@ -144,11 +152,15 @@ def publish(state, folder, options, preview):
         if tiers_filter is not None:
             counts['scoped_equipment']=len(tiers_filter['eligible'])
             (stage/'filter_tiers.json').write_text(json.dumps(tiers_filter,ensure_ascii=False,indent=2),'utf8')
-            result['warnings'].append('分档与 II 级分类屏蔽需要 0.9.27 F5 插件。旧版保留候选，不执行本作品的分档屏蔽。')
+            result['warnings'].append('分档与 II 级分类屏蔽需要 0.9.27 F5.1 插件。F3.1 保留候选，不执行本作品的分档屏蔽。')
         split_assets(files, sources)
         inherited_icons(files, bindings)
         ordinary_checkbox(files, roots)
-        files, stamp, models = numbered(files, plan, key, defaults, platform_icon)
+        from semantic_assets import card_stems
+        from owned_assets import namespace
+        prefix=namespace(project)
+        files, stamp, models = numbered(files, plan, key, defaults, platform_icon,
+                                       stems=card_stems(state,bindings),prefix=prefix)
         # Stage-only DDS files also need ownership checks, but never extra designer cards.
         from independent_assets import digest
         paths = [c['path'] for c in production if c['status']=='add']
@@ -192,17 +204,19 @@ def publish(state, folder, options, preview):
         result['warnings'].extend(result['assets']['name_audit']['warnings'])
         if n:=result['assets']['name_audit']['material_review']:
             result['warnings'].append(f'{n} 处依赖网格的内嵌材质不在同目录，需实机复核。详见 resource_map.json 的 material_review。')
+        from designer_blueprints import export_blueprints
+        export_blueprints(stage,mod,project,bindings,result)
         snapshots(stage,state,bindings,options)
         delivery(stage,mod,options)
         if options['instructions']:
-            version='F5' if tiers_filter is not None else 'F3'
-            (stage/'安装说明.txt').write_text('仅上传 mod/'+key+'。国家池可单独使用。增强功能需另装 0.9.27 '+version+' 通用插件，所有作品共用。依赖作品先启用。','utf-8-sig')
+            version='F5.1' if tiers_filter is not None else 'F3.1'
+            (stage/'installation.txt').write_text('仅上传 mod/'+key+'。国家池可单独使用。增强功能需另装 0.9.27 '+version+' 通用插件，所有作品共用。依赖作品先启用。','utf-8-sig')
         for name,data in [('appearance',plan),('bindings',bindings),('selection',counts),
                           ('production_icons',production),('platform_icons',platforms)]:
             (stage/(name+'.json')).write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
         shutil.copyfile(src/'equipment.txt',stage/'equipment.txt')
         issues = read_issues(src)
-        with (stage/'异常清单.csv').open('w',encoding='utf-8-sig',newline='') as f:
+        with (stage/'issues.csv').open('w',encoding='utf-8-sig',newline='') as f:
             writer=csv.writer(f)
             for row in issues:
                 if row[-1]=='原生模型和图标，停用名称联动':
@@ -221,6 +235,6 @@ def publish(state, folder, options, preview):
             dest = folder/('Multi_027F_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
             finish_export(stage,dest)
             result['path']=str(dest)
-        result.update(preview=preview,enhanced=True,selection=counts,protocol='027F',work_id=key,production_titles=len(titles),
+        result.update(preview=preview,enhanced=True,selection=counts,protocol='027F',work_id=key,protocol_id=key,production_titles=len(titles),
                       managed=len(plan['跨国']['deployments']),native=len(plan['原生池']))
         return result

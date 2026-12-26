@@ -45,6 +45,9 @@ def enabled_folders(key):
             if path:
                 root = (parent/path).resolve()
                 if root.is_dir():
+                    from local_mod import payload_name
+                    if root.parent.name=='mod' and payload_name(root.parent.parent,key)==root.name:
+                        continue
                     peers.append(root)
                     continue
         except (ValueError,OSError):

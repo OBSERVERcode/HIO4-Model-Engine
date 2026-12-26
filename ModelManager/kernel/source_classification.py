@@ -114,7 +114,7 @@ def surface(graph,mesh):
 
 class Classifier:
     def __init__(self,graph,project,countries):
-        from hio4_host_profiles import roles_by_id
+        from hio4_host_profiles import GAME_LINKS,roles_by_id
         self.graph=graph
         self.roles=roles_by_id(project)
         self.tags,self.cultures=scope_index(graph)
@@ -123,7 +123,10 @@ class Classifier:
         self.tags.discard('GEN')
         self.source_roles=defaultdict(set)
         for key,role in self.roles.items():
-            if role.get('official_key'):self.source_roles[role['official_key']].add(key)
+            # Do not turn approximate recommendations into scan evidence.
+            entry=GAME_LINKS.get(key,{})
+            source=entry.get('official_key') if 'legacy' in entry else role.get('official_key')
+            if source:self.source_roles[source].add(key)
         self.refs=auxiliary(graph)
         self.meshes={}
         self.hits=Counter()

@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {t as uiText} from './i18n';
 import {Field, Select} from '@fluentui/react-components';
 import {useState} from 'react';
@@ -20,7 +21,7 @@ export default function InterfaceLanguageSettings() {
     }
   }
 
-  return <Field label={t('界面语言')}
+  return <Field label={<>{t('界面语言')} {saving&&<LoadingRing/>}</>}
     validationState={failed ? 'error' : undefined}
     validationMessage={failed ? t('无法保存界面语言，请重试。') : undefined}>
     <Select value={language} disabled={saving}

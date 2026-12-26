@@ -10,6 +10,7 @@ def order_state(state):
     shared=Path(__file__).resolve().parents[1]/'shared'
     categories=json.loads((shared/'position_categories.json').read_text('utf8'))+project.get('reality_classification_catalog',[])+project.get('classification_catalog',[])
     branch_by_major={c['code']:c['branch'] for c in categories if c.get('branch')}
+    branch_by_major.setdefault('M','air')
     overrides=project.get('major_branches',{})
     if not isinstance(overrides,dict) or any(code not in branch_by_major or branch not in branches for code,branch in overrides.items()):
         raise ValueError('大类所属军种无效')

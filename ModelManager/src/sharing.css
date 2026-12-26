@@ -42,7 +42,7 @@
 .country-share small{font-size:12px;color:var(--colorNeutralForeground3);line-height:1.55}
 .country-share .share-fields{border-top:1px solid var(--colorNeutralStroke2)}
 .country-share .share-fields>label{display:grid;gap:5px;font-size:12px}
-.country-share .share-fields>img{max-width:100%;max-height:68px;justify-self:center}
+.country-share .share-fields>.equipment-icon{max-width:153px;justify-self:center}
 .country-share input:not([type=checkbox]),.country-share select{border:1px solid var(--colorNeutralStroke1);border-radius:6px;background:var(--colorNeutralBackground2);color:inherit;font-family:inherit;font-size:13px;padding:6px;min-width:0;width:100%;text-overflow:ellipsis}
 .sharing-target,.sharing-search,.sharing-axes{display:flex;align-items:center;gap:8px;margin-block:10px}
 .sharing-target,.sharing-axes{flex-wrap:wrap}

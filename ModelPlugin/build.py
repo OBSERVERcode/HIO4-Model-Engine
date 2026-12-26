@@ -9,10 +9,10 @@ import tempfile
 root=Path(__file__).resolve().parent
 vendor=root/'vendor/minhook-1.3.4'
 flags=['g++','-std=c++20','-Wall','-Wextra','-Werror','-O2','-static','-Wl,--no-insert-timestamp']
-reference='8a89d25b36b70f51c1a9c67342879b4ea736697bf2fb74b6daf3eab453a475a6'
+reference='d429c08bfecd8bd7a6f5e666013ac36a68f8a41f12138a34dbe4938522aa69eb'
 
 
-f5_reference='3f173629aa8980d9b18c73b1e914f11945da9146f4cbc951ab1799c5e4ecba0e'
+f5_reference='fc08174807c6a41f9ab9605643c312a7bc1201e2ef392bf253f09b9e3524a0ae'
 
 def build(target,*,f5=False):
     with tempfile.TemporaryDirectory(prefix='h4-build-') as tmp:

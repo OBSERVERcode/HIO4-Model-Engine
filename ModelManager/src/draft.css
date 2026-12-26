@@ -1,0 +1,41 @@
+.batch-evidence,.batch-start small{color:var(--colorNeutralForeground3)}
+.batch-page .batch-start{margin:auto;display:grid;justify-items:center;text-align:center;gap:18px;padding:24px}
+.batch-start strong{font-size:20px}
+.batch-page>.batch-evidence{flex:none;font-size:12px;padding-bottom:8px;overflow-wrap:anywhere}
+.batch-page>.batch-evidence summary{cursor:pointer}
+.batch-page>.draft-tools,.draft-submit{display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex:none}
+.batch-page>.draft-tools{padding-top:10px}
+.draft-submit{margin-left:auto}
+.batch-page .toolbar-row{flex-wrap:wrap;gap:8px;align-items:center}
+.batch-page .toolbar-row>.search{flex:1 1 160px}
+.batch-page .toolbar-row .fui-Combobox{min-width:0;max-width:180px}
+.batch-page .hierarchy .import-check{width:16px;height:16px;cursor:pointer;flex:none}
+.batch-page .hierarchy .family-header{padding-left:10px}
+.batch-page .preparation-list-scroll>.model-gallery{height:100%;overflow:auto}
+.batch-page>.list-panel{min-height:215px}
+.batch-page .unit-row .fui-Button{min-width:0;font-size:12px;padding:4px 6px}
+@container model-page (max-width:670px){
+ .batch-page .toolbar-row>.search{flex-basis:100%}
+ .batch-page .toolbar-row{gap:6px}
+ .batch-page .draft-tools{gap:4px}
+}
+
+.fui-DialogSurface[data-bulk-panel],.fui-DialogSurface[data-saved-models]{--mm-compact-width:580px;--mm-compact-max-height:750px}
+
+.batch-page .hierarchy :is(.category-section,.role-group)>.pick-group{position:absolute;margin:10px;z-index:5}
+.batch-page .hierarchy .pick-group+:is(.category-heading,.role-heading){padding-left:34px;position:static}
+
+.batch-page .toolbar-row>.fui-Combobox{display:grid;grid-template-columns:minmax(0,1fr) auto;width:158px;min-width:0;box-sizing:border-box}
+.batch-page .toolbar-row>.fui-Combobox input{min-width:0;width:100%;box-sizing:border-box}
+.batch-page .hierarchy .unit-grid{grid-template-columns:42px minmax(110px,1fr) minmax(56px,.35fr) 100px}
+.batch-page .hierarchy .unit-row>.fui-Button{white-space:nowrap}
+.batch-page .toolbar-row .catalog-view{display:flex;align-items:center;gap:2px}
+.batch-page .toolbar-row .catalog-view button{white-space:nowrap}
+.batch-page .batch-evidence[open]{max-height:22vh;overflow:auto}
+.batch-page:has([data-project-busy=true]) :is(.list-panel,.draft-tools){pointer-events:none}
+@container model-page (max-width:510px){
+ .batch-page .hierarchy .unit-grid{grid-template-columns:30px minmax(80px,1fr) 50px 90px;gap:4px;padding-inline:6px}
+ .batch-page .hierarchy .family-group{margin-inline-start:4px}
+}
+.batch-start .actions{justify-content:center;flex-wrap:wrap}
+.batch-start .actions button{min-width:110px}

@@ -1,5 +1,5 @@
 /* Shared switch treatment. Keep the native input and its keyboard behavior. */
-:root{--mm-switch-on:#28b85b;--mm-switch-off:#f0443e}
+:root{--mm-switch-on:#28b85b;--mm-switch-off:var(--colorNeutralForeground3,#747474)}
 .export-toggle input[type=checkbox],.fui-Switch .fui-Switch__indicator{
  box-sizing:border-box;width:42px!important;height:24px!important;flex:none;
  border:0!important;border-radius:999px!important;background:var(--mm-switch-off)!important;
@@ -58,4 +58,10 @@
 .cross-export .mod-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
 .cross-export .mod-fields>*{grid-column:auto}
 .cross-export .mod-actions{position:sticky;bottom:0;z-index:4;padding:12px 2px;background:var(--colorNeutralBackground1);border-top:1px solid var(--colorNeutralStroke2)}
-.dirty-export{margin-inline-end:auto;color:var(--colorBrandForeground1);font-size:13px}
+[data-export-autosave]{margin-inline-end:auto;color:var(--colorNeutralForeground2);font-size:13px}
+
+.asset-fields{display:grid;gap:6px;min-width:0;margin-block:6px}
+.asset-fields .mod-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.asset-fields .mod-fields>*{grid-column:auto}
+.asset-fields [role=alert]{color:var(--colorPaletteRedForeground1)}
+.asset-fields [data-prefix-shortened]{color:var(--colorPaletteDarkOrangeForeground1)}

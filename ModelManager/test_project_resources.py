@@ -33,6 +33,23 @@ class ProjectResources(unittest.TestCase):
         self.assertEqual([(t['technology'],t['parent']) for t in spec['tiers'][4:]],
                          [('infantry_cw'+str(i),'infantry_equipment_'+str(i+2)) for i in range(1,6)])
 
+    def test_author_prefix(self):
+        from hio4_core import empty_project
+        from hio4_symbols import author_initials
+        from owned_assets import namespace
+        project=empty_project('新项目')['project']
+        self.assertEqual(namespace(project),'VANILLA_HIO4')
+        project['symbol_prefix']='GEO'  # Historical default should not be mistaken for an author.
+        self.assertEqual(namespace(project),'VANILLA_HIO4')
+        project['export_settings']={'author':'小辣条'}
+        self.assertEqual(namespace(project),'VANILLA_HIO4_XLT')
+        project.update(file_prefix='Ax',symbol_prefix='Old',model_import={'host_kind':'utt'})
+        project['export_settings']['author']='Ab小辣條27'
+        self.assertEqual(author_initials('Ab小辣條27'),'AbXLT27')
+        self.assertEqual(namespace(project),'UTT_AX_ABXLT27')
+        project['export_settings']['author']=''
+        self.assertEqual(namespace(project),'UTT_AX_OLD')
+
     def test_owned_prefix(self):
         from owned_assets import namespace
         project=dict(file_prefix='hio4',symbol_prefix='geo',project_uid='A')

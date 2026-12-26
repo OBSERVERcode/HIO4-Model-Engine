@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {useState} from 'react';
 import {Button,Field,Input,Text} from '@fluentui/react-components';
 import {bridge,type Row} from './api';
@@ -23,7 +24,7 @@ export default function RoleReview({roles,onSelect}:{roles:Row[];onSelect:(id:st
      onChange={(_,d)=>{setLabel(d.value);setAnswer(undefined);}}/></Field>
    <Field label={t('API 密钥（仅本次会话）')}><Input type="password" autoComplete="off" disabled={busy}
      value={key} onChange={(_,d)=>setKey(d.value)}/></Field>
-   <Button disabled={busy||!label.trim()} onClick={review}>{t('请求复核')}</Button>
+   <Button disabled={busy||!label.trim()} onClick={review}>{busy&&<LoadingRing/>}{t('请求复核')}</Button>
    {error&&<Text role="alert">{error}</Text>}
    {answer&&<Text>{answer.reason} {answer.uncertainty}</Text>}
    {selected&&<Button onClick={()=>{onSelect(selected.id);setAnswer(undefined);}}>{t('采用建议')} · {realityRoleLabel(selected)}</Button>}

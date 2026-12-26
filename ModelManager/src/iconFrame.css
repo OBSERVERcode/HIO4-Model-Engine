@@ -1,0 +1,14 @@
+.equipment-icon{
+ position:relative;display:grid;place-items:center;flex:none;width:100%;min-width:0;
+ box-sizing:border-box;overflow:clip;isolation:isolate
+}
+.equipment-icon>img,.equipment-icon>canvas{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:contain;transform-origin:center
+}
+.equipment-icon>[data-flag-layer]{
+ position:absolute;pointer-events:none;left:2%;top:4%;width:14.5%;aspect-ratio:25/16;
+ background-size:100% 100%;box-shadow:0 0 0 1px #17191a
+}
+.equipment-icon:not(:has(>img:not([hidden])))>[data-flag-layer]{display:none}
+.candidate-icon{max-width:225px;justify-self:center}

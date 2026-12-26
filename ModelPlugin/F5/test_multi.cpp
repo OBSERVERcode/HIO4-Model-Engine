@@ -157,6 +157,14 @@ int main(int argc,char** argv){
             assert(!first && record->view.researchModel<0 && record->productionModel<0);
             return;
         }
+        // Single-work exports can set the picker default without any stage overrides.
+        constexpr string_view picker="picker-only:";
+        if(expectedId.starts_with(picker)){
+            assert(first && first->entity.find(expectedId.substr(picker.size()))!=string_view::npos);
+            assert(record->view.researchModel<0 && record->productionModel<0);
+            std::cout<<"picker default "<<first->entity<<" rows="<<rows.count-1<<std::endl;
+            return;
+        }
         assert(first && first->entity.find(expectedId)!=string_view::npos);
         assert(record->view.researchModel>=0 && record->productionModel>=0);
         assert(g.cards.at(record->view.researchModel).entity==first->entity);

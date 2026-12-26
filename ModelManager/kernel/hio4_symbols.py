@@ -1,5 +1,6 @@
 """Stable author namespaces; never rename original source lookup keys."""
 import re
+from functools import lru_cache
 
 def author_namespace(author):
     value = str(author or 'GEO').strip() or 'GEO'
@@ -18,8 +19,40 @@ def technical_stem(model, visual, country, role):
                     for part in parts)
 
 
+@lru_cache(maxsize=512)
+def author_initials(author):
+    """Shared by standard display names and the work author's resource prefix."""
+    from pinyin_initials import INITIALS
+    parts = []
+    for ch in author:
+        if ch.isascii() and ch.isalnum():
+            parts.append(ch)
+        elif '\u3400' <= ch <= '\u9fff':
+            initial = INITIALS[ord(ch) - 0x3400]
+            parts.append(initial if initial != '-' else f'U{ord(ch):X}')
+        elif ch.isalnum():
+            parts.append(f'U{ord(ch):X}')
+    return ''.join(parts)
+
+
+@lru_cache(maxsize=512)
+def _author_display(author):
+    """Abbreviate only the author field of a preview, never an asset lookup key."""
+    if author.isascii() or not re.search(r'[\u3400-\u9fff]', author):
+        return None
+    short = author_initials(author)
+    return author_namespace(author).rstrip('_') + '_', short + '_'
+
+
 def semantic_stem(model, ident, country, role):
-    return model.get("technical_stem") or technical_stem(model, str(ident).removeprefix('T'), country, role)
+    stem = model.get("technical_stem") or technical_stem(model, str(ident).removeprefix('T'), country, role)
+    display = _author_display(str(model.get('author') or '').strip())
+    if display:
+        old, short = display
+        number, _, tail = stem.partition('_')
+        if tail.startswith(old) and re.fullmatch(r'[A-Z]+\d+', number):
+            return number + '_' + short + tail[len(old):]
+    return stem
 
 
 def label_language(options, language):

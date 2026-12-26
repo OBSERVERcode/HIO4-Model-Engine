@@ -12,7 +12,7 @@ from joint_export import prepare,compile_joint
 
 def work(key,weight=1,tag='USA',eq='tank'):
     card=dict(work=key,weight=weight,alias=key+'a',parent=key+'mesh')
-    return dict(info=dict(id=key,defaults=True),loc={},profiles={tag:'p0'},aliases={card['alias']},
+    return dict(info=dict(id=key,defaults=True,prefix=key.upper()),loc={},profiles={tag:'p0'},aliases={card['alias']},
                 cards={(tag,eq):[card]},stages={(tag,eq):dict(work=key,title='name'+key)},
                 keep={(tag,eq):{card['alias']}},scope='imported',conditional=set(),
                 eligible=None,host=True,official=False)
@@ -97,6 +97,8 @@ class Joint(unittest.TestCase):
             self.assertIn('路径冲突',resources(works)[0]['message'])
             works[1]['aliases']=works[0]['aliases']
             self.assertIn('标识重复',resources(works)[0]['message'])
+            works[1]['info']['prefix']=works[0]['info']['prefix']
+            self.assertIn('前缀重复',resources(works)[0]['message'])
 
     def test_cleanup_after_failure(self):
         from asset_conflicts import _isolated

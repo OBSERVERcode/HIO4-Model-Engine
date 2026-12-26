@@ -1,5 +1,6 @@
 """Managed physical asset import; preserves game paths and records unresolved links."""
 import hashlib
+import re
 import shutil
 from pathlib import Path
 from hio4_core import new_uid
@@ -20,6 +21,38 @@ def _prune_unreferenced(state, appearance_uid=None, source_uid=None):
     if source_uid and not any(a.get('source_uid')==source_uid for a in state['appearances']) and not any(i.get('source_uid')==source_uid for i in state['icons']) and not any(m.get('source_uid')==source_uid for m in state['models']):
         state['sources'][:]=[s for s in state['sources'] if s['source_uid']!=source_uid]
         state['resources'][:]=[r for r in state['resources'] if r['source_uid']!=source_uid]
+
+def link_entity(state, db, config, staged):
+    """Replace only the selected model's physical binding. Other models may share this entity."""
+    from hio4_preparation import prepare_source, source_index_path
+    from hio4_source_graph import SourceGraph
+    from unified_scan import mount_sources
+
+    model=next((m for m in state['models'] if m['model_uid']==config.get('model_uid') and not m.get('deleted')),None)
+    if not model:raise ValueError('关联型号不存在，请先保存型号')
+    entity=config.get('entity')
+    if not isinstance(entity,str) or not entity.strip() or config.get('game_entity',entity)!=entity:
+        raise ValueError('请选择一个型号')
+    query=mount_sources(db,config)
+    staged.extend(query['staged_roots'])
+    query,root,_,issues=prepare_source(db,query,state['project'].get('game_root'),dict(staged=staged))
+    graph=SourceGraph(str(root),query['dependency_roots'],index_path=source_index_path())
+    resolved=graph.resolve(dict(entity=entity),reference_only=True)
+    if resolved['status']!='resolved':
+        raise ValueError(entity+' · '+' · '.join(resolved['unresolved']))
+    recipe=dict(source_path=str(root),dependency_roots=query['dependency_roots'],entity=entity)
+    binding=dict(source_entity=entity,source_recipe=recipe)
+    old_app,old_source=model.get('appearance_uid'),model.get('source_uid')
+    source,appearance=new_uid(),new_uid()
+    state['sources'].append(dict(source_uid=source,name=root.name,root_path=str(root)))
+    state['appearances'].append(dict(appearance_uid=appearance,source_uid=source,name=entity,
+                                     source_entity=entity,model_binding=binding))
+    for key in ('source_mesh','source_mesh_override','reuse_model_uid','import_origin'):
+        model.pop(key,None)
+    model.update(appearance_uid=appearance,source_uid=source,source_inventory=assembly_inventory(model,entity),**binding)
+    _prune_unreferenced(state,old_app,old_source)
+    return dict(mode='entity',files=len(resolved['files']),warnings=[str(issue) for issue in issues])
+
 def _import_files(state, paths, library, name, usage='base', discover=True):
     from hio4_resource_metadata import discover_companions
     paths=discover_companions(paths) if discover else list(paths)
@@ -55,6 +88,9 @@ def _import_files(state, paths, library, name, usage='base', discover=True):
             relative=f'gfx/interface/imported/{source_uid}/{file.name}'
         else:
             relative=f'gfx/models/units/imported/{source_uid}/{file.name}'
+        if usage=='icon' and not native and len(files)==1 and file.suffix.lower()=='.dds':
+            if not re.fullmatch(r'gfx/[A-Za-z0-9_./-]+\.dds',relative) or '..' in relative:
+                relative=f'gfx/interface/imported/{source_uid}/icon.dds'
         sha=hashlib.sha256(file.read_bytes()).hexdigest()
         if relative in seen and seen[relative]!=sha: raise ValueError(f'同路径内容冲突: {relative}')
         seen[relative]=sha
@@ -95,6 +131,9 @@ def import_physical(state, paths, library, name, usage='base', config=None):
     if mode=='icon':
         from hio4_chassis_icons import icon_modes
         add_to_pool, set_default = icon_modes(config)
+        derived=config.get('derived_key','') if config.get('derived_icon') else ''
+        if config.get('derived_icon') and not re.fullmatch('[A-Za-z0-9_]{1,150}',derived):
+            raise ValueError('请填写唯一的派生设计键')
     icon_family=None
     if mode=='icon' and config.get('model_uid'):
         model=next((m for m in state['models'] if m['model_uid']==config['model_uid'] and not m.get('deleted')),None)
@@ -148,9 +187,9 @@ def import_physical(state, paths, library, name, usage='base', config=None):
                 'family_uid':icon_family['family_uid'] if icon_family else None,
                 'first_service_year':year,'weight':year,'enabled':True,'auto_binding':False,
                 'add_to_pool':add_to_pool,'default_for_chassis':set_default,
-                'prefer_pool_icon':bool(config.get('prefer_pool_icon',set_default)),
+                'prefer_pool_icon':bool(config.get('prefer_pool_icon',False)),
                 'technology_icon':bool(config.get('technology_icon')),
-                'derived_icon':bool(config.get('derived_icon',set_default))}
+                'derived_icon':bool(config.get('derived_icon')),'derived_key':derived}
             prior=next((i for i in state['icons'] if i['icon_uid']==config.get('icon_uid')),None)
             if prior:
                 if prior.get('model_uid') not in (None,config.get('model_uid')):

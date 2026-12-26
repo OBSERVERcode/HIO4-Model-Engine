@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {t as uiText} from './i18n';
 import {useUiLanguage} from './i18n';
 import {captions,fieldText} from './DisplayMode';
@@ -45,7 +46,7 @@ function SourceViewer({item,revision,close}:{item:Row;revision:number;close:()=>
  return <section className="source-viewer" aria-label={en?"Source file":"查看来源文件"}>
   <header><strong>{basename(item)} · L{line}</strong><small>{item.source} · {en?"Read only":"只读"}</small><button onClick={close} aria-label={en?"Close source":"关闭来源文件"}>×</button></header>
   <div className="source-path">{file?.path||item.path}</div>
-  {file?.error?<p role="alert">{file.error}</p>:!file?<p>{uiText("正在读取文件…")}</p>:<>
+  {file?.error?<p role="alert">{file.error}</p>:!file?<p><LoadingRing/> {uiText("正在读取文件…")}</p>:<>
     <div className="source-body">{file.lines.map((v:string,i:number)=>{
        const n=file.start+i;
        return <div key={n} ref={line===n?at:null} aria-current={line===n?'location':undefined}><i>{n}</i><code>{v}</code></div>;
@@ -67,6 +68,7 @@ export default function FieldTree({view,setView,native:n,tier:t,tag,names,langua
  const eq=t.equipment;
  useEffect(()=>{
    if(!shown)return;
+   set(undefined);warn('');
    let live=true;
    bridge<Row[]>('interface_pools',{tag,equipment:eq,revision}).then(p=>{if(live)set(p)}).catch(e=>{if(live)warn(e.message)});
    return ()=>{live=false};
@@ -114,6 +116,7 @@ export default function FieldTree({view,setView,native:n,tier:t,tag,names,langua
    <div hidden={view!=='tree'}><details data-script-index onToggle={e=>{if(e.currentTarget.open)show(true)}}>
     <summary>{en?"Host definitions":"原版机制"}</summary>
     {nodes.map((v,i)=><Branch node={v} key={v.path+v.line+i} jump={open}/>)}
+    {shown&&!pools&&!error&&<LoadingRing/>}
     {Array.from(new Set(pools?.map(p=>p.source+'/'+p.path+'/'+p.label))).map(key=>{
       const group=pools!.filter(p=>p.source+'/'+p.path+'/'+p.label===key);
       return <Branch node={{...group[0],children:group.flatMap(p=>p.children)}} key={key} jump={open}/>;

@@ -16,7 +16,7 @@ cache_enabled=ContextVar('preview_cache_enabled',default=True)
 
 def stamp(path):
     try:
-        s=Path(path).stat();return [s.st_mtime_ns,s.st_size]
+        s=os.stat(path);return [s.st_mtime_ns,s.st_size]
     except OSError:return None
 
 def cache_path(kind,key):

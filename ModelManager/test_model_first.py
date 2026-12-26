@@ -36,6 +36,12 @@ def check(work):
     labels=dict(models=[dict(name_zh=z) for z in titles+['F16战斗机','A10 雷电 Ⅱ','B1轰炸机','Su27战斗机']])
     normalize_labels(normalize_labels(labels))
     assert [m['name_zh'] for m in labels['models']]==titles+['F-16战斗机','A-10 雷电 Ⅱ','B-1轰炸机','Su-27战斗机']
+    helicopters=dict(models=[dict(is_base=True,name_en='AS565 Panther',name_zh='AS565 黑豹'),
+                             dict(is_base=True,name_en='T129 ATAK',name_zh='T129 攻击直升机'),
+                             dict(is_base=True,name_en='T90',name_zh='T90')])
+    normalize_labels(normalize_labels(helicopters))
+    assert [(m['name_en'],m['name_zh'],m['series_name']) for m in helicopters['models']]==[
+        ('AS565 Panther','AS565 黑豹','AS565'),('T129 ATAK','T129 攻击直升机','T129'),('T-90','T-90','T-90')]
     os.environ['HIO4_STUDIO_DATA']=str(work)
     root=work/'source'
     fixture(root)

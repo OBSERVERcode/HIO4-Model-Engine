@@ -21,8 +21,15 @@ def sync_bindings(state):
             continue
         family=families.get(model.get('family_uid'),{})
         role=model.get('reality_role') or family.get('reality_role')
+        if role in roles:
+            placement=dict(reality_major=roles[role]['major'],reality_group=roles[role].get('group',''))
+            model.update(placement)
+            if model.get('is_base'):family.update(placement)
+        link=(model.get('model_route_links') or {}).get(host_key) or {}
         if model.get('mapping_disabled'):
             selected=[]
+        elif 'route_uid' in link:
+            selected=[by_id[link['route_uid']]] if link['route_uid'] in by_id else []
         elif role:
             # A single appearance may have several confirmed catalog roles.
             # Coalescing by route keeps vanilla's shared target unique.
@@ -30,12 +37,9 @@ def sync_bindings(state):
             selected=list({r['route_uid']:r for item in roles_for_model for r in by_role.get(item,[])}.values())
             # A reviewed model can keep its original host equipment after
             # correcting its real role. Never guess between duplicate definitions.
-            link=(model.get('model_route_links') or {}).get(host_key)
             if link and link.get('role')==role and len(roles_for_model)==1:
                 matches=by_equipment.get(link.get('archetype'),[])
                 selected=matches if len(matches)==1 else []
-            if role in roles:
-                model.update(reality_major=roles[role]['major'],reality_group=roles[role].get('group',''))
         elif not model.get('source_recipe'):
             continue
         else:

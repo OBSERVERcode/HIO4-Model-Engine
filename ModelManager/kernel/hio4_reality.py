@@ -7,8 +7,20 @@ from pathlib import Path
 SHARED=Path(__file__).resolve().parents[1]/'shared'
 VERSION=3
 
+# Frozen seed fields reproduce the route IDs of pre-split projects. The current
+# real-world tree never determines a route UUID, class or equipment definition.
+from hio4_host_profiles import GAME_LINKS
+SEEDS=[{**row['legacy'],**row,**row.get('seed',{})} for row in GAME_LINKS.values()
+       if 'legacy' in row and not row.get('profile_role')]
+
+
 def validate_locks(before, after):
     """Reject changes to official identities and established exact role mappings."""
+    for profile,links in after['project'].get('role_links',{}).items():
+        old=before['project'].get('role_links',{}).get(profile,{})
+        for role,ids in links.items():
+            if ids!=old.get(role) and (not isinstance(ids,list) or len(ids)>1):
+                raise ValueError('每个现实定位只能对应一个游戏定位')
     protected=('official_catalog_key','name','archetype','definition_source','definition_kind')
     current={r['route_uid']:r for r in after['routes']}
     for route in before['routes']:
@@ -20,7 +32,7 @@ def validate_locks(before, after):
                 validate_template_fields(updated)
             if updated is None or (route.get('definition_verified') and not updated.get('definition_verified')) or any(updated.get(k)!=route.get(k) for k in protected):
                 raise ValueError('官方定位已锁定，不能删除或修改其名称及装备定义')
-    roles=json.loads((SHARED/'reality_catalog.json').read_text('utf-8'))
+    roles=SEEDS
     for role in roles:
         if role['mapping_status']!='exact':
             continue
@@ -35,7 +47,7 @@ def apply_defaults(state):
     project=state['project']
     if project.get('official_reality_version',0)>=VERSION:
         return state
-    roles=json.loads((SHARED/'reality_catalog.json').read_text('utf-8'))
+    roles=SEEDS
     definitions=json.loads((SHARED/'official_equipment.json').read_text('utf-8'))
     definitions.update({r['name']:r for r in json.loads((SHARED/'official_registry.json').read_text('utf-8'))})
     from hio4_core import SUBRANGES

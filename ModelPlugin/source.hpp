@@ -7,6 +7,7 @@ class Source {
     fs::path root;
     struct Entry { unsigned method,compressed,size,offset,crc; };
     std::map<string,Entry> index;
+    string prefix="hoi4/";
     std::ifstream archive;
     size_t budget=32u<<20;
     static unsigned u16(string_view b,size_t i){
@@ -29,6 +30,7 @@ class Source {
         auto count=u16(tail,end+10),size=u32(tail,end+12),offset=u32(tail,end+16);
         require(count<65535 && size<=16u<<20 && uint64_t(offset)+size<=start+end,"unsupported ZIP directory");
         auto central=bytes(offset,size);
+        decltype(index) legacy;
         size_t pos=0;
         for(unsigned i=0;i<count;++i){
             require(pos+46<=size && u32(central,pos)==0x02014b50,"invalid ZIP entry");
@@ -36,12 +38,18 @@ class Source {
             auto next=pos+46+n+u16(central,pos+30)+u16(central,pos+32);
             require(next<=size,"truncated ZIP name");
             auto key=central.substr(pos+46,n);
-            if(key.starts_with("hio4/") && key.find('/',5)==string::npos && n>5){
+            if((key.starts_with(prefix) || key.starts_with("hio4/")) && key.find('/',5)==string::npos && n>5){
                 Entry e{u16(central,pos+10),u32(central,pos+20),u32(central,pos+24),
                         u32(central,pos+42),u32(central,pos+16)};
-                require(!(u16(central,pos+8)&1) && index.emplace(key.substr(5),e).second,"invalid ZIP metadata");
+                auto& entries=key.starts_with(prefix)?index:legacy;
+                require(!(u16(central,pos+8)&1) && entries.emplace(key.substr(5),e).second,"invalid ZIP metadata");
             }
             pos=next;
+        }
+        // Select one complete namespace. Never supplement a new work with stale files.
+        if(index.empty()){
+            prefix="hio4/";
+            index.swap(legacy);
         }
     }
     string unpack(const string& key){
@@ -50,7 +58,7 @@ class Source {
         auto h=bytes(e.offset,30);
         require(u32(h,0)==0x04034b50 && u16(h,8)==e.method && !(u16(h,6)&1),"invalid ZIP header");
         auto pos=uint64_t(e.offset)+30;
-        require(bytes(pos,u16(h,26))=="hio4/"+key,"mismatched ZIP name");
+        require(bytes(pos,u16(h,26))==prefix+key,"mismatched ZIP name");
         auto data=bytes(pos+u16(h,26)+u16(h,28),e.compressed);
         if(e.method==8){
             string out(e.size+1,0);
@@ -70,7 +78,7 @@ class Source {
 public:
     explicit Source(const fs::path& path):root(path){
         if(fs::is_regular_file(path))scan();
-        else root/="hio4";
+        else root/=(fs::exists(path/"hoi4")?"hoi4":"hio4");
     }
     bool has(const string& key)const{
         return archive.is_open()?index.contains(key):fs::is_regular_file(root/key);

@@ -98,7 +98,7 @@ def read_pdx_tree(path,*,info_only=False):
     return root
 
 
-def decode_mesh(path,settings=(),*,host_notes=None,load_idle=None,tree=None):
+def decode_mesh(path,settings=(),*,host_notes=None,load_idle=None,tree=None,material_details=False):
     """Decode visible PDX surfaces only. Slot numbers include non-rendered meshes."""
     root=tree or read_pdx_tree(path)
     objects=next((x for x in root['children'] if x['name']=='object'),None)
@@ -130,6 +130,10 @@ def decode_mesh(path,settings=(),*,host_notes=None,load_idle=None,tree=None):
             uv=[1-v if i%2 else v for i,v in enumerate(uv)]
             parts.append(dict(name=obj['name'],index=part_index,positions=positions,normals=normals,uv=uv,indices=indices,diffuse=material.get('diff'),shader=shader))
             if slot:parts[-1]['texture_override']=scalar(slot,'texture_diffuse')
+            if material_details:
+                parts[-1]['channels']={
+                    channel:scalar(slot,'texture_'+channel) or material.get(key)
+                    for channel,key in [('diffuse','diff'),('normal','n'),('specular','spec')]}
     if not parts:raise ValueError('模型没有可显示的网格')
     return parts
 
@@ -153,7 +157,7 @@ def pose_points(graph,body,mesh,info,tree,parts,warnings):
     return points,False
 
 
-def attachment_parts(graph,nodes,points,warnings,*,posed=True,parents=(),budget=None):
+def attachment_parts(graph,nodes,points,warnings,*,posed=True,parents=(),budget=None,material_details=False):
     """Follow effective entity edges, including child props, in local PDX frames."""
     from hio4_source_scan import attachment_edges,fields
     from scene_transform import socket,place,ZERO
@@ -192,7 +196,7 @@ def attachment_parts(graph,nodes,points,warnings,*,posed=True,parents=(),budget=
             frame=frame[0],frame[1],frame[2]*scale
             settings=[s for s in fields(mesh['nodes'],'meshsettings') if isinstance(s,list)]
             tree=read_pdx_tree(info['path'])
-            parts=decode_mesh(info['path'],settings,tree=tree)
+            parts=decode_mesh(info['path'],settings,tree=tree,material_details=material_details)
             for part in parts:
                 part.update(attachment=target,attachment_slot=slot,attachment_node=joint,
                             _texture_source=info['relative'])
@@ -200,17 +204,46 @@ def attachment_parts(graph,nodes,points,warnings,*,posed=True,parents=(),budget=
                 nested,animated=pose_points(graph,child,mesh,info,tree,parts,warnings)
                 parts.extend(attachment_parts(graph,child,nested,warnings,
                              posed=animated or not any(k.startswith('bone/') for k in nested),
-                             parents=(*parents,target),budget=budget))
+                             parents=(*parents,target),budget=budget,material_details=material_details))
             for part in parts:place(part,frame)
             out.extend(parts)
         except PREVIEW_ERRORS as exc:
             warnings.append('挂接预览失败 · '+str(slot or joint)+' / '+target+' · '+str(exc))
     return out
 
-def preview_recipe(recipe,mesh_override=None,*,graph_class=PreviewGraph):
+def texture_report(graph,parts,source):
+    """Read only image headers for effective visible slots, using the preview resolver."""
+    rows={}
+    for part in parts:
+        context=part.get('_texture_source',source)
+        for channel,ref in part['channels'].items():
+            if not ref or not isinstance(ref,str):continue
+            try:
+                path=Path(graph.file(ref,context)['path'])
+                ext=path.suffix.lower()
+                if ext not in ('.dds','.tga','.png','.jpg','.jpeg'):continue
+                key=str(path)
+                if key not in rows:
+                    with path.open('rb') as stream:header=stream.read(32)
+                    width=height=None
+                    if ext=='.dds' and header.startswith(b'DDS '):
+                        height,width=struct.unpack_from('<II',header,12)
+                    elif ext=='.tga' and len(header)>=18:
+                        width,height=struct.unpack_from('<HH',header,12)
+                    elif ext=='.png' and header.startswith(b'\x89PNG\r\n\x1a\n'):
+                        width,height=struct.unpack_from('>II',header,16)
+                    rows[key]=dict(key=key,name=path.name,channels=[],width=width,height=height,bytes=path.stat().st_size)
+            except PREVIEW_ERRORS:
+                key=(context,ref)
+                rows.setdefault(key,dict(name=ref,channels=[],missing=True))
+            if channel not in rows[key]['channels']:rows[key]['channels'].append(channel)
+    return list(rows.values())
+
+
+def preview_recipe(recipe,mesh_override=None,*,graph_class=PreviewGraph,material_details=False):
     key=json.dumps(['visible-parts-v13',recipe,mesh_override],sort_keys=True)
     cached_path=cache_path('preview',key)
-    cached=read_cache(cached_path)
+    cached=None if material_details else read_cache(cached_path)
     if cached and valid(cached['stamps']):return cached['result']
     graph=graph_class(recipe['source_path'],recipe.get('dependency_roots',[]))
     entity=graph.effective('entity',recipe['entity'])
@@ -231,11 +264,13 @@ def preview_recipe(recipe,mesh_override=None,*,graph_class=PreviewGraph):
         return idle_offsets(graph,mesh['nodes'],info,read_pdx_tree)
     from infantry_pose import infantry,skeleton
     tree=read_pdx_tree(info['path'])
-    parts=decode_mesh(info['path'],settings,host_notes=notes,load_idle=load_idle,tree=tree)
+    parts=decode_mesh(info['path'],settings,host_notes=notes,load_idle=load_idle,tree=tree,material_details=material_details)
     if any(infantry(b['name'] for b in bones) for bones in skeleton(tree)):
         points,posed=pose_points(graph,entity['nodes'],mesh,info,tree,parts,warnings)
         parts.extend(attachment_parts(graph,entity['nodes'],points,warnings,
-                                      posed=posed,parents=(entity['name'],)))
+                                      posed=posed,parents=(entity['name'],),material_details=material_details))
+    if material_details:
+        return texture_report(graph,parts,info['relative'])
     textures={}
     for part in parts:
         context=part.pop('_texture_source',info['relative'])

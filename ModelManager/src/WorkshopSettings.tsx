@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import './workshop.css';
 import {BBEditor} from './BBEditor';
 import {Button,Checkbox,Field,Input} from '@fluentui/react-components';
@@ -30,7 +31,7 @@ function Picture({file}:{file:string}){
  if(file)Promise.resolve(window.workshopPreview?.('image',file)).then(r=>{if(active)setImg(r||null)}).catch(()=>{if(active)setImg(null)});
  return ()=>{active=false};
  },[file]);
- return img?<><img alt={file.split(/[\\/]/).pop()} draggable={false} src={img.url}/><small>{img.width} × {img.height}</small></>:<span>{!file?t('拖入封面'):img===null?t('无法读取图片'):t('加载中')}</span>;
+ return img?<><img alt={file.split(/[\\/]/).pop()} draggable={false} src={img.url}/><small>{img.width} × {img.height}</small></>:<span>{!file?t('拖入封面'):img===null?t('无法读取图片'):<><LoadingRing/> {t('加载中')}</>}</span>;
 }
 export function WorkshopMedia({value:v,onChange,utt}:Props&{utt:boolean}){
  const list:string[]=v.gallery;
@@ -144,7 +145,7 @@ export function WorkshopSettings({value:v,onChange,modName,game,dirty}:Props&{mo
   <details className="ws-sync"><summary>{t('同步到已有 Steam 创意工坊条目')}</summary>
    <small>{t('保存后可向已有条目提交各语言标题和介绍。图片在本地按顺序导出，需通过工坊页面上传。')}</small>
    <Field label={t('创意工坊条目 ID')}><Input value={v.item_id} onChange={(_,d)=>onChange({...v,item_id:d.value.trim()})}/></Field>
-   <Button disabled={!window.submitWorkshopText||dirty||sending||!enabled.length||!/^[1-9]\d{0,19}$/.test(v.item_id)} onClick={submit}>{sending?t('正在提交…'):t('核对并提交多语言文本')}</Button>
+   <Button disabled={!window.submitWorkshopText||dirty||sending||!enabled.length||!/^[1-9]\d{0,19}$/.test(v.item_id)} onClick={submit}>{sending&&<LoadingRing/>}{sending?t('正在提交…'):t('核对并提交多语言文本')}</Button>
   </details>
   {message&&<div role="status">{message}</div>}
  </section>;

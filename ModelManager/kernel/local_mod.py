@@ -37,7 +37,21 @@ def save_record(file,record):
 def remember(data,project,result):
     if not result.get('preview'):
         folder=(result.get('patch') or {}).get('directory') or result['path']
-        save_record(data/'local-mods'/(identity(project)+'.last.json'),str(Path(folder).resolve()))
+        path=Path(folder).resolve()
+        key=identity(project)
+        save_record(data/'local-mods'/(key+'.last.json'),str(path))
+        # An already registered export can change dependencies, name or version
+        # without changing path. Never install or retarget a launcher entry here.
+        try:
+            record=read_record(data/'local-mods'/(key+'.json'),{})
+            if record.get('path')!=str(path):return
+            status=manage(project,path.parent,data,{})
+            if status['conflict']:
+                result.setdefault('warnings',[]).append('本地 .mod 已被外部修改，保留现有注册文件')
+            elif status['registered'] and not status['current'] and status['path']==str(path):
+                manage(project,path.parent,data,dict(status,operation='register'))
+        except (OSError,ValueError) as error:
+            result.setdefault('warnings',[]).append('作品已导出，本地注册更新失败 '+str(error))
 
 
 def read_record(file,default):
@@ -45,31 +59,60 @@ def read_record(file,default):
     return json.loads(file.read_text('utf-8-sig'))
 
 
+def payload_name(folder,key):
+    """Keep project identity independent of the exported folder name."""
+    marker=folder/'export_identity.json'
+    if not os.path.lexists(marker):return key
+    if not plain(marker):return None
+    try:
+        data=read_record(marker,{})
+    except (ValueError,OSError):
+        return None
+    if not isinstance(data,dict) or data.get('project')!=key:return None
+    name=data.get('payload')
+    if isinstance(name,str) and re.fullmatch('[A-Z][A-Z0-9_]{0,47}',name):
+        return name
+    return None
+
+
 def output(folder,key):
     """Only accept the exact portable pair produced by mod_export.delivery."""
-    mod=folder/'mod'/key
+    name=payload_name(folder,key)
+    if not name:return None
+    mod=folder/'mod'/name
     external=mod.with_suffix('.mod')
     desc=mod/'descriptor.mod'
     if not all(plain(d,True) for d in (folder,mod.parent,mod)) or not all(plain(f) for f in (desc,external)):
         return None
     text=desc.read_text('utf-8-sig').rstrip()
-    if external.read_text('utf-8-sig').strip()!=text+'\npath="mod/'+key+'"':
+    if external.read_text('utf-8-sig').strip()!=text+'\npath="mod/'+name+'"':
         return None
     if re.search(r'(?mi)^\s*(?:path|archive|remote_file_id)\s*=',text):return None
     title=re.search(r'(?m)^name="([^"\r\n]+)"$',text)
     if not title:return None
-    return dict(path=str(folder),name=title[1],text=text+'\npath="'+mod.as_posix()+'"\n')
+    return dict(path=str(folder),name=title[1],payload=name,text=text+'\npath="'+mod.as_posix()+'"\n')
+
+
+def export_folders(base,key):
+    """Stable output paths plus pre-upgrade exports, newest first."""
+    if not base.is_dir():return
+    yield base/('Mod_'+key)
+    yield base/('USA_'+key)/'UTT_USA_027'
+    for d in sorted(base.iterdir(),key=lambda p:p.name[-22:],reverse=True):
+        if d.name.startswith(('Mod_','USA_')) and plain(d,True):
+            folder=d/'UTT_USA_027' if d.name.startswith('USA_') else d
+            if plain(folder,True) and plain(folder/'export_identity.json') and payload_name(folder,key):
+                yield folder
+        if re.fullmatch(r'(?:Cross_027|Independent_027|Multi_027F|USA|B2f)_\d{8}_\d{6}_\d{6}',d.name) and plain(d,True):
+            yield d/'UTT_USA_027' if d.name.startswith('USA_') else d
 
 
 def latest(base,data,key):
-    roots=[]
     saved=read_record(data/'local-mods'/(key+'.last.json'),'')
-    if saved and Path(saved).is_absolute():roots.append(Path(saved))
-    if base.is_dir():
-        for d in base.iterdir():
-            if not re.fullmatch(r'(?:Cross_027|Independent_027|USA|B2f)_\d{8}_\d{6}_\d{6}',d.name) or not plain(d,True):continue
-            roots.append(d/'UTT_USA_027' if d.name.startswith('USA_') else d)
-    for folder in sorted(set(roots),key=lambda p:(p.parent.name if p.name=='UTT_USA_027' else p.name)[-22:],reverse=True):
+    roots=[Path(saved)] if saved and Path(saved).is_absolute() else []
+    # A newer export can reuse an older directory, including a custom destination.
+    for folder in [*roots,*export_folders(base,key)]:
+        if not plain(folder,True):continue
         try:
             item=output(folder.resolve(),key)
             if item:return item
@@ -94,10 +137,14 @@ def normalized(text):
 def manage(project,base,data,request):
     key=identity(project)
     home=mod_folder()
-    dest=home/(key+'.mod')
     receipt=data/'local-mods'/(key+'.json')
     record=read_record(receipt,{})
     latest_mod=latest(base,data,key)
+    # Retain an existing launcher's basename across upgrades and export-prefix changes.
+    launcher=record.get('launcher',key) if record else latest_mod.get('payload',key)
+    if launcher!=key and not re.fullmatch('[A-Z][A-Z0-9_]{0,47}',str(launcher)):
+        raise ValueError('本地注册名称无效')
+    dest=home/(launcher+'.mod')
     path=latest_mod.get('path','')
     action=request.get('operation','status')
     exists=os.path.lexists(dest)
@@ -128,7 +175,7 @@ def manage(project,base,data,request):
         receipt.unlink(missing_ok=True)
     elif action=='register' and path:
         if not home.is_dir():raise ValueError('未找到游戏用户目录 '+str(home))
-        if (home/key).exists():raise ValueError('同名本地 Mod 目录已存在，请先核对，未覆盖')
+        if (home/launcher).exists():raise ValueError('同名本地 Mod 目录已存在，请先核对，未覆盖')
         if current:return manage(project,base,data,{})
         text=latest_mod['text']
         with tempfile.NamedTemporaryFile(dir=home,delete=False) as tmp:
@@ -141,7 +188,7 @@ def manage(project,base,data,request):
                 # Exclusive creation, even if another instance won the race.
                 with dest.open('xb') as f:f.write(text.encode('utf8'))
             try:
-                save_record(receipt,dict(path=path,descriptor=text))
+                save_record(receipt,dict(path=path,descriptor=text,launcher=launcher))
             except OSError:
                 if plain(dest) and dest.read_bytes()==text.encode('utf8'):
                     if previous is None:dest.unlink()

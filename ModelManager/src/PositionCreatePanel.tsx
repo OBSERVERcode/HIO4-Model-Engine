@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {usePanelHistory} from './ProjectHistory';
 import SidebarResize,{CloseEditorIcon} from './SidebarResize';
 import {t} from './i18n';
@@ -28,5 +29,5 @@ export default function PositionCreatePanel({state,mode,filter,onSave,onClose,ma
  {draft.level==='leaf'&&<Field label={<LevelLabel name={t("所属装备系列")} level="II"/>}><Select value={draft.middle} onChange={e=>update('middle',e.target.value)}><option value="">{t("选择装备系列")}</option>{parent?.children.map((m:Row)=><option key={m.key} value={m.key}>{m.code} {t(m.name)}</option>)}</Select></Field>}
  <Field label={t("缩写")}><Input value={draft.code} onChange={(_,d)=>update('code',d.value.toUpperCase())}/></Field><Field label={t("全名")}><Input value={draft.name} onChange={(_,d)=>update('name',d.value)}/></Field>
 
- </div><div className="editor-foot"><Button disabled={busy} onClick={onClose}>{t("取消")}</Button><Button appearance="primary" disabled={busy} data-panel-save data-panel-edited={links.length>0||JSON.stringify(initialDraft)!==JSON.stringify(draft)} onClick={save}>{busy?t("保存中…"):t("保存")}</Button></div></aside></div>;
+ </div><div className="editor-foot"><Button disabled={busy} onClick={onClose}>{t("取消")}</Button><Button appearance="primary" disabled={busy} data-panel-save data-panel-edited={links.length>0||JSON.stringify(initialDraft)!==JSON.stringify(draft)} onClick={save}>{busy&&<LoadingRing/>}{busy?t("保存中…"):t("保存")}</Button></div></aside></div>;
 }

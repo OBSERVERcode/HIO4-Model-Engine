@@ -3,10 +3,7 @@ import {useState} from 'react';
 import {Button} from '@fluentui/react-components';
 import type {Row} from './api';
 
-export const scopes:Record<string,string>={
- countries:'指定国家或国家组',default:'全球 · default',europe:'欧洲',asia:'亚洲',africa:'非洲',
- north_america:'北美洲',south_america:'南美洲',australia:'大洋洲',middle_east:'中东'
-};
+import {scopes,ideologyLabel,byIdeology,split} from './sharingFilters';
 type Props={value:Row;change:(value:Row)=>void;fixed?:boolean;groupData?:Row};
 export function CrossFields({value,change,fixed,groupData={}}:Props){
  const selected:string[]=(value.groups||'').split(/[\s,，、]+/).filter(Boolean);
@@ -22,7 +19,7 @@ export function CrossFields({value,change,fixed,groupData={}}:Props){
     <label>{uiText("接收范围")}<select data-cross="scope" value={value.scope} onChange={e=>{
      const {countries,groups,exclude,...rest}=value;
      change({...rest,scope:e.target.value});
-    }}>{Object.entries(scopes).map(([k,label])=><option value={k} key={k}>{uiText(label)}</option>)}</select></label>
+    }}>{Object.entries(scopes).map(([k,label])=><option value={k} key={k}>{k==='default'&&split(value.ideologies).length?uiText('按意识形态'):uiText(label)}</option>)}</select></label>
     {value.scope==='countries'&&<>
      {field('countries','国家','USA CAN GER')}
      {!!choices.length&&<div className="rule-groups">{uiText("国家组")}
@@ -62,11 +59,11 @@ export function CrossFields({value,change,fixed,groupData={}}:Props){
 
 export function ScopeRules({rules,update,groupData}:{groupData:Row;rules:Row[];update:(rules:Row[])=>void}){
  return <div className="cross-scopes">
-   <small>{uiText("按名单、大洲或全球调用源型号。由游戏匹配，不逐国复制。GEN 仅表示通用库。")}</small>
+   <small>{uiText("按意识形态、名单、大洲或全球共享源型号。由游戏匹配，来源国家不变。")}</small>
    {rules.map((r,i)=>{
      const change=(value:Row)=>update(rules.map((x,j)=>i===j?value:x));
      return <details key={r.id} open>
-       <summary>{i+1} · {scopes[r.scope]} {[r.countries,...(r.groups||'').split(/[\s,，、]+/).map((id:string)=>groupData[id]?.name||id)].filter(Boolean).join(' · ')} {r.enabled===false?'（停用）':''}</summary>
+       <summary>{i+1} · {byIdeology(r)?ideologyLabel(split(r.ideologies)):uiText(scopes[r.scope])} {[r.countries,...(r.groups||'').split(/[\s,，、]+/).map((id:string)=>groupData[id]?.name||id)].filter(Boolean).join(' · ')} {r.enabled===false?'（停用）':''}</summary>
        {r.original_site&&<small style={{overflowWrap:'anywhere'}}>{uiText("来源 ·")} {r.original_site.kind} · {r.original_site.file} ({r.original_site.line})</small>}
        <div className="share-head"><label><input type="checkbox" checked={r.enabled!==false} onChange={e=>change({...r,enabled:e.target.checked})}/>{uiText("启用")}</label>
        <Button size="small" onClick={()=>update(rules.filter(x=>x!==r))}>{uiText("移除范围")}</Button></div>

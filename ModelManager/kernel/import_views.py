@@ -6,11 +6,12 @@ from tempfile import TemporaryDirectory
 from hio4_mesh_preview import preview_recipe
 from hio4_physical import import_physical
 from hio4_source_graph import SourceGraph
+from hio4_source_scan import scalar
 from scene_files import inspect,from_model
 from physical_scene import build
 
 
-from contextlib import contextmanager
+from contextlib import contextmanager,ExitStack
 
 @contextmanager
 def source(folder,files):
@@ -44,12 +45,42 @@ def catalogue(folder,files=None):
         return entities(mounted)
 
 
+def preview_entities(graph):
+    """Fold manager-generated slot aliases only when this scan has their original."""
+    aliases = {}
+    for name in graph.primary_entities:
+        if not name.startswith('H4M_'):
+            continue
+        records = graph.index['entity', name]
+        if len(records) != 1:
+            continue
+        nodes = records[0]['node']['value']
+        if len(nodes) == 2 and scalar(nodes, 'name') == name:
+            parent = scalar(nodes, 'clone')
+            if parent in graph.primary_entities:
+                aliases[name] = parent
+
+    # Only hide chains ending in a visible original. Leave cycles for diagnosis.
+    visible = graph.primary_entities.difference(aliases)
+    resolved = set()
+    for name in aliases:
+        chain = set()
+        while name not in visible and name not in resolved and name not in chain:
+            chain.add(name)
+            name = aliases[name]
+        if name in chain:
+            visible.update(chain)
+        else:
+            resolved.update(chain)
+    return sorted(visible, key=str.casefold)
+
+
 def entities(folder):
     root=Path(folder)
     if not root.is_absolute() or not root.is_dir() or not ((root/'gfx').is_dir() or root.name.lower()=='gfx'):
         raise ValueError('请选择带 gfx 的 Mod 目录或 gfx 目录。散件请使用「整个文件夹」。')
     graph=SourceGraph(root,asset_mode=True)
-    names=sorted(graph.primary_entities,key=str.casefold)
+    names=preview_entities(graph)
     return dict(entities=names,warnings=graph.errors[:3])
 
 
@@ -106,8 +137,13 @@ def convert(state,config):
 
 def preview(state,draft):
     if draft.get('kind')=='catalogue':
-        with source(draft['folder'],draft.get('files')) as folder:
-            return preview_recipe(dict(source_path=folder,entity=draft['entity'],dependency_roots=dependencies(state,folder)))
+        with ExitStack() as stack:
+            folder=stack.enter_context(source(draft['folder'],draft.get('files')))
+            roots=dependencies(state,folder)
+            for path in dict.fromkeys(draft.get('dependency_roots',[])):
+                if path and path!=draft['folder'] and path not in roots:
+                    roots.append(stack.enter_context(source(path,None)))
+            return preview_recipe(dict(source_path=folder,entity=draft['entity'],dependency_roots=roots))
     if draft.get('kind')!='physical':return build(draft,preview=True)
     config=draft['config']
     mode=config['mode']

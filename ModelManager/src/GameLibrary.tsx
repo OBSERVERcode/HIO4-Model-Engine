@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {useState} from 'react';
 import {Button, Field, Input, Select} from '@fluentui/react-components';
 import {bridge, type Row} from './api';
@@ -27,7 +28,7 @@ export default function GameLibrary({root,icon=false,onPick,disabled=false}:{
     <Input disabled={busy} value={search} placeholder={t('名称、路径或 DLC 编号')} onChange={(_,d)=>setSearch(d.value)}
       onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();void load();}}}/>
     <div className="actions">
-      <Button disabled={busy||disabled} onClick={()=>void load()}>{busy?t('正在检索'):t('检索本机资源')}</Button>
+      <Button disabled={busy||disabled} onClick={()=>void load()}>{busy&&<LoadingRing/>}{busy?t('正在检索'):t('检索本机资源')}</Button>
       <Button disabled={busy||disabled} onClick={()=>void load(true)}>{t('重建本机索引')}</Button>
     </div>
     {err&&<p className="validation">{err}</p>}
@@ -41,7 +42,7 @@ export default function GameLibrary({root,icon=false,onPick,disabled=false}:{
           <strong>{item.entity||item.relative.split('/').pop()}</strong>
           <div><small>{item.path}</small></div>
           {!item.available?<small>{t('本机未找到文件')}</small>:(icon||item.kind==='entity')&&
-            <Button size="small" disabled={busy||disabled} onClick={()=>onPick(item)}>{icon?t('使用此图标'):t('加入批量导入')}</Button>}
+            <Button size="small" disabled={busy||disabled} onClick={()=>onPick(item)}>{icon?t('使用此图标'):t('选择实体')}</Button>}
         </div>)}
       </div>
     </>}

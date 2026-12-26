@@ -36,6 +36,8 @@ def compile_controls(project):
     for item in entries:
         if not isinstance(item,dict) or item.keys()-{'scope','id','variant','model'}:
             raise ValueError('插件按钮例外字段无效')
+        if not raw.get('buttons_enabled',True):
+            continue
         scope, ident = item.get('scope'), item.get('id')
         if scope not in ('equipment','family') or not isinstance(ident,str) or not re.fullmatch('[A-Za-z0-9_]{1,220}',ident):
             raise ValueError('按钮例外需要有效的装备或装备族 ID')

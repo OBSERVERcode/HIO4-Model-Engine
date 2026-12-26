@@ -144,8 +144,24 @@ def _report_xml(rows):
             f'<cols>{cols}</cols><sheetData>{"".join(body)}</sheetData><autoFilter ref="{ref}"/></worksheet>').encode()
 
 
+def knowledge_workbook(designations):
+    """Export the unfiltered designation snapshot without writing to the project."""
+    from io import BytesIO
+    columns = [
+        ('country', '国家或地区'), ('full', '名称'), ('year', '参考年份'),
+        ('year_kind', '年份口径'), ('update_batch', '更新批次'), ('parent', '所属系列'),
+        ('short', '简称'), ('year_basis', '年份依据'), ('year_status', '年份状态'),
+        ('status', '名称状态'), ('source', '资料来源'), ('url', '型号来源'), ('year_source', '年份来源'),
+    ]
+    rows = [['型号'] + [label for _, label in columns]]
+    for key, record in designations.items():
+        rows.append([key] + [record.get(field, '') for field, _ in columns])
+    stream = BytesIO()
+    _write_book(stream, {'型号与年份': rows}, True)
+    return stream.getvalue()
+
+
 def _write_book(path,tabs,report):
-    path.parent.mkdir(parents=True, exist_ok=True)
     names = list(tabs)
     workbook = ''.join(f'<sheet name="{escape(name)}" sheetId="{i}" r:id="rId{i}"/>' for i, name in enumerate(names, 1))
     relationships = ''.join(f'<Relationship Id="rId{i}" Type="{REL}/worksheet" Target="worksheets/sheet{i}.xml"/>' for i in range(1, len(names) + 1))

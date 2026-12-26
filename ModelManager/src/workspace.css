@@ -15,7 +15,7 @@
   container: model-page / inline-size;
 }
 .body > main.main[hidden] { display: none; }
-.body > .main > .pagehead {
+.body > .main > .pagehead, .body > .main > [data-export-page] > .pagehead {
   flex: none;
   min-height: var(--pane-header);
   margin: 0 0 var(--pane-gap);
@@ -39,6 +39,7 @@
 }
 .main > .pagehead > .actions { gap: 8px; justify-content: flex-end; }
 .main > .pagehead > .fui-Button { flex: none; }
+.body > .main > [data-export-page] > .card,
 .body > .main > :is(.card,.list-panel,.order-section,.unit-preview,.host-adaptation,.country-catalog,.position-hierarchy) {
   width: 100%;
   min-width: 0;
@@ -47,6 +48,7 @@
   background: var(--colorNeutralBackground1);
   margin: 0 0 var(--pane-gap);
 }
+.body > .main > .unit-preview {border:none}
 .body > .main > :is(.card,.order-section,.unit-preview,.host-adaptation) {
   padding: var(--pane-padding);
 }
@@ -58,7 +60,7 @@
 .main:is(.models-page,.catalog-page) > .list-panel { min-height: 180px; }
 .main.models-page > .card.asset-fields { flex: none; overflow: visible; }
 @container model-page (max-width: 740px) {
-  .body > .main > .pagehead { flex-direction: column; justify-content: flex-start; min-height: 130px; }
+  .body > .main > .pagehead, .body > .main > [data-export-page] > .pagehead { flex-direction: column; justify-content: flex-start; min-height: 130px; }
   .main > .pagehead > .actions { flex-direction: row; justify-content: flex-start; }
 }
 @media (max-width: 900px) {
@@ -83,6 +85,8 @@
 }
 .project-nav.collapsed { width: var(--rail-width); }
 .project-nav .nav-rail {
+  overflow-y:auto;
+  scrollbar-width:thin;
   width: var(--rail-width);
   padding: 12px 6px;
   align-items: center;
@@ -91,7 +95,7 @@
   border-radius:0;
   box-shadow:none;
 }
-.nav-rail > .fui-Button { width: 32px; min-width: 32px; height: 32px; padding: 0; }
+.nav-rail > .fui-Button { flex-shrink:0; width: 32px; min-width: 32px; height: 32px; padding: 0; }
 .project-nav .nav-tree {
   width:var(--nav-size);
   background:var(--colorNeutralBackground1);
@@ -141,6 +145,7 @@
 .import-modes .fui-Button {padding:6px 14px;border-radius:7px}
 .import-options {margin-top:12px}
 .import-options > :nth-child(2) {min-width:140px;max-width:300px;flex:1}
+.batch-owner {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .options-secondary {margin-block:6px;color:var(--colorNeutralForeground2)}
 .import-one {padding:12px;background:var(--colorNeutralBackground2);border-radius:8px;overflow-wrap:anywhere}
 .batch-assets {min-height:0;flex:auto;overflow:auto}

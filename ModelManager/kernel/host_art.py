@@ -48,6 +48,13 @@ def bitmap(sources,entry):
     return None
 
 
+def main_image_slots(window):
+    """Prefer the chassis itself. Some host layouts only provide an overlay slot."""
+    images=[icon for icon in fields(window,'iconType') if isinstance(icon,list)
+            and scalar(icon,'name') in ('equipment_image','equipment_image_overlay')]
+    return sorted(images,key=lambda item:scalar(item,'name')!='equipment_image')
+
+
 @lru_cache(maxsize=6)
 def blueprint_index(sources,kind):
     """Resolve only designer image slots. Module overlays are not the chassis."""
@@ -62,9 +69,7 @@ def blueprint_index(sources,kind):
                         if not isinstance(window,list):continue
                         name = scalar(window,'name') or ''
                         if not name.startswith('equipment_designer_'):continue
-                        for icon in fields(window,'iconType'):
-                            if not isinstance(icon,list):continue
-                            if scalar(icon,'name') not in ('equipment_image','equipment_image_overlay'):continue
+                        for icon in main_image_slots(window):
                             sprite = scalar(icon,'spriteType')
                             if sprite:layouts.setdefault(name.removeprefix("equipment_designer_").lower(),sprite)
             for path in sorted(directory.glob('*.gfx')):
@@ -84,6 +89,11 @@ def blueprint_art(sources,tag,role,tier):
     elif 'ship_hull' in role:kind,background='ships','GFX_ship_view_bg'
     else:return {}
     layouts,textures=blueprint_index(sources,kind)
+    vanilla=tuple((label,root) for label,root in sources if label=='原版')
+    # Resolve both the sprite declaration and its texture without any mod layers.
+    backdrop=bitmap(sources,textures.get(background))
+    original=backdrop if vanilla==sources else bitmap(vanilla,blueprint_index(vanilla,kind)[1].get(background))
+    layers=dict(backdrop=backdrop,vanillaBackdrop=original)
     base=tier.get('base') or tier['equipment']
     names=dict.fromkeys((tier['equipment'],role,base,re.sub(r'_\d+$','',base)))
     for name in names:
@@ -91,8 +101,8 @@ def blueprint_art(sources,tag,role,tier):
             sprite=layouts.get(name.lower()+suffix)
             if sprite in textures:
                 art=bitmap(sources,textures[sprite])
-                if art:return dict(blueprint=art,backdrop=bitmap(sources,textures.get(background)))
-    return dict(backdrop=bitmap(sources,textures.get(background)))
+                if art:return dict(blueprint=art,**layers)
+    return layers
 
 
 def model_layers(project):

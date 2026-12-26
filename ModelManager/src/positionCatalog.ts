@@ -3,24 +3,40 @@ import {orderCategories} from './classificationOrder';
 import {hostId} from './hostCatalog';
 import {gamePositions} from './gamePositions';
 import {catalogue} from './catalog';
-import standard from '../shared/position_categories.json';
+
 import {realityRolesFor} from './realityRoles';
 import {clone,type State,type Row,uid} from './api';
+import series from '../shared/reality_series.json';
+const seriesCodes:Record<string,string>=series;
 export type PositionMode='game'|'reality';
-export function positionCatalogue(state:State,mode:PositionMode,includeEmpty=false):Row[]{
+export function positionCatalogue(state:State,mode:PositionMode,includeEmpty=false,activeRoutes?:Row[]):Row[]{
  if(mode==='game'){
  const groups=catalogue(state.project);
  if(includeEmpty)return groups;
- const rows=gamePositions(state),extra:Row[]=state.project.classification_catalog||[];
+ const rows=activeRoutes??gamePositions(state);
  return groups.map(c=>({...c,children:c.children.filter((m:Row)=>rows.some(r=>r.major_class===c.code&&r.subrange===m.key)).map((m:Row)=>c.code==='V'&&m.key==='apc'?{...m,code:'MECH',name:'机械化装备'}:m)})).filter((c:Row)=>c.children.length);
  }
- const known:Row[]=standard,result:Row[]=known.filter(c=>'TVIAHS'.includes(c.code)).map(c=>({...c,children:[]}));
+ const names:Record<string,string>={I:'步兵',V:'车辆',T:'坦克',A:'飞机',H:'直升机',M:'导弹/轨道',S:'舰艇'};
+ // Adding a middle category used to copy the parent's default name into the project.
+ const previousNames:Record<string,string>={I:'步兵与支援武器',T:'坦克与自行火炮',M:'导弹与轨道武器'};
+ const result:Row[]=[];
  const roles:Row[]=realityRolesFor(state);
- for(const r of roles){const code=r.major||'CUSTOM';let major=result.find(c=>c.code===code);if(!major){major={code,name:known.find(c=>c.code===code)?.name||'自定义大类',branch:r.branch||'unassigned',children:[]};result.push(major);}const name=r.group||'自定义';if(!major.children.some((m:Row)=>m.key===name)){const exact=roles.find(x=>x.major===r.major&&x.name===name);major.children.push({key:name,name,sourceKey:r.subrange,code:known.find(c=>c.code===code)?.children.find((m:Row)=>m.key===r.subrange)?.code||exact?.code||r.code||'CUSTOM'});}}
+ for(const r of roles){
+   const code=r.major||'CUSTOM';
+   let major=result.find(c=>c.code===code);
+   if(!major){major={code,name:names[code]||'自定义大类',branch:r.branch||'unassigned',children:[]};result.push(major);}
+   const name=r.group||'自定义';
+   if(major.children.some((m:Row)=>m.key===name))continue;
+   const exact=roles.find(x=>x.major===code&&x.group===name&&x.name===name);
+   major.children.push({key:name,name,sourceKey:r.subrange,code:seriesCodes[name]||exact?.code||r.code||'CUSTOM'});
+ }
  for(const extra of state.project.reality_classification_catalog||[]){const existing=result.find(c=>c.code===extra.code);if(existing){if(extra.name)existing.name=extra.name;if(extra.branch)existing.branch=extra.branch;for(const child of extra.children||[]){const found=existing.children.find((m:Row)=>m.key===child.key);if(found)Object.assign(found,child);else existing.children.push(child);}}else result.push(clone(extra));}
  for(const c of result)c.children=sortMiddles(c.children.filter((m:Row)=>!state.project.deleted_middle_keys?.includes('reality/'+c.code+'/'+m.key)),state.project,c.code,'reality');
- for(const c of result)if(state.project.major_labels?.[c.code])c.name=state.project.major_labels[c.code]==='固定翼飞机'?'飞机':state.project.major_labels[c.code];
- if(includeEmpty){for(const c of known){let target=result.find(x=>x.code===c.code);if(!target){target={...c,children:[]};result.push(target);}for(const m of c.children)if(!target.children.some((x:Row)=>x.key===m.name))target.children.push({...m,key:m.name,sourceKey:m.key});}return orderCategories(result,state.project);}
+ for(const c of result){
+   if(previousNames[c.code]===c.name&&names[c.code])c.name=names[c.code];
+   if(!names[c.code]&&state.project.major_labels?.[c.code])c.name=state.project.major_labels[c.code]==='固定翼飞机'?'飞机':state.project.major_labels[c.code];
+ }
+ if(includeEmpty)return orderCategories(result,state.project);
  return orderCategories(result.map(c=>({...c,children:c.children.filter((m:Row)=>roles.some(r=>r.major===c.code&&r.group===m.key))})).filter(c=>c.children.length),state.project);
 }
 export function addPositionCategory(state:State,mode:PositionMode,draft:Row):State{
@@ -40,5 +56,6 @@ export function newRealityPosition(state:State,draft:Row,links:string[]):State{
  if(!/^[A-Z][A-Z0-9_]*$/.test(draft.code)||!draft.name.trim())throw Error('请填写缩写和全名');
  if(realityRolesFor(state).some(r=>r.major===draft.major&&r.group===middle.name&&r.code===draft.code))throw Error('缩写已存在');
  const next=clone(state),id='custom_'+uid();(next.project.reality_catalog ||= []).push({id,code:draft.code,name:draft.name.trim(),en:'',branch:draft.branch,major:draft.major,group:middle.name});
+ if(links.filter(Boolean).length>1)throw Error('每个现实定位只能对应一个游戏定位');
  const perHost=next.project.role_links||={};(perHost[hostId(next.project)]||={})[id]=[...new Set(links.filter(Boolean))];return next;
 }

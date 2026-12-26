@@ -54,7 +54,7 @@ export async function upload(file: File): Promise<string> {
 }
 
 export async function openProject(file: File): Promise<Snapshot> {
-  const response = await fetch('/api/open', { method: 'POST', body: file });
+  const response = await fetch(/\.sql$/i.test(file.name)?'/api/open?format=sql':'/api/open', { method: 'POST', body: file });
   const result = await response.json();
   if (!result.ok) throw new Error(localizeMessage(result.error || '打开项目失败'));
   return result.result;

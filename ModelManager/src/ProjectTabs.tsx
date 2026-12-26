@@ -1,5 +1,6 @@
+import Knowledge from './Knowledge';
 import ProjectStart from './ProjectStart';
-import {useState,useEffect,useLayoutEffect,useRef,useCallback,createContext,useContext} from 'react';
+import {useState,useEffect,useEffectEvent,useLayoutEffect,useRef,useCallback,createContext,useContext} from 'react';
 import {Menu,MenuTrigger,MenuPopover,MenuList,MenuItem,MenuDivider,Button, Dialog,DialogSurface,DialogBody,DialogTitle,DialogContent,DialogActions,Spinner} from '@fluentui/react-components';
 import {Warning20Filled,FolderArrowUp16Regular,Add20Regular,Dismiss16Regular,Box16Regular,Save20Regular,SaveCopy20Regular,FolderOpen20Regular} from '@fluentui/react-icons';
 import {ProjectId,ProjectActive,useProjectId,bridge,openProject,type Row} from './api';
@@ -7,26 +8,25 @@ import {t,localizeMessage} from './i18n';
 import App from './App';
 import './projectTabs.css';
 
-type Operation='save'|'copy'|'show'|'backups';
-type Handler=(copy:boolean)=>Promise<Row|boolean>;
+type Operation='refresh'|'reload'|'save'|'copy'|'show'|'backups';
+type Handler=(copy:boolean,recovery?:boolean)=>Promise<Row|boolean>;
 declare global {
  interface Window{
-  projectFiles?:{library:()=>Promise<string>;backups:(id:string)=>Promise<string>;copy:(id:string,changes?:Row)=>Promise<string|null>;show:(id:string)=>Promise<string>};
+  projectFiles?:{openDropped?:(file:File)=>Promise<Tabs>;openDocument?:()=>Promise<Tabs|null>;saveKnowledge:()=>Promise<string|null>;knowledge:()=>Promise<string>;library:()=>Promise<string>;backups:(id:string)=>Promise<string>;copy:(id:string,changes?:Row)=>Promise<string|null>;show:(id:string)=>Promise<string>};
   projectQuit?:{listen:(callback:()=>void)=>()=>void;accept:()=>void};
  }
 }
-type Tabs={fresh:string[];items:{id:string;name:string;kind?:'batch';origin?:string}[];active:string;open:string[]};
-type Batch={keep_position?:boolean;copy_assets?:boolean;state:Row;revision:number;preparation_revision:number};
+type Tabs={fresh:string[];items:{id:string;name:string;document?:string;kind?:'batch';origin?:string}[];active:string;open:string[]};
 const sessionRoot=(id:string)=>document.getElementById('session-'+id);
 function dirty(id:string){
  return !!sessionRoot(id)?.querySelector('[data-project-dirty="true"],[data-panel-edited="true"]');
 }
 type Request={kind:'recover'|'new'|'open'|'close';source:string};
 const Space=createContext<{
- markSaved:(id:string)=>Promise<void>;newBatch:(id:string,source?:Row)=>void;register:(key:string,handler:Handler)=>()=>void;
+ markSaved:(id:string)=>Promise<void>;register:(key:string,handler:Handler)=>()=>void;
  fileAction:(id:string,op:Operation,closing?:boolean)=>Promise<boolean|void>;
  tabs:Tabs;modified:string[];busy:boolean;request:(r:Request)=>void;choose:(id:string)=>void;
- importBatch:(source:string,batch:Batch)=>Promise<void>;rename:(id:string,name:string)=>void;close:(id:string)=>void;
+ rename:(id:string,name:string)=>void;close:(id:string)=>void;
 }>(null!);
 export const useSpace=()=>useContext(Space);
 export function useSaveHandler(scope:'main'|'draft',handler:Handler){
@@ -72,15 +72,16 @@ export function ProjectTabs({disabled}:{disabled:boolean}){
     const active=id===source;
     return <Menu key={id} openOnContext><MenuTrigger disableButtonEnhancement>
     <div className={'project-tab'+(active?' active':'')} ref={active?current:null}>
-     <button type="button" role="tab" aria-selected={active} disabled={locked} title={modified.includes(id)?name+' · '+t('未保存'):name} onClick={()=>choose(id)}
+     <button type="button" role="tab" aria-selected={active} disabled={locked} title={[name,tab.document,modified.includes(id)?t('未保存'):''].filter(Boolean).join(' · ')} onClick={()=>choose(id)}
       onKeyDown={e=>{if(!locked&&['ArrowLeft','ArrowRight'].includes(e.key)){
        e.preventDefault();choose(tabs.open[(i+(e.key==='ArrowLeft'?-1:1)+tabs.open.length)%tabs.open.length]);
-      }}}>{tabs.items.find(i=>i.id===id)?.kind==='batch'?<FolderArrowUp16Regular/>:<Box16Regular/>}<span>{title}</span>{modified.includes(id)&&<i className="unsaved-dot" aria-label={t('未保存')}/>}{suffix&&<span className="tab-copy">{suffix}</span>}</button>
+      }}}>{tabs.items.find(i=>i.id===id)?.kind==='batch'?<FolderArrowUp16Regular/>:<Box16Regular/>}<span>{title}</span>{modified.includes(id)&&<i className="unsaved-dot" title={t('未保存')} role="img" aria-label={t('未保存')}/>}{suffix&&<span className="tab-copy">{suffix}</span>}</button>
      <button className="close-project" disabled={locked} title={t('关闭项目标签')} aria-label={t('关闭项目标签')+' '+name} onClick={()=>close(id)}><Dismiss16Regular/></button>
     </div></MenuTrigger>
     <MenuPopover><MenuList>
      <MenuItem icon={<Save20Regular/>} disabled={locked} onClick={()=>void fileAction(id,'save')}>{t('保存')}</MenuItem>
      <MenuItem icon={<SaveCopy20Regular/>} disabled={locked} onClick={()=>void fileAction(id,'copy')}>{t('另存为…')}</MenuItem>
+     {tab.document&&<MenuItem disabled={locked} onClick={()=>void fileAction(id,'reload')}>{t('从文件重新加载')}</MenuItem>}
      <MenuItem data-recover icon={<SaveCopy20Regular/>} disabled={locked} onClick={()=>request({kind:'recover',source:id})}>{t('从备份恢复副本…')}</MenuItem>
      <MenuItem icon={<FolderOpen20Regular/>} disabled={locked} onClick={()=>void fileAction(id,'backups')}>{t('打开自动备份目录')}</MenuItem>
      <MenuItem icon={<FolderOpen20Regular/>} disabled={locked} onClick={()=>void fileAction(id,'show')}>{t('打开本地文件位置')}</MenuItem>
@@ -89,6 +90,7 @@ export function ProjectTabs({disabled}:{disabled:boolean}){
     </MenuList></MenuPopover></Menu>;
    })}
    </div>
+   <Knowledge disabled={locked}/>
    <Button size="small" appearance="subtle" disabled={locked} icon={<Add20Regular/>} title={t('新建项目')} aria-label={t('新建项目')} onClick={()=>request({kind:'new',source})}/>
  </div>;
 }
@@ -97,6 +99,8 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  const [tabs,setTabs]=useState<Tabs|null>(null);
  const [visited,setVisited]=useState<Record<string,boolean>>({});
  const [reloads,reload]=useState<Record<string,number>>({});
+ const [pending,setPending]=useState<Record<string,boolean>>({});
+ const [warning,setWarning]=useState<{id:string;text:string}>();
  const [modified,setModified]=useState<string[]>([]);
  useLayoutEffect(()=>{
    if(!tabs)return;
@@ -111,8 +115,8 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
    }
    update();
    return ()=>observer.disconnect();
- },[tabs,visited,reloads]);
- type BackupList={verified:boolean;rows:{time:number;name:string;revision:number;error?:string;token:string}[]};
+ },[tabs,visited,reloads,pending]);
+ type BackupList={verified:boolean;rows:{time:number;autosave?:boolean;name:string;revision:number;error?:string;token:string}[]};
  const [backups,setBackups]=useState<BackupList>();
  const [dialog,setDialog]=useState<Request|null>(null);
  const [error,setError]=useState(''),[busy,setBusy]=useState(false);
@@ -124,10 +128,44 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
   return ()=>{handlers.current.delete(key);};
  },[]);
  const quitQueue=useRef<string[]>([]);
+ const lastBackup=useRef(new Map<string,string>());
+ const savingBackup=useRef(false);
+ const autosave=useEffectEvent(async()=>{
+     if(!tabs||lock.current||savingBackup.current||dialog)return;
+     savingBackup.current=true;
+     try{
+       for(const id of tabs.open){
+         if(lock.current)return;
+         const root=sessionRoot(id);
+         if(!root||!dirty(id)){lastBackup.current.delete(id);continue;}
+         if(root.querySelector('[data-project-busy=true]'))continue;
+         const handler=handlers.current.get(id+'/draft')||handlers.current.get(id+'/main');
+         if(!handler)continue;
+         try{
+           // Build the same validated payload as Save As, without committing or moving the checkpoint.
+           const changes=await handler(true,true);
+           if(!changes||typeof changes!=='object')continue;
+           const bytes=new TextEncoder().encode(JSON.stringify(changes));
+           const signature=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)).join('.');
+           if(lock.current||!sessionRoot(id)||!dirty(id)||lastBackup.current.get(id)===signature)continue;
+           await bridge('project_autosave',{changes},id);
+           lastBackup.current.set(id,signature);
+         }catch(e){
+           const reason=e instanceof Error?e.message:String(e);
+           if(lastBackup.current.get(id)!==reason)notify(t('自动保存未完成 · {0} · {1}',tabs.items.find(x=>x.id===id)?.name||id,localizeMessage(reason)),'error');
+           lastBackup.current.set(id,reason);
+         }
+       }
+     }finally{savingBackup.current=false;}
+ });
+ useEffect(()=>{
+   const timer=window.setInterval(()=>void autosave(),30000);
+   return ()=>window.clearInterval(timer);
+ },[]);
  function changed(id:string){
    const node=document.getElementById('session-'+id);
    if(!node)return !!tabs?.fresh.includes(id);
-   return dirty(id)||
+   return !!pending[id]||dirty(id)||
     !!(tabs?.fresh.includes(id)&&node?.querySelector('[data-has-content="true"]'));
  }
  async function exitClean(){
@@ -152,7 +190,7 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
    if(!ids.length){void exitClean();return;}
    quitQueue.current=ids;
    request({kind:'close',source:ids[0]});
- }),[tabs,dialog]);
+ }),[tabs,dialog,pending]);
  const rename=useCallback((id:string,value:string)=>setTabs(old=>old?{...old,items:old.items.map(x=>x.id===id?{...x,name:value}:x)}:old),[]);
  function apply(next:Tabs,prepare=false){
    setVisited(prev=>Object.fromEntries(next.open.filter(id=>id===next.active||id in prev).map(id=>[id,prev[id]??prepare])));
@@ -166,6 +204,52 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
   finally{lock.current=false;setBusy(false);}
  }
  useEffect(()=>{void run(()=>session());},[]);
+ type Status={local?:boolean;changed?:boolean;missing?:boolean};
+ const currentFile=tabs?.items.find(i=>i.id===tabs.active)?.document;
+ function resetView(id:string,local=false){
+   setPending(prev=>({...prev,[id]:local}));
+   setWarning(prev=>prev?.id===id?undefined:prev);
+   reload(prev=>({...prev,[id]:(prev[id]||0)+1}));
+ }
+ async function readDocument(id:string,manual=false){
+   const root=sessionRoot(id);
+   if(!root||lock.current||root.querySelector('[data-project-busy=true]'))return;
+   if(dirty(id)||(!manual&&pending[id]))throw Error(t('请先另存或放弃本地修改'));
+   lock.current=true;root.inert=true;setBusy(true);
+   try{
+     const result=manual?await session<{tabs:Tabs;local:boolean}>('project_refresh',id)
+       :{tabs:await session('document_reload',id),local:false};
+     setTabs(result.tabs);resetView(id,result.local);
+     notify(manual?t('已刷新当前项目'):t('已从文件重新加载项目'));
+   }finally{root.inert=false;lock.current=false;setBusy(false);}
+ }
+ useEffect(()=>{
+   const id=tabs?.active;
+   if(!id||!currentFile||dialog)return;
+   let gone=false,checking=false;
+   async function check(){
+     if(gone||checking||lock.current||document.hidden||!id)return;
+     checking=true;
+     try{
+       const info=await session<Status>('document_status',id);
+       if(gone||lock.current)return;
+       const root=sessionRoot(id);
+       if(!root||root.querySelector('[data-project-busy=true]'))return;
+       if(info.local&&!pending[id])setPending(prev=>({...prev,[id]:true}));
+       if(!info.changed){setWarning(prev=>prev?.id===id?undefined:prev);return;}
+       if(info.missing||info.local||dirty(id)||pending[id]){
+         const text=info.missing?t('项目文件已移动或删除，请另存为新文件'):t('项目文件已在外部更改，本地修改已保留。请另存为新文件或关闭时放弃本地修改。');
+         setWarning({id,text});return;
+       }
+       if(!document.querySelector('[role=dialog]')&&!root.querySelector('input:focus,textarea:focus,[contenteditable=true]:focus'))await readDocument(id);
+     }catch(e){if(!gone)setWarning({id,text:String(e)});}
+     finally{checking=false;}
+   }
+   void check();
+   const timer=window.setInterval(check,4000);
+   window.addEventListener('focus',check);document.addEventListener('visibilitychange',check);
+   return ()=>{gone=true;window.clearInterval(timer);window.removeEventListener('focus',check);document.removeEventListener('visibilitychange',check);};
+ },[tabs?.active,currentFile,dialog,pending,reloads]);
  useEffect(()=>{
    function shortcut(e:KeyboardEvent){
     if(e.defaultPrevented||e.isComposing)return;
@@ -194,6 +278,35 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
    window.addEventListener('beforeunload',unload);
    return ()=>{window.removeEventListener('keydown',shortcut);window.removeEventListener('beforeunload',unload);};
  });
+ useEffect(()=>{
+   function drag(e:DragEvent){
+     if(e.defaultPrevented||!e.dataTransfer?.types.includes('Files'))return;
+     e.preventDefault();
+     e.dataTransfer.dropEffect='copy';
+   }
+   function drop(e:DragEvent){
+     if(e.defaultPrevented||!e.dataTransfer?.files.length)return;
+     e.preventDefault();
+     if(!tabs||lock.current||document.querySelector('[role=dialog]'))return;
+     const files=Array.from(e.dataTransfer.files);
+     if(!files.every(f=>/\.(sqlite3?|db|sql)$/i.test(f.name))){
+       setError(t('请拖入 SQLite 项目或 .sql 项目备份'));return;
+     }
+     void run(async()=>{
+       let next=tabs;
+       for(const f of files){
+         if(window.projectFiles?.openDropped)next=await window.projectFiles.openDropped(f);
+         else{await openProject(f);next=await session();}
+         // Keep previously opened tabs visible if a later file fails.
+         apply(next);
+       }
+       return next;
+     });
+   }
+   window.addEventListener('dragover',drag);
+   window.addEventListener('drop',drop);
+   return ()=>{window.removeEventListener('dragover',drag);window.removeEventListener('drop',drop);};
+ },[tabs]);
  if(!tabs)return error?<div role="alert">{error}</div>:<Spinner label={t('读取项目')}/>;
  const active=tabs.active;
  function request(r:Request){
@@ -217,30 +330,6 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  function saveClosing(id:string){
    void fileAction(id,tabs!.fresh.includes(id)?'copy':'save',true);
  }
- function newBatch(id:string,source?:Row){
-   const from=tabs!.items.find(item=>item.id===id);
-   const origin=from?.origin||id;
-   const candidates=source?[]:[...tabs!.open].reverse().filter(key=>{
-     const item=tabs!.items.find(i=>i.id===key);
-     return item?.kind==='batch'&&(item.origin||key)===origin&&tabs!.fresh.includes(key);
-   });
-   // An import may still be mounting after a fast second click.
-   if(from?.kind==='batch'){
-     const panel=document.getElementById('session-'+id)?.querySelector<HTMLElement>('[data-batch-empty]');
-     if(!panel||panel.dataset.batchEmpty==='true'||panel.dataset.projectBusy==='true')return;
-   }
-   const unused=candidates.find(key=>document.getElementById('session-'+key)?.querySelector('[data-batch-empty="true"]'));
-   if(unused){choose(unused);return;}
-   void run(async()=>{
-     // Restored background tabs mount lazily. Avoid loading their entire model catalogs.
-     for(const key of candidates){
-       if(!document.getElementById('session-'+key)&&await bridge<boolean>('batch_empty',{},key))
-         return session('select',key);
-     }
-     await bridge('new_batch',source||{},id);
-     return session();
-   });
- }
  async function finishClose(id:string,discardFresh=false){
    const next=discardFresh&&tabs!.fresh.includes(id)?await session('discard',id):null;
    if(next)apply(next);
@@ -254,12 +343,19 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
  }
  async function fileAction(id:string,op:Operation,closing=false){
    if(lock.current)return;
+   if(op==='reload'||op==='refresh'){
+     try{await readDocument(id,op==='refresh');}catch(e){notify(localizeMessage(e instanceof Error?e.message:String(e)),'error');}
+     return;
+   }
    lock.current=true;setBusy(true);setError('');
    try{
     if(op!=='save'&&!window.projectFiles)throw Error(t('请在桌面应用中操作'));
     if(op==='backups'){await window.projectFiles!.backups(id);return;}
     if(op==='show'){await window.projectFiles!.show(id);return;}
-    const copy=op==='copy';
+    const tab=tabs!.items.find(item=>item.id===id);
+    const copy=op==='copy'||(tabs!.fresh.includes(id)&&tab?.kind!=='batch'&&!!window.projectFiles);
+    if(!copy&&tab?.document&&(await session<Status>('document_status',id)).changed)
+      throw Error(t('项目文件已在外部更改。请重新加载或另存为新文件。'));
     const handler=handlers.current.get(id+'/draft')||handlers.current.get(id+'/main');
     const changes=handler?await handler(copy):copy?{}:await bridge('check_saved',{},id);
     if(changes===false){
@@ -269,9 +365,17 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
     if(copy){
       const dest=await window.projectFiles!.copy(id,typeof changes==='object'?changes:{});
       if(!dest)return;
+      setTabs(await session('saved',id));
+      if(tab?.kind!=='batch')resetView(id);
       notify(t('项目已另存到 {0}',dest));
-    }else notify(t('项目已保存'));
-    setTabs(await session('saved',id));
+    }else{
+      // Applied changes are still local until the atomic document write succeeds.
+      if(tab?.document)setPending(prev=>({...prev,[id]:true}));
+      setTabs(await session(tab?.document?'document_save':'saved',id));
+      setPending(prev=>({...prev,[id]:false}));
+      setWarning(prev=>prev?.id===id?undefined:prev);
+      notify(t('项目已保存'));
+    }
     if(closing)await finishClose(id);
     return true;
    }catch(e){
@@ -284,7 +388,11 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
    lock.current=true;setBusy(true);
    try{
      const shell=sessionRoot(id)?.querySelector<HTMLElement>('.shell[data-project-modified=true]');
-     if(shell&&!tabs!.fresh.includes(id)){
+     const linked=tabs!.items.find(item=>item.id===id)?.document;
+     if(linked&&changed(id)){
+       await session('document_discard',id);
+       resetView(id);
+     }else if(shell&&!tabs!.fresh.includes(id)){
        await bridge('discard_changes',{revision:Number(shell.dataset.projectRevision),checkpoint:Number(shell.dataset.savedRevision)},id);
      }
      // A later tab may cancel quitting. Never leave discarded drafts mounted.
@@ -301,27 +409,24 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
    return session();
   });
  }
- async function importBatch(source:string,batch:Batch){
-  if(lock.current)return;
-  lock.current=true;setBusy(true);
-  try{
-    await bridge('from_preparation',batch,source);
-    apply(await session());
-  }finally{lock.current=false;setBusy(false);}
- }
  const kind=dialog?.kind??(!tabs.open.length?'new':undefined);
  const start=kind==='open'||kind==='new';
  const cancel=()=>{quitQueue.current=[];setDialog(null);setError('');};
- return <Space.Provider value={{tabs,modified,busy,markSaved:async id=>setTabs(await session('saved',id)),newBatch,request,choose,rename,close,importBatch,fileAction,register}}>
+ return <Space.Provider value={{tabs,modified,busy,markSaved:async id=>setTabs(await session('saved',id)),request,choose,rename,close,fileAction,register}}>
   {start&&<ProjectStart mode={kind} change={kind=>request({kind,source:active})} cancel={cancel}
-    {...tabs} choose={choose} openLibrary={key=>void run(()=>bridge<Tabs>('open_library',{key}))} external={()=>file.current?.click()} create={create} busy={busy} error={error}/>}
+    {...tabs} choose={choose} openLibrary={key=>void run(()=>bridge<Tabs>('open_library',{key}))} external={()=>{const pick=window.projectFiles?.openDocument;
+      if(!pick){file.current?.click();return;}
+      void run(async()=>await pick()||tabs);
+    }} create={create} busy={busy} error={error}/>}
+  {!start&&warning?.id===active&&<div role="alert" className="document-warning">{warning.text}
+   <Button size="small" disabled={busy} onClick={()=>void fileAction(active,'copy')}>{t('另存为…')}</Button></div>}
   {tabs.open.filter(id=>id in visited).map(id=>
    <ProjectId.Provider key={id} value={id}><ProjectActive.Provider value={!start&&id===active}>
     <div id={'session-'+id} hidden={start||id!==active} style={{height:'100%'}}>
      <App key={reloads[id]||0} {...props} prepare={tabs.items.find(item=>item.id===id)?.kind==='batch'}/>
     </div>
    </ProjectActive.Provider></ProjectId.Provider>)}
-  <input hidden ref={file} type="file" accept=".sqlite,.db,.sqlite3" onChange={e=>{
+  <input hidden ref={file} type="file" accept=".sqlite,.db,.sqlite3,.sql" onChange={e=>{
    const f=e.target.files?.[0];e.target.value='';
    if(f)void run(async()=>{await openProject(f);return session();});
   }}/>
@@ -340,7 +445,7 @@ export default function Workspace(props:{mode:string;onMode:(value:string)=>void
       {backups&&!backups.verified&&<p role="alert">{t('当前项目无法读取，请核对备份名称和修订。')}</p>}
       {backups&&!backups.rows.length&&<p>{t('还没有自动备份。')}</p>}
       {backups?.rows.map((row,i)=><div key={i} style={{marginBottom:10,overflowWrap:'anywhere'}}>
-       <small>{new Date(row.time).toLocaleString()}</small>
+       <small>{row.autosave&&t('定时自动保存')+' · '}{new Date(row.time).toLocaleString()}</small>
        {row.error?<div role="alert">{row.error}</div>:<div className="cardhead">
         <span>{row.name} · {t('修订 {0}',row.revision)}</span>
         <Button data-restore={i} disabled={busy} onClick={()=>void run(()=>session('backup_restore',dialog.source,row.token))}>{t('恢复为副本')}</Button>

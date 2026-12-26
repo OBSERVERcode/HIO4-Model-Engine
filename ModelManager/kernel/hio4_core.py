@@ -47,7 +47,7 @@ def known_subranges(state):
 def empty_project(name: str, output_dir: str = "") -> dict:
     from hio4_model_import import import_settings
     state = {"project": {"project_uid": new_uid(), "name": name, "schema_version": SCHEMA_VERSION, "name_template_version": 2,
-            "rule_version": RULE_VERSION, "file_prefix": "hio4", "symbol_prefix": "GEO",
+            "rule_version": RULE_VERSION, "file_prefix": "hio4", "symbol_prefix": "",
             "output_dir": output_dir, "game_root": "", "numbering_mode": "strict", "revision": 0,
             "model_import": import_settings(None)},
             **{key: [] for key in COLLECTIONS}}
@@ -167,6 +167,21 @@ def save(db: sqlite3.Connection, state: dict, action: str, expected_revision: in
     draft = copy.deepcopy(state)
     draft["project"]["name_template_version"]=2
     from hio4_countries import apply_source_changes, ensure_source_recipients
+    from hio4_family_sync import apply_family_edits
+    from hio4_catalog_rules import family_names, merge_families
+    preferred={m.get('_familyTarget') or m['family_uid'] for m in draft['models']
+               if m.get('_familyTarget') or m.get('_makeBase')}
+    # Compare requested edits before label inference or source-country migration.
+    previous={f['family_uid']:family_names(f) for f in before['families']}
+    touched=apply_family_edits(draft,before)
+    for f in draft['families']:
+        if previous.get(f['family_uid'])!=family_names(f):
+            touched.add(f['family_uid'])
+    old_models={m['model_uid']:m for m in before['models']}
+    for m in draft['models']:
+        prior=old_models.get(m['model_uid'])
+        if prior and m.get('is_base') and any(m.get(k)!=prior.get(k) for k in ('series_name','series_family_label')):
+            touched.add(m['family_uid'])
     apply_source_changes(draft)
     from hio4_game_install import apply_game_default
     apply_game_default(draft)
@@ -196,8 +211,10 @@ def save(db: sqlite3.Connection, state: dict, action: str, expected_revision: in
     if not changed and action != 'undo' and added and reconcile_visuals(draft,before):
         sync_base_families(draft)
         sync_bindings(draft)
-    from hio4_catalog_rules import merge_families
-    if not changed and action != 'undo' and added:merge_families(draft)
+    if not changed and action != 'undo':
+        touched.update(m['family_uid'] for m in draft['models'] if m['model_uid'] in added)
+        if touched and merge_families(draft,touched,preferred):
+            sync_bindings(draft)
     ensure_source_recipients(draft)
     from hio4_source_icons import sync_auto_icon_families
     sync_auto_icon_families(draft)
@@ -214,6 +231,10 @@ def save(db: sqlite3.Connection, state: dict, action: str, expected_revision: in
     draft["project"]["revision"] = expected_revision + 1
     from hio4_order import order_state
     order_state(draft)
+    # Existing libraries may have overlong prefixes. Let unrelated edits through.
+    if any(draft['project'].get(k) != before['project'].get(k) for k in ('file_prefix', 'symbol_prefix')):
+        from owned_assets import namespace
+        namespace(draft['project'])
     errors = validate(draft)
     if errors:
         raise ValueError("\n".join(errors))
@@ -322,10 +343,12 @@ def validate(state: dict, *, preparation=False) -> list[str]:
     project = state.get("project", {})
     if project.get("schema_version") != SCHEMA_VERSION:
         errors.append("schema_version 不受支持")
-    for field in ("project_uid", "name", "file_prefix", "symbol_prefix"):
+    for field in ("project_uid", "name", "file_prefix"):
         if not project.get(field):
             errors.append(f"Project.{field} 为空")
     for field in ("file_prefix", "symbol_prefix"):
+        if field == "symbol_prefix" and project.get(field) == "":
+            continue  # No legacy fallback when the author is blank.
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", project.get(field, "")):
             errors.append(f"Project.{field} 含非法符号")
     seen_global = set()

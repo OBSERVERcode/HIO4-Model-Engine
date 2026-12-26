@@ -27,12 +27,14 @@ async function checkLocations(){
    const service=await import(pathToFileURL(join(code,'server/index.mjs')));
    const expected=join(base,layout==='legacy'?'data':'userdata');
    assert.equal(service.projectFolder,join(expected,'projects'));
-   assert.equal(service.templateFolder,service.projectFolder);
+   assert.equal(service.templateFolder,join(expected,'project_files'));
+   assert.equal(service.knowledgeFolder,join(expected,'knowledge'));
    mkdirSync(expected,{recursive:true});
    writeFileSync(join(expected,'project-tabs.json'),JSON.stringify({open:[],active:'',fresh:[],items:[]}));
    const local=await service.startServer(0);
    try{
     assert.ok(existsSync(service.projectFolder));
+    assert.ok(existsSync(service.templateFolder)&&existsSync(service.knowledgeFolder));
     assert.deepEqual(readdirSync(service.projectFolder),[]);
     const res=await fetch('http://127.0.0.1:'+local.address().port+'/api/bridge',{
      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'load'})});
@@ -64,10 +66,49 @@ const active=async()=>(await post('tabs',JSON.stringify({action:'list'}))).activ
 try{
  const init=await call('init',{name:'安全验证',host_kind:'vanilla'});
  const initial=await active();
+ const knowledge=await call('knowledge_library');
+ assert.equal(knowledge.designations['M48 Patton'].year,1952);
+ const name=join(dir,'project_files','desktop.sqlite');
+ const {registerFileActions}=await import(pathToFileURL(join(root,'desktop/projectFiles.mjs')));
+ const sender={mainFrame:{}};
+ let invoke,chosen=name;
+ registerFileActions({ipcMain:{handle:(_,handler)=>{invoke=handler;}},dialog:{
+   showSaveDialog:async(_win,options)=>{
+     assert.equal(options.defaultPath,join(dir,'project_files','Project-'+initial.slice(0,8)+'.sqlite'));
+     return {canceled:false,filePath:chosen};
+   }
+ }},{webContents:sender},()=>false);
+ const saveCopy=()=>invoke({sender,senderFrame:sender.mainFrame},initial,'copy');
+ assert.equal(await saveCopy(),name);
+ chosen=join(dir,'projects',initial,'project.sqlite');
+ await assert.rejects(saveCopy(),/不能覆盖/);
+ chosen=join(dir,'knowledge','official_appearances_v1.sqlite');
+ await assert.rejects(saveCopy(),/不能覆盖/);
+ chosen=join(dir,'project_files','分组','second.sqlite');
+ mkdirSync(join(dir,'project_files','分组'));
+ assert.equal(await saveCopy(),chosen);
+ const library=await call('project_library');
+ assert.equal(library.folder,join(dir,'project_files'));
+ assert.ok(library.items.some(i=>i.file==='desktop.sqlite'&&!i.local_id));
+ assert.ok(library.items.some(i=>i.file==='分组/second.sqlite'));
+ console.log('PASS desktop Save As, managed protections and library listing');
  const patch=await call('init',{name:'补丁实验',host_kind:'rt56'});
+ // Dependencies provide physical files only. Do not silently accept their entity declarations.
+ const game=join(dir,'fixture');
+ mkdirSync(join(game,'gfx','entities'),{recursive:true});
+ mkdirSync(join(game,'common'));
+ writeFileSync(join(game,'hoi4'),'');
+ writeFileSync(join(game,'gfx','entities','fixture.asset'),'entity = { name = M109_entity pdxmesh = test_mesh }');
+ writeFileSync(join(game,'gfx','entities','fixture.gfx'),'objectTypes = { pdxmesh = { name = test_mesh file = "gfx/entities/test.mesh" } }');
+ writeFileSync(join(game,'gfx','entities','test.mesh'),'fixture');
+ writeFileSync(join(game,'gfx','sample.dds'),'DDS ');
+ patch.state.project.game_root=game;
  patch.state.project.cross_native='原生池 = { 国家 = USA 装备 = light_tank_chassis 模型 = { M109_entity } }';
  const target=await call('save',{state:patch.state,revision:0});
- const result=await call('plugin_export',{cross:true,all_active:true,revision:target.state.project.revision});
+ await assert.rejects(call('plugin_export',{cross:true,all_active:true,revision:target.state.project.revision}),/Missing definition: entity M109_entity/);
+ target.state.project.cross_native='原生池 = { 国家 = USA 装备 = light_tank_chassis 图标 = { gfx/sample.dds } }';
+ const linked=await call('save',{state:target.state,revision:target.state.project.revision});
+ const result=await call('plugin_export',{cross:true,all_active:true,revision:linked.state.project.revision});
  assert.deepEqual(result.dependencies,['The Road to 56']);
  console.log('PASS packaged compiler');
  for(const size of [50,100,200]){
@@ -159,7 +200,7 @@ try{
     const manual=audit.filter(row=>row.name==='Luchs A1'&&row.equipment==='wheeled_tank_chassis_3'&&row.rule.countries?.split(' ').includes('GER'));
     assert.ok(manual.every(row=>!('weight' in row.rule)&&row.weight===row.iconWeight));
     if(missing.length||out.unmapped_count){
-     const csv=readFileSync(join(out.path,'异常清单.csv'),'utf8');
+     const csv=readFileSync(join(out.path,'issues.csv'),'utf8');
      assert.equal(csv.split('仅导出模型').length-1,missing.length);
      assert.equal(csv.split('保留在项目中，本次未导出').length-1,out.unmapped_count);
     }

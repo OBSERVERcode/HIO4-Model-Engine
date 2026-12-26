@@ -11,10 +11,10 @@ def token(parts):
     return sha256(json.dumps(parts, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:24]
 
 
-def selection(files, bindings, plan, project, *, tier_policy=None):
+def selection(files, bindings, plan, project, *, tier_policy=None, source_data=None):
     controls = project.get('plugin_controls', {})
     settings = compile_controls(project)
-    table, warnings = source_table(project)
+    table, warnings = source_table(project) if source_data is None else (source_data, [])
     if warnings:
         raise ValueError(' / '.join(warnings))
     first, *hosts = table.splitlines()

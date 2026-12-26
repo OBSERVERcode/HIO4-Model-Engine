@@ -165,6 +165,7 @@ def apply(main,incoming):
 def merge(db,main,q,root,excluded):
     if main['project'].get('project_kind')=='batch':raise ValueError('请选择目标模型项目')
     dest=Path(db.execute('PRAGMA database_list').fetchone()[2]).resolve()
+    if q.get('importOwner'):dest=Path(q['importOwner']).resolve()
     keys=q.get('keys')
     if not isinstance(keys,list) or not keys or len(set(keys))!=len(keys):raise ValueError('请选择不同的来源项目')
     files={}
@@ -177,7 +178,22 @@ def merge(db,main,q,root,excluded):
     original={m['model_uid'] for m in main['models'] if not m.get('deleted')}
     for key in keys:
         if key not in files:raise ValueError('来源项目已变化，请刷新项目列表')
-        report.append(apply(main,read_source(files[key],key)))
+        incoming=read_source(files[key],key)
+        if q.get('choices') or q.get('model_uid') is not None:
+            if len(keys)!=1:raise ValueError('请选择一个来源项目')
+            rows=[m for m in incoming['models'] if not m.get('deleted')]
+            if q.get('choices'):
+                return dict(items=[{field:m.get(field,'') for field in ('model_uid','name_en','name_zh','author','is_base')} for m in rows])
+            rows=[m for m in rows if m['model_uid']==q['model_uid']]
+            if len(rows)!=1:raise ValueError('请选择一个型号')
+            m=rows[0]
+            if not m.get('is_base'):
+                m.update(is_base=True,variant_suffix='',variant_suffix_zh='')
+                f=next(f for f in incoming['families'] if f['family_uid']==m['family_uid'])
+                f.update(name_en=m['name_en'],name_zh=m.get('name_zh',''),series_family_label=m.get('name_zh') or m['name_en'])
+            incoming['models']=rows
+            incoming['deployments']=[d for d in incoming['deployments'] if d['model_uid']==m['model_uid']]
+        report.append(apply(main,incoming))
     for key in keys:
         if token(root,files[key])!=key:raise ValueError('来源已另存或更新，请重新选择项目')
     commit=q.get('commit') is True
@@ -185,5 +201,6 @@ def merge(db,main,q,root,excluded):
         return dict(reports=report,added=0,renumbered=0)
     draft=save(db,main,'添加现有项目数据',q['revision'],preview=not commit)
     after=calculate_numbers(draft)
-    return dict(reports=report,added=len({m['model_uid'] for m in draft['models'] if not m.get('deleted')}-original),
-                renumbered=sum(after.get(uid)!=v for uid,v in before.items()))
+    ids=[m['model_uid'] for m in draft['models'] if not m.get('deleted') and m['model_uid'] not in original]
+    return dict(reports=report,added=len(ids),renumbered=sum(after.get(uid)!=v for uid,v in before.items()),
+                **({'model_ids':ids} if q.get('importOwner') else {}))

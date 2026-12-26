@@ -1,18 +1,20 @@
+import LoadingRing from './LoadingRing';
 import {t as uiText,useUiLanguage} from './i18n';
 import {ExportSwitch,GroupSwitch} from './ExportSwitch';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,useId} from 'react';
 import {Button,Field,Input,Select} from '@fluentui/react-components';
 import {type State,type Row,useProjectBridge} from './api';
 
 export function TierSettings({state,options,set,disabled}:{state:State;options:Row;set:(v:Row)=>void;disabled:boolean}){
  const [tree,setTree]=useState<Record<string,Row[]>>({}),[err,fail]=useState('');
  const [query,search]=useState('');
+ const [loading,setLoading]=useState(true);
  const bridge=useProjectBridge();
  const rules:Row[]=options.rules;
  useEffect(()=>{
-   let live=true;
+   let live=true;setLoading(true);fail('');
    bridge<Record<string,Row[]>>('tier_tree',{revision:state.project.revision})
-    .then(rows=>{if(live)setTree(rows)}).catch(e=>{if(live)fail(String(e))});
+    .then(rows=>{if(live)setTree(rows)}).catch(e=>{if(live)fail(String(e))}).finally(()=>{if(live)setLoading(false)});
    return ()=>{live=false};
  },[state.project.revision]);
  const [focus,chooseRole]=useState('');
@@ -52,6 +54,7 @@ export function TierSettings({state,options,set,disabled}:{state:State;options:R
   replace([...next.values()]);
  }
  const routes=roles.filter(k=>label(k).toLowerCase().includes(query.trim().toLowerCase()));
+ const group=useId();
  const en=useUiLanguage()==='en';
  const prefs=options.preferences||{};
  const settings=(delta:Row)=>set({...options,preferences:{...prefs,...delta}});
@@ -83,11 +86,12 @@ export function TierSettings({state,options,set,disabled}:{state:State;options:R
   <div className="setting-body">
    <small>{en?'Higher tiers keep their own models and include earlier ones from the same country and role.':'高档科技保留本档模型，并加入同国、同定位的低档型号。'}</small>
    <fieldset className="depth-options" disabled={disabled||!historyOn} aria-label={en?'Earlier tiers to include':'向高档继承范围'} data-history-depth>
-    {levels.map(([n,text])=><label key={n}><input type="radio" name="inherit-depth" data-depth={n}
+    {levels.map(([n,text])=><label key={n}><input type="radio" name={group+'-inherit-depth'} data-depth={n}
      value={n} checked={depth===n} onChange={()=>settings({history:n,history_enabled:true})}/><span>{text}</span></label>)}
    </fieldset>
    {historyOn&&!levels.some(([n])=>depth===n)&&<small role="status">{en?'Existing rules are active. Choose a range to apply it to all eligible routes.':'正在沿用旧项目的分项规则。选择范围后统一应用到所有可继承路线。'}</small>}
    <small>{en?'Counts only tiers with models. Empty tiers are handled separately.':'只计算有模型的科技档。空档由下方的缺失补充处理。'}</small>
+   {loading&&<LoadingRing/>}
    {err&&<small role="alert">{err}</small>}
   </div>
  </section>

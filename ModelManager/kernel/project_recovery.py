@@ -41,11 +41,14 @@ def snapshots(root, source, target=None, token=None):
     except (sqlite3.Error,OSError,ValueError,KeyError,TypeError):identity=None
     rows=[]
     files=sorted((p for p in folder.glob('before-*.sqlite') if BACKUP.fullmatch(p.name)),reverse=True)
-    for p in files[:3]:
-        row=dict(time=int(p.name.split('-')[1])//1000000)
+    auto=folder/'autosave.sqlite'
+    for p in ([auto] if auto.exists() else [])+files[:3]:
+        row=dict(autosave=True) if p==auto else {}
+        row['time']=0 if p==auto else int(p.name.split('-')[1])//1000000
         try:
             if p.is_symlink() or not p.is_file() or p.resolve().parent!=folder:
                 raise ValueError('备份文件路径异常')
+            if p==auto:row['time']=p.stat().st_mtime_ns//1000000
             info=project_info(p)
             if identity and info['uid']!=identity:raise ValueError('备份与当前项目身份不符')
             fingerprint=digest(p)

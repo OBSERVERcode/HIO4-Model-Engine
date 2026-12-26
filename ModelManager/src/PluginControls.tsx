@@ -61,7 +61,7 @@ export function PluginControls({state,value,change,disabled}:ControlProps&{state
       </div>
      </details>}
      {excluded.length>0&&<small className="filter-exempt" title={excluded.join(', ')}>{en?'Always keep · ':'全档保留 · '}{excluded.length>3?(en?excluded.length+' categories':excluded.length+' 项分类'):excluded.join(en?', ':'、')}</small>}
-     {(extended||excluded.length>0)&&<small>{en?'Tier and category filters require the F5 plugin.':'分档和分类屏蔽需要 F5 插件。'}</small>}
+     {(extended||excluded.length>0)&&<small>{en?'Tier and category filters require the F5.1 plugin.':'分档和分类屏蔽需要 F5.1 插件。'}</small>}
     </fieldset>}
   </section>
   <section className="settings-block">
@@ -116,7 +116,7 @@ export function LegacyPatchFilters({value,change,disabled}:ControlProps){
  ];
  const filtering=value.filter_enabled??true;
  return <details className="legacy-filter" data-legacy-filter><summary>{en?'Legacy patch filters':'旧版补丁过滤'}</summary>
-   <p>{filtering?(en?'Only for the legacy UTT USA patch. Save before generating.':'仅用于旧版 UTT 美国专用补丁。请先保存导出设置。'):(en?'Model filters are paused.':'模型过滤总开关已关闭。')}</p>
+   <p>{filtering?(en?'Only for the legacy UTT USA patch.':'仅用于旧版 UTT 美国专用补丁。'):(en?'Model filters are paused.':'模型过滤总开关已关闭。')}</p>
    <div className="export-tools">
     {filters.map(([k,label,ids,labels])=><label key={k}>{label} <select disabled={disabled||!filtering} data-filter-024={k} value={filter[k]??ids[0]} onChange={e=>change({...value,filter024:{...filter,[k]:e.target.value}})}>
       {ids.map((id,i)=><option value={id} key={id}>{en?id:labels[i]}</option>)}

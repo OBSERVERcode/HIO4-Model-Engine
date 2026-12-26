@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 from hio4_source_scan import parse, walk, scalar, fields
 from source_layers import scripts
-from hio4_source_icons import resolve_designer_icon
+from hio4_source_icons import generic_game_icon, model_icon_candidate, resolve_designer_icon
 
 
 def atoms(nodes, key):
@@ -172,6 +172,9 @@ def icon_options(graph,entries):
                 if f.read(4)!=b'DDS ':return None
             rel=info['relative']
             meta=available.setdefault(rel,dict(icon_path=rel,icon_layer=info['layer'],dependency=info['layer']!=len(graph.roots)-1,aliases=[]))
+            if info['layer'] in graph.game_layers:
+                meta['game_asset']=True
+                if generic_game_icon(graph,info):meta['generic_game_icon']=True
             if info.get('content_package'):
                 meta['package']=Path(info['content_package']).relative_to(graph.roots[info['layer']]).as_posix()
             if token!=rel and token not in meta['aliases']:meta['aliases'].append(token)
@@ -205,10 +208,11 @@ def enrich(item,names,lookup):
     keys=defaultdict(list)
     def name(rank,key):
         if key and key not in keys[rank]:keys[rank].append(key)
-    def icon(rank,token,stage,site):
+    def icon(rank,token,stage,site,*,unscoped=False):
         if not token:return
         found=lookup(token)
-        if found:
+        # Keep host evidence available to original_routes and manual selection.
+        if model_icon_candidate(found,unscoped=unscoped):
             rel=found['icon_path']
             if rel not in options or options[rel]['rank']>rank:
                 options[rel]=dict(rank=rank,stage=stage,icon=token,file=site.get('file',''),line=site.get('line',0),
@@ -231,7 +235,7 @@ def enrich(item,names,lookup):
             for i,prefix in enumerate(([tag+'_',''] if tag else [''])):
                 token=prefix+key
                 name(rank+i,token)
-                icon(rank+i,'GFX_'+token+'_medium',stage,e)
+                icon(rank+i,'GFX_'+token+'_medium',stage,e,unscoped=not prefix)
     relation=dict(options=sorted(options.values(),key=lambda x:x['rank']),labels=[])
     for lang,field in [('english','name_en'),('simp_chinese','name_zh')]:
         lookup_name=names.get(lang,{})

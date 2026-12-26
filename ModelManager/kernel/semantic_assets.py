@@ -1,4 +1,4 @@
-"""Semantic export names. No display numbers or source IDs enter game symbols."""
+"""Use registered model names for public files and symbols, independent of source paths."""
 from collections import defaultdict
 from pathlib import Path
 import re
@@ -81,9 +81,50 @@ def allocate(state, previous=None):
 
 
 def motion(value):
+    if re.fullmatch(r'(?i)(?:[0-9a-f]{24,64}|mmp_source\d+_\d+(?:_animation)?)',value):return 'motion'
+    value=re.sub(r'^mmp_[0-9a-fA-F]{24}_','',value)
     token = re.sub('(?i)_(animation|anim)$','',clean(value))
     token = re.sub('(?i)^(geo|utt|vanilla)_','',token)
     return re.sub(r'(?i)(?<![A-Za-z0-9])([a-z0-9]+)(?:_\1)+(?=_|$)',r'\1',token) or 'motion'
+
+
+def standard_names(state, fallback):
+    """Use the same persisted technical stem and author initials as the model preview."""
+    from hio4_symbols import semantic_stem
+    names = Names()
+    registry=state.get('_export_names',{}).get('models',{})
+    names.used.update(stem.casefold() for stem in registry.values())
+    result = {}
+    for model in sorted(state['models'],key=lambda m:m['model_uid']):
+        uid=model['model_uid']
+        if uid in registry:
+            result[uid]=registry[uid]
+        elif model.get('technical_stem'):
+            stem=clean(semantic_stem(model,'','',''))
+            # Direct imports used to synthesize Model_<first twelve UID digits>.
+            if stem.endswith('_Model_'+uid.replace('-','')[:12]):
+                stem=stem[:-12].rstrip('_')
+            if stem.endswith('_'+uid.replace('-','')):
+                stem=stem[:-len(uid.replace('-',''))].rstrip('_')
+            if stem:
+                result[uid]=names.take(stem,budget=63)
+    for uid in sorted(fallback):
+        if uid not in result:
+            result[uid]=names.take(fallback[uid])
+    registry.update(result)
+    return result
+
+
+def card_stems(state,bindings):
+    """Resolve compiler card IDs to standard names. Multiple variants can share a model."""
+    pool=Names()
+    stems=standard_names(state,{m['model_uid']:designation(m) for m in state['models']})
+    result={}
+    for row in sorted(bindings,key=lambda r:(r.get('uid',''),r.get('alias') or r.get('id') or '')):
+        token=row.get('alias') or row.get('id')
+        if token and token not in result:
+            result[token]=pool.take(stems[row['uid']])
+    return result
 
 
 class Semantic:
@@ -94,7 +135,7 @@ class Semantic:
         # Preview/export must never reserve names in the editable caller.
         project = state['project']
         draft = dict(project,semantic_registry=dict(project.get('semantic_registry',{})))
-        self.stems = allocate(dict(state,project=draft))
+        self.stems = standard_names(state,allocate(dict(state,project=draft)))
         self.files = defaultdict(Names)
         # Bare material tokens share a game-wide namespace, even across countries.
         self.material_names = Names()
@@ -117,8 +158,10 @@ class Semantic:
             if len(ids)==1 and len(actions)==1:
                 action = clean(next(iter(actions))).lower()
                 stem = self.stems[next(iter(ids))]
-                if action and len(head+stem+'_'+action)<=37:
-                    return self.names.take(stem,head=head,tail='_'+action,budget=37)
+                if action and len(head+action)+2<=37:
+                    if len(head+stem+'_'+action)>37:stem=stem.split('_')[0]
+                    if len(head+stem+'_'+action)<=37:
+                        return self.names.take(stem,head=head,tail='_'+action,budget=37)
             return self.names.take(motion(old),head=head,budget=37)
         if kind in ('entity','pdxmesh'):
             direct = self.primary.get((kind,old))
@@ -143,7 +186,11 @@ class Semantic:
             stem = stem.removeprefix(role)
         ext = path.suffix.lower()
         if ext=='.anim':
-            stem = motion(path.stem)
+            clip = motion(path.stem)
+            if clip=='motion' and ids:
+                stem += '_motion'
+            else:
+                stem = clip
         elif ext in ('.wav','.ogg'):
             stem = clean(path.stem)
         elif material:

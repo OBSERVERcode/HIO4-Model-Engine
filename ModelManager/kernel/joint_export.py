@@ -35,7 +35,7 @@ def prepare(states):
     return options
 
 
-def compile_joint(states):
+def compile_joint(states,data=None):
     from asset_conflicts import isolated_playset
     from interface_config import role_data
     from mod_export import export_mod
@@ -48,7 +48,10 @@ def compile_joint(states):
             try:
                 _,tiers,_=role_data(state)
                 technologies.update({eq:t.get('technology','') for eq,t in tiers.items()})
-                result=export_mod(state,Path(tmp)/str(i),opts)
+                # The dry run must see the current successful build count
+                # without committing a build or consuming a history number.
+                args={'registry_data':data} if data is not None else {}
+                result=export_mod(state,Path(tmp)/str(i),opts,**args)
                 works.append(read_work(result))
             except (ValueError,OSError) as exc:
                 raise ValueError(state['project']['name']+' · '+str(exc)) from exc
@@ -82,7 +85,7 @@ def dispatch(data,path,q):
             raise ValueError('当前项目修订已变化，请刷新后重新检查')
         states.append(state)
         stamps.append((base,source,key))
-    result=compile_joint(states)
+    result=compile_joint(states,data)
     if any(token(base,source)!=key for base,source,key in stamps):
         raise ValueError('联合检查期间项目已变化，请刷新项目列表后重试')
     return result

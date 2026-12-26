@@ -264,7 +264,7 @@ def active_group(model):
 
 def bind_icons(model, family, graph, registrar, host):
     """Only exact, unambiguous designer pairings may override this country's tier."""
-    from hio4_source_icons import resolve_designer_icon
+    from hio4_source_icons import generic_game_icon, resolve_designer_icon
     inv=model['source_inventory']
     targets=model.get('registration_links',{}).get(host,{}).get('targets',{})
     rows={r['entity']:r for r in (inv,*inv.get('aliases',()))}
@@ -286,7 +286,7 @@ def bind_icons(model, family, graph, registrar, host):
             info=resolve_designer_icon(graph,token)
         except (ValueError,OSError):
             continue
-        if registrar.bind(model,family,tag,role,(info,e)):
+        if not generic_game_icon(graph,info) and registrar.bind(model,family,tag,role,(info,e)):
             registrar.state['icons'][-1].update(equipment=eq,registration_only=True)
             count+=1
     return count

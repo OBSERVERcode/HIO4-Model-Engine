@@ -10,11 +10,11 @@ export function authorFamily(state:State, row:Row, fresh:boolean) {
    const route=state.routes.find(r=>r.route_uid===routeId);
    let family=state.families.find(f=> index===0 ? f.family_uid===row.family_uid : f.origin_family_uid===row.family_uid&&f.route_uid===routeId);
    const created=!family;
-   const preserveNumbering=family&&(family.route_uid===routeId||(!family.route_uid&&state.models.some(m=>m.family_uid===family!.family_uid&&m.route_uid===routeId)));
+   const preserveNumbering=family&&(!!row.reality_role||family.route_uid===routeId||(!family.route_uid&&state.models.some(m=>m.family_uid===family!.family_uid&&m.route_uid===routeId)));
    const numbering=family&&{major_class:family.major_class,subrange:family.subrange};
    if(!family){family={family_uid:index===0?row.family_uid:uid()};state.families.push(family);}
    Object.assign(family,row,{family_uid:family.family_uid,route_uid:routeId,origin_family_uid:row.family_uid});
-   if(route?.major_class && route?.subrange)Object.assign(family,{major_class:route.major_class,subrange:route.subrange});
+   if(!row.reality_role && route?.major_class && route?.subrange)Object.assign(family,{major_class:route.major_class,subrange:route.subrange});
    if(preserveNumbering&&numbering)Object.assign(family,numbering);
    // An empty draft must not consume a number in the current toolbar category.
    const pending=created&&!routeId&&!row.reality_role&&state.project.export_mode==='plugin';
@@ -29,9 +29,13 @@ export function authorFamily(state:State, row:Row, fresh:boolean) {
    }
    state.models.filter(m=>m.family_uid===family!.family_uid).forEach(m=>{
      if(m.is_base){
+       for(const field of ['reality_role','reality_major','reality_group','mapping_disabled','model_route_links','additional_roles']){
+         if(field in row)m[field]=row[field];
+       }
        m.author=row.author || m.author || '';
        m.series_name=row.series_name?.trim()||'';
        m.manual_series=!!m.series_name;
+       if(row.series_family_label!==undefined)m.series_family_label=row.series_family_label.trim();
      }
      if(m.is_base || m.variant_suffix!==undefined){m.name_en=[row.name_en,m.is_base?'':m.variant_suffix].filter(Boolean).join(' ');m.name_zh=[row.name_zh||row.name_en,m.is_base?'':m.variant_suffix].filter(Boolean).join(' ');}
      if(routeId)m.route_uid=routeId;

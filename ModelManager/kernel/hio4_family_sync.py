@@ -50,3 +50,125 @@ def normalize_family_bases(state,before=None):
             if winner.get('first_service_year') is None and family.get('first_service_year') is not None:
                 winner['first_service_year']=family['first_service_year']
     return state
+
+
+def family_scope(family, model):
+    """Use the stable reality position, falling back to a game-only route."""
+    role = model.get('reality_role') or family.get('reality_role')
+    route = model.get('route_uid') or family.get('route_uid')
+    return (family['country_uid'], ('role', role) if role else ('route', route or ''))
+
+
+def select_base(family, members, winner):
+    """Keep the group labels and the complete names when their naming parent changes."""
+    title = family.get('series_name') or family.get('name_en') or family.get('name_zh')
+    label = family.get('series_family_label') or family.get('name_en') or family.get('name_zh')
+    for model in members:
+        model['is_base'] = model is winner
+        if model is not winner:
+            model['independent_variant_name'] = True
+    winner.update(series_name=title or '', manual_series=bool(title), series_family_label=label or '')
+    if winner.get('first_service_year') is None:
+        winner['first_service_year'] = family.get('first_service_year')
+
+
+def split_family(state, families, model, new_id, requested=None):
+    """Keep the IV path and give every detached model a distinct V label."""
+    from hio4_catalog_rules import family_names
+    old = families[model['family_uid']]
+    if not isinstance(new_id, str) or not new_id.strip() or any(f['family_uid']==new_id for f in state['families']):
+        raise ValueError('新家族标识无效或重复')
+    if not any(m is not model and not m.get('deleted') and m['family_uid']==old['family_uid'] for m in state['models']):
+        raise ValueError('原家族至少保留一个型号')
+    family = copy.deepcopy(old)
+    family.update(family_uid=new_id, origin_family_uid=new_id, manual_series=True,
+                  series_name=old.get('series_name') or old.get('name_en') or old.get('name_zh'),
+                  name_en=model.get('name_en'), name_zh=model.get('name_zh'))
+    scope = family_scope(old, model)
+    family.update(reality_role=model.get('reality_role') or old.get('reality_role'),
+                  route_uid=model.get('route_uid') or old.get('route_uid'))
+    taken = {family_names(f) for f in families.values() if family_scope(f,{})==scope}
+    label = model.get('name_en') or model.get('name_zh') or 'Family'
+    if requested:
+        title = str(requested.get('series') or '').strip()
+        label = str(requested.get('label') or '').strip()
+        if not title or not label:
+            raise ValueError('请填写系列和家族名称')
+        family['series_name'] = title
+    family['series_family_label'] = label
+    if requested and family_names(family) in taken:
+        raise ValueError('同名家族已存在，请从下拉列表选择')
+    index = 1
+    while family_names(family) in taken:
+        index += 1
+        family['series_family_label'] = f'{label} ({index})'
+    family.pop('manual_order',None)
+    family.pop('same_year_order',None)
+    family.pop('sort_year_override',None)
+    if state['project'].get('export_mode')=='plugin' and family.get('numbering_member',True):
+        from hio4_numbering import ranges
+        low,high = ranges(state).get(old['major_class'],{}).get(old['subrange'],(0,-1))
+        used = sum(f.get('numbering_member',True) for f in families.values()
+                   if all(f.get(k)==old.get(k) for k in ('country_uid','major_class','subrange')))
+        if used >= (high-low+1)//10:
+            family.update(numbering_member=False,origin_overflow=True)
+    if family.get('sort_mode')=='manual':
+        peers = [f for f in families.values() if all(f.get(k)==old.get(k) for k in ('country_uid','major_class','subrange'))]
+        family['manual_order'] = max(f.get('manual_order') or 0 for f in peers)+1
+    state['families'].append(family)
+    families[new_id] = family
+
+
+def apply_family_edits(state, before=None):
+    """Consume model-editor requests in both preview and the save transaction."""
+    families = {f['family_uid']:f for f in state['families'] if not f.get('deleted')}
+    # Match the source list before any member moves, including manual numbering.
+    numbers = {}
+    if before and any(m.get('is_base') and (m.get('_familyTarget') or m.get('_splitFamily')) for m in state['models']):
+        from hio4_core import calculate_numbers
+        numbers = calculate_numbers(before)
+    touched = set()
+    for model in state['models']:
+        target = model.pop('_familyTarget', None)
+        promote = model.pop('_makeBase', False)
+        check = model.pop('_familyEdit', False)
+        old = model['family_uid']
+        if check:
+            touched.add(old)
+        split = model.pop('_splitFamily', None)
+        if not (target or promote or split):
+            continue
+        if model.get('deleted') or old not in families or (target and target not in families):
+            raise ValueError('型号或目标家族不存在，请刷新后重试')
+        if model.get('_sourceChange'):
+            raise ValueError('请先单独保存来源国家修改，再调整家族')
+        if split:
+            requested = split if isinstance(split,dict) else None
+            if requested:
+                split = requested.get('uid')
+            split_family(state, families, model, split, requested)
+        dest = split or target or old
+        group = [m for m in state['models'] if not m.get('deleted') and m['family_uid']==dest]
+        base = next((m for m in group if m.get('is_base')), None)
+        if dest != old:
+            if family_scope(families[old],model) != family_scope(families[dest],base or {}):
+                raise ValueError('请选择同一来源国家和同一定位下的家族')
+            model.update(family_uid=dest,is_base=False,independent_variant_name=True)
+            group.append(model)
+            remaining = [m for m in state['models'] if m['family_uid']==old and not m.get('deleted')]
+            if remaining and not any(m.get('is_base') for m in remaining):
+                winner = min(remaining, key=lambda m:numbers.get(m['model_uid'],''))
+                select_base(families[old],remaining,winner)
+            if not remaining:
+                retired = families.pop(old)
+                if any(m['family_uid']==old for m in state['models']):
+                    retired['deleted'] = True
+                else:
+                    state['families'].remove(retired)
+            for icon in state.get('icons',[]):
+                if icon.get('model_uid')==model['model_uid'] or (not remaining and icon.get('family_uid')==old):
+                    icon['family_uid']=dest
+        if promote or not base:
+            select_base(families[dest],group,model)
+        touched.add(dest)
+    return touched

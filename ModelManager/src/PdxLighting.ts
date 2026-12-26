@@ -1,5 +1,13 @@
 import * as THREE from 'three';
 
+export function previewLight(scene:THREE.Scene,pdx=true,side=-1){
+ const light=new THREE.DirectionalLight(0xffffff,pdx?3.6:3);
+ if(pdx)light.position.set(-2,6,3);
+ else light.position.set(3*side,5,4);
+ scene.add(light,new THREE.HemisphereLight(0xffffff,0x606060,pdx?1.8:3));
+ return light;
+}
+
 // Static PDX previews orbit the camera. One shadow pass covers the whole model,
 // including the links beneath the hull, without material- or texture-specific tints.
 export function setupPdxShadows(renderer:THREE.WebGLRenderer,scene:THREE.Scene,

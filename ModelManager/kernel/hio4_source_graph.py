@@ -13,6 +13,7 @@ import struct
 from pathlib import Path
 from hio4_source_scan import TOKEN, parse, scalar, walk, fields, attachment_edges
 from hio4_source_cache import source_index_cache
+from hio4_game_install import valid_game_root
 from resource_evidence import hand_alias, model_textures, motion_variant, unique_complete, reviewed_resource
 
 
@@ -230,6 +231,8 @@ class SourceGraph:
     def __init__(self, source, dependencies=(), *, index_path=None, asset_mode=False, track_overrides=False,
                  physical_dependencies=False):
         self.roots = [Path(p).resolve() for p in dependencies] + [Path(source).resolve()]
+        # Track the actual installation even if mod dependencies precede it.
+        self.game_layers = {n for n, root in enumerate(self.roots) if valid_game_root(root)}
         self.files, self.index, self.errors = {}, {}, []
         self.shadowed_assets = {}
         self.overrides = defaultdict(list)

@@ -12,6 +12,7 @@ from hio4_host_profiles import host
 from independent_assets import check_infantry_states, digest, retained
 from local_mod import identity
 from standalone_layout import Layout
+from mesh_layout import MeshPlan
 from semantic_assets import Semantic
 from asset_closure import EFFECTS, check_paths, verify_effects
 
@@ -21,20 +22,33 @@ TEXTURES = {'texturefile', 'texture_diffuse', 'texture_specular', 'texture_norma
 # HOI4 registers animations in a 64-byte buffer including the trailing NUL.
 # Apply the same conservative budget to all private declarations, never public IDs.
 MAX_SYMBOL = 63
-MAX_PREFIX = 16
+PREFIX_RULES = json.loads((Path(__file__).resolve().parents[1]/'shared/asset_prefix.json').read_text('utf8'))
+MAX_PREFIX = PREFIX_RULES['maxOutput']
 MAX_ANIMATION = 37
 MAX_RELATIVE = 128  # Internal budget for generated resource paths, not a game ABI.
 
 
 def namespace(project):
-    parts = [project[k] for k in ('file_prefix', 'symbol_prefix')]
-    if any(not re.fullmatch(r'[a-zA-Z][a-zA-Z0-9_]*', p) for p in parts):
+    from hio4_symbols import author_initials
+    file = project.get('file_prefix')
+    fallback = project.get('symbol_prefix', '')
+    if [file, fallback] == PREFIX_RULES['legacyDefault']:
+        fallback = ''
+    settings = project.get('export_settings') or {}
+    author = str(settings.get('author', project.get('author')) or '').strip()
+    initials = author_initials(author).upper()
+    parts = [file]
+    if not author and fallback:
+        parts.append(fallback)
+    if any(not isinstance(p, str) or not re.fullmatch(r'[a-zA-Z][a-zA-Z0-9_]*', p) for p in parts):
         raise ValueError('资源前缀须以英文字母开头，只能包含英文字母、数字和下划线')
     prefix = '_'.join(dict.fromkeys(p.upper() for p in parts))
-    if len(prefix) > 48:
-        raise ValueError('独立资源前缀合并后不能超过 48 个字符')
+    if len(prefix) > PREFIX_RULES['maxCombined']:
+        raise ValueError(f"资源前缀合并后不能超过 {PREFIX_RULES['maxCombined']} 个字符")
+    if initials and initials != prefix:
+        prefix += '_' + initials
     # Older major-country libraries stored the collection name in both fields.
-    source = {'MAJORGEO': 'GEO', 'MAJORUTT': 'UTT'}.get(prefix, prefix)
+    source = PREFIX_RULES['legacy'].get(prefix, prefix)
     dependency = host(project).upper()
     if not re.fullmatch(r'[A-Z][A-Z0-9_]*', dependency):
         raise ValueError('独立资源宿主标识无效')
@@ -76,7 +90,7 @@ def local_reference(owner, target):
     return Path(target).name
 
 
-def rewrite_script(text, rel, symbols, resource, *, output=None):
+def rewrite_script(text, rel, symbols, resource, *, output=None, staging=False, overrides=None):
     edits = []
     def visit(nodes, parent, kind, context):
         for node in nodes:
@@ -105,11 +119,11 @@ def rewrite_script(text, rel, symbols, resource, *, output=None):
             new = symbols.get(target, {}).get(value)
             if field == 'file' or field in TEXTURES:
                 new = resource(value, rel if field == 'file' else context)
-                if kind == 'animation' and field == 'file':
+                if not staging and kind == 'animation' and field == 'file':
                     new = local_reference(output or rel, new)
                 elif kind=='sound' and field=='file':
                     new = new.removeprefix('sound/')
-                elif kind == 'pdxmesh' and field in TEXTURES:
+                elif not staging and kind == 'pdxmesh' and field in TEXTURES:
                     new = local_reference(resource(context, rel), new)
             if new and new != value:
                 edits.append((node['value_start'], node['end'], json.dumps(new)))
@@ -120,6 +134,10 @@ def rewrite_script(text, rel, symbols, resource, *, output=None):
         if kind == 'pdxmesh' and scalar(body, 'file'):
             context = resource(scalar(body, 'file'), rel, original=True)
         visit(body, None, kind, context)
+        if overrides and kind=='pdxmesh' and (extra:=overrides(context)):
+            end=top['end']-1
+            if text[end]!='}':raise ValueError('网格声明缺少结束符 '+rel)
+            edits.append((end,end,'\n'+extra+'\n'))
     for start, end, new in reversed(edits):
         text = text[:start] + new + text[end:]
     return text
@@ -332,6 +350,7 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
     files=sorted(p.relative_to(raw).as_posix() for p in raw.rglob('*') if p.is_file())
     materials,images=colocate(raw,graph,files,{},consumers=layout.materials)
     paths,labels={},{}
+    meshes=MeshPlan(raw,graph,state,semantic,images,paths,MAX_RELATIVE,trace)
     symbols={k:{} for k in ('entity','pdxmesh','animation',*EFFECTS)}
     occupied={(kind,n.casefold()) for (kind,n),rows in graph.index.items()
               if any(r['layer']<len(base) for r in rows)}
@@ -353,7 +372,7 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
     for rel in files:
         path=Path(rel)
         ext=path.suffix.lower()
-        if ext=='.anim':continue
+        if rel in paths:continue
         dest=rel
         if ext in BINARY and path.parts[0].lower() in ('gfx','interface','sound'):
             folder=('gfx/interface/equipmentdesigner' if rel.lower() not in materials and rel.lower().startswith(('gfx/interface/','interface/'))
@@ -372,8 +391,9 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
             text=(raw/rel).read_text('utf-8-sig')
             # Only public aliases retain the exact names required by the plugin.
             if path.name=='zzzz_'+mod.name+'.asset':
-                blocks[rel].append((rel,text))
-                declarations_out[rel].add(rel)
+                dest=rel.replace(mod.name,prefix)
+                blocks[dest].append((rel,text))
+                declarations_out[rel].add(dest)
                 continue
             for top in declarations(text):
                 kind=top['key'].lower()
@@ -410,6 +430,8 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
             for key in re.findall(r'^\s+([\w.-]+):',(raw/rel).read_text('utf-8-sig'),re.M):
                 if key not in labels:
                     labels[key]=semantic.symbol('name',key)
+        elif ext in ('.txt','.yml') and mod.name in path.name:
+            dest=path.with_name(path.name.replace(mod.name,prefix)).as_posix()
         paths[rel]=dest
     for entries in clip_groups.values():
         selected,origin,code,dest=min(entries)
@@ -425,24 +447,28 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
     semantic.material_names.used.update(Path(p).name.casefold() for p in paths.values())
     semantic.material_names.used.update(Path(p).name.casefold() for p,item in graph.files.items()
                                         if item['layer']<len(base) and p.endswith(('.dds','.tga','.png','.bmp')))
-    # The source graph discovers material channels through sets. Number duplicate
-    # filenames by virtual source path, independent of process hash randomisation.
-    for texture,meshes in sorted(layout.materials.items()):
+    # Allocate in owner order, so an identical texture keeps its primary name.
+    copies={}
+    jobs=[(mesh,texture) for texture,users in layout.materials.items() for mesh in users]
+    for mesh,texture in sorted(jobs,key=lambda pair:(meshes.order(pair[0]),pair[1])):
         rel=by_lower[texture]
-        directories=sorted({Path(paths[by_lower[m]]).parent for m in meshes})
-        destinations={p:(p/semantic.file(rel,p.as_posix(),material=True)).as_posix() for p in directories}
-        targets=list(destinations.values())
-        paths[rel]=targets[0]
-        extra[rel]=targets[1:]
-        for m in meshes:
-            local_images[m,texture]=destinations[Path(paths[by_lower[m]]).parent]
+        directory=Path(paths[by_lower[mesh]]).parent.as_posix()
+        key=directory,meshes.image_key(rel)
+        if key not in copies:
+            copies[key]=directory+'/'+meshes.material(rel,directory,mesh)
+        target=copies[key]
+        local_images[mesh,texture]=target
+        if paths.get(rel)==rel:paths[rel]=target
+        elif paths[rel]!=target and target not in extra[rel]:extra[rel].append(target)
     planned={}
     outputs = [(k,[v,*extra.get(k,())]) for k,v in paths.items()]
     outputs.extend((k,[k]) for k in blocks)
     for rel,targets in outputs:
         for target in targets:
             prior=planned.setdefault(target.casefold(),rel)
-            if prior!=rel and not (target.endswith('.anim') and digest(raw/prior)==digest(raw/rel)):
+            if prior!=rel:
+                if target.endswith('.mesh') and meshes.aliases.get(rel,rel)==meshes.aliases.get(prior,prior):continue
+                if (target.endswith('.anim') or rel.lower() in layout.materials) and digest(raw/prior)==digest(raw/rel):continue
                 raise ValueError('独立资源输出路径冲突 '+target)
             if target!=rel or target in blocks:
                 hit=graph.files.get(target.lower())
@@ -459,6 +485,14 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
         return local_images.get((context.lower(),source.lower()),mapped(source))
 
     entities = symbols['entity']
+    # Keep the physical graph and source reports keyed by the original name.
+    # Temporary compiler identifiers are only valid in generated references.
+    originals=trace.get('compiler_entities',{})
+    compiled=dict(entities)
+    for token,original in originals.items():
+        if token in entities or original not in entities:
+            raise ValueError('无法重建来源实体 '+original)
+        compiled[token]=entities[original]
     sprite_map = {}
     for key,path in sorted(trace.get('sprites',{}).items()):
         uid_set = layout.files[key.lower()]
@@ -472,16 +506,16 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
             fields = line.split('\t')
             # Host/stock exclusions (H/O) must continue to point to the originals.
             if rel in ('hio4/selection.tsv','hio4/selection_scoped.tsv') and fields[0] == 'K':
-                fields[3] = entities.get(fields[3], fields[3])
+                fields[3] = compiled.get(fields[3], fields[3])
             elif rel == 'hio4/inherited.tsv':
-                fields[-1] = entities.get(fields[-1], fields[-1])
+                fields[-1] = compiled.get(fields[-1], fields[-1])
             lines.append('\t'.join(icon(v) if v.lower().endswith('.dds') or v in sprite_map else v for v in fields))
         return '\n'.join(lines) + ('\n' if text.endswith('\n') else '')
 
     def rewrite_pool(text):
         def replace(match):
             key, values = match.groups()
-            convert = icon if key == 'icons' else lambda s: entities.get(s, s)
+            convert = icon if key == 'icons' else lambda s: compiled.get(s, s)
             body = re.sub(r'[^\s"]+', lambda m: convert(m[0]), values)
             return key + ' = {' + body + '}'
         return re.sub(r'\b(models|icons)\s*=\s*\{([^{}]*)\}', replace, text)
@@ -498,7 +532,9 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
         (mod/target).write_text('\n'.join([*declarations_text,'}','']),'utf8',newline='\n')
         symbols['spritetype']=sprite_map
     for target,rows in sorted(blocks.items()):
-        text = '\n'.join(rewrite_script(code,origin,symbols,resource,output=target)
+        table={**symbols,'entity':compiled} if Path(target).name=='zzzz_'+prefix+'.asset' else symbols
+        text = '\n'.join(rewrite_script(code,origin,table,resource,output=target,
+                                         overrides=lambda mesh:meshes.overrides(mesh,local_images))
                          for origin,code in rows)
         if target.endswith('.gfx'):
             text = 'objectTypes = {\n'+text+'\n}'
@@ -506,6 +542,7 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
         dest.parent.mkdir(exist_ok=True, parents=True)
         dest.write_text(text.rstrip()+'\n','utf8',newline='\n')
     for rel, target in paths.items():
+        if rel in meshes.aliases:continue
         src = raw/rel
         dest = mod/target
         dest.parent.mkdir(exist_ok=True, parents=True)
@@ -528,16 +565,21 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
             info = json.loads(src.read_text('utf8'))
             # The 027 reader uses models as an origin identity for cross-work
             # deduplication. The actual clone targets are in our .asset files.
+            info['models']={k:originals.get(v,v) for k,v in info['models'].items()}
             targets = {k: entities.get(v,v) for k,v in info['models'].items()}
             if reference:
                 info['private_targets'] = targets
+                # Quoted source names are valid in .asset but not F3 identities.
+                # Keep valid donor identities for cross-work deduplication.
+                info['models']={k:(v if len(v)<=180 and re.fullmatch(r'[A-Za-z0-9_]+_entity',v)
+                                   else targets[k]) for k,v in info['models'].items()}
             else:
                 info['models'] = targets
             text = json.dumps(info, ensure_ascii=False, indent=2)
         elif '/graphic_db/' in rel and rel.endswith('.txt'):
             text = rewrite_pool(src.read_text('utf8'))
         else:
-            if not (target.endswith('.anim') and dest.exists()):
+            if not ((target.endswith('.anim') or rel.lower() in layout.materials) and dest.exists()):
                 shutil.copyfile(src, dest)
             for second in extra.get(rel,()):
                 (mod/second).parent.mkdir(exist_ok=True, parents=True)
@@ -549,18 +591,21 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
     for row in [*bindings, *plan['跨国']['models'].values()]:
         for key, convert in [('entity', lambda s: entities.get(s,s)), ('icon', icon)]:
             old = row.get(key)
+            if key=='entity':old=originals.get(old,old)
             if old and convert(old) != old:
                 row.setdefault('source_'+key,old)
                 row[key] = convert(old)
     for pool in plan['原生池']:
         if pool.get('models'):
-            pool['models'] = [entities.get(s,s) for s in pool['models']]
+            pool['models'] = [compiled.get(s,s) for s in pool['models']]
         if pool.get('icons'):
             pool['icons'] = [icon(s) for s in pool['icons']]
     reopened = SourceGraph(mod, base if reference else [], asset_mode=True, physical_dependencies=True)
     review = []
     audit = audit_names(reopened,inputs=inputs,review=review)
     audit['material_review']=len(review)
+    audit['mesh_reuse']=len(meshes.aliases)
+    audit['material_overrides']=len(meshes.changes)
     for kind, mapping in symbols.items():
         for name in mapping.values():
             category='particle' if kind=='pdxparticle' else kind
@@ -580,14 +625,22 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
         if failures:
             raise ValueError('独立资源回读失败 '+name+' · '+' / '.join(failures))
         check_infantry_states(reopened,name)
+    host_graph=None
     for name in roots:
         if name in entities:
             continue
-        # A host-only model must still resolve without a donor mod.
-        found = reopened.resolve(dict(entity=name), reference_only=True, include_declarations=False)
+        # Rebuilt declarations must resolve in the output. A manual pool may
+        # explicitly reference a host entity, never a donor-only declaration.
+        check=reopened
+        if reference and roots[name]=='pool' and ('entity',name) not in reopened.index:
+            hosts=retained(project)
+            if hosts:
+                if host_graph is None:host_graph=SourceGraph(hosts[-1],hosts[:-1],asset_mode=True)
+                check=host_graph
+        found = check.resolve(dict(entity=name), reference_only=True, include_declarations=False)
         if found['unresolved']:
             raise ValueError('独立资源回读失败 '+name+' · '+' / '.join(found['unresolved']))
-        check_infantry_states(reopened,name)
+        check_infantry_states(check,name)
     renamed = {k:v for k,v in paths.items() if k!=v}
     renamed.update({k:min(v) for k,v in declarations_out.items() if k not in v})
     audit['event_chain']=verify_effects(reopened,entities.values())
@@ -606,12 +659,31 @@ def isolate(stage, mod, state, bindings, plan, *, trace=None):
     for kind,name in reopened.index:
         if key_for(kind,name) in original_keys:
             raise ValueError('依赖中已有同名声明 '+name)
+    # Public equipment keys intentionally override host artwork. Keep them
+    # separate from private sprite renaming and include them in the manifest.
+    manual={key:icon(path) for key,path in trace.get('manual_sprites',{}).items()}
+    if manual:
+        lines=['spriteTypes = {']
+        for key,texture in sorted(manual.items()):
+            if ('spritetype',key) in reopened.index:raise ValueError('作品中已有同名图标 '+key)
+            resolve_designer_icon(reopened,texture)
+            lines.append(' spriteType = { name = '+json.dumps(key)+' texturefile = '+json.dumps(texture)+' }')
+        target=mod/'interface'/('zz_'+prefix+'_manual_icons.gfx')
+        target.parent.mkdir(exist_ok=True)
+        with target.open('x',encoding='utf8',newline='\n') as stream:
+            stream.write('\n'.join([*lines,'}','']))
     report = dict(prefix=prefix, symbols=symbols, files=renamed, labels=labels,
                   mode='physical' if reference else 'standalone', physical_inputs=inputs, material_review=review,
                   model_names={u:semantic.stems[u] for u in layout.describe()['models']},
                   declaration_files={k:sorted(v) for k,v in declarations_out.items()},
                   texture_copies={k:v for k,v in extra.items() if v},
                   physical_layout=layout.describe(), name_audit=audit)
+    if manual:report['manual_sprites']=manual
+    if trace.get('source_variants'):
+        report['source_variants']=[
+            dict(entities={name:entities[token] for name,token in branch['entities'].items()},
+                 files={rel:paths[token] for rel,token in branch['files'].items()})
+            for branch in trace['source_variants']]
     (stage/'resource_map.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf8')
     manifest = {p.relative_to(mod).as_posix():digest(p) for p in sorted(mod.rglob('*'))
                 if p.is_file() and p.relative_to(mod).parts[0] in ('gfx','interface','sound','localisation')}

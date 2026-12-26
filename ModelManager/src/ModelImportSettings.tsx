@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {bridge} from './api';
 import {useState,useRef} from 'react';
 import {Button, Checkbox, Field, Input} from '@fluentui/react-components';
@@ -39,11 +40,12 @@ export function HostButtons({value,onChange,disabled}:HostProps){
 }
 
 export function HostSelection({value,onChange,pathsOnly}:HostProps & {pathsOnly?:boolean}) {
-  const [hint,setHint]=useState('');
+  const [hint,setHint]=useState<string|null>('');
   const label=hostName(value.host_kind);
   const pending=useRef(0);
   async function find(){
     const request=++pending.current;
+    setHint(null);
     try{
       const answer=await bridge<{path:string}>('find_'+value.host_kind);
       if(request!==pending.current)return;
@@ -55,8 +57,8 @@ export function HostSelection({value,onChange,pathsOnly}:HostProps & {pathsOnly?
     {!pathsOnly&&<HostButtons value={value} onChange={patch=>{pending.current++;setHint('');onChange(patch)}}/>}
     {value.host_kind !== 'vanilla' && value.host_kind && <PathField directory label={t('宿主 Mod 根目录')}
       required={value.host_kind === 'custom'} value={value.host_path==='@utt'?'':value.host_path||''} onChange={next => {pending.current++;setHint('');onChange({host_path: next});}}/>}
-    {(extended[value.host_kind]||value.host_kind==='kr')&&<div className="actions"><Button data-find-kr={value.host_kind==='kr'||undefined} onClick={find}>{t('自动查找 {0}',label)}</Button><small role="status">{hint}</small></div>}
-    {value.host_kind==='utt'&&<div className="actions"><Button data-find-utt onClick={find}>{t("自动查找 UTT")}</Button><small role="status">{hint}</small></div>}
+    {(extended[value.host_kind]||value.host_kind==='kr')&&<div className="actions"><Button data-find-kr={value.host_kind==='kr'||undefined} onClick={find}>{t('自动查找 {0}',label)}</Button><small role="status">{hint??<LoadingRing/>}</small></div>}
+    {value.host_kind==='utt'&&<div className="actions"><Button data-find-utt onClick={find}>{t("自动查找 UTT")}</Button><small role="status">{hint??<LoadingRing/>}</small></div>}
   </>;
 }
 

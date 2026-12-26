@@ -21,7 +21,7 @@
 .effect-detail table{text-align:left;border-spacing:0;width:100%;table-layout:fixed}
 .effect-detail td,.effect-detail th,.effect-model{padding:8px 4px;border-top:1px solid var(--colorNeutralStroke2)}
 .effect-model{display:grid;gap:4px;justify-items:start}
-.effect-model img{width:100px;height:54px;object-fit:contain}
+.effect-model .equipment-icon{max-width:120px}
 @media(max-width:980px){.effects-grid{grid-template-columns:1fr}.effect-list{max-height:175px}}
 
 .joint-review .setting-body {overflow-wrap:anywhere}
@@ -29,3 +29,9 @@
 .joint-review .fui-Select {min-width:0;max-width:100%}
 .joint-review .effect-detail table th:first-child {width:22%}
 .joint-review details>summary {cursor:pointer}
+.mod-cover{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:16px;min-width:0;margin:4px 0 16px;padding:14px;border:1px solid var(--colorNeutralStroke2);border-radius:8px}
+.mod-cover-preview,.mod-cover-preview .texture-thumb,.mod-cover-preview img{width:84px;height:84px;object-fit:contain;border-radius:6px;background:var(--colorNeutralBackground2);text-align:center}
+.mod-cover small{display:block;margin-top:5px;color:var(--colorNeutralForeground3)}
+.mod-cover .path-input-row{flex-wrap:wrap}
+.mod-cover .path-input-row>:first-child{flex:1 1 160px}
+.mod-cover .path-input-row button{min-width:fit-content}

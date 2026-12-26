@@ -30,6 +30,20 @@ def resolve_designer_icon(graph, token):
     return info
 
 
+def generic_game_icon(graph, info):
+    """Check the effective DDS owner, not the sprite declaration or layer number."""
+    if info['layer'] not in graph.game_layers:
+        return False
+    stem = PurePosixPath(info['relative']).stem.casefold()
+    return bool(re.search(r'(?:^|[_.-])generic(?:[_.-]|$)', stem))
+
+
+def model_icon_candidate(found, *, unscoped=False):
+    """Unscoped equipment/tech defaults in the game layer are shared artwork."""
+    return bool(found and not found.get('generic_game_icon')
+                and not (unscoped and found.get('game_asset')))
+
+
 def select_designer_icon(graph, memberships, route, origin, template=None):
     from hio4_source_build import route_for_equipment
     discovered = {key.lower(): route for key in (template or {}).get('equipment_types', [])}
@@ -55,7 +69,8 @@ def select_designer_icon(graph, memberships, route, origin, template=None):
             resolved = resolve_designer_icon(graph, row['icon'])
         except (OSError, ValueError):
             return None
-        files.setdefault(resolved['path'], (resolved, row))
+        if not generic_game_icon(graph, resolved):
+            files.setdefault(resolved['path'], (resolved, row))
     if len(files) != 1:
         return None
     return next(iter(files.values()))

@@ -1,3 +1,4 @@
+import IconFrame from './IconFrame';
 import {useState} from 'react';
 import {Button,Input,Select,Spinner} from '@fluentui/react-components';
 import {useUiLanguage} from './i18n';
@@ -97,7 +98,7 @@ export function ExportEffects({state,section,options,controls,delivery,native,di
       <small>{en?'Blank cards show a host candidate. Named designs may differ. Unresolved text shows the key.':'空白卡以宿主候选名作对照。具名设计可能不同，未找到译文时显示键。'}</small>
       {stage&&<small>{en?'Default model':'默认模型'} · {stage.entity}<br/>{en?'Production art':'生产图标'} · {stage.icon==='-'?(en?'Host fallback':'宿主回退'):stage.icon}</small>}
       {row.cards.map((c:Row,i:number)=><div key={i} className="effect-model">
-       {c.resource&&<img loading="lazy" alt={en?'Model icon':'型号图标'} src={'/api/resource?project='+encodeURIComponent(project)+'&uid='+encodeURIComponent(c.resource)+'&preview=1'} onError={e=>{e.currentTarget.hidden=true}} key={c.resource}/>}
+       {c.resource&&<IconFrame><img loading="lazy" alt={en?'Model icon':'型号图标'} src={'/api/resource?project='+encodeURIComponent(project)+'&uid='+encodeURIComponent(c.resource)+'&preview=1'} onError={e=>{e.currentTarget.hidden=true}} key={c.resource}/></IconFrame>}
        <strong>{c.origin} · {c.linked?'Name6':en?'No name link':'不联动名称'} · {c.name[lang]||c.entity}</strong>
        <small>{[c.key,c.conditional&&reason.conditional,c.inherited&&((en?'Inherited from ':'继承自 ')+c.inherited),c.entity,c.icon].filter(Boolean).join(' · ')}</small>
        {c.uid&&onOpen&&<Button size="small" onClick={()=>onOpen(c.uid)}>{en?'Edit model':'编辑型号'}</Button>}

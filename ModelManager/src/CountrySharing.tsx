@@ -1,7 +1,9 @@
+import IconFrame from './IconFrame';
 import {t as uiText,uiName} from './i18n';
 import {useState} from 'react';
 import {Button} from '@fluentui/react-components';
 import {Add16Regular,Settings16Regular} from '@fluentui/react-icons';
+import {sourceYear} from './flagYears';
 import {CountryIdentity} from './CountryLanguage';
 import {hostId} from './hostCatalog';
 import {chain} from './TechnologyLinks';
@@ -69,11 +71,12 @@ export function applyRecipients(state:State,model:Row){
    .concat(rows.map(d=>d.binding_uid?d:{...d,binding_uid:crypto.randomUUID()}));
 }
 
-export function Flag({tag,project}:{tag:string;project:Row}){
- return <CountryIdentity tag={tag} project={project} size="small"/>;
+export function Flag({tag,project,year}:{tag:string;project:Row;year?:number}){
+ return <CountryIdentity tag={tag} project={project} year={year} size="small"/>;
 }
 
 export function SharingPanel({state,model,update,updateRules,updateGroups,changeOrigin,source}:{changeOrigin:(value:Row|undefined)=>void;state:State;model:Row;update:(rows:Row[])=>void;updateRules:(rows:Row[])=>void;updateGroups:(groups:Row)=>void;source:()=>void}){
+ const year=sourceYear(state,model);
  const uid=model.model_uid,original=sourceTag(state,model),origin=model._sourceChange?.tag||original;
  const host=hostId(state.project),project=useProjectId();
  const rows=recipientRows(state,model);
@@ -122,7 +125,7 @@ export function SharingPanel({state,model,update,updateRules,updateGroups,change
          <span>{model.reality_fact.countries.map((country:string)=>uiText(country)).join(" / ")}</span>
          <small>{uiName({name_en:factTitle,name_zh:sameTitle?model.name_zh:undefined})}{model.reality_fact.year ? " · "+model.reality_fact.year : ""}</small>
        </div>}
-     <div className="share-head"><strong>{uiText("来源国家")}</strong><CountryIdentity tag={origin} project={state.project}/>
+     <div className="share-head"><strong>{uiText("来源国家")}</strong><CountryIdentity tag={origin} project={state.project} year={year}/>
        <div className="source-actions">
          <SourceCountry state={state} model={model} original={original} change={changeOrigin}/>
          {home&&rows.some(r=>r.game_tag===home)&&
@@ -136,14 +139,14 @@ export function SharingPanel({state,model,update,updateRules,updateGroups,change
      {showList&&<div className="share-head" data-recipient-count={otherCount}>
        <strong>{home?uiText("其他使用国家"):uiText("使用国家")}</strong>
        <small>{otherCount} {uiText("国 ·")} {model.cross_rules?.length||0} {uiText("条范围规则")}</small></div>}
-     {dialog&&<SharingDialog home={home} groupData={groups} state={state} tags={tags} rows={rows} defaults={defaults} close={()=>setDialog(false)} apply={add}/>}
+     {dialog&&<SharingDialog year={year} home={home} groupData={groups} state={state} tags={tags} rows={rows} defaults={defaults} close={()=>setDialog(false)} apply={add}/>}
      {other.length>0&&<div className="share-list">{other.map(item=><button key={item.game_tag} type="button" data-share-tag={item.game_tag} aria-pressed={item===d} onClick={()=>choose(item===d?'':item.game_tag)}>
-       <CountryIdentity tag={item.game_tag} project={state.project}/>
+       <CountryIdentity tag={item.game_tag} project={state.project} year={year}/>
        <small>{item.enabled===false?uiText('停用'):Object.keys(item.game_card||{}).length||Object.values(item.tech_choices||{}).some(x=>Object.keys(x as Row).length)?uiText('独立配置'):uiText('跟随源型号')}</small>
      </button>)}</div>}
      {!!model.cross_rules?.length&&<ScopeRules groupData={groups} rules={model.cross_rules} update={updateRules}/>}
      {d&&<div className="share-fields" data-sharing={active}>
-       <div className="share-head">{!domestic&&<CountryIdentity tag={active} project={state.project}/>}<strong>{domestic?uiText("来源国配置"):uiText("独立配置")}</strong>
+       <div className="share-head">{!domestic&&<CountryIdentity tag={active} project={state.project} year={year}/>}<strong>{domestic?uiText("来源国配置"):uiText("独立配置")}</strong>
        {!domestic&&<label><input type="checkbox" checked={d.enabled!==false} onChange={e=>patch({enabled:e.target.checked})}/>{uiText("启用")}</label>}</div>
        <small>{uiText("仅对")} {active} {uiText("生效。留空跟随源型号，游戏界面中的单档覆盖优先。")}</small>
        {(['zh','en','key'] as const).map(k=><label key={k}>{k==='zh'?uiText("简中名称"):k==='en'?uiText('英文名称'):uiText('本地化键')}
@@ -154,7 +157,7 @@ export function SharingPanel({state,model,update,updateRules,updateGroups,change
           <option value="">{uiText("跟随源型号")}</option><option value="原版">{uiText("宿主默认")}</option>
           {icons.filter(i=>i===icon||i.relative_path.toLowerCase().includes(query.toLowerCase().trim())).map(i=><option key={i.icon_uid} value={i.icon_uid}>{i.game_tag} · {i.relative_path.split('/').pop()}</option>)}
          </select></label>
-       {icon?.resource_uid&&<img alt={uiText("国家图标预览")} src={'/api/resource?project='+encodeURIComponent(project)+'&uid='+encodeURIComponent(icon.resource_uid)+'&preview=1'}/>}
+       {icon?.resource_uid&&<IconFrame><img alt={uiText("国家图标预览")} src={'/api/resource?project='+encodeURIComponent(project)+'&uid='+encodeURIComponent(icon.resource_uid)+'&preview=1'}/></IconFrame>}
        {routes.map(r=>{
          const role=r.archetype,tiers:Row[]=chain(state,r).tiers||[];
          if(!tiers.length)return null;

@@ -1,0 +1,4445 @@
+{
+  "light_tank": {
+    "official_key": "light_tank_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_tank",
+      "name": "轻型坦克",
+      "en": "Light tank",
+      "major": "T",
+      "branch": "land",
+      "code": "LT",
+      "group": "轻型坦克",
+      "subrange": "light"
+    }
+  },
+  "airborne_tank": {
+    "official_key": "light_tank_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "airborne_tank",
+      "name": "空降坦克",
+      "en": "Airborne tank",
+      "major": "T",
+      "branch": "land",
+      "code": "ABT",
+      "group": "轻型坦克",
+      "subrange": "light"
+    }
+  },
+  "light_spg": {
+    "official_key": "light_tank_artillery_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_spg",
+      "name": "轻型自行火炮",
+      "en": "LSPG",
+      "major": "T",
+      "branch": "land",
+      "code": "LSPG",
+      "group": "轻型坦克",
+      "subrange": "light"
+    }
+  },
+  "light_td": {
+    "official_key": "light_tank_destroyer_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_td",
+      "name": "轻型坦克歼击车",
+      "en": "LTD",
+      "major": "T",
+      "branch": "land",
+      "code": "LTD",
+      "group": "轻型坦克",
+      "subrange": "light"
+    }
+  },
+  "light_spaa": {
+    "official_key": "light_tank_aa_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_spaa",
+      "name": "轻型自行防空炮",
+      "en": "LSPAA",
+      "major": "T",
+      "branch": "land",
+      "code": "LSPAA",
+      "group": "轻型坦克",
+      "subrange": "light"
+    }
+  },
+  "light_amphibious_tank": {
+    "official_key": "light_tank_amphibious_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_amphibious_tank",
+      "name": "轻型浮渡坦克",
+      "en": "LAMP",
+      "major": "T",
+      "branch": "land",
+      "code": "LAMP",
+      "group": "轻型坦克",
+      "subrange": "light"
+    }
+  },
+  "light_flame_tank": {
+    "official_key": "light_tank_flame_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_flame_tank",
+      "name": "轻型喷火坦克",
+      "en": "LFL",
+      "major": "T",
+      "branch": "land",
+      "code": "LFL",
+      "group": "轻型坦克",
+      "subrange": "light"
+    }
+  },
+  "medium_tank": {
+    "official_key": "medium_tank_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "medium_tank",
+      "name": "中型坦克",
+      "en": "Medium tank",
+      "major": "T",
+      "branch": "land",
+      "code": "MT",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "medium_spg": {
+    "official_key": "medium_tank_artillery_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "medium_spg",
+      "name": "中型自行火炮",
+      "en": "MSPG",
+      "major": "T",
+      "branch": "land",
+      "code": "MSPG",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "medium_td": {
+    "official_key": "medium_tank_destroyer_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "medium_td",
+      "name": "中型坦克歼击车",
+      "en": "MTD",
+      "major": "T",
+      "branch": "land",
+      "code": "MTD",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "medium_spaa": {
+    "official_key": "medium_tank_aa_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "medium_spaa",
+      "name": "中型自行防空炮",
+      "en": "MSPAA",
+      "major": "T",
+      "branch": "land",
+      "code": "MSPAA",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "medium_amphibious_tank": {
+    "official_key": "medium_tank_amphibious_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "medium_amphibious_tank",
+      "name": "中型浮渡坦克",
+      "en": "MAMP",
+      "major": "T",
+      "branch": "land",
+      "code": "MAMP",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "medium_flame_tank": {
+    "official_key": "medium_tank_flame_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "medium_flame_tank",
+      "name": "中型喷火坦克",
+      "en": "MFL",
+      "major": "T",
+      "branch": "land",
+      "code": "MFL",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "heavy_tank": {
+    "official_key": "heavy_tank_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_tank",
+      "name": "重型坦克",
+      "en": "Heavy tank",
+      "major": "T",
+      "branch": "land",
+      "code": "HT",
+      "group": "重型坦克",
+      "subrange": "heavy"
+    }
+  },
+  "heavy_spg": {
+    "official_key": "heavy_tank_artillery_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_spg",
+      "name": "重型自行火炮",
+      "en": "HSPG",
+      "major": "T",
+      "branch": "land",
+      "code": "HSPG",
+      "group": "重型坦克",
+      "subrange": "heavy"
+    }
+  },
+  "heavy_td": {
+    "official_key": "heavy_tank_destroyer_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_td",
+      "name": "重型坦克歼击车",
+      "en": "HTD",
+      "major": "T",
+      "branch": "land",
+      "code": "HTD",
+      "group": "重型坦克",
+      "subrange": "heavy"
+    }
+  },
+  "heavy_spaa": {
+    "official_key": "heavy_tank_aa_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_spaa",
+      "name": "重型自行防空炮",
+      "en": "HSPAA",
+      "major": "T",
+      "branch": "land",
+      "code": "HSPAA",
+      "group": "重型坦克",
+      "subrange": "heavy"
+    }
+  },
+  "heavy_amphibious_tank": {
+    "official_key": "heavy_tank_amphibious_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_amphibious_tank",
+      "name": "重型浮渡坦克",
+      "en": "HAMP",
+      "major": "T",
+      "branch": "land",
+      "code": "HAMP",
+      "group": "重型坦克",
+      "subrange": "heavy"
+    }
+  },
+  "heavy_flame_tank": {
+    "official_key": "heavy_tank_flame_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_flame_tank",
+      "name": "重型喷火坦克",
+      "en": "HFL",
+      "major": "T",
+      "branch": "land",
+      "code": "HFL",
+      "group": "重型坦克",
+      "subrange": "heavy"
+    }
+  },
+  "superheavy_tank": {
+    "official_key": "super_heavy_tank_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "superheavy_tank",
+      "name": "超重型坦克",
+      "en": "Super-heavy tank",
+      "major": "T",
+      "branch": "land",
+      "code": "SHT",
+      "group": "超重型坦克",
+      "subrange": "super_heavy"
+    }
+  },
+  "super_heavy_spg": {
+    "official_key": "super_heavy_tank_artillery_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "super_heavy_spg",
+      "name": "超重型自行火炮",
+      "en": "SHSPG",
+      "major": "T",
+      "branch": "land",
+      "code": "SHSPG",
+      "group": "超重型坦克",
+      "subrange": "super_heavy"
+    }
+  },
+  "super_heavy_td": {
+    "official_key": "super_heavy_tank_destroyer_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "super_heavy_td",
+      "name": "超重型坦克歼击车",
+      "en": "SHTD",
+      "major": "T",
+      "branch": "land",
+      "code": "SHTD",
+      "group": "超重型坦克",
+      "subrange": "super_heavy"
+    }
+  },
+  "super_heavy_spaa": {
+    "official_key": "super_heavy_tank_aa_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "super_heavy_spaa",
+      "name": "超重型自行防空炮",
+      "en": "SHSPAA",
+      "major": "T",
+      "branch": "land",
+      "code": "SHSPAA",
+      "group": "超重型坦克",
+      "subrange": "super_heavy"
+    }
+  },
+  "heavy_amphibious_tank_concept": {
+    "official_key": "super_heavy_tank_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_amphibious_tank_concept",
+      "name": "超重型两栖坦克",
+      "en": "SHAMP",
+      "major": "T",
+      "branch": "land",
+      "code": "SHAMP",
+      "group": "超重型坦克",
+      "subrange": "super_heavy"
+    }
+  },
+  "mbt": {
+    "official_key": "modern_tank_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mbt",
+      "name": "现代坦克",
+      "en": "Main battle tank",
+      "major": "T",
+      "branch": "land",
+      "code": "MBT",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "modern_spg": {
+    "official_key": "modern_tank_artillery_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "modern_spg",
+      "name": "现代自行火炮",
+      "en": "MBSPG",
+      "major": "T",
+      "branch": "land",
+      "code": "MBSPG",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "modern_td": {
+    "official_key": "modern_tank_destroyer_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "modern_td",
+      "name": "现代坦克歼击车",
+      "en": "MBTD",
+      "major": "T",
+      "branch": "land",
+      "code": "MBTD",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "modern_spaa": {
+    "official_key": "modern_tank_aa_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "modern_spaa",
+      "name": "现代自行防空炮",
+      "en": "MBSPAA",
+      "major": "T",
+      "branch": "land",
+      "code": "MBSPAA",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "infantry_tank": {
+    "official_key": "medium_tank_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "infantry_tank",
+      "name": "步兵坦克",
+      "en": "Infantry tank",
+      "major": "T",
+      "branch": "land",
+      "code": "INFANTRY_TANK",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "cruiser_tank": {
+    "official_key": "medium_tank_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "cruiser_tank",
+      "name": "巡航坦克",
+      "en": "Cruiser tank",
+      "major": "T",
+      "branch": "land",
+      "code": "CRUISER_TANK",
+      "group": "中型坦克",
+      "subrange": "medium"
+    }
+  },
+  "amphibious_tank": {
+    "official_key": "amphibious_tank_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "amphibious_tank",
+      "name": "两栖坦克",
+      "en": "Amphibious tank",
+      "major": "T",
+      "branch": "land",
+      "code": "AMP",
+      "group": "两栖坦克",
+      "subrange": "amphibious"
+    }
+  },
+  "submersible_tank": {
+    "official_key": "amphibious_tank_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "submersible_tank",
+      "name": "潜渡坦克",
+      "en": "SUBT",
+      "major": "T",
+      "branch": "land",
+      "code": "SUBT",
+      "group": "两栖坦克",
+      "subrange": "amphibious"
+    }
+  },
+  "tank_destroyer": {
+    "official_key": "modern_tank_destroyer_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "tank_destroyer",
+      "name": "坦克歼击车",
+      "en": "Tank destroyer",
+      "major": "T",
+      "branch": "land",
+      "code": "TD",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "assault_gun": {
+    "official_key": "modern_tank_destroyer_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "assault_gun",
+      "name": "突击炮",
+      "en": "Assault gun",
+      "major": "T",
+      "branch": "land",
+      "code": "AG",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "sp_howitzer": {
+    "official_key": "modern_tank_artillery_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sp_howitzer",
+      "name": "自行榴弹炮",
+      "en": "Self-propelled howitzer",
+      "major": "T",
+      "branch": "land",
+      "code": "SPH",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "sp_gun": {
+    "official_key": "modern_tank_artillery_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sp_gun",
+      "name": "自行加农炮",
+      "en": "Self-propelled gun",
+      "major": "T",
+      "branch": "land",
+      "code": "SPG",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "sp_mortar": {
+    "official_key": "modern_tank_artillery_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sp_mortar",
+      "name": "自行迫击炮",
+      "en": "Mortar carrier",
+      "major": "T",
+      "branch": "land",
+      "code": "SPM",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "sp_aa": {
+    "official_key": "modern_tank_aa_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sp_aa",
+      "name": "自行高射炮",
+      "en": "Self-propelled anti-aircraft gun",
+      "major": "T",
+      "branch": "land",
+      "code": "SPAAG",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "gun_missile_aa": {
+    "official_key": "modern_tank_aa_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "role_filter",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "gun_missile_aa",
+      "name": "弹炮合一防空车",
+      "en": "Gun-missile air defence vehicle",
+      "major": "T",
+      "branch": "land",
+      "code": "SPAAG/SAM",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "flame_tank": {
+    "official_key": "modern_tank_chassis",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "未明确吨位的战后装甲装备按项目规则归入现代坦克；这是兼容映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "flame_tank",
+      "name": "喷火坦克",
+      "en": "Flamethrower tank",
+      "major": "T",
+      "branch": "land",
+      "code": "FT",
+      "group": "现代坦克",
+      "subrange": "modern"
+    }
+  },
+  "mine_tank": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/specialist_armored_vehicles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mine_tank",
+      "name": "扫雷坦克",
+      "en": "Mine-clearing tank",
+      "major": "V",
+      "branch": "land",
+      "code": "MCV",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "land_cruiser": {
+    "official_key": "land_cruiser_chassis",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/tank_chassis.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "land_cruiser",
+      "name": "陆地巡洋舰",
+      "en": "LANDCRU",
+      "major": "T",
+      "branch": "land",
+      "code": "LANDCRU",
+      "group": "陆地巡洋舰",
+      "subrange": "land_cruiser"
+    }
+  },
+  "apc": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "apc",
+      "name": "装甲运兵车",
+      "en": "Armored personnel carrier",
+      "major": "V",
+      "branch": "land",
+      "code": "APC",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "halftrack": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "halftrack",
+      "name": "半履带装甲车",
+      "en": "Half-track",
+      "major": "V",
+      "branch": "land",
+      "code": "HALFTRACK",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "wheeled_apc": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "wheeled_apc",
+      "name": "轮式装甲运兵车",
+      "en": "Wheeled APC",
+      "major": "V",
+      "branch": "land",
+      "code": "WAPC",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "ifv": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ifv",
+      "name": "步兵战车",
+      "en": "Infantry fighting vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "IFV",
+      "group": "步兵战车",
+      "subrange": "ifv"
+    },
+    "seed": {
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "wheeled_ifv": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "wheeled_ifv",
+      "name": "轮式步兵战车",
+      "en": "Wheeled IFV",
+      "major": "V",
+      "branch": "land",
+      "code": "WIFV",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "airborne_ifv": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "airborne_ifv",
+      "name": "空降步兵战车",
+      "en": "Airborne IFV",
+      "major": "V",
+      "branch": "land",
+      "code": "AIFV",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "amphibious_apc": {
+    "official_key": "amphibious_mechanized_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/amphibious_mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "amphibious_apc",
+      "name": "两栖装甲运兵车",
+      "en": "Amphibious APC",
+      "major": "V",
+      "branch": "land",
+      "code": "AAPC",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "amphibious_truck": {
+    "official_key": "amphibious_mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/amphibious_mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "amphibious_truck",
+      "name": "两栖运输车",
+      "en": "Amphibious truck",
+      "major": "V",
+      "branch": "land",
+      "code": "AMPHIBIOUS_TRUCK",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "recon_vehicle": {
+    "official_key": "armored_car_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/armored_car.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "recon_vehicle",
+      "name": "装甲侦察车",
+      "en": "Armored reconnaissance vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "REC",
+      "group": "侦察车辆",
+      "subrange": "recon"
+    }
+  },
+  "armored_car": {
+    "official_key": "armored_car_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/armored_car.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "armored_car",
+      "name": "装甲汽车",
+      "en": "Armored car",
+      "major": "V",
+      "branch": "land",
+      "code": "AC",
+      "group": "侦察车辆",
+      "subrange": "recon"
+    }
+  },
+  "mrap": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mrap",
+      "name": "防雷反伏击车",
+      "en": "Mine-resistant ambush protected vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "MRAP",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "light_tactical": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_tactical",
+      "name": "轻型战术车辆",
+      "en": "Light tactical vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "LTV",
+      "group": "勤务车辆",
+      "subrange": "support"
+    },
+    "default": "motorized_equipment"
+  },
+  "truck": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "truck",
+      "name": "运输卡车",
+      "en": "Transport truck",
+      "major": "V",
+      "branch": "land",
+      "code": "MOT",
+      "group": "勤务车辆",
+      "subrange": "support"
+    },
+    "default": "motorized_equipment"
+  },
+  "tractor": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "tractor",
+      "name": "火炮牵引车",
+      "en": "Artillery tractor",
+      "major": "V",
+      "branch": "land",
+      "code": "TRACTOR",
+      "group": "勤务车辆",
+      "subrange": "support"
+    },
+    "default": "motorized_equipment"
+  },
+  "radar_vehicle": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "radar_vehicle",
+      "name": "雷达车",
+      "en": "Radar vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "RADAR",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "command_vehicle": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "command_vehicle",
+      "name": "指挥车",
+      "en": "Command vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "CPV",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "ambulance": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ambulance",
+      "name": "装甲救护车",
+      "en": "Armored ambulance",
+      "major": "V",
+      "branch": "land",
+      "code": "AMB",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "logistics": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "logistics",
+      "name": "后勤补给车",
+      "en": "Logistics vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "LOG",
+      "group": "勤务车辆",
+      "subrange": "support"
+    },
+    "default": "motorized_equipment"
+  },
+  "tanker": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "tanker",
+      "name": "油料补给车",
+      "en": "Fuel tanker",
+      "major": "V",
+      "branch": "land",
+      "code": "TANKER",
+      "group": "勤务车辆",
+      "subrange": "support"
+    },
+    "default": "motorized_equipment"
+  },
+  "munition_carrier": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "munition_carrier",
+      "name": "弹药输送车",
+      "en": "Ammunition carrier",
+      "major": "V",
+      "branch": "land",
+      "code": "MUNITION_CARRIER",
+      "group": "勤务车辆",
+      "subrange": "support"
+    },
+    "default": "motorized_equipment"
+  },
+  "ew_vehicle": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ew_vehicle",
+      "name": "电子战车",
+      "en": "Electronic warfare vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "EW",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "unmanned_ground": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "unmanned_ground",
+      "name": "无人地面车辆",
+      "en": "Unmanned ground vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "UGV",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "motorcycle": {
+    "official_key": "motorbike_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "motorcycle",
+      "name": "军用摩托车",
+      "en": "Military motorcycle",
+      "major": "V",
+      "branch": "land",
+      "code": "MOTORCYCLE",
+      "group": "摩托化车辆",
+      "subrange": "motorized"
+    }
+  },
+  "mlrs": {
+    "official_key": "motorized_rocket_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mlrs",
+      "name": "多管火箭炮车",
+      "en": "Multiple launch rocket system",
+      "major": "V",
+      "branch": "land",
+      "code": "MLRS",
+      "group": "摩托化车辆",
+      "subrange": "motorized"
+    }
+  },
+  "rocket_artillery": {
+    "official_key": "motorized_rocket_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "rocket_artillery",
+      "name": "自行火箭炮",
+      "en": "Rocket artillery",
+      "major": "V",
+      "branch": "land",
+      "code": "SPRA",
+      "group": "摩托化车辆",
+      "subrange": "motorized"
+    }
+  },
+  "atgm_vehicle": {
+    "official_key": "anti_tank_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/anti_tank.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "atgm_vehicle",
+      "name": "反坦克导弹车",
+      "en": "ATGM carrier",
+      "major": "I",
+      "branch": "land",
+      "code": "ATGM",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    },
+    "default": "modern_tank_destroyer_chassis"
+  },
+  "sam_vehicle": {
+    "official_key": "sam_missile_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/sam_missile.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sam_vehicle",
+      "name": "地空导弹发射车",
+      "en": "SAM launcher",
+      "major": "A",
+      "branch": "air",
+      "code": "SAM",
+      "group": "导弹装备",
+      "subrange": "missile"
+    },
+    "default": "modern_tank_aa_chassis"
+  },
+  "engineer_vehicle": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/specialist_armored_vehicles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "engineer_vehicle",
+      "name": "装甲工程车",
+      "en": "Armored engineer vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "AEV",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "recovery_vehicle": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/specialist_armored_vehicles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "recovery_vehicle",
+      "name": "装甲抢修车",
+      "en": "Armored recovery vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "ARV",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "bridge_layer": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/specialist_armored_vehicles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "bridge_layer",
+      "name": "架桥车",
+      "en": "Armored bridge layer",
+      "major": "V",
+      "branch": "land",
+      "code": "AVLB",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "vehicle_frame": {
+    "official_key": "motorized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "vehicle_frame",
+      "name": "通用车辆底盘",
+      "en": "FRAME",
+      "major": "V",
+      "branch": "land",
+      "code": "FRAME",
+      "group": "摩托化车辆",
+      "subrange": "motorized"
+    }
+  },
+  "missile_tel": {
+    "official_key": "motorized_rocket_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ballistic_missiles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "missile_tel",
+      "name": "战术导弹发射车",
+      "en": "Transporter erector launcher",
+      "major": "V",
+      "branch": "land",
+      "code": "TEL",
+      "group": "摩托化车辆",
+      "subrange": "motorized"
+    },
+    "default": "ballistic_missile_equipment"
+  },
+  "coastal_missile": {
+    "official_key": "motorized_rocket_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ballistic_missiles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "coastal_missile",
+      "name": "岸防导弹车",
+      "en": "Coastal missile launcher",
+      "major": "V",
+      "branch": "land",
+      "code": "COASTAL_MISSILE",
+      "group": "摩托化车辆",
+      "subrange": "motorized"
+    },
+    "default": "guided_missile_equipment"
+  },
+  "infantry": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "infantry",
+      "name": "普通步兵",
+      "en": "Infantry",
+      "major": "I",
+      "branch": "land",
+      "code": "INF",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "motorized_infantry": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "motorized_infantry",
+      "name": "摩托化步兵",
+      "en": "Motorized infantry",
+      "major": "I",
+      "branch": "land",
+      "code": "MOTORIZED_INFANTRY",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "paratrooper": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "paratrooper",
+      "name": "空降兵",
+      "en": "Paratrooper",
+      "major": "I",
+      "branch": "land",
+      "code": "PAR",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "marine": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "marine",
+      "name": "海军陆战队",
+      "en": "Marine",
+      "major": "I",
+      "branch": "land",
+      "code": "MAR",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "mountain": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mountain",
+      "name": "山地步兵",
+      "en": "Mountain infantry",
+      "major": "I",
+      "branch": "land",
+      "code": "MOUNTAIN",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "commando": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "commando",
+      "name": "突击队",
+      "en": "Commando",
+      "major": "I",
+      "branch": "land",
+      "code": "SF",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "cavalry": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "cavalry",
+      "name": "骑兵",
+      "en": "Cavalry",
+      "major": "I",
+      "branch": "land",
+      "code": "CAVALRY",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "sniper": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sniper",
+      "name": "狙击手",
+      "en": "Sniper",
+      "major": "I",
+      "branch": "land",
+      "code": "SNIPER",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "machine_gun": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "machine_gun",
+      "name": "机枪组",
+      "en": "Machine gun team",
+      "major": "I",
+      "branch": "land",
+      "code": "MG",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "coastal_gun": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "coastal_gun",
+      "name": "岸防炮",
+      "en": "Coastal artillery",
+      "major": "I",
+      "branch": "land",
+      "code": "COASTAL_GUN",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    },
+    "default": "artillery_equipment"
+  },
+  "mechanized_infantry": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mechanized_infantry",
+      "name": "机械化步兵",
+      "en": "Mechanized infantry",
+      "major": "V",
+      "branch": "land",
+      "code": "MECHANIZED_INFANTRY",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "engineer": {
+    "official_key": "support_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "engineer",
+      "name": "工兵",
+      "en": "Combat engineer",
+      "major": "I",
+      "branch": "land",
+      "code": "ENGINEER",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "support_team": {
+    "official_key": "support_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "support_team",
+      "name": "支援人员",
+      "en": "Support personnel",
+      "major": "I",
+      "branch": "land",
+      "code": "SUPPORT_TEAM",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "antitank_team": {
+    "official_key": "anti_tank_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/anti_tank.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "antitank_team",
+      "name": "反坦克武器组",
+      "en": "Anti-tank team",
+      "major": "I",
+      "branch": "land",
+      "code": "AT_TEAM",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "antitank_gun": {
+    "official_key": "anti_tank_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/anti_tank.txt",
+    "definition_kind": "archetype",
+    "note": "与官方牵引式反坦克炮对应，锁定映射。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "antitank_gun",
+      "name": "牵引式反坦克炮",
+      "en": "Towed anti-tank gun",
+      "major": "I",
+      "branch": "land",
+      "code": "ATG",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "manpads": {
+    "official_key": "anti_air_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/anti_air.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "manpads",
+      "name": "便携防空导弹组",
+      "en": "MANPADS team",
+      "major": "I",
+      "branch": "land",
+      "code": "MANPADS",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "aa_gun": {
+    "official_key": "anti_air_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/anti_air.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "aa_gun",
+      "name": "牵引高射炮",
+      "en": "Towed anti-aircraft gun",
+      "major": "I",
+      "branch": "land",
+      "code": "AAA",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "mortar": {
+    "official_key": "artillery_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mortar",
+      "name": "迫击炮组",
+      "en": "Mortar team",
+      "major": "I",
+      "branch": "land",
+      "code": "MORTAR",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "field_gun": {
+    "official_key": "artillery_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "field_gun",
+      "name": "野战炮",
+      "en": "Field gun",
+      "major": "I",
+      "branch": "land",
+      "code": "FG",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "howitzer": {
+    "official_key": "artillery_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "howitzer",
+      "name": "牵引榴弹炮",
+      "en": "Towed howitzer",
+      "major": "I",
+      "branch": "land",
+      "code": "HOW",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "rocket_launcher": {
+    "official_key": "rocket_artillery_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "rocket_launcher",
+      "name": "牵引火箭炮",
+      "en": "Towed rocket launcher",
+      "major": "I",
+      "branch": "land",
+      "code": "RA",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "railway_gun": {
+    "official_key": "railway_gun_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/railway_gun.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "railway_gun",
+      "name": "列车炮",
+      "en": "Railway gun",
+      "major": "I",
+      "branch": "land",
+      "code": "RAILWAY_GUN",
+      "group": "铁路装备",
+      "subrange": "rail"
+    }
+  },
+  "armored_train": {
+    "official_key": "train_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/trains.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "armored_train",
+      "name": "装甲列车",
+      "en": "ATR",
+      "major": "I",
+      "branch": "land",
+      "code": "ATR",
+      "group": "铁路装备",
+      "subrange": "rail"
+    }
+  },
+  "railway_missile": {
+    "official_key": "ballistic_missile_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ballistic_missiles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "railway_missile",
+      "name": "铁路机动导弹发射车",
+      "en": "RTEL",
+      "major": "A",
+      "branch": "air",
+      "code": "RTEL",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "rifle": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "rifle",
+      "name": "步枪",
+      "en": "RFL",
+      "major": "I",
+      "branch": "land",
+      "code": "RFL",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "portable_launcher": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "portable_launcher",
+      "name": "单兵火箭发射器",
+      "en": "RKT",
+      "major": "I",
+      "branch": "land",
+      "code": "RKT",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "fighter": {
+    "official_key": "small_plane_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "fighter",
+      "name": "战斗机",
+      "en": "Fighter",
+      "major": "A",
+      "branch": "air",
+      "code": "FTR",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "interceptor": {
+    "official_key": "small_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "interceptor",
+      "name": "截击机",
+      "en": "Interceptor",
+      "major": "A",
+      "branch": "air",
+      "code": "INT",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "multirole": {
+    "official_key": "small_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "multirole",
+      "name": "多用途战斗机",
+      "en": "Multirole fighter",
+      "major": "A",
+      "branch": "air",
+      "code": "MRF",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "fighter_bomber": {
+    "official_key": "small_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "fighter_bomber",
+      "name": "战斗轰炸机",
+      "en": "Fighter-bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "FB",
+      "group": "轻型飞机",
+      "subrange": "light"
+    },
+    "default": "small_plane_cas_airframe"
+  },
+  "cas": {
+    "official_key": "small_plane_cas_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "cas",
+      "name": "近距支援机",
+      "en": "Close air support aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "CAS",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "attack_aircraft": {
+    "official_key": "small_plane_cas_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "attack_aircraft",
+      "name": "攻击机",
+      "en": "Attack aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "ATT",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "dive_bomber": {
+    "official_key": "small_plane_cas_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "dive_bomber",
+      "name": "俯冲轰炸机",
+      "en": "Dive bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "DB",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "torpedo_bomber": {
+    "official_key": "small_plane_naval_bomber_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "torpedo_bomber",
+      "name": "鱼雷轰炸机",
+      "en": "Torpedo bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "TB",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "naval_bomber": {
+    "official_key": "small_plane_naval_bomber_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "naval_bomber",
+      "name": "海军轰炸机",
+      "en": "Naval bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "NAV",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "trainer": {
+    "official_key": "small_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "trainer",
+      "name": "教练机",
+      "en": "Trainer",
+      "major": "A",
+      "branch": "air",
+      "code": "TR",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "light_bomber": {
+    "official_key": "medium_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_bomber",
+      "name": "轻型轰炸机",
+      "en": "Light bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "LB",
+      "group": "中型飞机",
+      "subrange": "medium"
+    }
+  },
+  "medium_bomber": {
+    "official_key": "medium_plane_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "medium_bomber",
+      "name": "中型轰炸机",
+      "en": "Medium bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "BMR",
+      "group": "中型飞机",
+      "subrange": "medium"
+    }
+  },
+  "recon_aircraft": {
+    "official_key": "medium_plane_scout_plane_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "recon_aircraft",
+      "name": "侦察机",
+      "en": "Reconnaissance aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "RECCE",
+      "group": "中型飞机",
+      "subrange": "medium"
+    }
+  },
+  "electronic_warfare": {
+    "official_key": "medium_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "electronic_warfare",
+      "name": "电子战飞机",
+      "en": "Electronic warfare aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "EW",
+      "group": "中型飞机",
+      "subrange": "medium"
+    }
+  },
+  "heavy_bomber": {
+    "official_key": "large_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_bomber",
+      "name": "重型轰炸机",
+      "en": "Heavy bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "HBMR",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "strategic_bomber": {
+    "official_key": "large_plane_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "strategic_bomber",
+      "name": "战略轰炸机",
+      "en": "Strategic bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "STRAT",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "early_warning": {
+    "official_key": "large_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "early_warning",
+      "name": "预警机",
+      "en": "Airborne early warning",
+      "major": "A",
+      "branch": "air",
+      "code": "AWACS",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "air_tanker": {
+    "official_key": "large_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "air_tanker",
+      "name": "空中加油机",
+      "en": "Aerial tanker",
+      "major": "A",
+      "branch": "air",
+      "code": "TKR",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "airborne_command": {
+    "official_key": "large_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "airborne_command",
+      "name": "空中指挥控制机",
+      "en": "ABNCP",
+      "major": "A",
+      "branch": "air",
+      "code": "ABNCP",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "nuclear_bomber": {
+    "official_key": "strat_bomber_intercontinental_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/intercontinental_bomber.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "nuclear_bomber",
+      "name": "核动力轰炸机",
+      "en": "NB",
+      "major": "A",
+      "branch": "air",
+      "code": "NB",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "nuclear_patrol_plane": {
+    "official_key": "large_plane_maritime_patrol_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "nuclear_patrol_plane",
+      "name": "核动力巡航飞机",
+      "en": "NP",
+      "major": "A",
+      "branch": "air",
+      "code": "NP",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "patrol_aircraft": {
+    "official_key": "large_plane_maritime_patrol_plane_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "patrol_aircraft",
+      "name": "海上巡逻机",
+      "en": "Maritime patrol aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "MPA",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "asw_aircraft": {
+    "official_key": "large_plane_maritime_patrol_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "asw_aircraft",
+      "name": "反潜巡逻机",
+      "en": "Anti-submarine aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "ASW",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "flying_boat": {
+    "official_key": "large_plane_maritime_patrol_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "flying_boat",
+      "name": "飞行艇",
+      "en": "Flying boat",
+      "major": "A",
+      "branch": "air",
+      "code": "FLYING_BOAT",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "floatplane": {
+    "official_key": "large_plane_maritime_patrol_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "floatplane",
+      "name": "水上飞机",
+      "en": "Floatplane",
+      "major": "A",
+      "branch": "air",
+      "code": "FLOATPLANE",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "ground_effect_craft": {
+    "official_key": "large_plane_maritime_patrol_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ground_effect_craft",
+      "name": "地效飞行战舰",
+      "en": "WIG",
+      "major": "A",
+      "branch": "air",
+      "code": "WIG",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "transport_aircraft": {
+    "official_key": "transport_plane_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/quad_engine_airframe.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "transport_aircraft",
+      "name": "运输机",
+      "en": "Transport aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "TRN",
+      "group": "运输机",
+      "subrange": "transport"
+    }
+  },
+  "glider": {
+    "official_key": "transport_plane_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/quad_engine_airframe.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "glider",
+      "name": "运输滑翔机",
+      "en": "Transport glider",
+      "major": "A",
+      "branch": "air",
+      "code": "GLIDER",
+      "group": "运输机",
+      "subrange": "transport"
+    }
+  },
+  "carrier_fighter": {
+    "official_key": "cv_small_plane_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "carrier_fighter",
+      "name": "舰载战斗机",
+      "en": "Carrier fighter",
+      "major": "A",
+      "branch": "air",
+      "code": "CVF",
+      "group": "舰载飞机",
+      "subrange": "carrier"
+    }
+  },
+  "carrier_attack": {
+    "official_key": "cv_small_plane_cas_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "carrier_attack",
+      "name": "舰载攻击机",
+      "en": "Carrier attack aircraft",
+      "major": "A",
+      "branch": "air",
+      "code": "CVAIR",
+      "group": "舰载飞机",
+      "subrange": "carrier"
+    }
+  },
+  "carrier_naval_bomber": {
+    "official_key": "cv_small_plane_naval_bomber_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "carrier_naval_bomber",
+      "name": "舰载海军轰炸机",
+      "en": "CVNAV",
+      "major": "A",
+      "branch": "air",
+      "code": "CVNAV",
+      "group": "舰载飞机",
+      "subrange": "carrier"
+    }
+  },
+  "carrier_cas": {
+    "official_key": "cv_small_plane_cas_airframe",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "carrier_cas",
+      "name": "舰载近距支援机",
+      "en": "CVCAS",
+      "major": "A",
+      "branch": "air",
+      "code": "CVCAS",
+      "group": "舰载飞机",
+      "subrange": "carrier"
+    }
+  },
+  "carrier_asw": {
+    "official_key": "cv_small_plane_naval_bomber_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "carrier_asw",
+      "name": "舰载反潜机",
+      "en": "CVASW",
+      "major": "A",
+      "branch": "air",
+      "code": "CVASW",
+      "group": "舰载飞机",
+      "subrange": "carrier"
+    }
+  },
+  "carrier_aew": {
+    "official_key": "cv_small_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/plane_airframes.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "carrier_aew",
+      "name": "舰载预警机",
+      "en": "CVAEW",
+      "major": "A",
+      "branch": "air",
+      "code": "CVAEW",
+      "group": "舰载飞机",
+      "subrange": "carrier"
+    }
+  },
+  "uav": {
+    "official_key": "medium_plane_scout_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "uav",
+      "name": "侦察无人机",
+      "en": "Reconnaissance UAV",
+      "major": "A",
+      "branch": "air",
+      "code": "UAV",
+      "group": "中型飞机",
+      "subrange": "medium"
+    }
+  },
+  "ucav": {
+    "official_key": "small_plane_cas_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ucav",
+      "name": "察打一体无人机",
+      "en": "Unmanned combat aerial vehicle",
+      "major": "A",
+      "branch": "air",
+      "code": "ISRUCAV",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "loitering_munition": {
+    "official_key": "guided_missile_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/guided_missiles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "loitering_munition",
+      "name": "巡飞弹",
+      "en": "Loitering munition",
+      "major": "A",
+      "branch": "air",
+      "code": "LOIT",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "unmanned_combat_aircraft": {
+    "official_key": "small_plane_cas_airframe",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "unmanned_combat_aircraft",
+      "name": "无人作战飞机",
+      "en": "UCAV",
+      "major": "A",
+      "branch": "air",
+      "code": "UCAV",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "flying_carrier": {
+    "official_key": "mothership_equipment",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/mothership.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "flying_carrier",
+      "name": "飞行航母",
+      "en": "FLYCV",
+      "major": "A",
+      "branch": "air",
+      "code": "FLYCV",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "space_carrier": {
+    "official_key": "mothership_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/mothership.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "space_carrier",
+      "name": "空天母舰",
+      "en": "AEROCV",
+      "major": "A",
+      "branch": "air",
+      "code": "AEROCV",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "orbital_weapon": {
+    "official_key": "nuclear_missile_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/nuclear_missiles.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "orbital_weapon",
+      "name": "轨道武器平台",
+      "en": "ORBW",
+      "major": "A",
+      "branch": "air",
+      "code": "ORBW",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "attack_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "attack_helicopter",
+      "name": "攻击直升机",
+      "en": "Attack helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "AH",
+      "group": "攻击直升机",
+      "subrange": "attack"
+    }
+  },
+  "utility_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "utility_helicopter",
+      "name": "通用直升机",
+      "en": "Utility helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "UH",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "transport_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "transport_helicopter",
+      "name": "运输直升机",
+      "en": "Transport helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "CH",
+      "group": "运输直升机",
+      "subrange": "transport"
+    }
+  },
+  "recon_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "recon_helicopter",
+      "name": "侦察直升机",
+      "en": "Reconnaissance helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "OH",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "asw_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "asw_helicopter",
+      "name": "反潜直升机",
+      "en": "Anti-submarine helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "SH",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "sar_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sar_helicopter",
+      "name": "搜救直升机",
+      "en": "Search and rescue helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "HH",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "airborne_assault": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "airborne_assault",
+      "name": "空中突击直升机",
+      "en": "Air assault helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "AIRBORNE_ASSAULT",
+      "group": "运输直升机",
+      "subrange": "transport"
+    }
+  },
+  "mine_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mine_helicopter",
+      "name": "扫雷直升机",
+      "en": "Mine countermeasures helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "MH",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "tiltrotor": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "tiltrotor",
+      "name": "倾转旋翼机",
+      "en": "Tiltrotor",
+      "major": "H",
+      "branch": "air",
+      "code": "TILTROTOR",
+      "group": "运输直升机",
+      "subrange": "transport"
+    }
+  },
+  "unmanned_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "unmanned_helicopter",
+      "name": "无人直升机",
+      "en": "Unmanned helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "RUAV",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "ship_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ship_helicopter",
+      "name": "舰载通用直升机",
+      "en": "NH",
+      "major": "H",
+      "branch": "air",
+      "code": "NH",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "submarine": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "submarine",
+      "name": "常规动力潜艇",
+      "en": "Conventional submarine",
+      "major": "S",
+      "branch": "sea",
+      "code": "SS",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "attack_submarine": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "attack_submarine",
+      "name": "核动力攻击潜艇",
+      "en": "Nuclear attack submarine",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSN",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "missile_submarine": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "missile_submarine",
+      "name": "常规动力导弹潜艇",
+      "en": "Missile submarine",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSG",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "midget_submarine": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "midget_submarine",
+      "name": "袖珍潜艇",
+      "en": "Midget submarine",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSM",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "sske": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "sske",
+      "name": "柴电攻击潜艇",
+      "en": "SSK",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSK",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "ssbn": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ssbn",
+      "name": "弹道导弹核潜艇",
+      "en": "SSBN",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSBN",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "ssgn": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ssgn",
+      "name": "巡航导弹核潜艇",
+      "en": "SSGN",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSGN",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "submarine_carrier": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "submarine_carrier",
+      "name": "潜艇航母",
+      "en": "SSCV",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSCV",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "cruiser_submarine": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "cruiser_submarine",
+      "name": "巡洋潜艇",
+      "en": "SSC",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSC",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "fleet_submarine": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "fleet_submarine",
+      "name": "舰队潜艇",
+      "en": "SSF",
+      "major": "S",
+      "branch": "sea",
+      "code": "SSF",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "special_submarine": {
+    "official_key": "ship_hull_submarine",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_submarine.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "special_submarine",
+      "name": "特种任务潜艇",
+      "en": "AGSS",
+      "major": "S",
+      "branch": "sea",
+      "code": "AGSS",
+      "group": "潜艇",
+      "subrange": "submarine"
+    }
+  },
+  "destroyer": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "destroyer",
+      "name": "驱逐舰",
+      "en": "Destroyer",
+      "major": "S",
+      "branch": "sea",
+      "code": "DD",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "missile_destroyer": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "missile_destroyer",
+      "name": "导弹驱逐舰",
+      "en": "Guided missile destroyer",
+      "major": "S",
+      "branch": "sea",
+      "code": "DDG",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "escort_destroyer": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "escort_destroyer",
+      "name": "护航驱逐舰",
+      "en": "Destroyer escort",
+      "major": "S",
+      "branch": "sea",
+      "code": "DE",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "frigate": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "frigate",
+      "name": "护卫舰",
+      "en": "Frigate",
+      "major": "S",
+      "branch": "sea",
+      "code": "FF",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "corvette": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "corvette",
+      "name": "轻型护卫舰",
+      "en": "Corvette",
+      "major": "S",
+      "branch": "sea",
+      "code": "CORV",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "missile_frigate": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "missile_frigate",
+      "name": "导弹护卫舰",
+      "en": "FFG",
+      "major": "S",
+      "branch": "sea",
+      "code": "FFG",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "littoral_combat_ship": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "littoral_combat_ship",
+      "name": "濒海战斗舰",
+      "en": "LCS",
+      "major": "S",
+      "branch": "sea",
+      "code": "LCS",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "light_cruiser": {
+    "official_key": "ship_hull_cruiser",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_cruiser.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_cruiser",
+      "name": "轻巡洋舰",
+      "en": "Light cruiser",
+      "major": "S",
+      "branch": "sea",
+      "code": "CL",
+      "group": "巡洋舰",
+      "subrange": "cruiser"
+    }
+  },
+  "heavy_cruiser": {
+    "official_key": "ship_hull_cruiser",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_cruiser.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "heavy_cruiser",
+      "name": "重巡洋舰",
+      "en": "Heavy cruiser",
+      "major": "S",
+      "branch": "sea",
+      "code": "CA",
+      "group": "巡洋舰",
+      "subrange": "cruiser"
+    }
+  },
+  "missile_cruiser": {
+    "official_key": "ship_hull_cruiser",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_cruiser.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "missile_cruiser",
+      "name": "导弹巡洋舰",
+      "en": "Guided missile cruiser",
+      "major": "S",
+      "branch": "sea",
+      "code": "CG",
+      "group": "巡洋舰",
+      "subrange": "cruiser"
+    }
+  },
+  "battlecruiser": {
+    "official_key": "ship_hull_heavy",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_heavy.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "battlecruiser",
+      "name": "战列巡洋舰",
+      "en": "Battlecruiser",
+      "major": "S",
+      "branch": "sea",
+      "code": "BC",
+      "group": "主力战舰",
+      "subrange": "battleship"
+    }
+  },
+  "battleship": {
+    "official_key": "ship_hull_heavy",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_heavy.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "battleship",
+      "name": "战列舰",
+      "en": "Battleship",
+      "major": "S",
+      "branch": "sea",
+      "code": "BB",
+      "group": "主力战舰",
+      "subrange": "battleship"
+    }
+  },
+  "fleet_carrier": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "与官方装备族用途一致，映射锁定。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "fleet_carrier",
+      "name": "航空母舰",
+      "en": "Fleet aircraft carrier",
+      "major": "S",
+      "branch": "sea",
+      "code": "CV",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "light_carrier": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "light_carrier",
+      "name": "轻型航空母舰",
+      "en": "Light aircraft carrier",
+      "major": "S",
+      "branch": "sea",
+      "code": "CVL",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "escort_carrier": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "escort_carrier",
+      "name": "护航航空母舰",
+      "en": "Escort carrier",
+      "major": "S",
+      "branch": "sea",
+      "code": "CVE",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "helicopter_carrier": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "helicopter_carrier",
+      "name": "直升机母舰",
+      "en": "Helicopter carrier",
+      "major": "S",
+      "branch": "sea",
+      "code": "LPH",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "nuclear_carrier": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "nuclear_carrier",
+      "name": "核动力航空母舰",
+      "en": "CVN",
+      "major": "S",
+      "branch": "sea",
+      "code": "CVN",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "mega_carrier": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "mega_carrier",
+      "name": "超级航空母舰",
+      "en": "CVA",
+      "major": "S",
+      "branch": "sea",
+      "code": "CVA",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "amphibious_assault_ship": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "amphibious_assault_ship",
+      "name": "两栖攻击舰",
+      "en": "Amphibious assault ship",
+      "major": "S",
+      "branch": "sea",
+      "code": "LHA",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "landing_ship": {
+    "official_key": "convoy",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/convoys.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "landing_ship",
+      "name": "坦克登陆舰",
+      "en": "Landing ship",
+      "major": "S",
+      "branch": "sea",
+      "code": "LST",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "landing_helicopter_dock": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "landing_helicopter_dock",
+      "name": "两栖船坞攻击舰",
+      "en": "LHD",
+      "major": "S",
+      "branch": "sea",
+      "code": "LHD",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "landing_platform_dock": {
+    "official_key": "convoy",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/convoys.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "landing_platform_dock",
+      "name": "船坞登陆舰",
+      "en": "LPD",
+      "major": "S",
+      "branch": "sea",
+      "code": "LPD",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "landing_craft": {
+    "official_key": "convoy",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/convoys.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "landing_craft",
+      "name": "登陆艇",
+      "en": "Landing craft",
+      "major": "S",
+      "branch": "sea",
+      "code": "LC",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "transport_ship": {
+    "official_key": "convoy",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/convoys.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "transport_ship",
+      "name": "运输舰",
+      "en": "Transport ship",
+      "major": "S",
+      "branch": "sea",
+      "code": "AP",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "torpedo_boat": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "torpedo_boat",
+      "name": "鱼雷艇",
+      "en": "Torpedo boat",
+      "major": "S",
+      "branch": "sea",
+      "code": "PT",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "missile_boat": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "missile_boat",
+      "name": "导弹艇",
+      "en": "Missile boat",
+      "major": "S",
+      "branch": "sea",
+      "code": "PGG",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "patrol_boat": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "patrol_boat",
+      "name": "巡逻艇",
+      "en": "Patrol boat",
+      "major": "S",
+      "branch": "sea",
+      "code": "PB",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "gunboat": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "gunboat",
+      "name": "炮舰",
+      "en": "Gunboat",
+      "major": "S",
+      "branch": "sea",
+      "code": "PG",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "fast_attack_craft": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "fast_attack_craft",
+      "name": "快速攻击艇",
+      "en": "FAC",
+      "major": "S",
+      "branch": "sea",
+      "code": "FAC",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "minelayer": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "minelayer",
+      "name": "布雷舰",
+      "en": "Minelayer",
+      "major": "S",
+      "branch": "sea",
+      "code": "ML",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "minesweeper": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "minesweeper",
+      "name": "扫雷舰",
+      "en": "Minesweeper",
+      "major": "S",
+      "branch": "sea",
+      "code": "MSW",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "minehunter": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_light.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "minehunter",
+      "name": "猎雷舰",
+      "en": "MHC",
+      "major": "S",
+      "branch": "sea",
+      "code": "MHC",
+      "group": "驱逐舰",
+      "subrange": "destroyer"
+    }
+  },
+  "supply_ship": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "supply_ship",
+      "name": "舰队补给舰",
+      "en": "Replenishment ship",
+      "major": "S",
+      "branch": "sea",
+      "code": "AOR",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "repair_ship": {
+    "official_key": "repair_ship_hull",
+    "mapping_status": "exact",
+    "evidence": "common/units/equipment/repair_ships.txt",
+    "definition_kind": "archetype",
+    "note": "官方定义对应；是否能生成仍取决于链路适配与资源。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "repair_ship",
+      "name": "修理舰",
+      "en": "Repair ship",
+      "major": "S",
+      "branch": "sea",
+      "code": "AR",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "hospital_ship": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "hospital_ship",
+      "name": "医疗船",
+      "en": "Hospital ship",
+      "major": "S",
+      "branch": "sea",
+      "code": "AH",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "seaplane_tender": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "seaplane_tender",
+      "name": "水上飞机母舰",
+      "en": "Seaplane tender",
+      "major": "S",
+      "branch": "sea",
+      "code": "AV",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "submarine_tender": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "submarine_tender",
+      "name": "潜艇支援舰",
+      "en": "Submarine tender",
+      "major": "S",
+      "branch": "sea",
+      "code": "AS",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "unmanned_surface": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "unmanned_surface",
+      "name": "无人水面艇",
+      "en": "Unmanned surface vehicle",
+      "major": "S",
+      "branch": "sea",
+      "code": "USV",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "fleet_oiler": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "fleet_oiler",
+      "name": "舰队油船",
+      "en": "AO",
+      "major": "S",
+      "branch": "sea",
+      "code": "AO",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "fast_combat_support": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "fast_combat_support",
+      "name": "快速战斗支援舰",
+      "en": "AOE",
+      "major": "S",
+      "branch": "sea",
+      "code": "AOE",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "oceanographic_ship": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "oceanographic_ship",
+      "name": "海洋调查船",
+      "en": "AGOR",
+      "major": "S",
+      "branch": "sea",
+      "code": "AGOR",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "survey_ship": {
+    "official_key": "support_ship_hull",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/support_ships.txt",
+    "definition_kind": "archetype",
+    "note": "默认按用途或平台近似归入官方类型，不表示官方存在同名装备。可改为 Mod 定位。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "survey_ship",
+      "name": "水文测量船",
+      "en": "AGS",
+      "major": "S",
+      "branch": "sea",
+      "code": "AGS",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "ice_carrier": {
+    "official_key": "ship_hull_carrier",
+    "mapping_status": "approximate",
+    "evidence": "common/units/equipment/ship_hull_carrier.txt",
+    "definition_kind": "archetype",
+    "note": "具体设计映射到官方装备族，不按科技型号拆分。",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "legacy": {
+      "id": "ice_carrier",
+      "name": "派克瑞特航母",
+      "en": "ICECV",
+      "major": "S",
+      "branch": "sea",
+      "code": "ICECV",
+      "group": "航空母舰",
+      "subrange": "carrier"
+    }
+  },
+  "official_super_heavy_artillery_equipment": {
+    "official_key": "super_heavy_artillery_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_super_heavy_artillery_equipment",
+      "name": "超重型榴弹炮",
+      "en": "super heavy artillery equipment",
+      "major": "I",
+      "branch": "land",
+      "code": "SUPER_HEAVY_ARTILLERY_EQUIPMENT",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "official_self_propelled_super_heavy_artillery_equipment": {
+    "official_key": "self_propelled_super_heavy_artillery_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/artillery.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_self_propelled_super_heavy_artillery_equipment",
+      "name": "自行超重型榴弹炮",
+      "en": "self propelled super heavy artillery equipment",
+      "major": "I",
+      "branch": "land",
+      "code": "SELF_PROPELLED_SUPER_HEAVY_ARTILLERY_EQUIPMENT",
+      "group": "牵引与支援炮兵",
+      "subrange": "artillery"
+    }
+  },
+  "official_ballistic_missile_equipment": {
+    "official_key": "ballistic_missile_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/ballistic_missiles.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_ballistic_missile_equipment",
+      "name": "弹道导弹",
+      "en": "ballistic missile equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "BM",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "official_convoy": {
+    "official_key": "convoy",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/convoys.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_convoy",
+      "name": "运输船",
+      "en": "convoy",
+      "major": "S",
+      "branch": "sea",
+      "code": "CONV",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "official_explosive_ammo_equipment": {
+    "official_key": "explosive_ammo_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/emplacement_gun_ammo.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_explosive_ammo_equipment",
+      "name": "多级加速大口径火炮",
+      "en": "explosive ammo equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "LRC",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "official_floating_harbor_equipment": {
+    "official_key": "floating_harbor_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/floating_harbor.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_floating_harbor_equipment",
+      "name": "浮动港口",
+      "en": "floating harbor equipment",
+      "major": "S",
+      "branch": "sea",
+      "code": "FH",
+      "group": "辅助舰艇",
+      "subrange": "auxiliary"
+    }
+  },
+  "official_guided_missile_equipment": {
+    "official_key": "guided_missile_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/guided_missiles.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_guided_missile_equipment",
+      "name": "制导导弹",
+      "en": "guided missile equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "GM",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "official_helicopter_equipment": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/helicopter.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_helicopter_equipment",
+      "name": "直升机",
+      "en": "helicopter equipment",
+      "major": "H",
+      "branch": "air",
+      "code": "HEL",
+      "group": "支援直升机",
+      "subrange": "support"
+    }
+  },
+  "official_infantry_equipment": {
+    "official_key": "infantry_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/infantry.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_infantry_equipment",
+      "name": "步兵装备",
+      "en": "infantry equipment",
+      "major": "I",
+      "branch": "land",
+      "code": "INF",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "official_strat_bomber_intercontinental_equipment": {
+    "official_key": "strat_bomber_intercontinental_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/intercontinental_bomber.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_strat_bomber_intercontinental_equipment",
+      "name": "洲际战略轰炸机",
+      "en": "strat bomber intercontinental equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "ICB",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "official_mechanized_equipment": {
+    "official_key": "mechanized_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/mechanized.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_mechanized_equipment",
+      "name": "机械化装备",
+      "en": "mechanized equipment",
+      "major": "V",
+      "branch": "land",
+      "code": "MECH",
+      "group": "机械化车辆",
+      "subrange": "apc"
+    }
+  },
+  "official_motorized_equipment": {
+    "official_key": "motorized_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/motorized.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_motorized_equipment",
+      "name": "卡车",
+      "en": "motorized equipment",
+      "major": "V",
+      "branch": "land",
+      "code": "MRAP",
+      "group": "摩托化车辆",
+      "subrange": "motorized"
+    }
+  },
+  "official_nuclear_missile_equipment": {
+    "official_key": "nuclear_missile_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/nuclear_missiles.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_nuclear_missile_equipment",
+      "name": "核弹道导弹",
+      "en": "nuclear missile equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "NBM",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "official_sam_missile_equipment": {
+    "official_key": "sam_missile_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/sam_missile.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_sam_missile_equipment",
+      "name": "地对空导弹",
+      "en": "sam missile equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "SAM",
+      "group": "导弹装备",
+      "subrange": "missile"
+    }
+  },
+  "official_ship_hull_cruiser": {
+    "official_key": "ship_hull_cruiser",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/ship_hull_cruiser.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_ship_hull_cruiser",
+      "name": "巡洋舰",
+      "en": "ship hull cruiser",
+      "major": "S",
+      "branch": "sea",
+      "code": "CR",
+      "group": "巡洋舰",
+      "subrange": "cruiser"
+    }
+  },
+  "official_ship_hull_heavy": {
+    "official_key": "ship_hull_heavy",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/ship_hull_heavy.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_ship_hull_heavy",
+      "name": "重型战舰",
+      "en": "ship hull heavy",
+      "major": "S",
+      "branch": "sea",
+      "code": "CAP",
+      "group": "主力战舰",
+      "subrange": "battleship"
+    }
+  },
+  "official_armored_support_vehicle": {
+    "official_key": "armored_support_vehicle",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/specialist_armored_vehicles.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_armored_support_vehicle",
+      "name": "装甲支援车",
+      "en": "armored support vehicle",
+      "major": "V",
+      "branch": "land",
+      "code": "MINE_TANK",
+      "group": "勤务车辆",
+      "subrange": "support"
+    }
+  },
+  "official_super_heavy_railway_gun_equipment": {
+    "official_key": "super_heavy_railway_gun_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/super_heavy_railway_gun.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_super_heavy_railway_gun_equipment",
+      "name": "超重型列车炮",
+      "en": "super heavy railway gun equipment",
+      "major": "I",
+      "branch": "land",
+      "code": "SUPER_HEAVY_RAILWAY_GUN_EQUIPMENT",
+      "group": "铁路装备",
+      "subrange": "rail"
+    }
+  },
+  "official_support_equipment": {
+    "official_key": "support_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/support.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_support_equipment",
+      "name": "支援装备",
+      "en": "support equipment",
+      "major": "I",
+      "branch": "land",
+      "code": "ENGINEER",
+      "group": "步兵与支援装备",
+      "subrange": "infantry"
+    }
+  },
+  "official_train_equipment": {
+    "official_key": "train_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/trains.txt",
+    "definition_kind": "archetype",
+    "legacy": {
+      "id": "official_train_equipment",
+      "name": "火车",
+      "en": "train equipment",
+      "major": "I",
+      "branch": "land",
+      "code": "ATR",
+      "group": "铁路装备",
+      "subrange": "rail"
+    }
+  },
+  "official_small_plane_suicide_airframe": {
+    "official_key": "small_plane_suicide_airframe",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "legacy": {
+      "id": "official_small_plane_suicide_airframe",
+      "name": "自杀式飞行器",
+      "en": "small plane suicide airframe",
+      "major": "A",
+      "branch": "air",
+      "code": "SA",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "official_cv_small_plane_suicide_airframe": {
+    "official_key": "cv_small_plane_suicide_airframe",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "legacy": {
+      "id": "official_cv_small_plane_suicide_airframe",
+      "name": "舰载自杀攻击机",
+      "en": "cv small plane suicide airframe",
+      "major": "A",
+      "branch": "air",
+      "code": "CVSA",
+      "group": "舰载飞机",
+      "subrange": "carrier"
+    }
+  },
+  "official_medium_plane_fighter_airframe": {
+    "official_key": "medium_plane_fighter_airframe",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "legacy": {
+      "id": "official_medium_plane_fighter_airframe",
+      "name": "重型战斗机",
+      "en": "medium plane fighter airframe",
+      "major": "A",
+      "branch": "air",
+      "code": "HF",
+      "group": "中型飞机",
+      "subrange": "medium"
+    }
+  },
+  "official_jet_fighter_equipment": {
+    "official_key": "jet_fighter_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "legacy": {
+      "id": "official_jet_fighter_equipment",
+      "name": "喷气式战斗机",
+      "en": "jet fighter equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "JF",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "official_rocket_interceptor_equipment": {
+    "official_key": "rocket_interceptor_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "legacy": {
+      "id": "official_rocket_interceptor_equipment",
+      "name": "火箭动力截击机",
+      "en": "rocket interceptor equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "RI",
+      "group": "轻型飞机",
+      "subrange": "light"
+    }
+  },
+  "official_jet_tac_bomber_equipment": {
+    "official_key": "jet_tac_bomber_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "legacy": {
+      "id": "official_jet_tac_bomber_equipment",
+      "name": "喷气式战术轰炸机",
+      "en": "jet tac bomber equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "JTB",
+      "group": "中型飞机",
+      "subrange": "medium"
+    }
+  },
+  "official_jet_strat_bomber_equipment": {
+    "official_key": "jet_strat_bomber_equipment",
+    "mapping_status": "exact",
+    "note": "官方装备族的现实用途对应项，映射锁定。",
+    "evidence": "common/units/equipment/x_plane_airframes.txt",
+    "definition_kind": "role_filter",
+    "legacy": {
+      "id": "official_jet_strat_bomber_equipment",
+      "name": "喷气式战略轰炸机",
+      "en": "jet strat bomber equipment",
+      "major": "A",
+      "branch": "air",
+      "code": "JSB",
+      "group": "重型飞机",
+      "subrange": "heavy"
+    }
+  },
+  "utt_amechanized_equipment": {
+    "definition_kind": "archetype",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "evidence": "amechanized_equipment",
+    "mapping_status": "approximate",
+    "note": "UTT 游戏定位推定",
+    "official_key": "amechanized_equipment",
+    "legacy": {
+      "id": "utt_amechanized_equipment",
+      "name": "空降装甲运兵车",
+      "en": "Airborne IFV",
+      "major": "V",
+      "branch": "land",
+      "code": "UTTABAPC",
+      "group": "空降装甲运兵车",
+      "subrange": "apc"
+    },
+    "profile_role": true
+  },
+  "utt_wheeled_tank_chassis": {
+    "definition_kind": "archetype",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "evidence": "wheeled_tank_chassis",
+    "mapping_status": "approximate",
+    "note": "UTT 游戏定位推定",
+    "official_key": "wheeled_tank_chassis",
+    "legacy": {
+      "id": "utt_wheeled_tank_chassis",
+      "name": "轮式坦克",
+      "en": "Light tank",
+      "major": "T",
+      "branch": "land",
+      "code": "UTTWHLT",
+      "group": "轮式坦克底盘",
+      "subrange": "light"
+    },
+    "profile_role": true
+  },
+  "utt_modern_tank_destroyer_chassis": {
+    "definition_kind": "role_filter",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "evidence": "modern_tank_destroyer_chassis",
+    "mapping_status": "approximate",
+    "note": "UTT 游戏定位推定",
+    "official_key": "modern_tank_destroyer_chassis",
+    "legacy": {
+      "id": "utt_modern_tank_destroyer_chassis",
+      "name": "自行反坦克车",
+      "en": "MBTD",
+      "major": "T",
+      "branch": "land",
+      "code": "UTTMBTD",
+      "group": "现代自行反坦克炮",
+      "subrange": "modern"
+    },
+    "profile_role": true
+  },
+  "utt_stealth_bomber_airframe": {
+    "definition_kind": "archetype",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "evidence": "stealth_bomber_airframe",
+    "mapping_status": "approximate",
+    "note": "UTT 游戏定位推定",
+    "official_key": "stealth_bomber_airframe",
+    "legacy": {
+      "id": "utt_stealth_bomber_airframe",
+      "name": "隐形轰炸机",
+      "en": "Medium bomber",
+      "major": "A",
+      "branch": "air",
+      "code": "UTTSTB",
+      "group": "隐形轰炸机机身",
+      "subrange": "medium"
+    },
+    "profile_role": true
+  },
+  "utt_helicopter_naval_airframe": {
+    "definition_kind": "archetype",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "evidence": "helicopter_naval_airframe",
+    "mapping_status": "approximate",
+    "note": "UTT 游戏定位推定",
+    "official_key": "helicopter_naval_airframe",
+    "legacy": {
+      "id": "utt_helicopter_naval_airframe",
+      "name": "舰载直升机",
+      "en": "NH",
+      "major": "H",
+      "branch": "air",
+      "code": "UTTHNAV",
+      "group": "舰载海军直升机",
+      "subrange": "support"
+    },
+    "profile_role": true
+  },
+  "utt_helicopter_land_naval_airframe": {
+    "definition_kind": "archetype",
+    "dlc_note": "按本机官方安装文件核对；具体可用性取决于 DLC、科技与设计器条件。",
+    "evidence": "helicopter_land_naval_airframe",
+    "mapping_status": "approximate",
+    "note": "UTT 游戏定位推定",
+    "official_key": "helicopter_land_naval_airframe",
+    "legacy": {
+      "id": "utt_helicopter_land_naval_airframe",
+      "name": "陆基海军直升机",
+      "en": "Anti-submarine helicopter",
+      "major": "H",
+      "branch": "air",
+      "code": "UTTHLNAV",
+      "group": "陆基海军直升机",
+      "subrange": "support"
+    },
+    "profile_role": true
+  },
+  "wg_recoilless": {
+    "official_key": "light_tank_destroyer_chassis",
+    "mapping_status": "approximate",
+    "evidence": "light_tank_destroyer_chassis",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "light_tank_destroyer_chassis"
+  },
+  "weapon_carrier": {
+    "official_key": "motorized_equipment",
+    "mapping_status": "approximate",
+    "evidence": "motorized_equipment",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "motorized_equipment"
+  },
+  "wheeled_assault_gun": {
+    "official_key": "light_tank_destroyer_chassis",
+    "mapping_status": "approximate",
+    "evidence": "light_tank_destroyer_chassis",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "light_tank_destroyer_chassis"
+  },
+  "airborne_td": {
+    "official_key": "light_tank_destroyer_chassis",
+    "mapping_status": "approximate",
+    "evidence": "light_tank_destroyer_chassis",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "light_tank_destroyer_chassis"
+  },
+  "recon_tank": {
+    "official_key": "light_tank_chassis",
+    "mapping_status": "approximate",
+    "evidence": "light_tank_chassis",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "light_tank_chassis"
+  },
+  "missile_tank": {
+    "official_key": "modern_tank_destroyer_chassis",
+    "mapping_status": "approximate",
+    "evidence": "modern_tank_destroyer_chassis",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "modern_tank_destroyer_chassis"
+  },
+  "sp_gun_mortar": {
+    "official_key": "modern_tank_artillery_chassis",
+    "mapping_status": "approximate",
+    "evidence": "modern_tank_artillery_chassis",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "modern_tank_artillery_chassis"
+  },
+  "aa_machine_gun_vehicle": {
+    "official_key": "light_tank_aa_chassis",
+    "mapping_status": "approximate",
+    "evidence": "light_tank_aa_chassis",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "light_tank_aa_chassis"
+  },
+  "at_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "helicopter_equipment",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "helicopter_equipment"
+  },
+  "escort_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "helicopter_equipment",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "helicopter_equipment"
+  },
+  "armed_transport_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "helicopter_equipment",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "helicopter_equipment"
+  },
+  "naval_assault_helicopter": {
+    "official_key": "helicopter_equipment",
+    "mapping_status": "approximate",
+    "evidence": "helicopter_equipment",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "helicopter_equipment"
+  },
+  "armed_trainer": {
+    "official_key": "small_plane_cas_airframe",
+    "mapping_status": "approximate",
+    "evidence": "small_plane_cas_airframe",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "small_plane_cas_airframe"
+  },
+  "recon_attack_aircraft": {
+    "official_key": "small_plane_cas_airframe",
+    "mapping_status": "approximate",
+    "evidence": "small_plane_cas_airframe",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "small_plane_cas_airframe"
+  },
+  "interdictor": {
+    "official_key": "medium_plane_airframe",
+    "mapping_status": "approximate",
+    "evidence": "medium_plane_airframe",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "medium_plane_airframe"
+  },
+  "asw_destroyer": {
+    "official_key": "ship_hull_light",
+    "mapping_status": "approximate",
+    "evidence": "ship_hull_light",
+    "definition_kind": "archetype",
+    "note": "按主要用途选取相近装备。",
+    "default": "ship_hull_light"
+  }
+}

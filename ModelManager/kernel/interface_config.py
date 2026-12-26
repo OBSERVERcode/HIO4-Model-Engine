@@ -71,9 +71,23 @@ def ui_catalog(state):
             and not m.get('host_unmapped')}
     plan=include_grants(state,project_plan(state))
     assigned=defaultdict(list)
+    # A navigation hint is never an assignment. Keep it out of links, card IDs
+    # and the export plan, even when there is only one tier for the role.
+    preview=[]
+    by_role=defaultdict(list)
+    for t in tiers.values():
+        if not t.get('projectOnly'):by_role[t['role']].append(t)
     from hio4_tier_plan import entries as tier_entries
     for (uid,tag,role),tier in tier_entries(plan):
-        if tier.get('equipment'):assigned[uid,tag].append(tier['equipment'])
+        if tier.get('equipment'):
+            assigned[uid,tag].append(tier['equipment'])
+        elif tier.get('mode') in ('early','ambiguous') and uid in models and tag!='GEN' and (uid,tag) in bindings:
+            rule=bindings[uid,tag].get('cross') or {}
+            if not rule.get('enabled',True) or words(rule.get('equipment','')):continue
+            options=[t for t in by_role[role] if tier.get('year') in (None,t['year'])]
+            if options:
+                first=min(options,key=lambda t:(t['year'],t['equipment']))
+                preview.append([tag,first['equipment'],uid])
     for (uid,tag),binding in bindings.items():
         rule=binding.get('cross') or {}
         if uid in models and rule.get('enabled',True):
@@ -106,9 +120,10 @@ def ui_catalog(state):
             t['sprite']=chosen['sprite']
             t['unit']=chosen['name']
     from native_fields import host_country_tags
-    from local_mod import identity
-    work=identity(state['project'])[3:] if state['project'].get('project_uid') else ''
-    return dict(titleWork=work,host=key,hostTags=host_country_tags(state['project']),tiers=list(tiers.values()),links=links,cardIds={uid:card_id(uid) for _,_,uid in links},native=native)
+    from owned_assets import namespace
+    work=namespace(state['project']) if state['project'].get('file_prefix') else ''
+    return dict(titleWork=work,host=key,hostTags=host_country_tags(state['project']),tiers=list(tiers.values()),links=links,
+                preview=[p for p in preview if tuple(p) not in seen],cardIds={uid:card_id(uid) for _,_,uid in links},native=native)
 
 def export_config(project,country,equipment,role,technology,cfg,research_defaults=None,production_defaults=None):
     # Keep inherited resources live until export. Never mutate a project during compilation.

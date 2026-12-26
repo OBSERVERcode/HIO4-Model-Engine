@@ -51,7 +51,9 @@ def card_text(card,prefix,zh,en):
         return '{ 键 = '+key+' }'
     return '{ 简中 = '+quoted(card.get(prefix+'zh') or zh)+' 英文 = '+quoted(card.get(prefix+'en') or en)+' }'
 
-def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inherit=None):
+def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inherit=None,icon_plan=False):
+    from rendered_icons import IconBatch,write_image
+    batch=IconBatch(icon_plan)
     if not re.fullmatch('[A-Z0-9]{3}',country):raise ValueError('国家代码无效')
     errors=validate(state) if cross_rows is None else []
     if errors:raise ValueError('项目校验失败：'+' / '.join(errors[:5]))
@@ -161,7 +163,7 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
                           for i in candidates}
                 if len(candidates)==1 or (len(pictures)==1 and candidates[0].get('resource_uid') and candidates[0].get('source_uid')):
                     matches=candidates[:1]
-            matches.sort(key=lambda i:(i.get('equipment')!=equipment,i.get('game_tag')!=country,not i.get('default_for_chassis'),i['icon_uid']))
+            matches.sort(key=lambda i:(i.get('auto_binding') is not False,not i.get('prefer_pool_icon'),i.get('equipment')!=equipment,i.get('game_tag')!=country,not i.get('default_for_chassis'),i['icon_uid']))
             icon=matches[0]['relative_path'].replace('\\','/') if matches else '原版'
             opts=state['project'].get('model_import') or {}
             if cross_rows is not None and opts.get('format_cards'):
@@ -179,6 +181,11 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
                     source=next((i for i in state['icons'] if i['icon_uid']==override and not i.get('deleted') and i.get('enabled',True)),None)
                     if not source and cross_rows is None:raise ValueError(equipment+' 的指定图标已失效')
                     icon=((source or {}).get('relative_path') or '原版').replace(chr(92),'/')
+            # An imported DDS is already final artwork, even when the model
+            # has a cached side view or the user asks to rebuild automatic icons.
+            automatic=not override and not (matches and matches[0].get('auto_binding') is False)
+            if cross_rows is None and automatic:
+                icon=batch.select(uid,source_uid,icon)
             year=int(m.get('first_service_year') or slot['year'])
             iw=w
             titles=' 名称 = '+card_text(custom,'',zh,en)
@@ -189,12 +196,17 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
                 report[-1].update(inherited_from=slot['inherited_from'],inherit_kind=slot['inherit_kind'])
             if slot.get('project_unlock'):report[-1]['project_unlock']=slot['project_unlock']
             if cross_rows is not None:
+                if automatic:report[-1]['render_icon']=True
                 selected_icon=source if override and override!='原版' else (matches[0] if matches and not override else None)
                 report[-1].update(icon_resource_uid=(selected_icon or {}).get('resource_uid'),en=en,name_key=custom.get('key'),design=ui.get('设计器',{}),
                                   separate_icon=False)
         lines.extend(['    }','}'])
     if cross_rows is not None:
         return report
+    if icon_plan=='artwork':
+        from designer_blueprints import artwork_plan
+        return artwork_plan(state['project'],list(batch.jobs),report,country)
+    if icon_plan:return list(batch.jobs)
     root.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         stage=Path(tmp)/'export'
@@ -203,6 +215,10 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
         entry.write_text('\n'.join(lines)+'\n','utf8')
         compiled=appearance.compile_input(entry)
         appearance.export(compiled,stage/'compiled')
+        from designer_blueprints import export_blueprints
+        blueprint_info={}
+        export_blueprints(stage,stage/'compiled',state['project'],report,blueprint_info,country)
+        for rel,content in batch.images.items():write_image(stage/'compiled',rel,content)
         from physical_scene import deliver
         deliver(state,{r['model_uid'] for r in report},stage/'compiled')
         from utt_stages import native_production_title, protect_base_keys
@@ -220,7 +236,7 @@ def export(state,country,root,roster=None,*,cross_rows=None,unmapped=None,inheri
         (stage/'bindings.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf8')
         final=root/(country+'_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
         finish_export(stage,final)
-    return dict(path=str(final),country=country,models=len(expected),groups=len(groups),cards=len(report),fallback=sum(r['icon']=='原版' for r in report),multiple=sum(r['iconChoices']>1 for r in report),revision=state['project']['revision'])
+    return dict(path=str(final),country=country,models=len(expected),groups=len(groups),cards=len(report),fallback=sum(r['icon']=='原版' for r in report),multiple=sum(r['iconChoices']>1 for r in report),revision=state['project']['revision'],**blueprint_info)
 
 
 def export_utt(state,country,folder,*,workshop=False,options=None):
@@ -240,13 +256,22 @@ def export_utt(state,country,folder,*,workshop=False,options=None):
         result=export(state,country,folder,{r['装备ID']:r for r in csv.DictReader(f)})
     entry=Path(result['path']).resolve()
     output=entry/('UTT_USA_027' if workshop else 'UTT_USA')
-    wid='h4_'+hashlib.sha256(state['project']['project_uid'].encode()).hexdigest()[:16]
+    from local_mod import identity
+    wid=identity(state['project'])
     from plugin_controls import compile_controls
     controls=compile_controls(state['project'])
     with tempfile.TemporaryDirectory(dir=entry,prefix='.utt-stage-') as tmp:
         stage=Path(tmp)/'UTT_USA'
+        flags=[]
+        if workshop:
+            from semantic_assets import card_stems
+            from owned_assets import namespace
+            bindings=json.loads((entry/'bindings.json').read_text('utf8'))
+            names=Path(tmp)/'names.json'
+            names.write_text(json.dumps(card_stems(state,bindings)),'utf8')
+            flags=['--workshop-id',wid,'--prefix',namespace(state['project']),'--names',str(names)]
         proc=subprocess.run([sys.executable,'-B','-X','utf8',str(Path(__file__).resolve().with_name('utt_patch.py')),
-                             str(paths['原版']),str(paths['UTT']),str(metadata),'--input',str(entry/'equipment.txt'),'--output',str(stage),*(['--workshop-id',wid] if workshop else [])],
+                             str(paths['原版']),str(paths['UTT']),str(metadata),'--input',str(entry/'equipment.txt'),'--output',str(stage),*flags],
                              cwd=engine,capture_output=True,encoding='utf8',creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         if proc.returncode:
             msg=(proc.stderr or proc.stdout).strip().splitlines()
@@ -268,8 +293,11 @@ def export_utt(state,country,folder,*,workshop=False,options=None):
             # The saved diagnostic travels with the export. Keep absolute paths in the API only.
             portable={**report,'path':'../equipment.txt'}
             (stage/'manifest.json').write_text(json.dumps(portable,ensure_ascii=False,indent=2),'utf8')
-            report['dependencies']=json.loads((mod/'hio4/manifest.json').read_text('utf8'))['dependencies']
+            report['dependencies']=json.loads((mod/'hoi4/manifest.json').read_text('utf8'))['dependencies']
         else:mod.with_suffix('.mod').write_text(descriptor+'\npath='+quoted((output/mod.name).as_posix())+'\n','utf8')
+        if result.get('blueprints'):
+            from designer_blueprints import export_blueprints
+            export_blueprints(stage,mod,state['project'],json.loads((entry/'bindings.json').read_text('utf8')),result,country)
         finish_export(stage,output)
     result['patch']={**report,'directory':str(output)}
     return result

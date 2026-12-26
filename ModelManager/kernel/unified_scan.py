@@ -14,7 +14,8 @@ def registry(root,dependencies=(),issues=None):
     root=Path(root)
     if root.name.lower()=='gfx':
         root=root.parent
-    path=root/'hio4/cards.tsv'
+    from mod_export import metadata_dir
+    path=metadata_dir(root)/'cards.tsv'
     cards=defaultdict(list)
     for line,raw in enumerate(path.read_text('utf-8-sig').splitlines() if path.is_file() else [],1):
         if not raw.strip() or raw.lstrip().startswith('#'):
@@ -24,7 +25,7 @@ def registry(root,dependencies=(),issues=None):
             raise ValueError(f'cards.tsv 第 {line} 行需要六列和整数权重')
         equipment,role,base,entity,icon,weight=parts
         cards[entity].append(dict(equipment=equipment,archetype=role,base=base,
-            entity=entity,icon=icon,weight=int(weight),file='hio4/cards.tsv',line=line))
+            entity=entity,icon=icon,weight=int(weight),file=path.relative_to(root).as_posix(),line=line))
     from original_routes import localisation
     return cards,localisation([*dependencies,root],issues)
 
@@ -96,9 +97,19 @@ def scan(query, index_path, project, routes, notes, countries=()):
     physical=query.get('group_models') and not query.get('game_entity')
     graph=SourceGraph(query['source_path'],query['dependency_roots'],index_path=index_path,asset_mode=True,
                       track_overrides=bool(physical))
+    selected = query.get('batch_entities')
+    if selected is not None:
+        if (not physical or not isinstance(selected,list) or not selected or
+                not all(isinstance(name,str) and name for name in selected)):
+            raise ValueError('请至少勾选一个实体')
+        selected = set(selected)
+        if not selected <= graph.primary_entities:
+            raise ValueError('来源实体已变化，请重新读取实体列表')
     if physical:
         from physical_index import PhysicalIndex,finish
-        index=PhysicalIndex(graph)
+        from official_appearances import options, classify
+        mode, game = options(query, graph.roots)
+        index=PhysicalIndex(graph, discover_combinations=bool(game))
     catalog=catalog_source(dict(query,trace_relationships=True),graph=graph)
     cards,names=registry(query['source_path'],graph.roots[:-1],graph.errors)
     host=project.get('model_import',{}).get('host_kind','vanilla')
@@ -168,7 +179,8 @@ def scan(query, index_path, project, routes, notes, countries=()):
             info=resolve_designer_icon(graph,c['icon'])
             with Path(info['path']).open('rb') as f:
                 if f.read(4)!=b'DDS ':raise ValueError('图标不是 DDS')
-            lookup(c['icon'])
+            if (lookup(c['icon']) or {}).get('generic_game_icon'):
+                raise ValueError('原版通用图标不能作为型号匹配')
             c.update(icon_path=info['relative'],icon_layer=info['layer'])
             if info['relative'].casefold() not in paths:
                 entries.append(dict(kind='image',name=info['relative'],source=info['relative']))
@@ -187,11 +199,15 @@ def scan(query, index_path, project, routes, notes, countries=()):
         inventory.append(dict(e,status=result['status'],files=len(result['files']),issues=len(result['issues'])))
     from source_components import organize
     catalog['components']=organize(catalog['rows'],query.get('game_entity'))
+    if physical:
+        index.link(catalog)
+    if selected is not None:
+        # Resolve all references first, but never let an unchecked alias become
+        # the representative of a selected model during subsequent grouping.
+        catalog['rows'] = [r for r in catalog['rows'] if r['entity'] in selected]
     catalog['counts']=dict(Counter(r['category'] for r in catalog['rows']))
     catalog['selected_entries']=[dict(entity=r['entity']) for r in catalog['rows'] if r['default_selected']]
     catalog['entry_audit']=classifier.report()
-    if physical:
-        index.link(catalog)
     if query.get('group_models'):
         rows=catalog['rows']
         catalog['rows']=group_models(rows,graph)
@@ -201,7 +217,9 @@ def scan(query, index_path, project, routes, notes, countries=()):
             from appearance_groups import consolidate
             consolidate(catalog,graph.roots,project)
         catalog['duplicates']=len(rows)-len(catalog['rows'])
-        if physical:finish(catalog)
+        if physical:
+            classify(catalog, index, mode, game, index_path)
+            finish(catalog)
     projects=graph.special_sources
     catalog['special_summary']=dict(source_projects=sum(p['layer']==projects.rank for p in projects.projects.values()),
         source_linked=sorted({p['project'] for r in catalog['rows'] for p in r.get('special_projects',[]) if p['layer']==projects.rank}),
@@ -330,9 +348,9 @@ def mount_sources(db,q):
             for entry in z.infolist():
                 parts=entry.filename.replace('\\','/').split('/')
                 if '..' in parts or any(':' in p for p in parts) or entry.is_dir():continue
-                if len(parts)>1 and parts[0] not in ('localisation','hio4','common','events','history'):parts=parts[1:]
+                if len(parts)>1 and parts[0] not in ('localisation','hoi4','hio4','common','events','history'):parts=parts[1:]
                 name='/'.join(parts)
-                if name not in ('descriptor.mod','hio4/cards.tsv') and not re.fullmatch(r'(localisation/[\w/ .-]+\.yml|(?:common|events|history)/[\w/ .-]+\.txt)',name):continue
+                if name not in ('descriptor.mod','hoi4/cards.tsv','hio4/cards.tsv') and not re.fullmatch(r'(localisation/[\w/ .-]+\.yml|(?:common|events|history)/[\w/ .-]+\.txt)',name):continue
                 out=target/name
                 if not out.resolve().is_relative_to(target.resolve()) or entry.file_size>32*1024*1024:raise ValueError('ZIP 登记文件无效')
                 out.parent.mkdir(exist_ok=True,parents=True)

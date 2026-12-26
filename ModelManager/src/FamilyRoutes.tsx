@@ -1,4 +1,6 @@
-import {t} from './i18n';
+import {realityPatch,gamePatch,gameLink} from './roleAssignment';
+import {useAdvanced} from './DisplayMode';
+import {t,uiLanguage} from './i18n';
 import {Assembly} from './SourceComponents';
 import RegistrationDetails from './RegistrationDetails';
 import {classificationLabel,needsReview,tentative,reviewed} from './classificationReview';
@@ -9,17 +11,20 @@ import CodeName from './CodeName';
 import {hostId,modelRoutes} from './hostCatalog';
 import {gamePositions,gamePositionName} from './gamePositions';
 import {useState} from 'react';
-import {Button,Field,Text,Combobox,Option,Switch} from '@fluentui/react-components';
+import {Button,Field,Text,Combobox,Option} from '@fluentui/react-components';
 import Select,{selectPositioning} from './SearchSelect';
 import {positionCatalogue} from './positionCatalog';
 import {realityRoleLabel, realityRolesFor} from './realityRoles';
 import type {State,Row} from './api';
 
 export default function FamilyRoutes({row,state,onChange,defaultGame=false}:{defaultGame?:boolean;row:Row;state:State;onChange:(patch:Row)=>void}){
+ const advanced=useAdvanced();
  const[query,setQuery]=useState<string|null>(null),[open,setOpen]=useState(false);
  const[showGame,setShowGame]=useState(defaultGame);
  const roles:Row[]=realityRolesFor(state),routes=gamePositions(state);
  const candidates=roles.filter(r=>row.reality_candidates?.includes(r.id));
+ if(row.classification_record?.method==='mapping_priority')
+   candidates.sort((a,b)=>row.reality_candidates.indexOf(a.id)-row.reality_candidates.indexOf(b.id));
  const record=row.classification_record;
  const eligible=roles;
  const active=roles.find(r=>r.id===row.reality_role);
@@ -35,28 +40,29 @@ export default function FamilyRoutes({row,state,onChange,defaultGame=false}:{def
  const registrations=row.registration_links?.[hostId(state.project)];
  const defaults=routes.filter(r=>activeIds.some(id=>r.reality_roles.includes(id))||
     (registrations?.role===active?.id&&registrations?.extra?.includes(r.archetype)));
- const mappedRoutes=pinned??defaults;
+ const mappedRoutes=row.mapping_disabled?[]:pinned??defaults;
  const selected:string[]=active?mappedRoutes.map(r=>r.route_uid):(row.route_uids||(row.route_uid?[row.route_uid]:[]));
  function resetLink(){
    const links={...row.model_route_links};
    delete links[hostId(state.project)];
-   onChange({model_route_links:links,route_uids:defaults.map(r=>r.route_uid),route_uid:defaults[0]?.route_uid||'',host_unmapped:!defaults.length});
+   onChange({mapping_disabled:false,model_route_links:links,route_uids:defaults.map(r=>r.route_uid),route_uid:defaults[0]?.route_uid||'',host_unmapped:!defaults.length});
  }
  function match(id:string,origin='manual'){
    const role=roles.find(r=>r.id===id)!;
-   const matches=modelRoutes(state,row,id,routes)??routes.filter(r=>(r.reality_roles||[r.reality_role]).includes(id));
-   const mapped=matches.find(r=>r.route_uid===row.route_uid)||matches[0];
-   onChange({role_origin:origin,additional_roles:(row.additional_roles||[]).filter((other:string)=>other!==id),reality_role:id,reality_major:role.major,reality_group:role.group,route_uids:matches.map(r=>r.route_uid),route_uid:mapped?.route_uid||'',routes_unlocked:false,mapping_disabled:false,host_unmapped:!mapped,major_class:role.major,subrange:role.subrange||role.group});
+   onChange(realityPatch(state,row,role,routes,origin));
    setQuery(null);
  }
- return <div className="asset-fields">
-  <div className="position-display-toggles"><Text weight={!showGame?'semibold':'regular'}>{t("现实定位")}</Text><Switch aria-label={t("切换现实定位和游戏定位")} checked={showGame} onChange={(_,d)=>setShowGame(d.checked)}/><Text weight={showGame?'semibold':'regular'}>{t("游戏定位")}</Text></div>
+ const en=uiLanguage()==='en';
+ const switchRole=<Button size="small" aria-label={t("切换现实定位和游戏定位")}
+   onClick={()=>setShowGame(!showGame)}>{showGame?(en?'Back to real-world roles':'返回现实定位'):(en?'Adjust':'调整')}</Button>;
+ const current=mappedRoutes.find(r=>r.route_uid===row.route_uid)||mappedRoutes[0];
+ const others=mappedRoutes.filter(r=>r!==current);
+ return <>
+  {advanced&&<div className="model-advanced asset-fields">
   <Assembly state={state} row={row}/>
   <RegistrationDetails state={state} row={row}/>
-  {pinned&&<div>{t('沿用当前宿主的原装备入口')}{row.model_uid&&<Button size="small" onClick={resetLink}>{t('恢复定位默认映射')}</Button>}</div>}
   {row.reference_game_positions?.length>0&&<Text size={200}>{t('原始游戏定位')} · {row.reference_game_positions.join(' / ')}</Text>}
-  {record&&<div className="asset-fields">
-   <Text weight="semibold">{t(classificationLabel(row))}{tentative(row)&&record.conflicts?' · '+t('暂定分类'):''}</Text>
+   {record&&<details><summary>{t('分类依据')}</summary>
    {record.knowledge&&<details>
     <summary>{t('现实型号知识库')} · {record.knowledge.designation}</summary>
     <div>{t('扫描原判')} · {record.knowledge.previous||t('未分类')} → {record.knowledge.role}</div>
@@ -65,28 +71,46 @@ export default function FamilyRoutes({row,state,onChange,defaultGame=false}:{def
     <small style={{overflowWrap:'anywhere'}}>{record.knowledge.id}</small>
    </details>}
    {!record.knowledge&&record.suggested&&<Text size={200}>{t('扫描原判')} · {record.suggested} · {t('来源宿主反查')} · {record.source_host} {record.source_keys?.join(' / ')}</Text>}
+   {record.method==='mapping_priority'&&<Text size={200}>
+     {record.priority==='primary'?t('同科技优先主定位'):record.priority==='modern'?t('五种底盘并列，优先现代坦克'):t('按映射优先级补全')} · {record.selected_key}
+   </Text>}
    {record.designations?.length>0&&<Text size={200}>{t('型号族')} · {record.designations.join(' / ')}</Text>}
    {Object.entries(record.anchors||{}).map(([id,names])=><Text size={200} key={id}>{id} · {(names as string[]).join(' / ')}</Text>)}
-   {active&&needsReview(row)&&!reviewed(row)&&<Button size="small" onClick={()=>onChange({role_origin:'manual'})}>{t('确认当前现实定位')}</Button>}
-  </div>}
-  {row.role_origin==='local'&&<Text size={200}>{t('本地映射建议，可修改')}</Text>}
+   </details>}
   {row.source_inventory&&<RoleReview key={row.model_uid} roles={eligible} onSelect={id=>match(id,'ai_review')}/>}
-  {(!active||needsReview(row))&&candidates.length>0&&<div className="mapped-position-list"><strong>{t('来自原登记的候选，请确认现实定位')}</strong>
+  </div>}
+  <div className="asset-fields position-fields">
+  {(pinned||row.mapping_disabled)&&<div>{row.mapping_disabled?t('游戏映射已关闭'):t('当前宿主使用手动映射')}{active&&<Button size="small" onClick={resetLink}>{t('恢复定位默认映射')}</Button>}</div>}
+  {!showGame&&record&&active&&needsReview(row)&&!reviewed(row)&&<Button size="small" onClick={()=>onChange({role_origin:'manual'})}>{t('确认当前现实定位')}</Button>}
+  {!showGame&&row.role_origin==='local'&&<Text size={200}>{t('本地映射建议，可修改')}</Text>}
+  {!showGame&&(!active||needsReview(row))&&candidates.length>0&&<div className="mapped-position-list"><strong>{t('来自原登记的候选，请确认现实定位')}</strong>
     {candidates.map(r=><Button key={r.id} size="small" onClick={()=>match(r.id)}>{realityRoleLabel(r)}</Button>)}</div>}
-  {!showGame&&<div className="asset-fields"><Text weight="semibold">{t("现实定位")}</Text><Field label={<LevelLabel name={t("现实装备类别")} level="I"/>}><Select value={major} onChange={e=>onChange({reality_major:e.target.value,reality_group:'',reality_role:'',route_uids:[],route_uid:''})}><option value="">{t("选择现实装备类别")}</option>{categories.map(c=><option key={c.code} value={c.code}>{c.code} {t(c.name)}</option>)}</Select></Field><Field label={<LevelLabel name={t("现实装备系列")} level="II"/>}><Select value={group} onChange={e=>onChange({reality_group:e.target.value,reality_role:'',route_uids:[],route_uid:''})}><option value="">{t("选择现实装备系列")}</option>{groups.map((g:Row)=><option key={g.key} value={g.key}>{g.code} {t(g.name)}</option>)}</Select></Field><Field label={<LevelLabel name={t("具体定位")} level="III"/>}><Combobox open={open} positioning={selectPositioning} listbox={{style:{maxHeight:320,overflowY:'auto'}}} placeholder={t("输入缩写或全名，可搜索全部分类")} value={query??(active?label(active):'')} selectedOptions={active?[active.id]:[]} onChange={e=>{setQuery(e.target.value);setOpen(true);}} onOpenChange={(_,d)=>{setOpen(d.open);if(!d.open)setQuery(null);}} onOptionSelect={(_,d)=>{if(d.optionValue){match(d.optionValue);setOpen(false);}}}>{options.map(r=><Option key={r.id} value={r.id} text={label(r)}><CodeName text={label(r)}/></Option>)}</Combobox></Field></div>}
+  {showGame&&switchRole}
+  {!showGame&&<div className="mapped-position-list" data-game-mapping>
+   <div className="role-summary"><Text weight="semibold">{t("对应游戏定位")}</Text>{switchRole}</div>
+   {row.mapping_disabled?null:current?<><Text size={200}>{gamePath(current)}</Text>
+    {!!others.length&&<details><summary>+{others.length} · {t('游戏定位')}</summary>
+      {others.map(r=><div key={r.route_uid}>{gamePath(r)}</div>)}
+    </details>}</>:<Text size={200}>{t("此现实定位尚未建立游戏链路。")}</Text>}</div>}
+  {!showGame&&<div className="asset-fields" data-reality-fields>
+    <div className="role-summary"><Text weight="semibold">{t("现实定位")}</Text>
+     {record&&<small>{t(classificationLabel(row))}{tentative(row)&&record.conflicts?' · '+t('暂定分类'):''}</small>}
+    </div><Field label={<LevelLabel name={t("现实装备类别")} level="I"/>}><Select value={major} onChange={e=>onChange({reality_major:e.target.value,reality_group:'',reality_role:''})}><option value="">{t("选择现实装备类别")}</option>{categories.map(c=><option key={c.code} value={c.code}>{c.code} {t(c.name)}</option>)}</Select></Field><Field label={<LevelLabel name={t("现实装备系列")} level="II"/>}><Select value={group} onChange={e=>onChange({reality_group:e.target.value,reality_role:''})}><option value="">{t("选择现实装备系列")}</option>{groups.map((g:Row)=><option key={g.key} value={g.key}>{g.code} {t(g.name)}</option>)}</Select></Field><Field label={<LevelLabel name={t("具体定位")} level="III"/>}><Combobox open={open} positioning={selectPositioning} listbox={{style:{maxHeight:320,overflowY:'auto'}}} placeholder={t("输入缩写或全名，可搜索全部分类")} value={query??(active?label(active):'')} selectedOptions={active?[active.id]:[]} onChange={e=>{setQuery(e.target.value);setOpen(true);}} onOpenChange={(_,d)=>{setOpen(d.open);if(!d.open)setQuery(null);}} onOptionSelect={(_,d)=>{if(d.optionValue){match(d.optionValue);setOpen(false);}}}>{options.map(r=><Option key={r.id} value={r.id} text={label(r)}><CodeName text={label(r)}/></Option>)}</Combobox></Field></div>}
   {!showGame&&active&&row.additional_roles?.length>0&&<div className="mapped-position-list">
    <Text weight="semibold">{t('保留的其他定位')}</Text>
    {roles.filter(r=>row.additional_roles.includes(r.id)).map(r=><div key={r.id}>{realityRoleLabel(r)} <Button size="small" appearance="subtle"
      onClick={()=>onChange({additional_roles:row.additional_roles.filter((id:string)=>id!==r.id)})}>{t('移除')}</Button></div>)}
   </div>}
-  {!showGame&&active&&<div className="mapped-position-list"><Text weight="semibold">{t("对应游戏定位")}</Text>{mappedRoutes.length?mappedRoutes.map(r=><Text key={r.route_uid} size={200}>{gamePath(r)}{r.route_uid===row.route_uid?t(" · 当前使用"):''}</Text>):<Text size={200}>{t("此现实定位尚未建立游戏链路。")}</Text>}</div>}
+  {active&&(row.mapping_disabled||pinned)&&defaults.length>0&&<div className="mapped-position-list">
+    <Text weight="semibold">{t('默认推荐')}</Text><Text size={200}>{gamePath(defaults[0])}</Text>
+  </div>}
   {showGame&&<GameRouteFields
     key={[hostId(state.project),row.model_uid||row.family_uid,row.reality_role,row.route_uid].join('/')}
-    categories={classifications} routes={active?mappedRoutes:routes} path={gamePath}
-    row={row} onChange={onChange}
+    categories={classifications} routes={routes} path={gamePath}
+    row={row} onChange={patch=>onChange(gameLink(state,row,patch))}
     linked={routes.filter(r=>selected.includes(r.route_uid)).map(gamePath)}
   />}
- </div>;
+ </div></>;
 }
 
 // Browsing the upper levels never changes a saved assignment or its numbering.
@@ -116,8 +140,7 @@ function GameRouteFields({categories,routes,path,row,onChange,linked}:{
  function choose(uid:string){
    const route=filtered.find(r=>r.route_uid===uid);
    if(route){setMajor(majorOf(route));setSeries(seriesOf(route));}
-   onChange({routes_unlocked:true,mapping_disabled:false,route_uid:uid,route_uids:route?[uid]:[],
-     ...(!row.reality_role&&route?.major_class&&route?.subrange?{major_class:route.major_class,subrange:route.subrange}:{})});
+   onChange(gamePatch(row,route));
  }
  return <div className="asset-fields" data-game-levels>
    <Text weight="semibold">{t("游戏定位")}</Text>

@@ -7,7 +7,7 @@ import './projectHistory.css';
 type Direction='undo'|'redo';
 type Place={route:Row;target?:string};
 type Edit={before:unknown;after:unknown;place:Place;time:number};
-export type Draft={busy?:boolean;scope:string;value:unknown;dirty:boolean;apply:(v:any)=>void};
+export type Draft={flush?:()=>Promise<unknown>;writing?:boolean;busy?:boolean;scope:string;value:unknown;dirty:boolean;apply:(v:any)=>void};
 export type GamePoint={route:Row;draft:Row;apply:(v:Row)=>void;revision:number};
 export const PanelHistory=createContext<(entry:Draft|undefined)=>void>(()=>{});
 export function usePanelHistory<T>(key:string|null,value:T,apply:(value:T)=>void,busy:boolean){

@@ -46,3 +46,14 @@
 .tier-route-panel .card{min-width:0;padding:10px}
 .tier-route-panel .scene-pair{grid-template-columns:minmax(0,1fr)}
 .tier-route-panel .fui-Select,.tier-route-panel select,.export-panel .fui-Input{min-width:0;max-width:100%}
+
+.export-history{display:grid;gap:6px;min-width:0;margin-top:4px;padding-top:12px;border-top:1px solid var(--colorNeutralStroke2)}
+.export-history .history-heading,.export-revision,.revision-title,.revision-actions,.revision-expiry{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.export-history .history-heading,.export-revision{justify-content:space-between}
+.export-history-list{max-height:310px;overflow:auto;scrollbar-gutter:stable}
+.export-revision{padding:9px 6px;border-bottom:1px solid var(--colorNeutralStroke2);font-variant-numeric:tabular-nums}
+.export-revision:first-child{background:var(--colorNeutralBackground2);border-radius:6px}
+.export-revision>div:first-child{min-width:0;flex:1 1 190px}
+.revision-title b{font-size:11px;color:var(--colorBrandForeground1);border:1px solid var(--colorBrandStroke2);border-radius:4px;padding:0 5px}
+.revision-actions{margin-inline-start:auto}
+.revision-expiry{flex-basis:100%;color:var(--colorPaletteRedForeground1)}

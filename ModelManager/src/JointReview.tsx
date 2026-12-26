@@ -74,14 +74,14 @@ function JointResult({result,en,query,search,kind,filter,focus,choose}:Row){
  return <>
   <strong data-joint-summary>{en?'Country/equipment pairs':'国家与装备组合'} {result.rows.length}　{choices.shared} {result.shared}　{choices.changed} {result.changed}　{choices.merged} {result.merged}</strong>
   {works.map(w=><details key={w.id}><summary>{w.name} · {w.managed} {en?'cards':'张联动卡'} · {w.defaults?(en?'Provides defaults':'提供默认项'):(en?'Supplement only':'仅补充')} · {w.warnings.length} {en?'notes':'条提示'}</summary>
-   <small>{w.id} · {w.prefix} · {w.standalone?(en?'Standalone':'独立版'):(en?'Patch':'补丁版')} · {w.scoped?'F5':'F3'}</small>
+   <small>{w.id} · {w.prefix} · {w.standalone?(en?'Standalone':'独立版'):(en?'Patch':'补丁版')} · {w.scoped?'F5.1':'F3.1'}</small>
    {w.warnings.map((msg:string,i:number)=><div key={i}>{msg}</div>)}
   </details>)}
   {result.conflicts.map((c:Row,i:number)=><p role="alert" key={i}>{name(c.source)} / {name(c.peer)} · {c.message}</p>)}
   <details open={!!Object.keys(result.names).length}><summary>{en?'Shared localisation keys':'共用本地化键'} {result.commonNames} · {en?'Conflicting text':'文本冲突'} {Object.keys(result.names).length}</summary>
    {Object.entries<Row>(result.names).map(([k,v])=><div key={k}><strong>{k}</strong>{Object.entries<Row>(v).map(([id,t])=><div key={id}>{name(id)} · {t.zh} / {t.en}</div>)}</div>)}
   </details>
-  <small>{en?'F5 prediction with imports visible. Ties, conditions and saved designs may differ in game.':'按 F5 和导入项可见推算。并列权重、条件限制和已有设计需实机核对。'}</small>
+  <small>{en?'F5.1 prediction with imports visible. Ties, conditions and saved designs may differ in game.':'按 F5.1 和导入项可见推算。并列权重、条件限制和已有设计需实机核对。'}</small>
   <div className="preset-row">
    <Select data-joint-filter aria-label={en?'Filter results':'筛选检查结果'} value={kind} onChange={(_,d)=>filter(d.value)}>
     {Object.entries(choices).map(([k,v])=><option key={k} value={k}>{v}</option>)}

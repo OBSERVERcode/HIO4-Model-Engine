@@ -1,3 +1,4 @@
+import {savePreference} from './preferences';
 import {t} from './i18n';
 import {createContext,useContext,useState} from 'react';
 import {Button,Field,Input,webDarkTheme,webLightTheme,type Theme} from '@fluentui/react-components';
@@ -44,12 +45,12 @@ export function useColors(dark:boolean){
  const palette={...presets[preset][scheme],...settings[scheme]};
  function setPreset(next:Preset){
    if(next===preset)return;
-   localStorage.setItem('hio4-palette',next);
+   savePreference('hio4-palette',next);
    select(next);
    update(readColors(next));
  }
  function setSettings(value:Settings){
-   localStorage.setItem(storageKeys[preset],JSON.stringify(value));
+   savePreference(storageKeys[preset],JSON.stringify(value));
    update(value);
  }
  return {preset,setPreset,settings,setSettings,palette,dark};

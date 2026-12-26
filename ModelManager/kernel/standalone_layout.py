@@ -1,23 +1,21 @@
 """Standalone output ownership follows the library's real-world hierarchy."""
 from collections import defaultdict
-from hashlib import sha256
 import json
 import re
 
 from hio4_host_profiles import SHARED, roles_by_id
 from hio4_source_scan import scalar
 
-STANDARD = {(c['code'], child['key']):child['code']
-            for c in json.loads((SHARED/'position_categories.json').read_text('utf8'))
-            for child in c.get('children',())}
+SERIES = json.loads((SHARED/'reality_series.json').read_text('utf8'))
 
 
 def compact(value, limit=12):
+    from hio4_symbols import author_initials
     raw = str(value or '').upper()
-    code = re.sub('[^A-Z0-9_]', '_', raw).strip('_')
-    if not raw:return 'X'
-    if not code or code != raw or len(code)>limit or re.fullmatch(r'CON|PRN|AUX|NUL|COM\d|LPT\d',code):
-        return ((code or 'X')[:limit-7]+'_'+sha256(raw.encode()).hexdigest()[:6])
+    parts = [author_initials(part) for part in re.split(r'[\W_]+',raw)]
+    code = '_'.join(filter(None,parts))[:limit].rstrip('_') or 'X'
+    if re.fullmatch(r'CON|PRN|AUX|NUL|COM\d|LPT\d',code):
+        code='X_'+code
     return code
 
 
@@ -29,7 +27,7 @@ def positions(state):
     exact = {(r.get('major'), r.get('name')):r.get('code') for r in roles.values()}
     for r in roles.values():
         major, group = r.get('major') or 'CUSTOM', r.get('group') or ''
-        series.setdefault((major,group), STANDARD.get((major,r.get('subrange'))) or
+        series.setdefault((major,group), SERIES.get(group) or
                           exact.get((major,group)) or r.get('code') or group or 'CUSTOM')
     for major in project.get('reality_classification_catalog',()):
         for group in major.get('children',()):
@@ -57,6 +55,8 @@ class Layout:
     def __init__(self,state,work,prefix):
         self.domain=prefix
         self.positions=positions(state)
+        self.mesh_dirs={}
+        self.mesh_owners={}
         self.files=defaultdict(set)
         self.symbols=defaultdict(set)
         self.direct=defaultdict(set)
@@ -95,11 +95,12 @@ class Layout:
         return f'gfx/entities/{self.domain}_{country}_{branch}{ext}'
 
     def animation_group(self,ids):
-        categories={dict(I='infantry',T='tanks',V='vehicles',A='aircraft',H='aircraft',S='ships')
+        categories={dict(I='infantry',T='tanks',V='vehicles',A='aircraft',H='aircraft',S='ships',M='missiles')
                     .get(self.positions[i]['levels'][0],'shared') for i in ids}
         return next(iter(categories)) if len(categories)==1 else 'shared'
 
     def describe(self):
         ids={uid for group in self.files.values() for uid in group}
-        return dict(domain=self.domain,models={i:self.positions[i] for i in sorted(ids)},
+        return dict(domain=self.domain,mesh_dirs=self.mesh_dirs,mesh_owners=self.mesh_owners,
+                    models={i:self.positions[i] for i in sorted(ids)},
                     mesh_users={rel:sorted(ids) for rel,ids in sorted(self.files.items()) if rel.endswith('.mesh')})

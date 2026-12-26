@@ -11,9 +11,8 @@ for key,data in EXTENDED.items():
     PROFILES[key]={**PROFILES['vanilla'],'label':data['badge'],'badge':data['badge'],
                    'routes':data['routes'],'changed_positions':list(data['positions'])}
 ROLES={r['id']:r for r in json.loads((SHARED/'reality_catalog.json').read_text('utf8'))}
-# Preserve the common pre-split IFV placement; it is a catalog definition,
-# not a property of the currently selected game's chassis tree.
-ROLES['ifv'].update(group='步兵战车',subrange='ifv')
+GAME_LINKS=json.loads((SHARED/'game_role_links.json').read_text('utf8'))
+COMMON_LINKS={key:[row['default']] for key,row in GAME_LINKS.items() if 'default' in row}
 HOST_FAMILIES={key:{r['archetype'] for r in profile['routes']} for key,profile in PROFILES.items()}
 EXCLUSIVE=set().union(*HOST_FAMILIES.values())
 TIER_ALIASES={key for profile in PROFILES.values() for key in profile.get('tier_aliases',{})}
@@ -25,20 +24,29 @@ def host(project):
 
 def ensure_profile(state):
     p=state['project']
-    # Snapshot display identities once. Host labels and patches belong to game routes.
+    # Upgrade only unchanged built-in snapshots. Keep project labels, deletions
+    # and explicit placement overrides, including those in earlier host imports.
     if 'reality_snapshot' not in p:
-        p['reality_snapshot']=[{k:r[k] for k in ('id','major','subrange','group','branch','code','name','en') if k in r}
-                               for r in ROLES.values()]
+        p['reality_snapshot']=copy.deepcopy(list(ROLES.values()))
+    if not p.get('reality_catalog_version'):
+        snapshot={r['id']:r for r in p['reality_snapshot']}
+        for key,row in ROLES.items():
+            legacy=GAME_LINKS[key].get('legacy')
+            if key not in snapshot or snapshot[key]==legacy:
+                snapshot[key]=copy.deepcopy(row)
+        p['reality_snapshot']=list(snapshot.values())
+        custom=p.get('reality_catalog',[])
+        for r in custom[:]:
+            entry=GAME_LINKS.get(r.get('id'),{})
+            if entry.get('profile_role'):
+                original={k:v for k,v in entry.items() if k not in ('profile_role','legacy','default')}
+                if r=={**entry['legacy'],**original}:custom.remove(r)
+        p['reality_catalog_version']=1
     profile=PROFILES.get(host(p),{})
-    if profile.get('roles'):
-        keys={r.get('archetype') for r in state['routes']}
-        ids={r['id'] for r in p.get('reality_catalog',[])}
-        for route in profile['routes']:
-            if route['archetype'] not in keys and route['route_uid'] not in p.get('deleted_route_ids',[]):
-                state['routes'].append(copy.deepcopy(route))
-        for role in PROFILES['vanilla']['roles']:
-            if role['id'] not in ids and role['id'] not in p.get('deleted_reality_ids',[]):
-                p.setdefault('reality_catalog',[]).append(copy.deepcopy(role))
+    keys={r.get('archetype') for r in state['routes']}
+    for route in profile.get('routes',[]):
+        if route['archetype'] not in keys and route['route_uid'] not in p.get('deleted_route_ids',[]):
+            state['routes'].append(copy.deepcopy(route))
     # Migrate only the imported aliases, never an edited role or a source record.
     if p.get('utt_assignment_version')!=2 or p.get('standard_role_version')==1:
         return
@@ -61,10 +69,11 @@ def ensure_profile(state):
 def effective_routes(state):
     p=state['project']
     key=host(p)
-    defaults=PROFILES.get(key,{}).get('links',{})
+    defaults={**COMMON_LINKS,**PROFILES.get(key,{}).get('links',{})}
     links=p.get('role_links',{}).get(key,{})
     result=[]
     claimed=set()
+    assigned=set()
     for route in state['routes']:
         family=route.get('archetype')
         if family in EXCLUSIVE and family not in HOST_FAMILIES.get(key,()) and not route.get('definition_verified'):continue
@@ -73,8 +82,12 @@ def effective_routes(state):
         if family not in claimed and (route.get('official_catalog_key') or family in EXCLUSIVE or route.get('definition_verified')):
             roles.extend(r for r,targets in defaults.items() if r not in links and family in targets)
             claimed.add(family)
-        roles.extend(r for r,targets in links.items() if route['route_uid'] in targets)
-        result.append(dict(route,reality_roles=list(dict.fromkeys(roles))))
+        roles.extend(r for r,targets in links.items() if targets and route['route_uid']==targets[0])
+        # Old projects may store multiple choices. Retain the raw data, but
+        # expose one active destination per role, with explicit links first.
+        active=[r for r in dict.fromkeys(roles) if r not in assigned]
+        assigned.update(active)
+        result.append(dict(route,reality_roles=active))
     return result
 
 

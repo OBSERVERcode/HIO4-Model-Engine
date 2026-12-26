@@ -116,9 +116,9 @@ def export_test(project, destination):
         # Retain skipped rows and deliberate native warnings from the manager.
         promoted = {(r['uid'],r['equipment']) for r in bindings
                     if r['export_mode']=='managed' and r['icon_issue']}
-        with (source / '异常清单.csv').open(encoding='utf-8-sig', newline='') as f:
+        with (source / 'issues.csv').open(encoding='utf-8-sig', newline='') as f:
             issues = list(csv.reader(f))
-        with (stage / '异常清单.csv').open('w', encoding='utf-8-sig', newline='') as f:
+        with (stage / 'issues.csv').open('w', encoding='utf-8-sig', newline='') as f:
             writer = csv.writer(f)
             for issue in issues:
                 if issue[-1] == '原生模型和图标，停用名称联动':

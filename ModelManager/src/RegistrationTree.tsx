@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {useProjectId} from './api';
 import {t,uiLanguage,localizeMessage} from './i18n';
 import {useEffect,useState,type ReactNode} from 'react';
@@ -76,7 +77,7 @@ export function RegistrationTree({model,project,children}:{model:Row,project:Row
  const standalone=project.model_import?.package_mode==='standalone';
  return <div className="registration-tree">
   <section><h4>{t('登记与来源')} <small>{model.registration_record?.国家}</small></h4>
-   {!plan&&<small>{t('正在读取宿主登记…')}</small>}
+   {!plan&&<small><LoadingRing/> {t('正在读取宿主登记…')}</small>}
    <ul>{row?.sources.map((r:Row,i:number)=><Group key={i} label={<FileLink file={r.tech||r.source} label={[r.y,r.h].filter(Boolean).join(' · ')}/>}>
     {r.tech&&<Entry type="引用" file={r.tech}>enable_equipments = {'{ '+r.h+' }'}</Entry>}
     {r.base&&<Entry type="引用" file={r.base}>{t('母型定义')}</Entry>}
@@ -93,7 +94,7 @@ export function RegistrationTree({model,project,children}:{model:Row,project:Row
   </section>
   <section><h4>{t('预计引用与导入链路')} <small>{standalone?t('独立版 · 包内引用'):t('补丁版 · 外部引用')}</small></h4>
    <small>{t('按已保存项目预估 · 文件及行号以生成结果为准')}</small>
-   {!plan?<div role="status">{t('正在计算导出链路…')}</div>:plan.error?<div role="alert">{localizeMessage(plan.error)}</div>:
+   {!plan?<div role="status"><LoadingRing/> {t('正在计算导出链路…')}</div>:plan.error?<div role="alert">{localizeMessage(plan.error)}</div>:
     <ul>{row?.targets.map((r:Row)=><Target key={r.aliasname} r={r} plan={plan} chain={chain}/>)}
      {row?.pool&&<Entry type="引用" file={row.pool}>models = {'{ '+chain[0]?.name+' }'}</Entry>}
      {!row?.targets.length&&!row?.pool&&<li>{t('无预计登记')}</li>}</ul>}

@@ -9,7 +9,7 @@ def sync_variant_names(state):
     for m in state['models']:
         if m.get('is_base') or m.get('deleted') or m.get('independent_variant_name'):continue
         base=bases.get(m['family_uid']) or families.get(m['family_uid'],{})
-        en=base.get('name_en','');zh=base.get('name_zh') or en
+        en=base.get('name_en') or base.get('name_zh') or '';zh=base.get('name_zh') or en
         had_suffix='variant_suffix' in m
         if not had_suffix:m['variant_suffix']=suffix_from_name(m.get('name_en'),en)
         if 'variant_suffix_zh' not in m:m['variant_suffix_zh']='' if had_suffix else suffix_from_name(m.get('name_zh'),zh)

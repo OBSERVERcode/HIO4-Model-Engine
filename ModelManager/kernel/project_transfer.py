@@ -2,15 +2,14 @@
 import copy
 from pathlib import Path
 from hio4_core import load,open_db,new_uid
-from hio4_preparation import dispatch_preparation,read
-from hio4_host_profiles import effective_routes,carry_roles
+from hio4_preparation import dispatch_preparation,read,inherit_positions
+from hio4_host_profiles import effective_routes,carry_roles,host
 from unified_scan import materialize
 
 
 def transfer(source,q):
     origin=load(source)
-    draft=read(source,origin)
-    if draft['revision']!=q['preparation_revision'] or origin['project']['revision']!=q['revision']:
+    if origin['project']['revision']!=q['revision']:
         raise ValueError('来源已修改，请刷新')
     target=Path(q['target'])
     if not target.is_file():raise ValueError('目标项目不存在')
@@ -20,6 +19,10 @@ def transfer(source,q):
         if main['project'].get('project_kind')=='batch':raise ValueError('请选择模型管理项目')
         if main['project']['revision']!=q['target_revision'] or main['project']['project_uid']!=q['target_uid']:
             raise ValueError('目标项目已变化，请重新选择')
+        if q.get('linkedBatch'):
+            inherit_positions(origin,main)
+        draft=read(source,origin)
+        if draft['revision']!=q['preparation_revision']:raise ValueError('来源已修改，请刷新')
         return append(dest,main,draft,q,target)
     finally:
         dest.close()
@@ -73,10 +76,19 @@ def append(dest,main,draft,q,target):
             targets.update({c['source_tag']:c['country_uid'] for c in destination['countries']})
         if code not in targets:raise ValueError('目标项目缺少国家 '+str(code))
         f['country_uid']=targets[code]
+        # A model pin identifies a route in its own project. Translate by
+        # equipment only on the same host, never copy a foreign route UID.
+        m.pop('model_route_links',None)
         if keep:
             from hio4_preparation import can_bind
             keys=list(dict.fromkeys(x for x in [m.get('route_uid'),*m.get('route_uids',[])] if x))
-            if m.get('reality_role'):
+            target_host=host(main['project'])
+            pin=(row.get('model_route_links') or {}).get(target_host,{})
+            if target_host==host(data['project']) and 'route_uid' in pin:
+                key=src_routes.get(pin['route_uid'])
+                mapped=[routes[key]] if key in routes else []
+                m['model_route_links']={target_host:{'route_uid':mapped[0]['route_uid'] if mapped else ''}}
+            elif m.get('reality_role'):
                 mapped=[r for r in effective_routes(main) if m['reality_role'] in r['reality_roles']]
             else:
                 mapped=[routes[src_routes[k]] for k in keys if src_routes.get(k) in routes] if can_bind(m) else []

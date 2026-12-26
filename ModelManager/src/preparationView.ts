@@ -27,7 +27,6 @@ export function pendingByCountry(rows:Row[],families:Map<string,Row>,countries:M
 export function unclassified(m:Row){
  return !m.reality_role;
 }
-export function unmapped(m:Row){return !unclassified(m)&&!m.route_uid;}
 export function preparationFamilies(state:State,main:State):Row[]{
  const bases=new Map<string,Row>();
  for (const m of main.models) if (!m.deleted&&m.is_base&&!bases.has(m.family_uid)) bases.set(m.family_uid,m);
@@ -45,7 +44,7 @@ export function preparationView(state:State,main:State):State {
  const mainBases=new Map<string,Row>();
  for (const m of main.models) if (!m.deleted&&m.is_base&&!mainBases.has(m.family_uid)) mainBases.set(m.family_uid,m);
  const used=new Set(state.models.filter(m=>!m.deleted&&m.target_family_uid).map(m=>m.target_family_uid));
- view.families=families.filter(f=>!state.project.preparation_hidden_families?.includes(f.family_uid)&&(f._origin==='main'?used.has(f.family_uid):!!f.reality_role));
+ view.families=families.filter(f=>!state.project.preparation_hidden_families?.includes(f.family_uid)&&(f._origin==='main'?used.has(f.family_uid):!!f.reality_role||!!f.route_uid));
  for(const m of view.models){
   const f=byFamily.get(m.target_family_uid||m.pending_family?.family_uid);
   if(!f||m.family_mode==='existing'&&!m.target_family_uid){m.family_uid='';continue;}

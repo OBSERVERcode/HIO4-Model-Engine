@@ -2,6 +2,7 @@
 from collections import defaultdict
 import re
 from hio4_source_scan import fields, scalar
+from hio4_source_icons import model_icon_candidate
 from variant_sources import contexts
 from original_routes import pool_record, translated
 from local_review import label_disputes
@@ -290,7 +291,7 @@ class SpecialSources:
                     if token:=definition.get('icon'):tokens.append((token,location(definition)))
                     for p in dict.fromkeys([prefix,'']):
                         token='GFX_'+p+key+'_medium'
-                        if lookup(token):
+                        if model_icon_candidate(lookup(token),unscoped=not p):
                             tokens.append((token,location(definition) or location(row)))
                             break
                     if tokens:break
@@ -298,6 +299,7 @@ class SpecialSources:
                 candidate=dict(icon=token,**site)
                 row.setdefault('icons',[]).append(candidate)
                 if found:=lookup(token):
+                    if not model_icon_candidate(found):continue
                     path=found['icon_path']
                     candidate.update(icon_path=path,icon_layer=found['icon_layer'])
                     choices.add(path)
@@ -318,7 +320,8 @@ class SpecialSources:
         # A design in a conditional branch alone cannot set global defaults. A separate
         # equipment registration can confirm its DDS, even in the opposite DLC branch.
         independent=any('context' not in r for r in rows)
-        confirmed=any('context' not in r and r.get('icons') and not r.get('filtered') for r in rows)
+        confirmed=any('context' not in r and any(i.get('icon_path') for i in r.get('icons',()))
+                      and not r.get('filtered') for r in rows)
         explicit={r.get('dds') for r in routes if r.get('icon')}
         if confirmed and not rel.get('icon_path') and len(choices)==1 and None not in choices:
             if not explicit-choices and not any(r.get('conflicts') or r['kind'].endswith('.optional_assets') for r in routes):

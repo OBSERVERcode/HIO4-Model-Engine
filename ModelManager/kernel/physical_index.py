@@ -44,7 +44,8 @@ def site(item, status):
 
 
 class PhysicalIndex:
-    def __init__(self, graph):
+    def __init__(self, graph, *, baseline=False, discover_combinations=False):
+        self.discover_combinations = discover_combinations
         self.graph = graph
         self.rank = len(graph.roots) - 1
         self.files = {}
@@ -61,7 +62,7 @@ class PhysicalIndex:
                 continue
             counts[info['layer']][key.rsplit('.', 1)[-1]] += 1
             # Avoid embedding unrelated game UI in every project.
-            if info['layer'] == self.rank or key.endswith(('.mesh', '.anim')):
+            if (not baseline and info['layer'] == self.rank) or key.endswith(('.mesh', '.anim')):
                 self.add(info)
         for layer, count in zip(self.layers, counts):
             layer['mounted'] = dict(count)
@@ -79,6 +80,8 @@ class PhysicalIndex:
                         if kind in ('pdxmesh', 'animation', 'spritetype'):
                             self.declare(dict(info, kind=kind, name=name, node=node), 'masked')
         for (kind, name), records in graph.index.items():
+            if baseline and kind != 'pdxmesh':
+                continue
             if kind not in ('pdxmesh', 'animation', 'spritetype'):
                 continue
             try:
@@ -193,7 +196,7 @@ class PhysicalIndex:
                     any(self.files[k]['layer'] == self.rank for k in files if k)):
                 touched.add(name)
                 if (mesh['declaration']['layer'] == self.rank or self.files[mesh['file']]['layer'] == self.rank
-                        or any(m.get('file') and not m.get('basename_fallback') and m['channel']=='texture_diffuse'
+                        or any(m.get('file') and not m.get('basename_fallback') and (self.discover_combinations or m['channel']=='texture_diffuse')
                                and self.files[m['file']]['layer']==self.rank for m in mesh['materials'])):
                     primary.add(name)
         owners = defaultdict(list)
@@ -219,6 +222,19 @@ class PhysicalIndex:
         # Keep the reverse socket site without importing every vanilla army.
         for target in sorted(self.graph.primary_entities):
             self.dependency_edges.extend(owners[target])
+        if self.discover_combinations:
+            # A changed attachment can be the sole contribution of a Mod.
+            # Walk upward to registered parents, not down to unrelated units.
+            pending = list(self.direct | self.graph.primary_entities)
+            visited = set(pending)
+            while pending:
+                for owner in owners[pending.pop()]:
+                    name = owner['source']
+                    if name not in visited:
+                        visited.add(name)
+                        self.inherited.add(name)
+                        self.direct.add(name)
+                        pending.append(name)
         pending = list(self.inherited)
         while pending:
             for owner in owners[pending.pop()]:
@@ -442,7 +458,7 @@ def lookup(snapshot, path_or_sha):
     if leaders is None:
         leaders = [m['source_inventory'] for m in snapshot['state']['models']]
         leaders.extend(n for s in snapshot['state']['sources'] for n in s.get('components', []) if not n['standalone'])
-    for leader in leaders:
+    for leader in [*leaders, *catalog.get('excluded_appearances', ())]:
         for item in (leader, *leader.get('aliases', [])):
             if item['entity'] in entities:
                 rows[item['entity']] = dict(item, leader=leader['entity'], physical_id=leader.get('physical_id'))

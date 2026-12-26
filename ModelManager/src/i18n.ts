@@ -60,8 +60,12 @@ function interpolate(message: string, values: unknown[]) {
     Number(index) < values.length ? String(values[Number(index)] ?? '') : placeholder);
 }
 
+export function translate(message: string, target: UiLanguage):string {
+  return target === 'en' && Object.hasOwn(messages, message) ? messages[message] : message;
+}
+
 export function t(message: string, ...values: unknown[]): string {
-  const localized = language === 'en' && Object.hasOwn(messages, message) ? messages[message] : message;
+  const localized = translate(message, language);
   return values.length ? interpolate(localized, values) : localized;
 }
 

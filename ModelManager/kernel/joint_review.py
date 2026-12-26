@@ -16,13 +16,14 @@ def lines(path):
 def read_work(result):
     folder=Path(result['path'])
     key=result['work_id']
-    root=folder/'mod'/key
-    h=root/'hio4'
+    root=folder/'mod'/result.get('payload_name',key)
+    from mod_export import metadata_dir
+    h=metadata_dir(root)
     m=read(h/'manifest.json')
     stamp,*owners=lines(h/'owners.tsv')
     scoped=(h/'selection_scoped.tsv').is_file()
     header,*entries=lines(h/('selection_scoped.tsv' if scoped else 'selection.tsv'))
-    if (m['id']!=key or stamp!=[m['stamp']] or header[1]!=m['stamp'] or
+    if (m['id']!=result.get('protocol_id',key) or stamp!=[m['stamp']] or header[1]!=m['stamp'] or
         header[0]!=('F5E1' if scoped else 'B2F1') or int(header[5])!=len(entries)):
         raise ValueError('作品标识或筛选表不一致 '+key)
     eligible=set()
@@ -87,6 +88,7 @@ def resources(works):
         for peer in works:
             if peer is w:continue
             try:
+                if w['info']['prefix']==peer['info']['prefix']:raise ValueError('作品资源前缀重复 '+w['info']['prefix'])
                 overlap=w['aliases']&peer['aliases']
                 if overlap:raise ValueError('联动卡标识重复 '+min(overlap))
                 check_peers(root,graph,data['physical_inputs'],[peer['root']],

@@ -1,3 +1,5 @@
+import IconFrame from './IconFrame';
+import LoadingRing from './LoadingRing';
 import {useEffect,useState} from 'react';
 import {Button,Field} from '@fluentui/react-components';
 import {TGALoader} from 'three/addons/loaders/TGALoader.js';
@@ -9,9 +11,9 @@ export const channels:Record<string,string>={diffuse:'颜色',normal:'法线',sp
 export const leaf=(p:string)=>p?.split(/[\\/]/).pop()||'';
 export type Picture={path:string;label:string};
 
-async function readImage(path:string,id:string,signal:AbortSignal){
+export async function readImage(path:string,id:string,signal:AbortSignal,kind:"texture"|"cover"="texture"){
  const res=await fetch('/api/import-image?project='+encodeURIComponent(id),{
-   method:'POST',body:JSON.stringify({path}),headers:{'Content-Type':'application/json'},signal
+   method:'POST',body:JSON.stringify({path,kind}),headers:{'Content-Type':'application/json'},signal
  });
  if(!res.ok)throw Error((await res.json()).error||t('无法读取贴图'));
  if(!/\.tga$/i.test(path))return URL.createObjectURL(await res.blob());
@@ -26,7 +28,7 @@ async function readImage(path:string,id:string,signal:AbortSignal){
  return URL.createObjectURL(blob);
 }
 
-export function TextureImage({path,label,small=false}:{path:string;label:string;small?:boolean}){
+export function TextureImage({path,label,small=false,equipment=false,cover=false}:{cover?:boolean;path:string;label:string;small?:boolean;equipment?:boolean}){
  const project=useProjectId();
  const [src,setSrc]=useState(''),[error,setError]=useState(''),[dimensions,setDimensions]=useState('');
  useEffect(()=>{
@@ -34,15 +36,16 @@ export function TextureImage({path,label,small=false}:{path:string;label:string;
    if(!path)return;
    const controller=new AbortController();
    let uri='';
-   const timer=setTimeout(()=>readImage(path,project,controller.signal).then(url=>{
+   const timer=setTimeout(()=>readImage(path,project,controller.signal,cover?"cover":"texture").then(url=>{
      if(controller.signal.aborted)URL.revokeObjectURL(url);
      else{uri=url;setSrc(url);}
    }).catch(e=>{if(!controller.signal.aborted)setError(String(e));}),180);
    return ()=>{clearTimeout(timer);controller.abort();if(uri)URL.revokeObjectURL(uri);};
- },[path,project]);
+ },[path,project,cover]);
+ const image=<img alt={label} src={src} onError={()=>{setSrc('');setError(t('无法读取图片'))}} onLoad={e=>setDimensions(e.currentTarget.naturalWidth+' × '+e.currentTarget.naturalHeight)}/>;
  return <div className={small?'texture-thumb':'texture-original'} title={error||path}>
-  {src?<img alt={label} src={src} onLoad={e=>setDimensions(e.currentTarget.naturalWidth+' × '+e.currentTarget.naturalHeight)}/>
-   :<span>{small?(error?'!':path?'…':'+'):(error||t(path?'正在读取贴图…':'请选择纹理文件'))}</span>}
+  {src?(equipment?<IconFrame>{image}</IconFrame>:image)
+   :<span>{path&&!error&&<LoadingRing/>}{small?(error?(cover?t('无法读取图片'):'!'):path?null:'+'):(error||t(path?'正在读取贴图…':'请选择纹理文件'))}</span>}
   {!small&&src&&<small>{leaf(path)} · {dimensions}</small>}
  </div>;
 }

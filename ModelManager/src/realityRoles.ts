@@ -1,7 +1,7 @@
 // Practical, extensible role catalog. These are real-world roles, not game keys.
 import {uiLanguage} from './i18n';
 import catalog from '../shared/reality_catalog.json';
-export type RealityRole={id:string;name:string;en:string;major:string;branch:string;code:string;group:string;official_key:string;mapping_status:string;note:string;evidence:string;definition_kind:string};
+export type RealityRole={id:string;name:string;en:string;major:string;branch:string;code:string;group:string;subrange:string};
 export const realityRoles:RealityRole[]=catalog;
 
 import type {State,Row} from './api';

@@ -1,0 +1,14 @@
+/* Keep loading indicators neutral across app palettes and portalled dialogs. */
+:root{--loading-track:#74777c;--loading-line:#fff}
+.fui-Spinner .fui-Spinner__spinner{background-color:var(--loading-track);color:var(--loading-line)}
+.loading-ring{
+ display:inline-block;box-sizing:border-box;flex:none;vertical-align:-.15em;
+ width:16px;height:16px;border:2px solid var(--loading-track);border-top-color:var(--loading-line);
+ border-radius:50%;pointer-events:none;animation:loading-turn .8s linear infinite;
+}
+@keyframes loading-turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.loading-ring{animation:none}}
+.boot-loading,.project-loading.fui-Spinner{display:grid;place-content:center;justify-items:center;align-self:stretch;flex:1}
+.boot-loading{position:fixed;inset:0}
+.boot-loading .loading-ring,.model-viewport>.loading-ring{width:30px;height:30px;border-width:3px}
+.model-viewport>.loading-ring{position:absolute;inset:0;margin:auto;z-index:1}

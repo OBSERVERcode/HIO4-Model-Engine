@@ -51,7 +51,7 @@ class IssueReport(unittest.TestCase):
             root = Path(folder)
             header, = read_issues(root)
             self.assertEqual((len(header),header[-1]),(9,'处理'))
-            report = root/'异常清单.csv'
+            report = root/'issues.csv'
             self.assertFalse(report.exists())
             report.write_text('实体,处理\nA,仅导出模型\n',encoding='utf-8-sig')
             self.assertEqual(read_issues(root),[['实体','处理'],['A','仅导出模型']])

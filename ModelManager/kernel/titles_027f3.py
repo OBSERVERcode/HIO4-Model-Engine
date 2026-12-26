@@ -159,7 +159,9 @@ def compile_titles(state,files,work,*,catalogue=None):
                    else title_value(name3,t.get('production_defaults')))
             mode=name3['mode']
             if mode=='text':
-                key=production_key(work,tag,eq)
+                from owned_assets import namespace
+                source='h4_'+namespace(project) if project.get('file_prefix') else work
+                key=production_key(source,tag,eq)
                 for lang,text in bilingual(name3).items():loc[lang][key]=text
             elif mode=='key':key=checked(name3.get('key'))
             elif mode=='跟随科研':key=tech

@@ -1,5 +1,5 @@
 
-.window-titlebar .display-toggle{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--colorNeutralStroke1);color:var(--colorNeutralForeground2);background:transparent;font:bold 17px/1 sans-serif;cursor:pointer;-webkit-app-region:no-drag}
+.window-titlebar .display-toggle{flex:none;margin-left:auto;width:26px;height:26px;border-radius:50%;border:1px solid var(--colorNeutralStroke1);color:var(--colorNeutralForeground2);background:transparent;font:bold 17px/1 sans-serif;cursor:pointer;-webkit-app-region:no-drag}
 .window-titlebar .display-toggle:hover{background:var(--colorNeutralBackground3Hover)}
 .window-titlebar .display-toggle[aria-pressed=true]{background:#1267b6;color:white;border-color:#1267b6}
 .field-label code{font:12px/1.5 Consolas,monospace;color:var(--colorNeutralForeground2)}

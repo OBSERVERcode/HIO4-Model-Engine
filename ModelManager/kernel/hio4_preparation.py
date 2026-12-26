@@ -7,12 +7,15 @@ import os
 import json
 import uuid
 import shutil
+import sqlite3
+from contextlib import closing
 from pathlib import Path
 from hio4_core import load, save, validate, new_uid, IDS
 from unified_scan import scan, apply_card
 from hio4_source_graph import SourceGraph
 from hio4_source_build import binding_spec, model_bindings, project_binding, route_for_equipment
 from hio4_bindings import sync_bindings
+from scan_priority import fill_roles
 from hio4_host_profiles import effective_routes, roles_by_id
 from hio4_source_icons import DesignerIconRegistrar, select_designer_icon
 
@@ -193,7 +196,9 @@ def refresh_profile(state, main):
         previous=copy.deepcopy(project)
         project['model_import']=copy.deepcopy(main['project'].get('model_import') or {})
         transition(dict(project=previous),state)
-    for key in ('model_import','role_links','reality_snapshot','reality_catalog','reality_position_overrides','deleted_reality_ids'):
+    for key in ('model_import','role_links','reality_catalog_version','reality_snapshot','reality_catalog','reality_position_overrides','deleted_reality_ids',
+                'classification_catalog','reality_classification_catalog','deleted_middle_keys',
+                'major_labels','major_branches','classification_order','reality_middle_order'):
         if key in main['project']:
             project[key]=copy.deepcopy(main['project'][key])
         else:project.pop(key,None)
@@ -258,6 +263,10 @@ def read(db, main):
             model['source_inventory'] = compact_inventory(model['source_inventory'])
         draft['catalog'] = catalog_summary(draft.get('catalog'))
         return draft
+    return empty_draft(main)
+
+
+def empty_draft(main):
     state = copy.deepcopy(main)
     for key in ('models','families','appearances','resources','attachments','icons','sources','deployments'):
         state[key] = []
@@ -289,12 +298,12 @@ def stage_selected(files,library):
     if any(p.suffix.lower() not in allowed for p in paths):raise ValueError('逐项导入仅支持 asset/gfx/mesh/dds/tga/anim/txt/yml/tsv')
     for p in paths:
         parts=list(p.parts)
-        indices=[i for i,v in enumerate(parts) if v.lower() in ('gfx','common','events','history','localisation','hio4','interface')]
+        indices=[i for i,v in enumerate(parts) if v.lower() in ('gfx','common','events','history','localisation','hoi4','hio4','interface')]
         # Keep gfx/interface and avoid matching the HIO4 workspace name.
         if indices:
             pos=indices[-1]
             if parts[pos].lower()=='interface' and pos and parts[pos-1].lower()=='gfx':pos-=1
-            if parts[pos].lower()=='hio4' and p.name.lower()!='cards.tsv':indices=[]
+            if parts[pos].lower() in ('hoi4','hio4') and p.name.lower()!='cards.tsv':indices=[]
             else:indices=[pos]
         rel=Path(*parts[indices[-1]:]) if indices else Path('gfx/entities' if p.suffix.lower() in ('.asset','.gfx') else 'gfx/models/units/imported')/p.name
         target=library/rel
@@ -302,14 +311,54 @@ def stage_selected(files,library):
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,target)
 
 
-def dispatch_preparation(db, q, *, incoming=None):
+def inherit_positions(batch, owner):
+    # Only project the dependency and classification onto the in-memory batch.
+    batch['routes']=copy.deepcopy(owner['routes'])
+    refresh_profile(batch,owner)
+
+
+def prepare_source(db,q,game_root,direct):
+    """Resolve the same file layout and dependency order for batch and physical imports."""
+    query = dict(q)
+    if q.get('source_files'):
+        library=Path(db.execute('PRAGMA database_list').fetchone()[2]).parent/'selected_files'/new_uid()
+        if direct is not None:direct['staged'].append(library)
+        stage_selected(q['source_files'],library)
+        query['source_path']=str(library)
+    if not query.get('source_path'):raise ValueError('请选择来源目录或文件')
+    from hio4_asset_resources import local_workshop_dependencies
+    source_root = Path(query['source_path']).resolve()
+    base = Path(game_root).resolve() if game_root else None
+    explicit = [Path(root).resolve() for root in query.get('dependency_roots', [])]
+    mounted_base = base if not explicit or base in explicit else None
+    # Project host controls the patch target, never the source mount order.
+    roots = list(dict.fromkeys(explicit))
+    roots = [root for root in roots if root not in (mounted_base, source_root)]
+    declared, dependency_issues = local_workshop_dependencies(source_root, game_root, roots)
+    query['dependency_roots'] = [str(root) for root in dict.fromkeys([mounted_base, *declared, *roots])
+                                 if root and root != source_root]
+    if query.get('game_entity'):
+        from hio4_game_library import installed_root
+        if installed_root(base, source_root) != source_root:
+            raise ValueError('内置模型必须来自项目的游戏目录或已安装 DLC')
+        query['dependency_roots'] = [] if source_root == base else [str(base)]
+    return query,source_root,base,dependency_issues
+
+
+def dispatch_preparation(db, q, *, incoming=None, direct=None):
     main = load(db)
+    if incoming is None and q.get('positionOwner'):
+        with closing(sqlite3.connect(Path(q['positionOwner']).as_uri()+'?mode=ro',uri=True)) as parent:
+            parent.execute('PRAGMA trusted_schema=OFF')
+            inherit_positions(main,load(parent))
     # Cross-project transfers supply a separate draft. Never replace the destination's workspace.
     if incoming is not None:
         if q['action']!='preparation_merge':raise ValueError('跨项目操作无效')
         draft=dict(state=incoming,revision=0,catalog=None)
         infer_preparation_defaults(incoming)
         sync_bindings(incoming)
+    elif direct is not None:
+        draft = empty_draft(main)
     else:
         draft = read(db, main)
     action = q['action']
@@ -363,37 +412,16 @@ def dispatch_preparation(db, q, *, incoming=None):
     if action == 'preparation_scan':
         if draft['state']['models'] or (draft.get('catalog') or {}).get('resources'):
             raise ValueError('请先合并或清空当前预备区，再扫描下一批')
-        query = dict(q)
-        if q.get('source_files'):
-            library=Path(db.execute('PRAGMA database_list').fetchone()[2]).parent/'selected_files'/new_uid()
-            stage_selected(q['source_files'],library)
-            query['source_path']=str(library)
-        if not query.get('source_path'):raise ValueError('请选择来源目录或文件')
+        game_root=draft['state']['project'].get('game_root') or main['project'].get('game_root')
+        query,source_root,base,dependency_issues=prepare_source(db,q,game_root,direct)
         query['country']=None
         query['reference_only']=True
         query['group_models']=True
-        game_root=draft['state']['project'].get('game_root') or main['project'].get('game_root')
-        from hio4_asset_resources import local_workshop_dependencies
-        source_root = Path(query['source_path']).resolve()
-        base = Path(game_root).resolve() if game_root else None
-        explicit = [Path(root).resolve() for root in query.get('dependency_roots', [])]
-        mounted_base = base if not explicit or base in explicit else None
-        # Project host controls the patch target, never the source mount order.
-        roots = list(dict.fromkeys(explicit))
-        roots = [root for root in roots if root not in (mounted_base, source_root)]
-        declared, dependency_issues = local_workshop_dependencies(source_root, game_root, roots)
-        query['dependency_roots'] = [str(root) for root in dict.fromkeys([mounted_base, *declared, *roots])
-                                     if root and root != source_root]
-        if query.get('game_entity'):
-            from hio4_game_library import installed_root
-            if installed_root(base, source_root) != source_root:
-                raise ValueError('内置模型必须来自项目的游戏目录或已安装 DLC')
-            query['dependency_roots'] = [] if source_root == base else [str(base)]
         available_routes=effective_routes(draft['state'])
         catalog=scan(query,source_index_path(),draft['state']['project'],available_routes,dependency_issues,draft['state']['countries'])
-        if not catalog['rows'] and not catalog['resources']['entries']:
+        if not catalog['rows'] and not catalog['resources']['entries'] and not catalog.get('excluded_appearances'):
             if query.get('source_files'):
-                shutil.rmtree(library)
+                shutil.rmtree(query['source_path'])
             raise ValueError('未找到模型，请检查来源 Mod 或 gfx 目录')
         draft['state']['project'].pop('batch_inputs',None)
         catalog['dependency_issues'] = dependency_issues
@@ -444,7 +472,7 @@ def dispatch_preparation(db, q, *, incoming=None):
         indexed={r['route_uid']:r for r in available_routes}
         for item in catalog['rows']:
             if item.get('component_only'):continue
-            if item.get('entry_category')=='dependency' and not has_entry(item) and not item.get('attachments') and item['entity']!=q.get('game_entity'):
+            if item.get('entry_category')=='dependency' and not has_entry(item) and not item.get('attachments') and item['entity']!=q.get('game_entity') and not query.get('batch_entities'):
                 continue
             tags = list(dict.fromkeys(m['country'] for m in item['memberships']
                                       if m.get('country') in known_tags))
@@ -533,12 +561,14 @@ def dispatch_preparation(db, q, *, incoming=None):
         infer_batch(state,available_routes,main['models'],[*query['dependency_roots'],source_mod])
         from reality_knowledge import apply_confirmed
         catalog['knowledge_review']=apply_confirmed(state,[*query['dependency_roots'],source_root],scanned=catalog['rows'])
+        fill_roles(state)
         infer_preparation_defaults(state)
         sync_bindings(state)
         catalog['host_unmapped_count']=sum(bool(m.get('host_unmapped')) for m in state['models'])
         catalog['classification_review']=list(review_queue(state['models']))
         catalog['named_position_candidates'] = scan_new_positions(catalog, query)
         draft['catalog'] = catalog_summary(catalog)
+        if direct is not None:return draft
         return write(db,draft,q['preparation_revision'])
     if action == 'preparation_clear':
         removed=clear_owned_files(db,draft,main)
@@ -567,6 +597,8 @@ def dispatch_preparation(db, q, *, incoming=None):
             model['numbering_member'] = False
         edited['routes']=copy.deepcopy(main['routes'])
         refresh_profile(edited,main)
+        if q.get('fill_missing_roles'):
+            fill_roles(edited, missing_only=True)
         infer_preparation_defaults(edited)
         sync_bindings(edited)
         edited['families']=[]
@@ -580,6 +612,7 @@ def dispatch_preparation(db, q, *, incoming=None):
             raise ValueError('\n'.join(issues))
         if draft.get('catalog') is not None:
             from scan_inference import review_queue
+            draft['catalog']['host_unmapped_count']=sum(bool(m.get('host_unmapped')) for m in edited['models'])
             draft['catalog']['classification_review']=list(review_queue(edited['models']))
         draft['state'] = edited
         return write(db,draft,q['preparation_revision'])
@@ -615,7 +648,7 @@ def dispatch_preparation(db, q, *, incoming=None):
     if not chosen:
         raise ValueError('请选择至少一个完整型号')
     next_state = copy.deepcopy(main)
-    if incoming is not None:
+    if incoming is not None and direct is None:
         from hio4_host_profiles import carry_roles
         carry_roles(incoming['project'],next_state['project'],chosen)
     from source_classification import register_tags
@@ -643,12 +676,11 @@ def dispatch_preparation(db, q, *, incoming=None):
             m['cross_rules']=original_rules
         card=m.get('source_inventory',{}).get('plugin_card')
         keep=q.get('keep_position',True) and can_bind(m)
-        if not m.get('name_en','').strip() or (keep and not card and not m.get('author','').strip()):
+        if not m.get('name_en','').strip() or (direct is None and keep and not card and not m.get('author','').strip()):
             raise ValueError(m['source_entity']+': 请填写英文名称与作者')
         family = copy.deepcopy(next(f for f in prepared['families'] if f['family_uid']==m['family_uid']))
         identity=import_identity(m,family['country_uid'],keep)
         if identity and identity in seen:continue
-        seen.add(identity)
         bindings = model_bindings(m) if keep else []
         recipe = m['source_recipe']
         key = json.dumps([recipe['source_path'],recipe['dependency_roots']])
@@ -657,7 +689,11 @@ def dispatch_preparation(db, q, *, incoming=None):
             graph = graphs[key] = SourceGraph(recipe['source_path'], recipe['dependency_roots'], index_path=source_index_path())
         check = graph.resolve({'entity':recipe['entity'],**({'mesh':m['source_mesh_override']} if m.get('source_mesh_override') else {})}, reference_only=True)
         if check['status']!='resolved':
+            if direct is not None:
+                direct['blocked'].append(dict(entity=m['source_entity'],reason=' · '.join(check['unresolved'])))
+                continue
             raise ValueError(m['source_entity']+': '+'; '.join(check['unresolved']))
+        seen.add(identity)
         route = next((r for r in next_state['routes'] if r['route_uid']==bindings[0].get('route_uid')), None) if keep else None
         if keep and not route:
             raise ValueError('主项目缺少目标装备定位：'+bindings[0]['route'])
@@ -688,6 +724,8 @@ def dispatch_preparation(db, q, *, incoming=None):
             m.update(enabled=False,equipment_bindings=[],routes_unlocked=True)
             m.pop('pending_unclassified',None)
         m['symbol_slug'] = __import__('re').sub(r'[^A-Za-z0-9_]+','_',m['name_en']).strip('_')
+        if direct is not None and not m['symbol_slug']:
+            m['symbol_slug']='Model'
         if not m['symbol_slug']:
             raise ValueError('英文名称需要至少一个英文字母或数字')
         if not m['symbol_slug'][0].isalpha():m['symbol_slug']='M_'+m['symbol_slug']
@@ -722,8 +760,9 @@ def dispatch_preparation(db, q, *, incoming=None):
             if count:continue
         if chosen_icon is not None and not chosen_icon.get('icon_path'):continue
         if chosen_icon:
-            from hio4_source_icons import resolve_designer_icon
+            from hio4_source_icons import generic_game_icon, resolve_designer_icon
             resolved=resolve_designer_icon(graph,chosen_icon['icon_path'])
+            if 'manual_icon' not in m and generic_game_icon(graph,resolved):continue
             role=route['archetype'] if keep else (card or {}).get('archetype') or next((e['equipment'] for e in m['source_inventory']['memberships'] if e.get('equipment')),'pending')
             if not icon_registrar.bind(m,family,game_tag,role,(resolved,chosen_icon)):
                 raise ValueError('图标绑定失败 '+chosen_icon['icon_path'])
@@ -739,8 +778,11 @@ def dispatch_preparation(db, q, *, incoming=None):
             if icon_registrar.bind(m, family, game_tag, binding_spec(binding)[0], candidate):
                 icons_bound += 1
     # Save is revision-checked and validates the complete combined project before mutation.
-    saved=main if len(next_state['models'])==len(main['models']) else save(
-        db,next_state,'跨项目导入型号' if incoming is not None else '合并预备导入',q['revision'])
+    label='批量导入' if direct is not None else ('跨项目导入型号' if incoming is not None else '合并预备导入')
+    saved=main if len(next_state['models'])==len(main['models']) else save(db,next_state,label,q['revision'])
+    if direct is not None:
+        direct['committed']=saved is not main
+        return saved
     if incoming is not None:
         return dict(merged=len(saved['models'])-len(main['models']),icons_bound=icons_bound)
     ids = {m['model_uid'] for m in chosen}

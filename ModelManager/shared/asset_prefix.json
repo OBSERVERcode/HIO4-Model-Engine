@@ -1,0 +1,6 @@
+{
+  "maxCombined": 48,
+  "maxOutput": 16,
+  "legacyDefault": ["hio4", "GEO"],
+  "legacy": {"MAJORGEO": "GEO", "MAJORUTT": "UTT"}
+}

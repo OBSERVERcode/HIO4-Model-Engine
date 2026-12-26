@@ -250,22 +250,38 @@ def review_plan(state, audited, omitted, active, plan, numbers):
     return entries
 
 
-def workshop_files(plan, final, project, dependencies, enhanced=True):
+def workshop_files(plan, final, project, dependencies, enhanced=True, *, bindings=None, sources=None, stems=None, prefix=None):
     """Use the B compiler without its local launcher pointer or shared filenames."""
     from cross_language import render
     files=render(plan)
-    namespace='h4_'+sha256(project['project_uid'].encode()).hexdigest()[:16]
+    from local_mod import identity
+    namespace=identity(project)
     patch=final/'mod'/namespace
     meta=patch/'hio4'
     managed=bool(plan['跨国']['deployments'])
     aliases={}
     identities={}
-    if managed:
+    f3=managed and enhanced and bindings is not None
+    if f3:
+        # A single project still needs the F3 registry. No research or production
+        # stages here. Keep the user's source filters separate from icon links.
+        from export_027f import numbered
+        from selection_026b2f import selection
+        selection(files,bindings,plan,project,source_data=sources)
+        policy='hio4/model_filter.ini'
+        files[policy]=files[policy].replace('icons=keep','icons=follow')
+        files,stamp,identities=numbered(files,plan,namespace,False,None,stems=stems,prefix=prefix)
+    elif managed:
         for row in plan['跨国']['deployments']:
             mid,eq=row['model'],row['equipment']
             model=plan['跨国']['models'][mid]
             old='H4X_'+model['origin']+'_'+mid+'_'+eq
-            code='H4X_'+sha256((namespace+old).encode()).hexdigest()[:20]+'_'+eq
+            if prefix:
+                from semantic_assets import clean,fit
+                stem=stems.get(mid) or clean(model['entity'].removesuffix('_entity')) or 'Model'
+                code='H4X_'+prefix+'_'+fit(stem,147-len(eq))+'_'+eq
+            else:
+                code='H4X_'+sha256((namespace+old).encode()).hexdigest()[:20]+'_'+eq
             aliases[old]=code
             identities['H4M_'+code+'_entity']=model['entity']
     def rewrite(match):
@@ -285,21 +301,27 @@ def workshop_files(plan, final, project, dependencies, enhanced=True):
         elif rel.endswith(('.asset','.tsv','.txt')):
             text=re.sub(r'(?<=H4M_)H4X_\w+(?=_entity\b)',rewrite,text)
         path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(text+'\n','utf8',newline='\n')
+        path.write_text(text.rstrip('\r\n')+'\n','utf8',newline='\n')
     if managed and enhanced:
         manifest=dict(type='HIO4ModelPlugin',schema_version=1,minimum_plugin_version='0.9.27',
                       requires_plugin=False,native_fallback=True,id=namespace,
                       name=project.get('mod_name') or project['name'],dependencies=dependencies,
                       stamp=(meta/'owners.tsv').read_text('utf8').splitlines()[0],models=identities)
+        if f3:
+            manifest.update(protocol='B2F1',stamp=stamp,provide_defaults=True)
         (meta/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),'utf8')
     (final/'appearance.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),'utf8')
     return patch
 
 
-def export_cross(state,root,*,all_active=False,preview_only=False,standalone=False,options=None,review=None,_intermediate=False,effects=False):
+def export_cross(state,root,*,all_active=False,preview_only=False,standalone=False,options=None,review=None,_intermediate=False,effects=False,icon_plan=False):
     enhanced=not options or options["mode"]=="enhanced"
-    if options:state={**state,"project":{**state["project"],"mod_name":options["name"]}}
-    from independent_assets import protect,stage
+    if options:
+        project = dict(state['project'], mod_name=options['name'])
+        if 'author' in options:
+            project['export_settings'] = {**(project.get('export_settings') or {}), 'author':options['author']}
+        state = dict(state, project=project)
+    from independent_assets import ModelInputs,protect,stage
     if not preview_only:protect(state,root)
     if standalone and not all_active:raise ValueError('独立模式仅适用于项目分配')
     errors=validate(state)
@@ -385,8 +407,23 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
 
     pending=[]
     inherited_only=set()
+    # The v026 compiler takes ASCII tokens ending in _entity. Source graphs
+    # can instead contain quoted display names. Only translate roots that the
+    # final asset isolation pass will resolve back to actual declarations.
+    rebuild = standalone or (bool(options or all_active) and (not _intermediate or (options or {}).get('_semantic_input')))
+    compiler_entities={}
+    def compiler_entity(value):
+        if not rebuild or _intermediate or not isinstance(value,str) or not value:
+            return value
+        if re.fullmatch(r'[A-Za-z0-9_]{1,150}_entity',value):return value
+        if re.search(r'["{}=\x00-\x1f]',value):raise ValueError('无效的来源实体名 '+repr(value))
+        token='MMP_SRC_'+sha256(value.encode('utf8')).hexdigest()[:32]+'_entity'
+        if compiler_entities.setdefault(token,value)!=value:raise ValueError('来源实体名冲突')
+        return token
 
+    inputs=None
     def render_card(card,rule,reason,paired):
+        if inputs:card,rule=inputs.bind(card,rule)
         uid=card['uid']
         origin=origins[library[uid]['family_uid']]
         name=card['name']
@@ -396,6 +433,8 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
         if not re.fullmatch(r'-?\d+(\.\d+)?',weight):raise ValueError('权重无效 '+weight)
         common=f'装备 = {eq} 权重 = {weight} '+conditions(rule)
         entity=card['entity']
+        if mode=='managed' or (mode in ('native','models') and not words(rule.get('native_models',''))):
+            entity=compiler_entity(entity)
         icon=card['icon']
         if mode not in ('managed','native','models','icons'):raise ValueError('未知分配模式')
         effective=rule
@@ -446,6 +485,8 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                         inherited_only.add((recipient,eq,actual))
         audit.append(dict(card,origin=origin,number=numbers.get(uid),rule=rule,export_mode=mode,icon_issue=reason,fallback_reason=reason or paired or '',alias=mid,weight=weight))
 
+        saved=blueprint_tags(card,rule)
+        if saved:audit[-1]['blueprint_tags']=saved
         if preview_only or review is not None:reviewed.append((audit[-1],direct.get(id(rule),'')))
 
     for tag,by_uid in sorted(selected.items()):
@@ -467,7 +508,7 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
     for uid,tag,rule in extras:
         m=library[uid]
         icons=[i for i in state['icons'] if i.get('model_uid')==uid and i.get('enabled',True)
-               and not i.get('deleted') and i.get('relative_path')]
+               and not i.get('deleted') and i.get('add_to_pool',True) and i.get('relative_path')]
         for eq in words(rule['equipment']):
             ui=config(state,tag,eq)
             custom=card_settings(m,ui,uid,active[uid].get(tag))
@@ -477,6 +518,10 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
             entity=source.get('source_entity') or (source.get('source_recipe') or {}).get('entity')
             name=custom.get('zh') or rule.get('original_zh') or rule.get('original_en') or m.get('name_zh') or m.get('name_en') or entity
             candidates=[i for i in icons if i.get('equipment')==eq] or icons
+            manual=[i for i in candidates if i.get('auto_binding') is False and i.get('add_to_pool',True)]
+            preferred=[i for i in manual if i.get('prefer_pool_icon')]
+            if len(preferred)==1:candidates=preferred
+            elif len(manual)==1:candidates=manual
             icon=rule.get('icon','').strip()
             picked=None if icon else (candidates[0] if len(candidates)==1 else None)
             if not icon and custom.get('icon'):
@@ -485,7 +530,7 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                 icon=picked['relative_path'] if picked else '原版'
             icon=icon or (candidates[0]['relative_path'] if len(candidates)==1 else '原版')
             pending.append((dict(uid=uid,model_uid=source_uid,equipment=eq,entity=entity,icon_resource_uid=(picked or {}).get('resource_uid'),icon=icon.replace('\\','/'),
-                     design=ui.get('设计器',{}),separate_icon=False,
+                     design=ui.get('设计器',{}),separate_icon=False,render_icon=not custom.get('icon') and (picked or {}).get('auto_binding') is not False,
                      name_key=custom.get('key'),
                      name=name,en=custom.get('en') or rule.get('original_en') or m.get('name_en') or name,
                      year=int(m.get('first_service_year') or 1900)),rule))
@@ -504,6 +549,12 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
         if rule.get('scope','countries')!='countries':return {'*'}
         target={k:words(rule.get(k,'')) for k in ('countries','groups','exclude')}
         return set(roots(target,groups))
+    def blueprint_tags(card,rule):
+        if rule.get('mode','managed') in ('icons','models'):return []
+        tags=recipients(rule)
+        if '*' in tags:tags=set(active[card['uid']])
+        return sorted(tag for tag in tags if config(state,tag,card['equipment']).get('blueprintPicture')
+                      in ('high-model','model-contour'))
     explicit=set()
     for card,rule in pending:
         if (id(rule) not in implicit and rule.get('mode','managed')=='managed'
@@ -524,6 +575,13 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                 public=appearance.compile_input(entry,allow_cross=True)['原生池'][:-1]
         from hio4_countries import home_tags
         pending=ranked(fill_equipment(state['project'],pending,library,recipients,public,homes=home_tags(state)))
+    from rendered_icons import resolve_icons
+    jobs,pending,images=resolve_icons(pending,icon_plan)
+    if icon_plan=='artwork':
+        from designer_blueprints import artwork_plan
+        return artwork_plan(state['project'],jobs,
+                            (dict(card,blueprint_tags=blueprint_tags(card,rule)) for card,rule in pending))
+    if icon_plan:return jobs
     preview_issues=[] if effects and preview_only else None
     warnings_local,overridden=export_checks(state,[dict(card,export_mode=rule.get('mode','managed'))
         for card,rule in pending],preview_issues=preview_issues) if all_active else ([],{})
@@ -544,6 +602,10 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                     duplicates[eq].add(tag)
                     affected[eq].add(tag)
         prepared.append((card,rule,reason,tags))
+    if rebuild and not effects and (standalone or preview_only):
+        inputs=ModelInputs(state,library)
+        inputs.prepare(prepared,reference=not standalone)
+        if preview_only:inputs=None
     # A broad managed scope intersects every missing-icon recipient of its tier.
     for card,rule,reason,tags in prepared:
         eq=card['equipment']
@@ -611,9 +673,9 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
     if required:warnings.append('特殊项目的装备解锁需要 DLC '+ '、'.join(required)+'。未检查启动器启用状态。')
     missing_count=sum(bool(r['icon_issue']) for r in audit)
     if issues:
-        warnings.append(f'{missing_count} 条分配缺图，仅导出模型。另有 {len(issues)-missing_count} 条分配因同范围缺图或共用图标改为原生模型和图标，不联动名称。详见 异常清单.csv')
+        warnings.append(f'{missing_count} 条分配缺图，仅导出模型。另有 {len(issues)-missing_count} 条分配因同范围缺图或共用图标改为原生模型和图标，不联动名称。详见 issues.csv')
     if skipped:
-        warnings.append(f'{len(skipped)} 条分配未能确定目标装备，已保留在项目中，未写入补丁。请查看 异常清单.csv 的处理列')
+        warnings.append(f'{len(skipped)} 条分配未能确定目标装备，已保留在项目中，未写入补丁。请查看 issues.csv 的处理列')
         issues.extend(skipped)
     if not preview_only:
         title=state['project'].get('mod_name') or state['project']['name']
@@ -625,12 +687,16 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                  managed=len(plan['跨国']['deployments']) if enhanced else 0,native=len(plan['原生池']),
                  revision=state['project']['revision'])
     summary['inherited_only']=len(inherited_only)
+    sprites={}
+    if all_active and rebuild:
+        from manual_icons import defaults
+        sprites=defaults(state,audit,recipients,enhanced)
+        if sprites:summary['manual_sprites']=sorted(sprites)
     sources=None
     if (summary['managed'] or inherited_only) and (options or {'hide_host','hide_official'} & state['project'].get('plugin_controls',{}).keys()):
         from plugin_controls import source_table
         sources,notes=source_table(state['project'])
         warnings.extend(notes)
-    rebuild = standalone or (bool(options or all_active) and (not _intermediate or (options or {}).get('_semantic_input')))
     if rebuild:
         from owned_assets import namespace
         summary['asset_prefix']=namespace(state['project'])
@@ -638,7 +704,7 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
         # F4 must preview the final promoted cards, including models without an icon.
         review.update(tags=[tag for _,tag in reviewed],omitted=omitted,active=active,numbers=numbers)
     if preview_only:
-        summary['warnings']=[w.split('详见 异常清单')[0].split('请查看 异常清单')[0] for w in warnings]
+        summary['warnings']=[w.split('详见 issues.csv')[0].split('请查看 issues.csv')[0] for w in warnings]
         entries=review_plan(state,reviewed,omitted,active,plan,numbers)
         if not enhanced:
             for item in entries:
@@ -650,11 +716,21 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
     # Publish the complete, relocatable tree atomically.
     with tempfile.TemporaryDirectory(dir=root,prefix='.pro-stage-') as temp:
         final=Path(temp)/'patch'
-        patch=workshop_files(plan,final,state['project'],dependencies,enhanced)
-        deliver(state,scene_ids,patch)
-        trace = {}
+        f3=bool(summary['managed'] and options and not _intermediate)
+        from semantic_assets import card_stems
+        public=rebuild and not _intermediate
+        patch=workshop_files(plan,final,state['project'],dependencies,enhanced,
+                             bindings=audit if f3 else None,sources=sources,
+                             stems=card_stems(state,audit) if public else None,
+                             prefix=summary.get('asset_prefix') if public else None)
+        deliver(state,scene_ids,patch,prefixes=inputs.scene_prefixes if inputs else None)
+        trace = {'compiler_entities':compiler_entities} if compiler_entities else {}
+        if sprites:trace['manual_sprites']=sprites
         if rebuild:
-            summary['assets']=stage(state,library,audit,patch,trace=trace,reference=not standalone)
+            summary['assets']=stage(state,library,audit,patch,trace=trace,reference=not standalone,images=images,inputs=inputs)
+            inputs=None  # release donor indexes before reopening the staged mod
+            if trace.get('source_variants'):
+                warnings.append('已按来源国或来源文件分开同名模型或同路径资源，详见 resource_map.json 的 source_variants')
             if not standalone:
                 # A sound, attachment or animation can come from a third Mod.
                 # Register only actual providers beyond the selected game and host.
@@ -681,10 +757,19 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                         meta.write_text(json.dumps(data,ensure_ascii=False,indent=2),'utf8')
             if _intermediate:
                 summary['_trace']=trace
+        elif images:
+            from rendered_icons import write_image
+            for row in audit:
+                if row['icon'] in images and row['export_mode']!='models':
+                    write_image(patch,row['icon'],images[row['icon']])
         if summary['managed']:
             from plugin_controls import compile_controls
             controls=compile_controls(state['project'])
-            if (patch/'hio4/model_filter.ini').read_text('utf8').strip()!=controls['filter026']:
+            policy=(patch/'hio4/model_filter.ini').read_text('utf8').strip()
+            expected=controls['filter026']
+            if f3 and sources and sources.splitlines()[0]=='0\t0':
+                expected=expected.replace('mode=imported','mode=off')
+            if policy!=expected:
                 raise ValueError('026 过滤策略与读取器不匹配')
             if state['project'].get('plugin_controls'):
                 (patch/'hio4/buttons.ini').write_text(controls['buttons']+'\n','utf8')
@@ -699,14 +784,14 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
             text=''.join('\t'.join(row)+'\n' for row in sorted(inherited_only))
             if len(text.encode())>4194304:raise ValueError('继承过滤表超过读取器限制')
             (meta/'inherited.tsv').write_text(text,'utf8',newline='\n')
-        if sources:
+        if sources and not f3:
             from plugin_controls import write_sources
             write_sources(patch,sources)
         if all_active:
             (final/'requirements.json').write_text(json.dumps(dict(package_mode='standalone' if standalone else 'patch',dependencies=dependencies,
                 requires_plugin=False,plugin=bool(summary['managed'] or inherited_only),warnings=warnings),ensure_ascii=False,indent=2),'utf8')
         if issues:
-            with (final/'异常清单.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+            with (final/'issues.csv').open('w',encoding='utf-8-sig',newline='') as stream:
                 writer=csv.writer(stream)
                 writer.writerow(['来源国','名称','型号 UID','实体','装备','分配条件','原图标','原因','处理'])
                 for row in issues:
@@ -722,6 +807,9 @@ def export_cross(state,root,*,all_active=False,preview_only=False,standalone=Fal
                 warnings.append(f'{n} 处依赖网格的内嵌材质不在同目录，需实机复核。详见 resource_map.json 的 material_review。')
             (final/'bindings.json').write_text(json.dumps(audit,ensure_ascii=False,indent=2),'utf8')
             (final/'appearance.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2),'utf8')
+        if not _intermediate:
+            from designer_blueprints import export_blueprints
+            export_blueprints(final,patch,state['project'],audit,summary)
         delivery(final,patch,options)
         finish_export(final,target)
     return dict(summary,path=str(target))

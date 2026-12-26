@@ -31,6 +31,44 @@ def fixture(root):
     } trace_none = { pool = { models = { trace_none_entity } } } }''')
     put('hio4/cards.tsv','trace_none\ttrace_none\ttrace_none\ttrace_none_entity\tgfx/interface/equipmentdesigner/gone.dds\t199099\n')
 
+def check_host_icons(work):
+    game,mod=work/'base',work/'extra'
+    fixture(mod)
+    (game/'gfx/interface/technologies').mkdir(parents=True)
+    (game/'common').mkdir()
+    (game/'hoi4.exe').touch()
+    generic='gfx/interface/technologies/generic_air.dds'
+    (game/generic).write_bytes(b'DDS base')
+    (game/'common/units/equipment').mkdir(parents=True)
+    (game/'common/units/equipment/air.txt').write_text(
+        'equipments={ trace_none={ is_archetype=yes } trace_none_1={ archetype=trace_none } }','utf8')
+    (game/'common/special_projects/projects').mkdir(parents=True)
+    (game/'common/special_projects/projects/air.txt').write_text(
+        'sp_test_air={ project_output={ enable_equipments={ trace_none_1 } } }','utf8')
+    sprites=mod/'interface/trace.gfx'
+    sprites.write_text(sprites.read_text('utf-8-sig').replace('gfx/interface/equipmentdesigner/production.dds',generic)
+        .replace('spriteTypes = {','spriteTypes = { spriteType = { name = "GFX_trace_none_medium" texturefile = "'+generic+'" }'),'utf8')
+    cards=mod/'hio4/cards.tsv'
+    cards.write_text(cards.read_text('utf-8-sig').replace('gfx/interface/equipmentdesigner/gone.dds',generic),'utf8')
+    def scan_rows():
+        result=scan(dict(source_path=str(mod),dependency_roots=[str(game)],reference_only=True),None,{},[],[])
+        return {row['entity']:row for row in result['rows']}
+    rows=scan_rows()
+    r=rows['USA_trace_59_entity']['relation']
+    assert r['stage']=='科研' and len(r['options'])==1,r
+    row=rows['trace_none_entity']
+    assert row['special_projects'][0]['project']=='sp_test_air'
+    assert not row['relation']['options'] and not row['relation'].get('icon_path') and not row['plugin_card'].get('icon_path')
+    assert any(route.get('production',{}).get('path')==generic for route in row['original_routes'])
+    # Same sprite and path, different effective owner.
+    (mod/generic).parent.mkdir(parents=True)
+    (mod/generic).write_bytes(b'DDS mod')
+    rows=scan_rows()
+    assert rows['USA_trace_59_entity']['relation']['stage']=='生产'
+    assert rows['trace_none_entity']['plugin_card']['icon_path']==generic
+    print('PASS generic game fallback, production evidence, alternate art, card and DDS override')
+
+
 def check(work):
     root=work/'fixture'
     fixture(root)
@@ -86,4 +124,5 @@ if __name__=='__main__':
         work=Path(temp)
         (work/'empty').mkdir()
         check(work)
+        check_host_icons(work)
 

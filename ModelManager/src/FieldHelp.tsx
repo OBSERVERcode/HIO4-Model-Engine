@@ -13,7 +13,7 @@ export default function FieldHelp({field, label, reference=false}: {field: strin
   const details = (english ? translations[field] : undefined) ?? info;
   const punctuation = english ? '. ' : '。';
   return <span className="field-label" title={[details?.meaning,info&&t(info.require)].filter(Boolean).join(punctuation)}>
-    {field==='archetype'?<FieldLabel id={field}/>:<>{!english&&(label||details?.label)?(label||details?.label)+' ':null}<code>{field}</code></>}
+    {field==='archetype'?<FieldLabel id={field}/>:<>{(label||details?.label)?(label||details?.label)+' ':null}{(advanced||reference||!(label||details?.label))&&<code>{field}</code>}</>}
     {(advanced||reference) && details && info && <small style={{display: 'block', fontWeight: 400, marginTop: 4}}>
       {details.meaning.replace(/[.。]$/, '')}{punctuation}{t(info.require)}{punctuation.trimEnd()}
     </small>}

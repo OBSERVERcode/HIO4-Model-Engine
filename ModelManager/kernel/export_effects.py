@@ -50,7 +50,10 @@ def summarize(state,plan,audit,options,recipients,skipped):
         host_tiers=production_icons_026b2.host_tiers(project)
         def platform_icon(tag,eq):
             return tech_texture(roots[::-1],gfx,host_tiers.get(eq,{}).get('technology'),tag)
-        files,_,models=numbered(render_test(plan,audit),plan,work,True,platform_icon)
+        from semantic_assets import card_stems
+        from owned_assets import namespace
+        files,_,models=numbered(render_test(plan,audit),plan,work,True,platform_icon,
+                                stems=card_stems(state,audit),prefix=namespace(project))
         try:
             titles=compile_titles(state,files,work,catalogue=catalogue)
         except ValueError as exc:

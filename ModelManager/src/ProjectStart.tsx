@@ -1,3 +1,5 @@
+import LoadingRing from './LoadingRing';
+import Knowledge from './Knowledge';
 import {t as uiText} from './i18n';
 import {useState,useEffect} from 'react';
 import {hostName} from './hostCatalog';
@@ -7,12 +9,12 @@ import {t,localizeMessage} from './i18n';
 import {bridge} from './api';
 import PathField from './PathField';
 
-type Source={key:string;local_id?:string|null;name:string;revision:number;count:number;host:string;file:string};
+type Source={key:string;local_id?:string|null;document?:string;name:string;revision:number;count:number;host:string;file:string};
 type Library={items:Source[];folder:string;skipped:number};
 
 type Props={
  mode:'new'|'open';change:(mode:'new'|'open')=>void;cancel:()=>void;
- items:{id:string;name:string;kind?:string}[];open:string[];active:string;
+ items:{id:string;name:string;document?:string;kind?:string}[];open:string[];active:string;
  choose:(id:string)=>void;openLibrary:(key:string)=>void;external:()=>void;
  create:(name:string,host:string,path:string,key?:string)=>void;busy:boolean;error:string;
 };
@@ -55,7 +57,7 @@ export default function ProjectStart({mode,change,cancel,items,open,active,choos
    return ()=>{live=false;};
  },[host]);
  useEffect(()=>{
-  const back=(e:KeyboardEvent)=>{if(open.length&&!busy&&e.key==='Escape')cancel();};
+  const back=(e:KeyboardEvent)=>{if(!e.defaultPrevented&&!document.querySelector('[data-knowledge-view]')&&open.length&&!busy&&e.key==='Escape')cancel();};
   window.addEventListener('keydown',back);return ()=>window.removeEventListener('keydown',back);
  },[busy,cancel,open.length]);
  const canCreate=!!name.trim()&&!busy&&(key?!!source&&!scanning:host==='vanilla'||(!looking&&(host!=='utt'||!!path.trim())));
@@ -63,6 +65,7 @@ export default function ProjectStart({mode,change,cancel,items,open,active,choos
  const libraryButtons=<>
    <Button icon={<ArrowClockwise20Regular/>} disabled={busy||scanning} title={t('刷新项目列表')} aria-label={t('刷新项目列表')} onClick={()=>reload(x=>x+1)}/>
    {window.projectFiles?.library&&<Button icon={<FolderOpen20Regular/>} disabled={busy} aria-label={t('打开项目文件夹')} title={library?.folder||t('打开项目文件夹')} onClick={()=>void window.projectFiles!.library().catch(e=>setWarning(String(e.message||e)))}/>}
+   <Knowledge disabled={busy}/>
  </>;
  const known=new Set(items.map(item=>item.id));
  const scanned=new Map(library?.items.filter(i=>i.local_id).map(i=>[i.local_id,i]));
@@ -91,7 +94,7 @@ export default function ProjectStart({mode,change,cancel,items,open,active,choos
         {libraryButtons}
        </div>
       </Field>
-      <small title={library?.folder}>{scanning?t('正在读取项目文件夹…'):source?t('复制已保存的型号、定位和项目依赖，原项目保持不变。'):t('已读取 {0} 个项目，可选择来源创建独立副本。',library?.items.length||0)}</small>
+      <small title={library?.folder}>{scanning?<><LoadingRing/> {t('正在读取项目文件夹…')}</>:source?t('复制已保存的型号、定位和项目依赖，原项目保持不变。'):t('已读取 {0} 个项目，可选择来源创建独立副本。',library?.items.length||0)}</small>
       {library?.folder&&<small className="library-location">{library.folder}</small>}
       {warning&&<small role="alert">{localizeMessage(warning)}</small>}
       {!!library?.skipped&&<small>{t('已跳过 {0} 个不可用的项目文件',library.skipped)}</small>}
@@ -113,24 +116,25 @@ export default function ProjectStart({mode,change,cancel,items,open,active,choos
      </div>}
      <Button size="large" appearance="primary" onClick={submit} disabled={!canCreate}>{key?t('创建独立副本'):t('创建项目')}</Button>
     </div>:<div className="project-library">
+      <small>{t('可直接拖入 .sqlite、.sqlite3、.db 或 .sql 项目文件。')}</small>
       <div className="start-library-controls">
-       <Button disabled={busy} icon={<FolderOpen20Regular/>} onClick={external}>{t('打开 SQLite 副本')}</Button>
+       <Button disabled={busy} icon={<FolderOpen20Regular/>} onClick={external}>{window.projectFiles?.openDocument?t('打开项目文件'):t('打开 SQLite 副本')}</Button>
        {libraryButtons}
       </div>
       {library&&<small className="library-location">{library.folder}</small>}
-      {scanning&&<small>{t('正在读取项目文件夹…')}</small>}
+      {scanning&&<small><LoadingRing/> {t('正在读取项目文件夹…')}</small>}
       {warning&&<small role="alert">{localizeMessage(warning)}</small>}
       {!!library?.skipped&&<small>{t('已跳过 {0} 个不可用的项目文件',library.skipped)}</small>}
       {items.map(i=>{
        const row=scanned.get(i.id);
        const copies=items.filter(other=>other.name===i.name);
        const suffix=copies.length>1?' ('+(copies.indexOf(i)+1)+')':'';
-       return <Button key={i.id} data-project-id={i.id} title={row?.file} appearance={i.id===active?'secondary':'subtle'} disabled={busy} icon={i.kind==='batch'?<FolderArrowUp20Regular/>:<Box20Regular/>} onClick={()=>choose(i.id)}>
-        {i.name}{suffix}{open.includes(i.id)?' · '+t('已打开'):''}
+       return <Button key={i.id} data-project-id={i.id} title={i.document||row?.file} appearance={i.id===active?'secondary':'subtle'} disabled={busy} icon={i.kind==='batch'?<FolderArrowUp20Regular/>:<Box20Regular/>} onClick={()=>choose(i.id)}>
+        {i.name}{suffix}{i.document?' · '+i.document.split(/[\\/]/).pop():''}{open.includes(i.id)?' · '+t('已打开'):''}
        </Button>;
       })}
-      {library?.items.filter(i=>!i.local_id||!known.has(i.local_id)).map(i=><Button data-library-file={i.file} key={i.key} title={i.file} disabled={busy||scanning} appearance="subtle" icon={<Box20Regular/>} onClick={()=>openLibrary(i.key)}>
-       {i.name} · {t('{0} 个型号',i.count)} · R{i.revision} · {i.file} · {t('以副本打开')}
+      {library?.items.filter(i=>(!i.local_id||!known.has(i.local_id))&&(!i.document||!items.some(tab=>tab.document===i.document))).map(i=><Button data-library-file={i.file} key={i.key} title={i.file} disabled={busy||scanning} appearance="subtle" icon={<Box20Regular/>} onClick={()=>openLibrary(i.key)}>
+       {i.name} · {t('{0} 个型号',i.count)} · R{i.revision} · {i.file} · {i.document?t('打开项目文件'):t('以副本打开')}
       </Button>)}
       {!scanning&&!items.length&&!library?.items.length&&<small>{t('项目文件夹中暂无项目')}</small>}
     </div>}

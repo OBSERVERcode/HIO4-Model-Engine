@@ -1,3 +1,4 @@
+import {useAdvanced} from './DisplayMode';
 import {Button,Input,Select} from '@fluentui/react-components';
 import {useId,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {t,useUiLanguage} from './i18n';
@@ -16,7 +17,7 @@ type Props={
 
 // These two sets follow hio4_symbols.localized_name and titles_027f3.caption.
 export function NamePattern({kind,label,value,change,disabled,following,toggle}:Props){
- const en=useUiLanguage()==='en';
+ const en=useUiLanguage()==='en',advanced=useAdvanced();
  const id=useId();
  const input=useRef<HTMLInputElement>(null);
  // Start at the end without focusing. A select can take focus without firing
@@ -70,13 +71,13 @@ export function NamePattern({kind,label,value,change,disabled,following,toggle}:
     <option value="" disabled>{action}</option>
     {Object.entries(fields).map(([key,[title]])=>{
      const part='{'+key+'}';
-     return <option key={key} value={part}>{title} · {part}</option>;
+     return <option key={key} value={part}>{title}{advanced&&' · '+part}</option>;
     })}
    </Select>
   </div>
   <Input id={id} ref={input} aria-label={label} aria-describedby={id+'-example'} disabled={disabled}
    maxLength={160} value={value} onChange={(_,d)=>change(d.value)}/>
-  {kind!=='Name3'&&kind!=='Name4'&&<small>{en?'Brackets are literal. Example ':'方括号原样显示。示例 '}<code>{model?'[{year}] {name}':'{role} [{year}]'}</code></small>}
+  {advanced&&kind!=='Name3'&&kind!=='Name4'&&<small>{en?'Brackets are literal. Example ':'方括号原样显示。示例 '}<code>{model?'[{year}] {name}':'{role} [{year}]'}</code></small>}
   <div className="pattern-caption"><small id={id+'-example'} aria-live="polite">
    {overflow?(en?'Not inserted. The format would exceed 160 characters.':'插入后会超过 160 个字符，已保留原内容。'):
     invalid?(en?'Check the fields, brackets and punctuation.':'请检查字段、括号和标点。'):
@@ -93,7 +94,7 @@ type TitleSettings=ReturnType<typeof titleSettings>;
 export function ProjectTitlePatterns({value,change,disabled=false}:{
  value:TitleSettings;change:(next:TitleSettings)=>void;disabled?:boolean;
 }){
- const en=useUiLanguage()==='en';
+ const en=useUiLanguage()==='en',advanced=useAdvanced();
  const {interface_name_formats:formats,interface_name_follow:follow}=value;
  const pattern=(id:string)=>formats[id]??'{role} [{year}]';
  const updateFollow=(flags:Row)=>change({...value,interface_name_follow:{...follow,...flags}});
@@ -115,10 +116,10 @@ export function ProjectTitlePatterns({value,change,disabled=false}:{
  return <section className="settings-block project-title-patterns" data-title-formats aria-label={title}>
   <header>{title}</header>
   <div className="setting-body">
-   <label className="follow-both">Name3 + Name4 {selector()}</label>
+   <label className="follow-both">{advanced?'Name3 + Name4':en?'Production and type':'生产卡与装备类型'} {selector()}</label>
    {([['Name1','科研名称'],['Name3','空白生产卡'],['Name4','装备类型 · 细分定位']] as const).map(([id,label])=>{
     const linked=id!=='Name1'&&!!follow[id];
-    return <NamePattern key={id} kind={id} label={id+' · '+t(label)} value={pattern(linked?'Name1':id)}
+    return <NamePattern key={id} kind={id} label={advanced?id+' · '+t(label):t(label)} value={pattern(linked?'Name1':id)}
      disabled={disabled||linked} following={follow[id]===true}
      toggle={id!=='Name1'&&selector(id)}
      change={text=>change({...value,interface_name_formats:{...formats,[id]:text}})}/>;

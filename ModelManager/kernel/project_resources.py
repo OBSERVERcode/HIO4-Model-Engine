@@ -14,6 +14,7 @@ def key(path):
 
 class Resources:
     def __init__(self,state):
+        self.sources={s['source_uid']:s for s in state.get('sources',[])}
         self.by_id={}
         self.registered=defaultdict(list)
         self.hash=lru_cache(None)(digest)
@@ -22,17 +23,38 @@ class Resources:
             self.by_id[r['resource_uid']]=r
             self.registered[key(r.get('relative_path'))].append(r)
 
+    def managed_icon(self,r):
+        uid=r.get('source_uid')
+        source=self.sources.get(uid,{})
+        if source.get('kind')!='physical' or source.get('usage')!='icon':return None
+        library=Path(os.environ.get('HIO4_MANAGER_DATA') or Path(__file__).resolve().parent.parent/'data').resolve()/'library'
+        root=library/uid
+        path=root/r['relative_path']
+        if (not uid or root.parent!=library or root.resolve()!=root or
+            Path(source['root_path']).resolve()!=root or not path.is_relative_to(root) or
+            path.resolve()!=path or path.suffix.lower()!='.dds' or not r.get('sha256')):
+            raise ValueError('托管 DDS 登记路径无效，请重新导入')
+        return path
+
     def icon_issue(self,icon,uid=None):
         rows=self.registered.get(key(icon),[])
         if uid:
             r=self.by_id.get(uid)
             if not r or r not in rows:return '绑定的 DDS 登记已失效'
             rows=[r]
-        paths={Path(r['original_path']) for r in rows if r.get('original_path') and Path(r['original_path']).is_absolute()}
-        if not paths:return ''
+        paths=set()
         try:
+            for r in rows:
+                managed=self.managed_icon(r)
+                if managed:
+                    if not managed.is_file():return '未找到托管 DDS，请重新导入'
+                    if self.hash(managed)!=r['sha256']:return '托管 DDS 内容已变化，请重新导入'
+                    paths.add(managed)
+                elif r.get('original_path') and Path(r['original_path']).is_absolute():
+                    paths.add(Path(r['original_path']))
             if any(not p.is_file() for p in paths):return '未找到已登记的 DDS 文件'
             if len(paths)>1 and len({self.hash(p) for p in paths})>1:return '同路径 DDS 内容冲突，未指定资源'
+        except ValueError as exc:return str(exc)
         except OSError:return '已登记的 DDS 文件不可读'
         return ''
 
@@ -120,6 +142,7 @@ def inspect(state, used=None, cards=()):
             r=resources.by_id.get(rid,{})
             original=r.get('original_path','')
             if issue:add(m,'icon',rel,issue+' · '+original)
+            elif resources.managed_icon(r):continue
             elif not original or not Path(original).is_absolute():add(m,'unknown',rel,'仅虚拟引用，未核对文件')
             elif r.get('sha256'):
                 try:
@@ -127,7 +150,12 @@ def inspect(state, used=None, cards=()):
                 except OSError as exc:add(m,'icon',rel,str(exc))
     if used is None:
         for rel,records in resources.registered.items():
-            paths={Path(r['original_path']) for r in records if r.get('original_path') and Path(r['original_path']).is_absolute()}
+            try:
+                paths={resources.managed_icon(r) or Path(r.get('original_path','')) for r in records}
+                paths={p for p in paths if p.is_absolute()}
+            except (ValueError,OSError) as exc:
+                add({},'icon',rel,str(exc))
+                continue
             if len(paths)<2:continue
             try:
                 existing=[p for p in sorted(paths) if p.is_file()]
@@ -158,7 +186,9 @@ def inspect(state, used=None, cards=()):
                 info=graph.resolve(entry,include_declarations=False,reference_only=True)
                 for error in info['unresolved']:add(m,'blocked',entry['entity'],error+' · '+' → '.join(roots))
                 for rid,rel in selected[m['model_uid']]:
-                    bound=resources.by_id.get(rid,{}).get('original_path')
+                    record=resources.by_id.get(rid,{})
+                    if resources.managed_icon(record):continue
+                    bound=record.get('original_path')
                     chosen=graph.files.get(key(rel))
                     if not bound or not Path(bound).is_file():continue
                     if chosen:
@@ -173,6 +203,7 @@ def inspect(state, used=None, cards=()):
                     for i in icons[m['model_uid']]:
                         rel=i.get('relative_path','')
                         rel=key(rel)
+                        if resources.managed_icon(resources.by_id.get(i.get('resource_uid'),{})):continue
                         graph.trace(rel)
                         chosen=graph.files.get(rel)
                         if chosen:

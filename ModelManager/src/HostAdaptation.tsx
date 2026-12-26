@@ -1,3 +1,4 @@
+import LoadingRing from './LoadingRing';
 import {useEffect, useRef, useState} from 'react';
 import {Button, Checkbox, Field, Input} from '@fluentui/react-components';
 import {useProjectBridge, clone, type Row, type State} from './api';
@@ -207,7 +208,7 @@ export default function HostAdaptation({state, onSave,compact=false}: {compact?:
       </Button>}
     </details>}
     <div aria-live="polite">
-      {pending ? <p>{t('正在读取宿主装备定义…')}</p> :
+      {pending ? <p><LoadingRing/> {t('正在读取宿主装备定义…')}</p> :
         issue || preview?.issue ? <p className="validation">{localizeMessage(issue || preview?.issue || '')}</p> :
         target && <div className="kv host-position">
           <span>{t('宿主目录')}</span><code title={preview?.name}>{preview?.root}</code>
@@ -234,7 +235,7 @@ export default function HostAdaptation({state, onSave,compact=false}: {compact?:
         <Button disabled={helping} onClick={() => void runReview()}>{t('用 HOI4 skill 核查')}</Button>
         {canAnalyze && savedAi?.enabled && <Button disabled={helping} onClick={() => void consult(false)}>{t('请 AI 比较候选')}</Button>}
       </div>
-      {helping && <p>{t('正在核查…')}</p>}
+      {helping && <p><LoadingRing/> {t('正在核查…')}</p>}
       {review && <p>{t('本地 skill 核查')} · {t(({checked: '已完成', unavailable: '未找到本地工具', failed: '本地核查失败'})[review.status] || review.status)}
         {review.reports?.map(item => <span key={item.command}> · <code>{item.command}</code> {item.ok ? '✓' : '×'} {item.kind || ''}{item.dependencies?.length ? ` · ${item.dependencies.join(', ')}` : ''}</span>)}</p>}
       {analysis && <p>{analysis.candidate_id ? <code>{analysis.candidate_id}</code> : t('AI 无法区分候选')} · {analysis.reason} {analysis.uncertainty}</p>}

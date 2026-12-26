@@ -20,6 +20,8 @@ def sanitize(value, key):
     if (form['mode'] not in ('enhanced','native') or form['scope'] not in ('shared','project','stage')
         or any(type(form[k])!=bool for k in ('standalone','installer','instructions'))):
         raise ValueError('预设导出方式无效')
+    if form['scope']!='project' and form['standalone'] or form['scope']=='stage' and form['mode']=='native':
+        raise ValueError('预设的范围与导出方式不兼容')
     if 'filter_groups' in controls:
         controls['filter_groups']={key:controls['filter_groups'].get(key,{})}
     compile_controls({'plugin_controls':controls})
@@ -32,7 +34,13 @@ def sanitize(value, key):
         raise ValueError('预设名称或继承设置无效')
     allowed={'role','tag','history','fill','start','fill_selected'}
     settings['rules']=[{k:v for k,v in rule.items() if k in allowed} for rule in settings['rules']]
-    return dict(name_template_version=2,form=form,controls=controls,options=dict(settings,titles=titles))
+    result=dict(name_template_version=2,form=form,controls=controls,options=dict(settings,titles=titles))
+    if 'icons' in value:
+        icons=value['icons']
+        if not isinstance(icons,dict) or set(icons)!={'flags','renderAll'} or any(type(v)!=bool for v in icons.values()):
+            raise ValueError('图标预设需要国旗与重渲染开关')
+        result['icons']=icons
+    return result
 
 
 def read_preset(data):

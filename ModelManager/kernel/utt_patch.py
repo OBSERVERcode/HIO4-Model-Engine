@@ -9,8 +9,16 @@ for name in ('game','utt','metadata'):parser.add_argument(name,type=Path)
 parser.add_argument('--input',type=Path)
 parser.add_argument('--output',type=Path,default=Path('tests/UTT_USA_B024'))
 parser.add_argument('--workshop-id')
+parser.add_argument('--prefix')
+parser.add_argument('--names',type=Path)
 args=parser.parse_args()
 wid=args.workshop_id
+prefix=args.prefix or 'UTT_USA'
+if not re.fullmatch('[A-Z][A-Z0-9_]{0,15}',prefix):raise ValueError('invalid prefix')
+stems=json.loads(args.names.read_text('utf8')) if args.names else {}
+if not all(isinstance(s,str) and re.fullmatch('[A-Za-z0-9_]{1,63}',s) for s in stems.values()):
+ raise ValueError('invalid model name')
+
 if wid and not re.fullmatch('h4_[0-9a-f]{16}',wid):raise ValueError('invalid project ID')
 if not __debug__:raise SystemExit('Run without -O')
 G,U,ab=args.game,args.utt,args.metadata
@@ -64,7 +72,7 @@ def render(name,groups):
  stages,details,research_gfx=compile_stages(groups,orig,source,roster,gfx,(U,G))
  if stages:save(d/'hio4'/('stages_p0.tsv' if wid else 'stages.tsv'),'\n'.join(stages))
  if research_gfx:save(d/'interface/zzzz_h4mm_research.gfx',research_gfx)
- save(out/'阶段资源.json',json.dumps(details,ensure_ascii=False,indent=2))
+ save(out/'stage_resources.json',json.dumps(details,ensure_ascii=False,indent=2))
  result.update(stages=len(stages),production_icons=sum(v['生产图标']!='宿主' for v in details.values()))
  registry=[]
  desc=f'name="HIO4 | UTT USA B 0.9.24"\nversion="0.9.24"\ntags = {{ "Graphics" }}\nsupported_version="1.20.*"\ndependencies = {{ "Ultimate Tech Tree: New Horizons 3.0" }}'
@@ -125,6 +133,8 @@ from utt_stages import inherited_source
 def source(k):return inherited_source(k,orig,roster)
 dds={p.name.lower():p.relative_to(U).as_posix() for p in (U/'gfx/interface').rglob('*.dds')}
 extra={'M109':'usa_m109_howitzer_icon.dds','F-117':'usa_f117_nighthawk.dds','F-100':'usa_f100d.dds'}
+from semantic_assets import Names,clean
+names=Names()
 groups={}; report=[]; copies={}
 for k in sorted(roster):
  z=source(k)
@@ -132,7 +142,8 @@ for k in sorted(roster):
  g=orig[z]; rows=groups[k]=[];used=set()
  for c in sorted(g['模型'],key=lambda x:-float(x['权重'])):
   key='H4MM_USA_'+k+'_'+c['ID']
-  if wid:key='H4X_'+hashlib.sha256((wid+key).encode()).hexdigest()[:20]+'_'+k
+  stem=stems.get(c['ID']) or clean(c['实体'].removesuffix('_entity')) or 'Model'
+  if wid:key=names.take(stem,head='H4X_'+wid[3:]+'_',tail='_'+k,budget=169)
   label=c['名称']
   zh,en=('$'+label['键']+'$',)*2 if '键' in label else (label['简中'],label['英文'])
   model=c['实体'];assert model in ents,model
@@ -141,10 +152,17 @@ for k in sorted(roster):
    override=next((v for n,v in extra.items() if zh.startswith(n)),None)
    icon=dds[override] if override else gfx['gfx_usa_'+z.lower()+'_medium']
    reason='UTT 装备默认' if not override else 'UTT 同型补图'
-  f=next((base/icon for base in [U,G] if (base/icon).is_file()),None)
+  if args.input and re.fullmatch(r'gfx/interface/equipmentdesigner/mmp_auto/[0-9a-f]{24}\.dds',icon):
+   f=args.input.parent/'compiled'/icon
+   if wid:icon='gfx/interface/equipmentdesigner/'+prefix+'/'+stem+'.dds'
+   if icon in copies and copies[icon]!=f:raise ValueError('图标标准名重复 '+icon)
+   copies[icon]=f
+  else:
+   f=next((base/icon for base in [U,G] if (base/icon).is_file()),None)
   assert f and f.read_bytes()[:4]==b'DDS ',(zh,icon)
   if icon.lower() in used:
-   icon='gfx/interface/equipmentdesigner/'+(wid or 'h4mm')+'/'+c['ID']+'.dds'
+   icon=('gfx/interface/equipmentdesigner/'+prefix+'/'+names.take(stem,tail='_icon',budget=59)+'.dds'
+         if wid else 'gfx/interface/equipmentdesigner/h4mm/'+c['ID']+'.dds')
    assert icon not in copies or copies[icon]==f
    copies[icon]=f;reason+='（同图独立卡）'
   used.add(icon.lower())
@@ -169,8 +187,8 @@ for path,f in copies.items():
  dst=out/name/path;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(f,dst)
 if wid:
  for f in (out/name).rglob('zzzz_h4mm*'):
-  if f.is_file():f.rename(f.with_name(f.name.replace('zzzz_h4mm','zzzz_'+wid)))
-with (out/'美国真实型号核对.csv').open('w',encoding='utf-8-sig',newline='') as fp:
+  if f.is_file():f.rename(f.with_name(f.name.replace('zzzz_h4mm','zzzz_'+prefix)))
+with (out/'usa_model_audit.csv').open('w',encoding='utf-8-sig',newline='') as fp:
  cw=csv.writer(fp);cw.writerow('装备 年代 解锁 来源 部署 简中 英文 权重 实体 图标 图标来源 源文件'.split());cw.writerows(report)
 result.update(total_groups=len(groups),total_cards=len(report),icon_aliases=len(copies))
 save(out/'manifest.json',json.dumps(result,ensure_ascii=False,indent=2))

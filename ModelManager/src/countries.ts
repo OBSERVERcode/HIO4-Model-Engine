@@ -1,3 +1,4 @@
+import {eraFlag,eraCountry} from './flagYears';
 import countryNames from './countryNames.json';
 import gameFlags from './gameFlags.json';
 import unFlag from '../node_modules/flag-icons/flags/4x3/un.svg';
@@ -15,16 +16,24 @@ function fallbackCountryInfo(tag:string){
  return {image:flag(code||'xx'),flag:code?[...code].map(c=>String.fromCodePoint(127397+c.charCodeAt(0))).join(''):'🏳️',zh:code?zh.of(code)||tag:tag,en:tag==='USA'?'United States of America':code?en.of(code)||tag:tag};
 }
 
+export {unknownFlag};
 export const displayCountryTags=Object.keys(gameFlags);
-export function countryInfo(tag:string,project?:Record<string,any>){
+function stripes(colors:string[]){
+ const bands=colors.map((c,i)=>`<rect y="${i}" width="4" height="1" fill="#${c}"/>`).join('');
+ return 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 4 ${colors.length}" preserveAspectRatio="none">${bands}</svg>`);
+}
+const historical={imperial:stripes(['000000','ffffff','d00']),fiveColours:stripes(['d52229','f9ce24','194993','ffffff','000000'])};
+export function countryInfo(tag:string,project?:Record<string,any>,flagYear?:number){
  const fallback=fallbackCountryInfo(tag);
  if(tag==='GEN'||tag==='all')return {...fallback,short_zh:fallback.zh,short_en:fallback.en};
  const stored=(gameFlags as Record<string,{url:string;zh?:string;en?:string}>)[tag];
  const names=(countryNames as Record<string,{zh:string;en:string;short_zh:string;short_en:string}>)[tag];
  const custom:Record<string,string>|undefined=names?undefined:project?.custom_countries?.find((c:any)=>c.tag===tag);
- const result={...fallback,...names,...custom,image:custom?.image||stored?.url||fallback.image,
+ const era=eraFlag(tag,flagYear);
+ const dated=era==='imperial'||era==='fiveColours'?historical[era]:era?flag(era):undefined;
+ const result={...fallback,...names,...custom,image:custom?.image||(dated!==unknownFlag&&dated)||stored?.url||fallback.image,
    zh:custom?.zh||names?.zh||stored?.zh||fallback.zh,en:custom?.en||names?.en||stored?.en||fallback.en};
- return {...result,short_zh:result.short_zh||result.zh,short_en:result.short_en||result.en};
+ return {...result,short_zh:result.short_zh||result.zh,short_en:result.short_en||result.en,...(!custom&&eraCountry(tag,flagYear))};
 }
 
 export function countryLabel(tag:string,language:'zh'|'en'='zh',project?:Record<string,any>){const c=countryInfo(tag,project);return `${tag==='all'?'':tag+' '}${language==='en'?c.en:c.zh}`;}

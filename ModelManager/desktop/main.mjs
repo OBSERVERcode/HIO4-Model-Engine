@@ -1,5 +1,7 @@
+import {registerFlagYears} from './flagYears.mjs';
 import {registerFileActions} from './projectFiles.mjs';
-import { app, BrowserWindow, dialog, ipcMain, nativeImage, shell } from 'electron';
+import {registerHighModel} from './highModel.mjs';
+import { app, BrowserWindow, clipboard, dialog, ipcMain, nativeImage, shell } from 'electron';
 import { dirname, join, resolve } from 'node:path';
 import { existsSync, statSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
@@ -47,7 +49,9 @@ else {
       window.setAppDetails({appId:devId,appIconPath:join(import.meta.dirname,'../public/model-manager-pro.ico'),appIconIndex:0});
     }
     window.removeMenu();
-    registerFileActions({ipcMain,dialog,shell,app},window,()=>uiLanguage==='en');
+    registerFileActions({ipcMain,dialog,shell,app,clipboard,nativeImage},window,()=>uiLanguage==='en');
+    registerFlagYears(ipcMain,window,app.getPath('userData'));
+    registerHighModel({ipcMain,dialog},window,()=>uiLanguage==='en');
     ipcMain.handle('load-ui-language', event => event.sender === window.webContents ? uiLanguage : null);
     ipcMain.handle('save-ui-language', async (event, language) => {
       if (event.sender !== window.webContents || !['zh', 'en'].includes(language)) {
@@ -96,7 +100,7 @@ else {
     if(smoke){
       for(let i=0;i<100;i++){
         const loaded=await window.webContents.executeJavaScript(
-          "!!window.projectFiles && !!document.querySelector('[role=tab]') && !!document.querySelector('[data-mod-picker]')");
+          "!!window.projectFiles && !!document.querySelector('[role=tab]') && !!document.querySelector('[data-project-settings]')");
         if(loaded){app.exit(0);return;}
         await new Promise(resolve=>setTimeout(resolve,200));
       }

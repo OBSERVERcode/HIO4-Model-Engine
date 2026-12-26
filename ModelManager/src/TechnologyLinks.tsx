@@ -1,3 +1,5 @@
+import {useAdvanced} from './DisplayMode';
+import LoadingRing from './LoadingRing';
 import SpecialProjectMark from './SpecialProjectMark';
 import {useEffect,useId,useState} from 'react';
 import {ChevronRight16Regular} from '@fluentui/react-icons';
@@ -93,6 +95,7 @@ export function TechnologyLinks({state,row,defaults={}}:{state:State;row:Row;def
 
 export default function ModelTechnology({state,row,onChange}:{state:State;row:Row;onChange:(value:Row)=>void}){
  const bridge=useProjectBridge();
+ const advanced=useAdvanced();
  const key=hostId(state.project),choices=row.tech_choices||{},picks=choices[key]||{};
  const family=state.families.find(f=>f.family_uid===row.family_uid);
  const roles=[row.reality_role??family?.reality_role,...(row.additional_roles||[])].filter(Boolean);
@@ -102,7 +105,7 @@ export default function ModelTechnology({state,row,onChange}:{state:State;row:Ro
  const routes=modelRoutes(state,row,roles[0],available)??available.filter(r=>roles.length?r.reality_roles.some((id:string)=>roles.includes(id))||
   (links?.role===roles[0]&&links?.extra?.includes(r.archetype)):ids.includes(r.route_uid));
  const year=row.first_service_year??family?.first_service_year;
- const [result,setResult]=useState<Row[]>([]),[error,setError]=useState('');
+ const [result,setResult]=useState<Row[]>(),[error,setError]=useState('');
  const payload=JSON.stringify({revision:state.project.revision,model:{
   family_uid:row.family_uid,is_base:row.is_base,model_uid:row.model_uid,first_service_year:year,recipient_tag:row._game_tag||row.recipient_tag,
   route_uids:routes.map(r=>r.route_uid),tech_choices:choices,reality_role:roles[0],
@@ -110,7 +113,7 @@ export default function ModelTechnology({state,row,onChange}:{state:State;row:Ro
   original_registrations:row.original_registrations,registration_record:{定位:row.registration_record?.定位,具体装备:row.registration_record?.具体装备,UTT原装备:row.registration_record?.UTT原装备,UTT原科技:row.registration_record?.UTT原科技}}});
  useEffect(()=>{
   let stale=false;
-  setResult([]);setError('');
+  setResult(undefined);setError('');
   const timer=setTimeout(()=>bridge<Row[]>('model_tech_choices',JSON.parse(payload))
    .then(data=>{if(!stale)setResult(data)}).catch(e=>{if(!stale)setError(String(e))}),180);
   return ()=>{stale=true;clearTimeout(timer)};
@@ -118,11 +121,10 @@ export default function ModelTechnology({state,row,onChange}:{state:State;row:Ro
  if(!routes.length)return null;
  return <section className="mapped-position-list model-technology">
   <strong>{t('科技年份')}</strong>
-  {row.registration_record?.UTT原装备&&key==='utt'&&<Text size={200}>UTT · {row.registration_record.UTT原年} · {row.registration_record.UTT原装备} · {row.registration_record.UTT原科技}</Text>}
-  <Text size={200}>{t('家族成员默认跟随基础型号。可为单个成员指定其他科技年份，并分别设为对应底盘的默认模型。')}</Text>
+  {advanced&&row.registration_record?.UTT原装备&&key==='utt'&&<Text size={200}>UTT · {row.registration_record.UTT原年} · {row.registration_record.UTT原装备} · {row.registration_record.UTT原科技}</Text>}
   {routes.map(r=>{
    const name=r.archetype,item=chain(state,r),tiers:Row[]=item.tiers||[];
-   const pick=result.find(p=>p.archetype===name);
+   const pick=result?.find(p=>p.archetype===name);
    const pin=picks[name]||'';
    const label=gamePositionName(r);
    if(!tiers.length)return <div key={name}>{label}<SpecialProjectMark records={item.special}/> · {item.special?.length?item.special.map((p:Row)=>t('特殊项目')+' · '+p.project+' → '+p.equipment).join(' / '):item.pool?t('通用池'):t('没有可核实的年份科技')}</div>;
@@ -134,11 +136,11 @@ export default function ModelTechnology({state,row,onChange}:{state:State;row:Ro
     }}>
       <option value="">{t('自动匹配')}</option>
       {pin&&!tiers.some(x=>token(x)===pin)&&<option value={pin}>{t('档位失效')}</option>}
-      {tiers.map(x=><option key={token(x)} value={token(x)}>{x.year} · {x.equipment} · {x.technology}</option>)}
+      {tiers.map(x=><option key={token(x)} value={token(x)}>{advanced||tiers.some(y=>x!==y&&x.year===y.year)?[x.year,x.equipment,x.technology].join(' · '):x.year}</option>)}
     </select>
-    <Text size={200} data-tier-preview={name}>{pick?.registrations?.length?pick.registrations.map((s:Row)=>[s.year,s.equipment,s.technology].join(' · ')).join(' / '):pick?.equipment?
-     [pick.mode==='manual'?t('手动指定'):pick.mode==='family'?t('跟随基本款'):pick.mode==='host'?t('UTT 原档'):pick.mode==='service'?t('按服役年'):pick.mode==='fill'?t('补空档'):t('自动匹配'),pick.year,pick.equipment,pick.technology].join(' · ')
-     :pick?.mode==='early'?t('早于首个科技档，请核对'):pick?.mode==='invalid'?t('档位失效'):pick?.mode==='ambiguous'?t('同年多条链路，请手动选择'):'…'}</Text>
+    <Text size={200} data-tier-preview={name}>{pick?.registrations?.length?pick.registrations.map((s:Row)=>advanced?[s.year,s.equipment,s.technology].join(' · '):s.year).join(' / '):pick?.equipment?
+     [pick.mode==='manual'?t('手动指定'):pick.mode==='family'?t('跟随基本款'):pick.mode==='host'?t('UTT 原档'):pick.mode==='service'?t('按服役年'):pick.mode==='fill'?t('补空档'):t('自动匹配'),pick.year,...(advanced?[pick.equipment,pick.technology]:[])].join(' · ')
+     :pick?.mode==='early'?t('早于首个科技档，请核对'):pick?.mode==='invalid'?t('档位失效'):pick?.mode==='ambiguous'?t('同年多条链路，请手动选择'):!result&&!error?<LoadingRing/>:'—'}</Text>
    </Field>
   })}
   {error&&<Text role="alert">{error}</Text>}

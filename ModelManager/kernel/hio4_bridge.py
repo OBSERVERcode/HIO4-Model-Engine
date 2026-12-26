@@ -4,6 +4,7 @@ One request per process; stdout is reserved for the response. No shell commands.
 """
 from __future__ import annotations
 import project_layers
+import preview_index
 import contextlib
 import os
 import copy
@@ -31,6 +32,8 @@ from hio4_physical import import_physical
 from hio4_routes import resolve_route
 
 def snapshot(db):
+    indexed = os.environ.get('HIO4_PREVIEW_INDEX') == '1'
+    version = preview_index.stamp(db) if indexed else None
     state = load(db)
     root = state['project'].get('game_root', '')
     names = country_names(Path(root), 'simp_chinese', 'base') if root and Path(root).is_dir() else {}
@@ -41,16 +44,43 @@ def snapshot(db):
         asset_prefix=namespace(state['project'])
     except (ValueError,KeyError):
         asset_prefix=None  # Old projects must still open to edit their prefixes.
-    return {'asset_prefix':asset_prefix,'history':history_heads(db),'chassis_preview':defaults,'visual_preview':{}, 'state': state, 'numbers': calculate_numbers(state), 'errors': validate(state),
+    return {**({'_preview':preview_index.project_index(db,state,version)} if indexed else {}),
+            'asset_prefix':asset_prefix,'history':history_heads(db),'chassis_preview':defaults,'visual_preview':{}, 'state': state, 'numbers': calculate_numbers(state), 'errors': validate(state),
             'country_names': names, 'model_labels': model_labels(state, calculate_numbers(state)),
             'country_flags': country_flags(Path(root), {c.get('game_tag') for c in state['countries'] if c.get('game_tag')}) if root and Path(root).is_dir() else {},
             'builds': [dict(zip(('build_uid','revision','created_at'), r)) for r in db.execute(
                 'SELECT build_uid,revision,created_at FROM builds ORDER BY rowid DESC LIMIT 100')]}
 
 def dispatch(q):
+    # These two actions are private to server/index.mjs. Their paths are
+    # already expanded by the authoritative load, never supplied by the UI.
+    if q['action']=='indexed_model':
+        from hio4_mesh_preview import preview_recipe
+        from hio4_portable import require_utt_assets
+        require_utt_assets(q['context'])
+        return preview_recipe(q['recipe'],q.get('override'),material_details=q.get('material_details') is True)
+    if q['action']=='indexed_icon':
+        return preview_index.preparation_icon(q['recipe'],q['card'],q.get('package'))
     from hio4_portable import transform
     q = transform(q)
     action = q['action']
+    if action=='document_source':
+        from project_library import resolve_source
+        data=Path(os.environ['HIO4_MANAGER_DATA'])
+        base,path=resolve_source(data,set(q['excluded']),q['key'])
+        return str(path) if base==data and path.is_relative_to(data/'project_files') else None
+    if action=='document_stage':
+        from project_library import stage_document
+        return stage_document(Path(q['source']),Path(q['db']))
+    if action in ('knowledge_library','knowledge_export'):
+        from reality_knowledge import knowledge_library
+        library=knowledge_library(os.environ.get('HIO4_MANAGER_DATA'))
+        if action=='knowledge_export':
+            import base64
+            from hio4_exchange import knowledge_workbook
+            book=knowledge_workbook(library['designations'])
+            return dict(library=library,xlsx=base64.b64encode(book).decode('ascii'))
+        return library
     if action in ('project_library','from_project','open_library'):
         from project_library import listing,create,open_snapshot
         data=Path(os.environ['HIO4_MANAGER_DATA'])
@@ -125,7 +155,23 @@ def dispatch(q):
             data=Path(os.environ.get('HIO4_MANAGER_DATA') or ROOT.parent/'data')
             uid,revision=db.execute("SELECT json_extract(payload,'$.project.project_uid'),json_extract(payload,'$.project.revision') FROM state WHERE id=1").fetchone()
             if revision!=q.get('revision'):raise ValueError('项目修订已变化，请刷新后重新操作')
-            return manage(dict(project_uid=uid),output_folder(path,data/'exports'),data,q)
+            import sqlite3
+            import export_history
+            project=dict(project_uid=uid)
+            base=output_folder(path,data/'exports')
+            warnings=[]
+            if q.get('operation') in ('restore','lock','unlock'):
+                status=manage(project,base,data,{})
+                warnings=export_history.update(load(db),data,status,q)
+                status=manage(project,base,data,{})
+            else:
+                status=manage(project,base,data,q)
+            if status['path']:
+                try:status['history']=export_history.summary(data,status)
+                except (OSError,ValueError,sqlite3.Error) as e:
+                    warnings.append('读取导出历史失败 '+str(e))
+            status['warnings']=warnings
+            return status
         if action == 'batch_empty':
             # Only unvisited, unsaved import tabs are queried. A scan or save writes a row.
             return not (db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='preparation'").fetchone()
@@ -176,31 +222,40 @@ def dispatch(q):
         if action == 'check_saved':
             if db.execute('PRAGMA quick_check').fetchone()!=('ok',):
                 raise ValueError('SQLite 校验失败')
-            revision=load(db)['project']['revision']
+            project=load(db)['project']
+            revision=project['revision']
             if q.get('revision',revision)!=revision:raise ValueError('项目修订已变化，请刷新后重试')
-            return dict(revision=revision)
+            return dict(revision=revision,name=project['name'])
+        if action=='batch_stage':
+            from batch_import import import_models
+            return import_models(db,q)
+        if action=='batch_complete':
+            from batch_import import complete
+            return complete(db,q)
+        if action=='batch_import':
+            from batch_import import import_models
+            report=import_models(db,q)
+            return dict(snapshot=snapshot(db),report=report)
         if action=='transfer_preparation':
             from project_transfer import transfer
             return transfer(db,q)
+        if action=='preview_index':
+            version=preview_index.stamp(db)
+            return preview_index.project_index(db,load(db),version)
+        if action=='preview_draft':
+            from hio4_preparation import read
+            version=preview_index.stamp(db)
+            return preview_index.draft_index(read(db,load(db)),version)
         if action=='preparation_icon':
             from hio4_preparation import read
-            import base64
             draft=read(db,load(db))
             model=next(m for m in draft['state']['models'] if m['model_uid']==q['uid'])
             inv=model['source_inventory']
             card=draft['catalog']['icon_choices'][q['choice']] if q.get('choice') else inv.get('plugin_card') or inv['relation']
             recipe=model['source_recipe']
-            base=Path([*recipe['dependency_roots'],recipe['source_path']][card['icon_layer']]).resolve()
             rel=card['icon_path']
             package=(draft['catalog'].get('icon_choices') or {}).get(rel,{}).get('package')
-            if package:
-                located=(base/package).resolve()
-                if not located.is_relative_to(base):raise ValueError('图标预览目录无效')
-                base=located
-            if base.name.lower()=='gfx' and rel.lower().startswith('gfx/'):rel=rel[4:]
-            p=(base/rel).resolve()
-            if not p.is_relative_to(base) or p.suffix.lower()!='.dds' or p.stat().st_size>16777216:raise ValueError('图标预览路径无效')
-            return base64.b64encode(p.read_bytes()).decode('ascii')
+            return preview_index.preparation_icon(recipe,card,package)
         if action in ('from_preparation','new_batch'):
             from project_from_preparation import create
             return create(db, q)
@@ -215,6 +270,10 @@ def dispatch(q):
             return preview_model(db,q)
         if action.startswith('preparation_'):
             from hio4_preparation import dispatch_preparation
+            if action=='preparation_load' and os.environ.get('HIO4_PREVIEW_INDEX')=='1':
+                version=preview_index.stamp(db)
+                draft=dispatch_preparation(db,q)
+                return {**draft,'_draftPreview':preview_index.draft_index(draft,version)}
             if action=='preparation_scan':
                 from unified_scan import mount_sources
                 q=mount_sources(db,q)
@@ -231,6 +290,10 @@ def dispatch(q):
         s = load(db)
         if action not in ('export', 'scan', 'route_inspect', 'route_discover', 'host_preview', 'host_review') and q.get('revision') != s['project']['revision']:
             raise ValueError('项目修订已变化，请刷新后重新操作')
+        if action=='finish_icon_import':
+            from rendered_icons import finish_import
+            finish_import(db,s,q)
+            return snapshot(db)
         if action=='export_effects':
             from export_effects import preview
             return preview(s,q)
@@ -313,7 +376,7 @@ def dispatch(q):
             before, after = calculate_numbers(s), calculate_numbers(draft)
             return {'state': draft, 'changes': [{'uuid': k, 'before': before.get(k), 'after': after.get(k)}
                      for k in sorted(set(before) | set(after)) if before.get(k) != after.get(k)]}
-        if action == 'preview' and any('_sourceChange' in m for m in q['state']['models']):
+        if action == 'preview':
             # Use the same ordering and deduplication rules as the actual edit.
             draft=save(db,q['state'],'web_model',q['revision'],preview=True)
             before,after=calculate_numbers(s),calculate_numbers(draft)
@@ -322,24 +385,6 @@ def dispatch(q):
             return {'originOverflow':any(m['model_uid'] in moving and m['family_uid'] in overflow for m in draft['models']),
                     'changes':[{'uuid':k,'before':before.get(k),'after':after.get(k)}
                                for k in sorted(set(before)|set(after)) if before.get(k)!=after.get(k)]}
-        if action == 'preview':
-            from hio4_family_sync import normalize_family_bases, sync_base_families
-            from hio4_variant_names import sync_variant_names
-            normalize_family_bases(q['state'],s)
-            from hio4_visual_identity import reconcile_visuals
-            reconcile_visuals(q['state'],s)
-            from hio4_catalog_rules import merge_families
-            from hio4_designation import normalize_labels
-            normalize_labels(q['state'])
-            sync_base_families(q['state'])
-            merge_families(q['state'])
-            sync_variant_names(q['state'])
-            errors = validate(q['state'])
-            if errors:
-                raise ValueError('\n'.join(errors))
-            before, after = calculate_numbers(s), calculate_numbers(q['state'])
-            return {'changes': [{'uuid': k, 'before': before.get(k), 'after': after.get(k)}
-                                for k in sorted(set(before) | set(after)) if before.get(k) != after.get(k)]}
         if action == 'scene_inspect':
             if q.get('catalogue') or q.get('catalogue_files'):
                 from import_views import catalogue
@@ -357,8 +402,18 @@ def dispatch(q):
             from physical_scene import export_scene
             return export_scene(s,q['model_uid'])
         if action == 'physical_import':
-            report = import_physical(s, q['paths'], Path(os.environ.get('HIO4_MANAGER_DATA') or ROOT.parent/'data')/'library', q.get('name',''), q.get('usage','base'), q.get('config'))
-            save(db, s, 'physical_import', q['revision'])
+            staged=[]
+            try:
+                if (q.get('config') or {}).get('mode')=='entity':
+                    from hio4_physical import link_entity
+                    report=link_entity(s,db,q['config'],staged)
+                else:
+                    report = import_physical(s, q['paths'], Path(os.environ.get('HIO4_MANAGER_DATA') or ROOT.parent/'data')/'library', q.get('name',''), q.get('usage','base'), q.get('config'))
+                save(db,s,'physical_import',q['revision'])
+            except Exception:
+                import shutil
+                for path in staged:shutil.rmtree(path,ignore_errors=True)
+                raise
             return {'snapshot': snapshot(db), 'report': report}
         if action == 'save':
             if q['state']['project']['project_uid'] != s['project']['project_uid']:
@@ -398,8 +453,21 @@ def dispatch(q):
                 raise ValueError('请在项目设置中指定游戏根目录')
             return {'rows': scan_equipment([root] + [Path(x['root_path']) for x in s['sources']
                    if x.get('kind') in ('mod', 'workshop') and x.get('root_path')])}
+        elif action == 'icon_plan':
+            from cross_export import export_cross
+            options=q.get('mod')
+            plan='artwork' if q.get('include_blueprints') is True else True
+            from rendered_icons import use_icons
+            with use_icons(None,q.get('icon_policy'),s['models']):
+                if not options or options.get('scope')=='stage':
+                    from plugin_export import export
+                    return export(s,'USA' if options else q['country'],None,icon_plan=plan)
+                if options['scope'] not in ('project','shared'):return dict(icons=[],blueprints=[]) if plan=='artwork' else []
+                return export_cross(s,None,all_active=options['scope']=='project',preview_only=True,
+                                    standalone=options['standalone'],options=options,icon_plan=plan)
         elif action == 'plugin_export':
             from plugin_export import export
+            from designer_blueprints import use_blueprints
             country=q.get('country','USA')
             data=Path(os.environ.get('HIO4_MANAGER_DATA') or ROOT.parent/'data')
             from prepare_tests import output_folder
@@ -407,7 +475,10 @@ def dispatch(q):
             folder=output_folder(path,data/'exports')
             if 'mod' in q:
                 from mod_export import export_mod
-                result=export_mod(s,folder,q['mod'],q.get('preview_only') is True)
+                from rendered_icons import use_icons
+                preview=q.get('preview_only') is True
+                with use_icons({} if preview else q.get('generated_icons',{}),q.get('icon_policy'),s['models']), use_blueprints(None if preview else q.get('generated_blueprints',{})):
+                    result=export_mod(s,folder,q['mod'],preview,history_data=data)
                 try:remember(data,s['project'],result)
                 except OSError as error:
                     result.setdefault('warnings',[]).append('无法记录最近导出目录 '+str(error))
@@ -416,10 +487,12 @@ def dispatch(q):
                 from cross_export import export_cross
                 return export_cross(s,folder,standalone=q.get('standalone') is True,all_active=q.get("all_active") is True,
                                     preview_only=q.get('preview_only') is True)
-            if q.get('utt') is True:
-                from plugin_export import export_utt
-                return export_utt(s,country,folder,workshop=q.get('workshop') is True)
-            return export(s,country,folder)
+            from rendered_icons import use_icons
+            with use_icons(q.get('generated_icons',{}),q.get('icon_policy'),s['models']), use_blueprints(q.get('generated_blueprints',{})):
+                if q.get('utt') is True:
+                    from plugin_export import export_utt
+                    return export_utt(s,country,folder,workshop=q.get('workshop') is True)
+                return export(s,country,folder)
         else:
             raise ValueError('未知操作：' + action)
         return snapshot(db)

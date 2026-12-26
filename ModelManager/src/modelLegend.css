@@ -1,0 +1,26 @@
+.mark-tentative,.mark-conflict{margin-inline-start:6px;font-weight:700}
+.mark-tentative{color:#d79727}
+.mark-conflict{color:#d54848}
+.code-title:has(>.pending-icon-dot,>.position-host-badge) :is(.mark-tentative,.mark-conflict){margin:0}
+.model-name-heading{display:flex;align-items:center;gap:8px;min-width:0}
+.model-name-heading button{
+ font:inherit;color:var(--colorBrandForeground1);border-radius:4px;cursor:pointer;
+ background:transparent;border:1px solid var(--colorNeutralStroke2);padding:0 6px;line-height:18px
+}
+.model-name-heading button:hover,.model-name-heading:has(:popover-open) .legend-trigger{background:var(--colorBrandBackground2)}
+.model-legend[popover]{
+ position:fixed;inset:auto;position-area:bottom span-right;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;
+ margin:6px 0;width:min(398px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;
+ overflow:auto;overscroll-behavior:contain;padding:12px 16px;border-radius:10px;
+ border:1px solid var(--colorNeutralStroke1);box-shadow:var(--shadow28);background:var(--colorNeutralBackground1);
+ color:var(--colorNeutralForeground1);font-size:13px;line-height:1.5;font-weight:400;white-space:normal;text-align:left
+}
+.model-legend header{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:6px}
+.model-legend header button{font-size:18px;color:inherit;width:24px;height:24px;border:0}
+.model-legend .legend-line{display:grid;grid-template-columns:18px 6em 1fr;align-items:baseline;gap:8px;padding:5px 0}
+.model-legend .legend-line>span:first-child{display:grid;place-items:center;align-self:start;height:1.5em}
+.model-legend .legend-line>span:first-child>*{margin:0}
+.model-legend .legend-line b{font-weight:600}
+.model-legend .legend-line>span:last-child,.model-legend footer{color:var(--colorNeutralForeground2)}
+.model-legend footer{border-top:1px solid var(--colorNeutralStroke2);margin-top:8px;padding-top:10px;font-size:12px;line-height:1.7}
+:lang(en) .model-legend .legend-line{grid-template-columns:18px 8em 1fr}

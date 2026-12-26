@@ -21,3 +21,11 @@ export function classificationLabel(m:Row){
  if(m.classification_record?.suggested)return '自动推断';
  return '原始链路分类';
 }
+
+export const reviewFilters=[
+ {key:'review',label:'全部分类待复核',matches:needsReview},
+ {key:'tentative',label:'暂定分类',matches:tentative},
+ {key:'conflict',label:'分类冲突',matches:conflict},
+ {key:'knowledge',label:'知识库命中',matches:(m:Row)=>!!m.classification_record?.knowledge},
+ {key:'unsigned',label:'未署名',matches:(m:Row)=>!m.author?.trim()}
+];

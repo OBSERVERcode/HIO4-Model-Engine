@@ -3,6 +3,28 @@
   "baseline": 120,
   "records": [
     {
+      "id": "00088fcc55d86ee15f72ec76a65a43acc3fc9316d574c5bc695570229a4e6549",
+      "material": "a94ade5310ae2a37f891c3ceaeb4fa6318ee50f3ff3d7a10a59dfd652c93fdf0",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "卡-50“黑鲨”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "b5173672bf7f6feb8d8287b995e3048514f9de5708f826cf4aeeadc8dee2d918",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ka50.mesh",
+          "asset": "gfx/entities/latiao_ka50.asset",
+          "line": 6,
+          "designation": "Ka-50 Black Shark",
+          "name_zh": "卡-50 黑鲨",
+          "reason": "卡莫夫单座攻击直升机。",
+          "tentative": false,
+          "reference": "https://rostec.ru/media/news/vertolety-kamova-ot-kuritsy-ka-15-do-groznogo-alligatora/"
+        }
+      ]
+    },
+    {
       "id": "002c567fad2a78bab84542d2897532bf4826f255736a48d7cb79b8794c8ccc8f",
       "material": "8ea1bccbf154288639e692b1148c6e01e9a4a0962f5ac09be2e906e46ef578cd",
       "role": "strategic_bomber",
@@ -330,6 +352,29 @@
       ]
     },
     {
+      "id": "06f2f645e13fe6394d2e1511cb2a27f6b7b157c9c867294253252d8907e807c7",
+      "material": "b218f4aa764628e2f0d2d281ad020788d93b034d29a656ebbd8c3d24d5bb34ea",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "梅卡瓦Mk.II",
+          "country": "ISR",
+          "source_country": "GEN",
+          "context": "42335480b244f1f229ce0f19eecde1bf3a571bed9ed658d26e681dd2813c314f",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mekava2.mesh",
+          "asset": "gfx/entities/latiao_cn_mekava2.asset",
+          "line": 1,
+          "designation": "Merkava Mk II",
+          "name_zh": "梅卡瓦 Mk.II",
+          "reason": "以色列第二代梅卡瓦主战坦克。",
+          "tentative": false,
+          "reference": "https://weaponsystems.net/system/400-Merkava",
+          "series_name": "Merkava"
+        }
+      ]
+    },
+    {
       "id": "0814a97d668aaf5811f1d12ed8ec07f0cad8ce42b1fbdc2577f2b0e8b66c9942",
       "material": "05ecf5b3019d4560c1f4debe85b85ad0f12a668fd0f1d1efaa989b79b33f3804",
       "role": "mlrs",
@@ -344,6 +389,28 @@
           "line": 1,
           "designation": "RM-70",
           "reason": "发射车型号与火箭炮原登记相符，排除海岸及弹道导弹车候选"
+        }
+      ]
+    },
+    {
+      "id": "0837a4cad41866684dc6a52887d3a5c43cfda8f70b73a085a38d5928b9350660",
+      "material": "4ee1c822d341200b0bec7638bd6cdc1362b1c60aae0044ea104513e8bb78745e",
+      "role": "airborne_ifv",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "ZBD-03 空降步战车",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "3d9a50afa1113d6154e304e7dac56de9089ceefa716711c6fd3605e43504dce6",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_zbd03.mesh",
+          "asset": "gfx/entities/latiao_cn_zbd03.asset",
+          "line": 1,
+          "designation": "ZBD-03",
+          "name_zh": "ZBD-03 空降步战车",
+          "reason": "中国空降部队专用步兵战车。",
+          "tentative": false,
+          "reference": "https://photo.81.cn/pla/2017-07/13/content_7674627.htm"
         }
       ]
     },
@@ -537,6 +604,29 @@
       ]
     },
     {
+      "id": "0ae89edf2712542e60c5d0e74e7e4b7417fa95d0d7f8246a77de9e42a6dd73ea",
+      "material": "7e67c3c50643855407727146f83f7d48d54f1dad42cb3b195d293b73658ad725",
+      "role": "asw_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "卡-27K“蜗牛”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "c5d4f4ff130753202b2df87dd3bfa7725c47c322bf9e68280d1dcf83975288fc",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ka27k.mesh",
+          "asset": "gfx/entities/latiao_ka27k.asset",
+          "line": 6,
+          "designation": "Ka-27K",
+          "name_zh": "卡-27K“蜗牛”",
+          "reason": "名单列俄罗斯卡-27K“蜗牛”。K 型有反潜原型资料。保留名单昵称，按反潜直升机登记，不替换成 PL 或 PS。",
+          "tentative": false,
+          "reference": "https://nationalwarmemorial.org/Bharat/Ka-28",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "0b15ccc25c3422161af59335a3ad8ab7d8430c8d9b5f0c6c3bf48dbbe29ea256",
       "material": "b465e14bc25de800114ca14959a40185ba14eef3ac6e5619331d9fa5f393348e",
       "role": "light_td",
@@ -551,6 +641,28 @@
           "line": 983,
           "designation": "意式轻型坦克歼击车",
           "reason": "轻型歼击车网格与旅级原登记相符"
+        }
+      ]
+    },
+    {
+      "id": "0b6d01643a0d46920dea2d71954aafba5d84d4842d2faf5656ada547c02aecd0",
+      "material": "b46b2d0f731029f680aa5737d6c028b96acf2e84dbe5d77c231aded7a5bb2f83",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "公羊",
+          "country": "ITA",
+          "source_country": "GEN",
+          "context": "8f5a878c9f521a63558eab7e946e5bb155c3a33e78afa4c665c32d7b9e59bcda",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ariete.mesh",
+          "asset": "gfx/entities/latiao_cn_ariete.asset",
+          "line": 1,
+          "designation": "C1 Ariete",
+          "name_zh": "C1 公羊",
+          "reason": "ariete网格及中文名称对应意大利C1主战坦克。",
+          "tentative": false,
+          "reference": "https://www.army-guide.com/eng/product.php?printmode=1&prodID=153"
         }
       ]
     },
@@ -631,6 +743,29 @@
       ]
     },
     {
+      "id": "0e1a8992589b23b4bcad4a9dd5d25f74db95ddda02fe59a5f30960fafbd8c77a",
+      "material": "fc107653e0f13ab4ee7f1d79cfa53846a75e7578f840b9a13c2e96ba3a00c6de",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "豹1A1",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "b095f1bd6314334f4a1bdc5620ffffa8686f97cee256d15b2330ef8d93963a60",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_leopard1a1.mesh",
+          "asset": "gfx/entities/latiao_cn_leopard1a1.asset",
+          "line": 1,
+          "designation": "Leopard 1A1",
+          "name_zh": "豹 1A1",
+          "reason": "德国豹1系列主战坦克。",
+          "tentative": false,
+          "reference": "https://tankmuseum.org/tank-nuts/tank-collection/leopard-1-main-battle-tank?country=all&era=all&tpage=1",
+          "series_name": "Leopard 1"
+        }
+      ]
+    },
+    {
       "id": "0e4bbccb165c687f233b70612af94a3695dd7eabdb91a9b7b08b53de3d31c013",
       "material": "551625e36d41a809140d726d672226db2249a479f58911d97ea6a301599a050c",
       "role": "mbt",
@@ -685,6 +820,28 @@
           "line": 14796,
           "designation": "轻型坦克",
           "reason": "轻型坦克物理网格与装甲登记吻合，各国共享条目分别保留"
+        }
+      ]
+    },
+    {
+      "id": "1054afff959e3a665bd8bf83f96b4a3c61d3cb7e5db039d8a17022d5721f8a8a",
+      "material": "74db91484cfdc8437c31eef6acf35502799807885df2c4fd581c9dd33a4fdde4",
+      "role": "recon_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "直-19“黑旋风”",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "530d02f08847e8e1f1a4d99fdf62d92840c985ce8660ec940c08c5abab320a62",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_z19.mesh",
+          "asset": "gfx/entities/latiao_z19.asset",
+          "line": 6,
+          "designation": "Z-19",
+          "name_zh": "直-19 黑旋风",
+          "reason": "按轻型武装侦察用途优先归侦察类。",
+          "tentative": false,
+          "reference": "https://military.people.com.cn/n1/2017/0915/c1011-29537912-2.html"
         }
       ]
     },
@@ -754,6 +911,30 @@
           "line": 100188,
           "designation": "MiG-15",
           "reason": "共用陆基战斗机网格，舰载任务保留"
+        }
+      ]
+    },
+    {
+      "id": "112c5bedf6c185c256a71f8f26009b04caeeede5652dfae50dffa6f6aa198dd3",
+      "material": "8b1f1d9b7262f2b63a54151dc861b547f46c9d4b5f42653955aadf6daf1c722e",
+      "role": "wheeled_ifv",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "ZBL-08",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "aea06d4488ac7a2bbcf9eb97848a646014f07bdf3d41e135ec6f863c70b623cd",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_zbl08.mesh",
+          "asset": "gfx/entities/latiao_cn_zbl08.asset",
+          "line": 1,
+          "designation": "ZBL-08",
+          "name_zh": "ZBL-08 轮式步兵战车",
+          "reason": "按项目载具名单与型号库登记为轮式步兵战车。",
+          "tentative": false,
+          "reference": "https://en.wikipedia.org/wiki/Type_08",
+          "series_name": "ZBL-08",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -931,6 +1112,29 @@
       ]
     },
     {
+      "id": "1529747ee0fb8b67b68d7a382a6e6b68a0649f2f7e8ffdf41db514c7a282a612",
+      "material": "ee7f34c25c49025af1c68edbe5819c303e987ad4fbc7a1dfc530b138cfec7b1a",
+      "role": "at_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "虎 HAC",
+          "country": "FRA",
+          "source_country": "GEN",
+          "context": "0c04dd167cb040a681cb23cf1d5affc62f42387665f3ddba9f645568e2b0ef01",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_tigerhac.mesh",
+          "asset": "gfx/entities/latiao_tigerhac.asset",
+          "line": 6,
+          "designation": "Tiger HAC",
+          "name_zh": "虎 HAC",
+          "reason": "法德合作项目中的法国反坦克方案。",
+          "tentative": false,
+          "reference": "https://www.forecastinternational.com/archive/disp_pdf.cfm?DACH_RECNO=1378#page=4",
+          "series_name": "Tiger"
+        }
+      ]
+    },
+    {
       "id": "1573f6522e4277f49a1f6a5f4d39c5862b08e74de3488186e4cb8c7a184d9fc2",
       "material": "049453e2d70d814073388fb8f8be3831238f76dc681ca9ba2e9192163832ff67",
       "role": "wheeled_apc",
@@ -1014,6 +1218,29 @@
           "line": 1132,
           "designation": "StuG III Ausf. G",
           "reason": "资产注释突击炮与StuG网格一致，保留坦克歼击登记"
+        }
+      ]
+    },
+    {
+      "id": "161f4dc27f6bfde8d4fd4bdcb9e4504e95d1fc1a82ed84cb385b06606eaccf81",
+      "material": "afb9125a86ccf37bde0c13b1be88e18c83b03b96c2cb0d3b680042513385fd6b",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "ALH“北极星”",
+          "country": "RAJ",
+          "source_country": "GEN",
+          "context": "67d986965bfee2dbf03c4fae72c1eea8d08e016fc0e5e0535304ba1356b8a7a4",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_alh.mesh",
+          "asset": "gfx/entities/latiao_alh.asset",
+          "line": 6,
+          "designation": "HAL Dhruv",
+          "name_zh": "ALH 北极星",
+          "reason": "印度HAL自主研制的多用途轻型直升机。",
+          "tentative": false,
+          "reference": "https://hal-india.co.in/product/dhruv",
+          "series_name": "Dhruv"
         }
       ]
     },
@@ -1283,6 +1510,28 @@
       ]
     },
     {
+      "id": "1963da71c5cf9d2833907cda5bbe407d3ae7c9bf70e025ef574f86ec583d66f6",
+      "material": "190f32cbbffcaea0c8a87533c682cf857153ccb717c989d9692feea2536b4829",
+      "role": "sp_howitzer",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "PLZ-05 自行榴弹炮",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "13bb306683afc9679701004a1d41ac25d808457a7562ec5d75329bc39295a9d5",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_plz05.mesh",
+          "asset": "gfx/entities/latiao_cn_plz05.asset",
+          "line": 1,
+          "designation": "PLZ-05",
+          "name_zh": "PLZ-05 自行榴弹炮",
+          "reason": "中国履带式自行榴弹炮。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/4b76fcea503d968f44080ab99098a96e"
+        }
+      ]
+    },
+    {
       "id": "19f5f417231dd88632d8ff5f87d570b68d971acebd4afa87d4bc174cc2a76a30",
       "material": "0afdf3e402cbeeee7ee41c967026bf6a8cf9e56ab6e727d729e8e1589a92a2ab",
       "role": "light_tank",
@@ -1532,6 +1781,52 @@
       ]
     },
     {
+      "id": "1d9e2132bf35f22a362254cf357e79585477a3089b1ade19e29678531e8db5e0",
+      "material": "0e422b0d84f4e990b182d21b54ffa8e3dd8bc23b7aa7115689f4b3188402be8e",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "80-I 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "925cfc818845758fdb4b2fafe17136dc6894e49f8131771431380c47e43ceacf",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq80.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq80.asset",
+          "line": 1,
+          "designation": "Type 80-I",
+          "name_zh": "80-I 主战坦克",
+          "reason": "80式第二代主战坦克家族。",
+          "tentative": false,
+          "reference": "https://en.wikipedia.org/wiki/Type_80/88_main_battle_tank",
+          "series_name": "Type 80"
+        }
+      ]
+    },
+    {
+      "id": "1da3d0ef3a20922e9c2f31913f4f1e9d33f4c4e10547a1c93b43964c2de8c429",
+      "material": "6aeefe9b3492c7d44929c565d13b1357c840cab7bb8d1b7cabdf9a4f26e94e4c",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "卡-60“雨燕”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "ec103592e4e44a67252ab236ede79b1197c5cb76a37729f72a74a6b7496b48bc",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ka60.mesh",
+          "asset": "gfx/entities/latiao_ka60.asset",
+          "line": 6,
+          "designation": "Ka-60 Kasatka",
+          "name_zh": "卡-60“雨燕”",
+          "reason": "俄罗斯卡莫夫多用途直升机，按编号识别。 中文昵称沿用项目名单。",
+          "tentative": false,
+          "reference": "https://www.redstar.gr/en/russian-aerial-means/helicopters/russian-helicopters-kamov/ka-60-kasatka-multipurpose-helicopter.html",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "1dcfdc1df35bc1e08d749a4f4485002b42ffba7ed87ee001fdd9bb7799b850bc",
       "material": "d6b96abb87b8f78623a7af64b303906862668c412afe2777cccd2383f831e649",
       "role": "amphibious_apc",
@@ -1720,6 +2015,29 @@
       ]
     },
     {
+      "id": "20cef986c549edd74be320a67cfa21cf8be11c217b43e908be13bb40fc533417",
+      "material": "81fc0175578f3caca8882e1efbe9fa9457a41d593b577c7facdb69aa3ea5e324",
+      "role": "light_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "CV90120-T",
+          "country": "SWE",
+          "source_country": "GEN",
+          "context": "c25b21df189b08f80833db8ff9dcdabcf4fce5aff088330f7d70d5b7a63be83d",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_cv90120.mesh",
+          "asset": "gfx/entities/latiao_cn_cv90120.asset",
+          "line": 1,
+          "designation": "CV90120-T",
+          "name_zh": "CV90120-T",
+          "reason": "瑞典CV90平台的轻型直射火力车型，按轻坦归档。",
+          "tentative": false,
+          "reference": "https://www.baesystems.com/en-us/product/cv90120--strong-agile-lethal",
+          "series_name": "CV90"
+        }
+      ]
+    },
+    {
       "id": "2135c5d650fb67376326b58a31fa285f157ef289e8e135025827df2a33cf0f1c",
       "material": "98939320d147d30d6d60ffe7d173f07d53d7fe85988ba11fb4d9a9e2bf192587",
       "role": "heavy_bomber",
@@ -1771,6 +2089,30 @@
           "line": 103,
           "designation": "Ikv 91",
           "reason": "选择轻型坦克类，保留支援火力原入口"
+        }
+      ]
+    },
+    {
+      "id": "22408a0d6c3bd039eef4a5c48ae76b634e7adc23e152dc15d51b682c48fe4a19",
+      "material": "cea830cd593dcfaf34c31cd87abf1d4b6e9e985876fa56a8f5a53dd519d6297f",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AH-64A“阿帕奇”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "559b63655213d2b20bfe31040af61faa1ecd06b0ebb73474e8a545f0525e1011",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ah64a.mesh",
+          "asset": "gfx/entities/latiao_ah64a.asset",
+          "line": 9,
+          "designation": "AH-64A Apache",
+          "name_zh": "AH-64A“阿帕奇”",
+          "reason": "按项目载具名单与型号库登记为攻击直升机。",
+          "tentative": false,
+          "reference": "https://en.wikipedia.org/wiki/Boeing_AH-64_Apache",
+          "series_name": "AH-64",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -2099,6 +2441,29 @@
       ]
     },
     {
+      "id": "284f5ebf8eace5d2c0463fcbccb5577110a09680fd067369e6a145b8cb9ba547",
+      "material": "485749e03192314dbb82e35717d0b91139d2f06baa244919b5b27ae574965b93",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "武直-9G",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "80fcea6d51aaf1147185debf4f17ceafac764d7c4f6822ce53a816d2041327dd",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_wz9g.mesh",
+          "asset": "gfx/entities/latiao_wz9g.asset",
+          "line": 6,
+          "designation": "Z-9G",
+          "name_zh": "武直-9G",
+          "reason": "名单为中国武直-9G。公开资料区分直-9G与专用反坦克构型，项目按一般攻击直升机归类，不推定具体出口型。",
+          "tentative": false,
+          "reference": "https://m.thepaper.cn/newsDetail_forward_10693997",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "2872ecfa9ca76a0aa828f00de870043464c1c3dcd76f34ee5037ff94a376a312",
       "material": "aec179219b9ac30611f506d15fe589969e8aa7a438f69a9e61ea66441f71a499",
       "role": "fighter",
@@ -2247,6 +2612,29 @@
       ]
     },
     {
+      "id": "2abb8c5b7a3257483eef944af9fb05c7588ebef69cc9edbbd0dc84e798f6c9ed",
+      "material": "1f9cda49f37a33f78a1a800f926c2e39691cc39d6deef977ade44a3f2c26943b",
+      "role": "sar_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "MH-60“铺路鹰”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "bc87fc406d5e7df2d0373304600f38dae6312b162acedcd34c17aa59dac09607",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_mh60.mesh",
+          "asset": "gfx/entities/latiao_mh60.asset",
+          "line": 6,
+          "designation": "MH-60 Pave Hawk",
+          "name_zh": "MH-60“铺路鹰”",
+          "reason": "名单列美国 MH-60“铺路鹰”。美国空军有 MH-60G 铺路鹰及后续搜救型更名记录。按搜救登记，不补 G 后缀。",
+          "tentative": false,
+          "reference": "https://www.aftc.af.mil/About-Us/History/On-This-Day-in-Test-History/Article-Display-Test-History/Article/2266747/august-7-1984-first-rescue-mission-for-hh-60-helicopter/",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "2b03fe99bf74d711cb58276318d0bbcc3f5c45341d68d4cbf12b0273f1e73d10",
       "material": "89da3d3950f382fdfa5e2b040cae73374df23fbd216fea41577e6661ec2f5806",
       "role": "strategic_bomber",
@@ -2330,6 +2718,29 @@
       ]
     },
     {
+      "id": "2c57db9827629b80aab72f41e5c84d16e6ece6015705046686cf3c305f30797d",
+      "material": "46d2bf9e6807923da6304ba1612b548843ae6c5c0b47663226bc7367c9856dfa",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "T-129",
+          "country": "TUR",
+          "source_country": "GEN",
+          "context": "5cc2febe448fd8c11cf0829c70e1769353d457f03904785fee291c9e9ef25249",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_t129.mesh",
+          "asset": "gfx/entities/latiao_t129.asset",
+          "line": 6,
+          "designation": "T129 ATAK",
+          "name_zh": "T129 攻击直升机",
+          "reason": "源自A129，按土耳其具体改型登记。",
+          "tentative": false,
+          "reference": "https://www.tusas.com/en/products/helicopter/co-development-production/t129-atak",
+          "series_name": "T129"
+        }
+      ]
+    },
+    {
       "id": "2cb0e4cf22ad408407590b29da232d3243f554d0d2381ceab56ae0b9d6ccf4c0",
       "material": "88be9833c8e9cced63a563280e25763050487ee21620222f1c5d953aa019f8d6",
       "role": "light_tank",
@@ -2362,6 +2773,50 @@
           "line": 1,
           "designation": "F-4J UK",
           "reason": "英国防空用途，英国机体与美国海军涂装独立"
+        }
+      ]
+    },
+    {
+      "id": "2e68442a89159e3943b4f4f88ebe4157c827f4f9d9105c2b5bd9bef4912ec3df",
+      "material": "e1939c2b523211d998ac6f7a9070264ff14fbcfc4b88fa85b836afe42bac8e9a",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "99A 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "66a0cf384a55738e50332588161207a51e55acfbd6836ded28d67445d311ab80",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_99a.mesh",
+          "asset": "gfx/entities/latiao_99a.asset",
+          "line": 1,
+          "designation": "ZTZ-99A",
+          "name_zh": "99A 主战坦克",
+          "reason": "中国99A主战坦克。",
+          "tentative": false,
+          "reference": "https://www.mod.gov.cn/gfbw/spbb_214126/mtbd/4870795.html"
+        }
+      ]
+    },
+    {
+      "id": "2e8640cfc6dbbcb50a0912b9bd91b583223bbea4aeb2bb1b7345141556d0aa2d",
+      "material": "da8a72d1802ad550e45ad18a41c3e63d6a89bc790a88abf8e8204911dcf90142",
+      "role": "mlrs",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "PHZ-89 自行火箭炮",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "753188bc0f4c03a888c222101e7230070511cbd002c89316248ddfb4df37d150",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_phz89.mesh",
+          "asset": "gfx/entities/latiao_cn_phz89.asset",
+          "line": 1,
+          "designation": "PHZ-89",
+          "name_zh": "PHZ-89 自行火箭炮",
+          "reason": "中国履带式多管火箭炮。",
+          "tentative": false,
+          "reference": "https://weaponsystems.net/system/530-PHZ89"
         }
       ]
     },
@@ -2503,6 +2958,75 @@
       ]
     },
     {
+      "id": "317c6be64efd560f4fc54cb489b559d7778c809b7a3a3fd3afa49de4e5b42c98",
+      "material": "382a05ca1c58f808fca77e61651bea14449acb0c5758677728ae2d138a9d89a0",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "豹2A5/2A6 主战坦克",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "7d20062766af8e6b6e3d951621be15b268b5b2587e18d40e0876b0f5eaf2745e",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_leopard2a5.mesh",
+          "asset": "gfx/entities/latiao_leopard2a5.asset",
+          "line": 1,
+          "designation": "Leopard 2A5-A6",
+          "name_zh": "豹 2A5/2A6",
+          "reason": "德国豹2改进系列，按作者合用实体保留一条。",
+          "tentative": false,
+          "reference": "https://knds.com/en/products/systems/leopard/leopard-2-a5",
+          "series_name": "Leopard 2"
+        }
+      ]
+    },
+    {
+      "id": "3204a0128db194de1e1f8794328183ab0c37e89d70113021f8f3bbf3a8053e48",
+      "material": "41a61c36bd7c0abaa144b480be040fc4922699063f496ac316a3d462e646b846",
+      "role": "light_tactical",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "CSK-181“猛士”",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "e0e59e37ee0685a5b79a33a8774524ae8c7967957cfa7e5c88b79ccb172829be",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_csk181.mesh",
+          "asset": "gfx/entities/latiao_cn_csk181.asset",
+          "line": 1,
+          "designation": "CSK-181",
+          "name_zh": "CSK-181 猛士",
+          "reason": "猛士系列轻型战术车，区别于六轮衍生型。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/3935afcf7e9ca8cd1326f3bd31fe66ba",
+          "series_name": "Mengshi"
+        }
+      ]
+    },
+    {
+      "id": "325e6582916e9db795b411dada8a025b47611dccc8bd76616d1c2c0a4ca370bc",
+      "material": "1087cdee46104b6f3fff890fda69a0e86b1ddd945b314e9953760731ca9999dc",
+      "role": "wheeled_assault_gun",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "MGS M1128",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "7d87d4bb8294a999c661281b601ca549d6ce3801cb4a9249a95fd20673387c2c",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mgs1128.mesh",
+          "asset": "gfx/entities/latiao_cn_mgs1128.asset",
+          "line": 1,
+          "designation": "M1128 MGS",
+          "name_zh": "M1128 机动火炮系统",
+          "reason": "斯特赖克轮式直射火力支援型。",
+          "tentative": false,
+          "reference": "https://www.army.mil/article/4718/stryker_crews_train_on_new_mobile_gun_system",
+          "series_name": "Stryker"
+        }
+      ]
+    },
+    {
       "id": "32797015d8f5931502089ce7c60aebf49fdc106b2b2fda6d64f0c603e85196b5",
       "material": "7d2a0a88b211e56a18e28016c13dd6cf0c77dabea7f04ec26a3afd5cfa3825cc",
       "role": "infantry",
@@ -2601,6 +3125,51 @@
           "designation": "F-111",
           "reason": "战术战斗轰炸机体，侦察任务不改变基础定位",
           "reference": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196049/general-dynamics-f-111a-aardvark/"
+        }
+      ]
+    },
+    {
+      "id": "34dbae60611fcd1e823b1384596e6eb8cf52a15941075343eb7735e08429b4ca",
+      "material": "a7a26fb65af653c0e8760ef9e402feff7ddd887b7a770ed163977ae5ab171f6c",
+      "role": "wheeled_assault_gun",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "PTL-02 轮式突击炮",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "0fe05fd5cc84006b652cfd1cf91694420d309913e5f2063abe62f3444e531b39",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ptl02.mesh",
+          "asset": "gfx/entities/latiao_cn_ptl02.asset",
+          "line": 1,
+          "designation": "PTL-02",
+          "name_zh": "PTL-02 轮式突击炮",
+          "reason": "按中国轮式突击炮专用定位。",
+          "tentative": false,
+          "reference": "https://zh.wikipedia.org/wiki/PTL-02%E8%BD%AE%E5%BC%8F%E7%AA%81%E5%87%BB%E7%82%AE"
+        }
+      ]
+    },
+    {
+      "id": "34e2d9a2fb56fb9fbd896f6d1a7715bda69afbf2283632f77d9c5f26c49d4eff",
+      "material": "0880ff88f64ee7e2fc93d8277acdb5936b9eb11e233b7a2493a92f9cbc7871c0",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "梅卡瓦Mk.IV",
+          "country": "ISR",
+          "source_country": "GEN",
+          "context": "97e5ca68f55d4c46adb7895249f6c3f3a34e44e91d610a7f92536bc72468347a",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mekava4.mesh",
+          "asset": "gfx/entities/latiao_cn_mekava4.asset",
+          "line": 1,
+          "designation": "Merkava Mk IV",
+          "name_zh": "梅卡瓦 Mk.IV",
+          "reason": "以色列第四代梅卡瓦主战坦克。",
+          "tentative": false,
+          "reference": "https://www.mod.gov.il/en/departments/merkava-and-armored-vehicles-directorate",
+          "series_name": "Merkava"
         }
       ]
     },
@@ -2720,6 +3289,29 @@
           "line": 36538,
           "designation": "Panavia Tornado ADV",
           "reason": "网格明确防空截击改型，勿与IDS和侦察任务相混"
+        }
+      ]
+    },
+    {
+      "id": "3817e5ef6df343789326e73190de1a7eed0d14659e3915fe1afb9761bbdb6339",
+      "material": "6a884b08456af70800c98e3d92a9d67a49ed476cc860db7fa2a6f5fb0eb1907b",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "KF51“黑豹”",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "3ee81cc8a32d8bcbb38b66310e46a89eba5b568628d4a28b3b1fbc86c0ba4f16",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_kf51.mesh",
+          "asset": "gfx/entities/latiao_kf51.asset",
+          "line": 1,
+          "designation": "Panther KF51",
+          "name_zh": "KF51 黑豹",
+          "reason": "德国莱茵金属主战坦克方案。",
+          "tentative": false,
+          "reference": "https://www.rheinmetall.com/en/products/tracked-armoured-vehicles/panther-kf51-main-battle-tank",
+          "series_name": "KF51"
         }
       ]
     },
@@ -2875,6 +3467,28 @@
           "line": 54,
           "designation": "Nissan 80",
           "reason": "车体与摩托化运输登记一致"
+        }
+      ]
+    },
+    {
+      "id": "3d67e7e14a4af457846f97592423dbb403bdf1234b307ed062e9e15fe8e0775d",
+      "material": "d80c5d57196fc3a98641cc8fbb1f20fdff690a344316d1e7d11d26173bdf8aff",
+      "role": "ifv",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "BMP-3",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "1f0d2d0fa3297d818afe3d6a7af7bd7d63a68be948fd36d351c555fc8dc44c4c",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_bmp3.mesh",
+          "asset": "gfx/entities/latiao_cn_bmp3.asset",
+          "line": 1,
+          "designation": "BMP-3",
+          "name_zh": "BMP-3 步兵战车",
+          "reason": "苏联研制的履带式步兵战车。",
+          "tentative": false,
+          "reference": "https://roe.ru/pdfs/pdf_6378.pdf#page=1"
         }
       ]
     },
@@ -3395,6 +4009,30 @@
       ]
     },
     {
+      "id": "471d5655fad357baab7b28df07e556ee9a3668a0efea98f44ea18bcf9540fc1b",
+      "material": "105716ac6f84eb1faae5b1b68cc548f4b965220406029021efc81751c6f1a4f0",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "59改 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "1919663f1f7e6dd28b82d775c796e18643c0ddd296047cb05d2b89e47e78375e",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq59g.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq59g.asset",
+          "line": 1,
+          "designation": "Type 59 Modified",
+          "name_zh": "59改",
+          "reason": "名单列中国59改主战坦克。保留改型通称，与59式分列，不据文件名指定59G。",
+          "tentative": false,
+          "reference": "https://www.army-guide.com/eng/product.php?printmode=1&prodID=5459",
+          "series_name": "Type 59",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "473ab0f905cb54030ea2d5ebba9749e14511408989154819146b5a8239eb42ca",
       "material": "fa6948ce46437bff4e6c48fc4049550935ffe1b75f85503b5c703742700e85c2",
       "role": "utility_helicopter",
@@ -3845,6 +4483,30 @@
       ]
     },
     {
+      "id": "4cb2168ef7118be29d74972d8fa8bce62823c1341fda7a3c2de4f0ee644913a9",
+      "material": "f16b1f94ef19a89e7aa51050096875ada9def9f3d2aca3741dcc2d9062a1a591",
+      "role": "ship_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AS565“黑豹”",
+          "country": "FRA",
+          "source_country": "GEN",
+          "context": "d416cc05589ddca4c1381c087a819fe988a5e0640ccd8e385a5eceb9977c90a6",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_as565.mesh",
+          "asset": "gfx/entities/latiao_as565.asset",
+          "line": 6,
+          "designation": "AS565 Panther",
+          "name_zh": "AS565“黑豹”",
+          "reason": "名单列 AS565“黑豹”。参考法国海军 Panther 用途，按舰载通用直升机登记，未指定 SA 或 MBe 批次。",
+          "tentative": false,
+          "reference": "https://www.defense.gouv.fr/marine/force-laeronautique-navale/panther",
+          "series_name": "AS565",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "4cfb8948b60a3dc213350a40cf611cebb230c1fd4bd0a770c86501b2bd163344",
       "material": "28c498be05defc2a51949b888da244e2a939f91f29fccbda14e12259322cdb6a",
       "role": "fighter",
@@ -3965,6 +4627,28 @@
           "line": 340,
           "designation": "MiG-23",
           "reason": "战斗机目录与机体相符，排除任务槽误判"
+        }
+      ]
+    },
+    {
+      "id": "4e0e67c61b36302a42f24a3450fb5064eca3c0432f75fcf53fd50a850d687675",
+      "material": "86ce16971b1a6269ac37b75d04100accc2188f73659a399af71da0420da358ca",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "96式 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "a6cb2a6606fe103f6c09943fed00a355592ba83c2b6edca21decc0356207af2f",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq96.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq96.asset",
+          "line": 1,
+          "designation": "ZTZ-96",
+          "name_zh": "96式主战坦克",
+          "reason": "中国96式主战坦克。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/b5fb02473e4ecb7afe98d40264f66a3f"
         }
       ]
     },
@@ -4190,6 +4874,29 @@
           "line": 1142,
           "designation": "超重型战列舰",
           "reason": "战列舰实体与船体网格相符，采用战列舰父类"
+        }
+      ]
+    },
+    {
+      "id": "53db74fe193f7a3e46c8eb9c23b2612b85c4387cce6f771a17deee114b7c7fc4",
+      "material": "5fb8cd16d6208c20a9bde762326653bf24016e56cd8eb6476e2e354467c69e9c",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "梅卡瓦Mk.III",
+          "country": "ISR",
+          "source_country": "GEN",
+          "context": "56c7939effa126d046ae71ad13d9f04446e9da88641f199dd49c235ddf0bd18d",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mekava3.mesh",
+          "asset": "gfx/entities/latiao_cn_mekava3.asset",
+          "line": 1,
+          "designation": "Merkava Mk III",
+          "name_zh": "梅卡瓦 Mk.III",
+          "reason": "以色列第三代梅卡瓦主战坦克。",
+          "tentative": false,
+          "reference": "https://weaponsystems.net/system/498-Merkava%2B3",
+          "series_name": "Merkava"
         }
       ]
     },
@@ -4621,6 +5328,28 @@
       ]
     },
     {
+      "id": "5ac23d8920e3808053ddfa50964b99df426fbbdc9f8f4617318fe35faccb9d5e",
+      "material": "d4c8719934f90fa6ae225e2bc879b83c45207f63f96b4ceba5d77f37a9032c71",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AH-56“夏延人”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "101bde959fb7139471ecf88fa314e7044416ef365c44fd04ec76384b153a1d8e",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ah56.mesh",
+          "asset": "gfx/entities/latiao_ah56.asset",
+          "line": 6,
+          "designation": "AH-56 Cheyenne",
+          "name_zh": "AH-56 夏延人",
+          "reason": "美国试验攻击直升机，保留原型机身份。",
+          "tentative": false,
+          "reference": "https://www.army.mil/article/278065/yuma_proving_ground_marks_55th_anniversary_of_apollo_11_mission"
+        }
+      ]
+    },
+    {
       "id": "5b83e0a0861c6ea355e1278ae06f18958f67841f91e4f1eb94505ee606351e57",
       "material": "428baa6f3cbb09eec4fc0311557215d8708f0a4788e78c14f2f7e719cae22d37",
       "role": "fighter",
@@ -4668,6 +5397,28 @@
           "line": 100253,
           "designation": "MiG-19",
           "reason": "统一按机体基础战斗机，原装备别名不覆盖"
+        }
+      ]
+    },
+    {
+      "id": "5c01b08873433ca7927713b8756e31e7ab265fa2e2d4f94dbb0e454574d10a47",
+      "material": "1b1b13c2ce9301b39ab7a9f51c9ea775473fe6e3b407ad091c1a47126f7b93ee",
+      "role": "armed_transport_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "米-24D“雌鹿”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "cbe6cae0c6c38ee447d800723db45224956b611c3f262c6e3e41b8ce0c380609",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_mi24d.mesh",
+          "asset": "gfx/entities/latiao_mi24d.asset",
+          "line": 6,
+          "designation": "Mi-24D Hind",
+          "name_zh": "米-24D 雌鹿",
+          "reason": "攻击与运兵兼用，归武装运输细类。",
+          "tentative": false,
+          "reference": "https://pimaair.org/museum-aircraft/mil-mi-24d/"
         }
       ]
     },
@@ -4819,6 +5570,28 @@
           "line": 1,
           "designation": "Iltis MILAN",
           "reason": "反坦克导弹装载型，不与指挥及侦察型合并"
+        }
+      ]
+    },
+    {
+      "id": "5e7baa8356b645236b4fb960f8e2df5f3065749abd72bae485f9a2e26eb176e2",
+      "material": "0fe1af47ad77791b6a10213d07df3cab30964f5ffbd064d2efd088b03f951c9f",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "T84“堡垒”",
+          "country": "UKR",
+          "source_country": "GEN",
+          "context": "f908605d469b8e15edb09548b4dc79b8d3dab9366b4daf0bef915ba297d8f3ea",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_t84.mesh",
+          "asset": "gfx/entities/latiao_cn_t84.asset",
+          "line": 1,
+          "designation": "T-84 Oplot",
+          "name_zh": "T-84 堡垒",
+          "reason": "乌克兰哈尔科夫研制的主战坦克。",
+          "tentative": false,
+          "reference": "https://www.armyrecognition.com/military-products/army/main-battle-tanks/main-battle-tanks/olplot-ukraine-uk"
         }
       ]
     },
@@ -5231,6 +6004,28 @@
       ]
     },
     {
+      "id": "65c0394401fa90c4fccb4239b9e547efe046f77214fa31133997889fac7f0065",
+      "material": "1a5df0e80a6be05d27a7af6b7d71d2ecd794bb8743049b69dc3e0467fb7883ed",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AW-109",
+          "country": "ITA",
+          "source_country": "GEN",
+          "context": "73fbb7f8c8456dec1feba648e923e53aaf153c120f301375d48e460b81383651",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_aw109.mesh",
+          "asset": "gfx/entities/latiao_aw109.asset",
+          "line": 6,
+          "designation": "AW109",
+          "name_zh": "AW109",
+          "reason": "意大利轻型多用途直升机系列，未细分军用子型。",
+          "tentative": false,
+          "reference": "https://helicopters.leonardo.com/documents/16114711/0/AW109TrekkerM.pdf#page=6"
+        }
+      ]
+    },
+    {
       "id": "65fe602d0ccd867e666b74bf1f59f7be5de0f2f6afd6630babf247e2e0524626",
       "material": "580a6a36a6bd5fbca63a4c47bce3e9b27567fba5353548611da5dfc826b36694",
       "role": "medium_tank",
@@ -5336,6 +6131,50 @@
           "line": 100088,
           "designation": "MiG-19",
           "reason": "统一按机体基础战斗机，原装备别名不覆盖"
+        }
+      ]
+    },
+    {
+      "id": "66bc7f18290e6e9c17fa4504d3cf6468417ef4c6c6cf81440392bd1d97422e83",
+      "material": "5a60b9f906e82e9faff2cda77fb9b6bcb6e931201fad901616870c7d25c483b3",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "武直-10",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "5266c640c75d32295877859a4eeebb9eb429f8715d7bf7b4f252147d309dec4d",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_wz10.mesh",
+          "asset": "gfx/entities/latiao_wz10.asset",
+          "line": 6,
+          "designation": "Z-10",
+          "name_zh": "武直-10",
+          "reason": "中国专用攻击直升机。",
+          "tentative": false,
+          "reference": "https://eng.mod.gov.cn/2025xb/H_251589/F/16415543.html"
+        }
+      ]
+    },
+    {
+      "id": "66cc17ddaaa494ebac8b349a0e83585c0e34e8459977ac1fb7c284adc25cb99c",
+      "material": "8ff511964f34a55f2fd32c6f58ba8ae91e9d56537e6882973e37bdf2cc8e036a",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "MBT-2000 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "76a4c1b739ae0209186de714a9b72520123ea241cca9171a4cac49228331ed03",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mbt2000.mesh",
+          "asset": "gfx/entities/latiao_cn_mbt2000.asset",
+          "line": 1,
+          "designation": "MBT-2000",
+          "name_zh": "MBT-2000 主战坦克",
+          "reason": "按中国外贸型代号，保留与巴基斯坦合作背景。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/MBT-2000_%28Type_90-II%29_Chinese_Main_Battle_Tank_%28MBT%29"
         }
       ]
     },
@@ -5523,6 +6362,50 @@
           "line": 1,
           "designation": "MiG-25",
           "reason": "原型或PD防空机体，未按游戏标签改成MiG31"
+        }
+      ]
+    },
+    {
+      "id": "6d0148f9c4602621b4175a4ef8fead76f9fc56cea88b3b082abe7ced55d412bf",
+      "material": "3b83df22cefb1680cbd660102ef813446ddcc60026c63ceb3b3641b79c503d34",
+      "role": "armed_transport_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "米-24A“雌鹿”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "726dad514bde1ae23bc524d2ebb4a2433e2e6a325eaa8cf5e71a7b6b9d38776c",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_mi24a.mesh",
+          "asset": "gfx/entities/latiao_mi24a.asset",
+          "line": 6,
+          "designation": "Mi-24A Hind",
+          "name_zh": "米-24A 雌鹿",
+          "reason": "苏联米-24兼具火力支援和载兵功能。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/Mi-24_%28Hind%29_Russian_Attack_Helicopter"
+        }
+      ]
+    },
+    {
+      "id": "6d4ef376a33c23289afbea00848c3ea72fda3f4ebc09ea43bd75f745804bbb0f",
+      "material": "7430c56df1d0f5fa015fe11dc6f4420ad73a6a4ba466b856acaed9824c6bc674",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "M1A2“艾布拉姆斯”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "304a22617971b8c31662f81be6b61fa38ae6ede3ea5292661f0aa893c6a75bc2",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_m1a2.mesh",
+          "asset": "gfx/entities/latiao_m1a2.asset",
+          "line": 1,
+          "designation": "M1A2 Abrams",
+          "name_zh": "M1A2 艾布拉姆斯",
+          "reason": "美国M1主战坦克A2型。",
+          "tentative": false,
+          "reference": "https://www.benning.army.mil/infantry/ARTB/RSLC/content/pdf/20240321%20Vehicle%20Identification%20Study%20Guide_Updated.pdf#page=42"
         }
       ]
     },
@@ -5955,6 +6838,28 @@
       ]
     },
     {
+      "id": "73b41c9ab3b7ab16dbc0866818ff7fbdd8bd8583a972573606b0e5458fcf5e79",
+      "material": "705f66ec6fa3e56671f70601823f447b7d5c20282dd7642a5a26f8041f359589",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AH-1G“眼镜蛇”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "9cc3772e34eeb5ef4bc8fadac5ff6e004d839255ad028cde26b71a8c5367b56f",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ah1g.mesh",
+          "asset": "gfx/entities/latiao_ah1g.asset",
+          "line": 6,
+          "designation": "AH-1G Cobra",
+          "name_zh": "AH-1G 眼镜蛇",
+          "reason": "美国陆军早期专用攻击型。",
+          "tentative": false,
+          "reference": "https://www.armyupress.army.mil/Portals/7/combat-studies-institute/csi-books/spiller.pdf#page=48"
+        }
+      ]
+    },
+    {
       "id": "748128a7f47983a0ff45ee622d012ebb2a5fbdb07595377ba2cd624ddf646033",
       "material": "37a5bcd1271f55a76540fca59a4b365d505844e387416fa38a6648f2c9488f4b",
       "role": "atgm_vehicle",
@@ -6108,6 +7013,29 @@
           "line": 1,
           "designation": "122 RAKH 76",
           "reason": "发射车型号与火箭炮原登记相符，排除海岸及弹道导弹车候选"
+        }
+      ]
+    },
+    {
+      "id": "77a6ea236e2f0a01b404fd18dd7a2f79f1cc3cafa5a286dae0fa744198857c0f",
+      "material": "34d2c94d14fe1a3126ba9f1815cbe4a02df3796565c68cca87d5eca8e2e154f8",
+      "role": "escort_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "虎 HAP",
+          "country": "FRA",
+          "source_country": "GEN",
+          "context": "0042d98660c5fb6e04d8bd5530ac181de6c357b2f07be64447bd614adea893a8",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_tigerhap.mesh",
+          "asset": "gfx/entities/latiao_tigerhap.asset",
+          "line": 6,
+          "designation": "Tiger HAP",
+          "name_zh": "虎 HAP",
+          "reason": "法国护航及火力支援型。",
+          "tentative": false,
+          "reference": "https://www.forecastinternational.com/archive/disp_pdf.cfm?DACH_RECNO=1378#page=4",
+          "series_name": "Tiger"
         }
       ]
     },
@@ -6300,6 +7228,28 @@
       ]
     },
     {
+      "id": "7c652672963e7ad35f18b271af7b0435e687bbfcbfd1ea562fa8ac6ca49ac3f8",
+      "material": "d8c16edc65b4acf16cc1da708ac8f005a37c1892b629a2a43e7ffa9f120827a8",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AH-64D“阿帕奇”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "0f9cfd0fc0eabebe19337faab273edaa0082b06fbe02481b6f5a017db7b87d07",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ah64d.mesh",
+          "asset": "gfx/entities/latiao_ah64d.asset",
+          "line": 9,
+          "designation": "AH-64D Apache",
+          "name_zh": "AH-64D 阿帕奇",
+          "reason": "美国陆军专用攻击型。",
+          "tentative": false,
+          "reference": "https://api.army.mil/e2/c/downloads/2020/09/22/160734b9/apache-v2.pdf#page=1"
+        }
+      ]
+    },
+    {
       "id": "7cc126da77faa0b7f679dbd239b7bc5de1f768d9f5da232055cb0559d4c56243",
       "material": "4f8194660412c9b0873ac3bfd6fc903aaca43e3ac2bdbcc51b0db8e053949f91",
       "role": "utility_helicopter",
@@ -6361,6 +7311,29 @@
           "line": 1,
           "designation": "M901 ITV",
           "reason": "各车体有专用反坦克导弹系统，保留原底盘注册"
+        }
+      ]
+    },
+    {
+      "id": "7df604a378a820994485417b55acae73e6f09f06d3d48c2e67876a50090daa64",
+      "material": "1b9e7463dde57229a4714b73a503861fd2330b685e24ca8e10d56617477362a5",
+      "role": "ifv",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "89式步战车",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "fb402bd2b1cf28c9a1eed96bf2f4257799925e7105f53302efbb8dd19e36c5f0",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_zsd89.mesh",
+          "asset": "gfx/entities/latiao_cn_zsd89.asset",
+          "line": 1,
+          "designation": "ZSD-89",
+          "name_zh": "89式步战车",
+          "reason": "名单明确为中国89式步战车。按步兵战车登记，ZSD-89 沿用素材代号，未指定炮塔或子型。",
+          "tentative": false,
+          "reference": "https://info.publicintelligence.net/MCIA-ChinaHandbookAppendices.pdf#page=20",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -6827,6 +7800,51 @@
       ]
     },
     {
+      "id": "8617295dbd78bd2d7023954ed572a581f6cc176340527d0483ed143d52936ab2",
+      "material": "13d7379860252228fa06a14364fbadf71de85875bf4be1ac554db3e08d5a24de",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "豹2A7 主战坦克",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "ad94053f3b7f9af4f1f586057d29153e6bd199acdec9372bf32d13715e2cfea0",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_leopard2a7.mesh",
+          "asset": "gfx/entities/latiao_leopard2a7.asset",
+          "line": 1,
+          "designation": "Leopard 2A7",
+          "name_zh": "豹 2A7",
+          "reason": "德国豹2系列A7主战坦克。",
+          "tentative": false,
+          "reference": "https://knds.com/en/products/systems/leopard/leopard-2-a7",
+          "series_name": "Leopard 2"
+        }
+      ]
+    },
+    {
+      "id": "861e60b80f3bc053fa9f1b4c2ddb0cda44ecbb81cf36b4b15e70fb25f63accd7",
+      "material": "a15a9456d9c222cf23ad2d942d98904ffd145f0837f754975d8590be50076bbf",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "T-72“乌拉尔”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "8557e3a1be9f2785f129a6e6ca40bd06aae6f6abf2fb0cd80cb5a702853bc496",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_t72.mesh",
+          "asset": "gfx/entities/latiao_cn_t72.asset",
+          "line": 1,
+          "designation": "T-72 Ural",
+          "name_zh": "T-72 乌拉尔",
+          "reason": "苏联T-72早期主战坦克。",
+          "tentative": false,
+          "reference": "https://weaponsystems.net/system/1406-T-72%2BUral"
+        }
+      ]
+    },
+    {
       "id": "862d9076502ee7c4e737ad4f674aa20bae53218f9afdc765e5c6876df3fc367c",
       "material": "600a00d41c43734c092f122d5ab62e29b2ab2db805845086482853173ea795c0",
       "role": "attack_helicopter",
@@ -6925,6 +7943,51 @@
           "line": 1,
           "designation": "Mil Mi-4",
           "reason": "各国运输机网格与运输装备一致，保留涂装"
+        }
+      ]
+    },
+    {
+      "id": "87f1c3402cef4d3f7a0541a299f46d361cd953afe55c0a400e239d87b6658279",
+      "material": "843867bc5c1b3750a2a2f405c96be3700f41d179d5f1027d26ba96e42014ef04",
+      "role": "ifv",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "04式步战车",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "d0bd002e72ef8485f95ee180ce5bcdd101a3ff8de00abf77dca533a8eff977f0",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_zbd04.mesh",
+          "asset": "gfx/entities/latiao_cn_zbd04.asset",
+          "line": 1,
+          "designation": "ZBD-04",
+          "name_zh": "04式步兵战车",
+          "reason": "履带式机械化步兵战车。",
+          "tentative": false,
+          "reference": "https://weaponsystems.net/system/397-ZBD04"
+        }
+      ]
+    },
+    {
+      "id": "889385ee99cef0eedb8e6c52a145bbb337df31f7e47cb50045b92c19a32fbefc",
+      "material": "331b1b42fcfde2d3ac58efbdd701e14451bf95c973c2e4187e40320ce3f2331b",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "艾布拉姆斯X 主战坦克",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "44c2302cda8b752dee3ec7499e04da4126a9b17db53767c7817e261aaf564771",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_abramsx.mesh",
+          "asset": "gfx/entities/latiao_abramsx.asset",
+          "line": 1,
+          "designation": "AbramsX",
+          "name_zh": "艾布拉姆斯X",
+          "reason": "美国主战坦克技术验证车。",
+          "tentative": false,
+          "reference": "https://www.youtube.com/watch?v=TcfuyyxFtgQ",
+          "series_name": "AbramsX"
         }
       ]
     },
@@ -7094,6 +8157,28 @@
       ]
     },
     {
+      "id": "8a6ab9c19a7bae47284f3d77db09f71761cbd6524d5e14e7a682738aab39a8a2",
+      "material": "5d846a892d115644f5838cd92d19c7bbf8a49dd133bc63ea64c0ee7dc2b39e28",
+      "role": "tank_destroyer",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "PTZ-89 自行反坦克炮",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "7acd9749c2e297fc644a0f4e07b86b8830843b103600effc6b57b7bd2fade10d",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ptz89.mesh",
+          "asset": "gfx/entities/latiao_cn_ptz89.asset",
+          "line": 1,
+          "designation": "PTZ-89",
+          "name_zh": "PTZ-89 自行反坦克炮",
+          "reason": "中国履带式自行反坦克炮。",
+          "tentative": false,
+          "reference": "https://news.ifeng.com/mil/special/weapon/phase/200909/0913_7822_1346586.shtml"
+        }
+      ]
+    },
+    {
       "id": "8a9bfbd2f6ec9272506ea6a8206974386305ff73640e4eb66ef9b83d80426c26",
       "material": "0e8f921fc9b10ecbd752f5b57517652d1ffc232eb8e4eb4ef2ac280fffb6eafd",
       "role": "medium_tank",
@@ -7240,6 +8325,52 @@
       ]
     },
     {
+      "id": "8b523255145b618e75b2fa7e7e935bcf6e949aeee6f0c3109d5157d3cd6fbe71",
+      "material": "ed36e5e1741d856509d0ab978e8575d6d310940f55b219026163bee740e283d5",
+      "role": "wheeled_apc",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "斯特赖克",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "ab2b25ced8f55f87982aeb49dcf9a9d037470760ebd02f58e33d104d980ce707",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_stryker.mesh",
+          "asset": "gfx/entities/latiao_cn_stryker.asset",
+          "line": 1,
+          "designation": "Stryker",
+          "name_zh": "斯特赖克",
+          "reason": "名单列美国斯特赖克，M1128 另列。项目按车族基本输送用途归轮式装甲运兵车，不指定 M1126 或 M1296。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/M1126_%28Stryker%29_American_Infantry_Carrier_Vehicle",
+          "series_name": "Stryker",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
+      "id": "8c7fd2f82e68eec6f5f44a392b86e3beedbf83fe5708091f7b09cce47cfdeeaf",
+      "material": "340f7edcd74428bdfad27b05a49d0e14289bd06615672e090cfd698486ecb1d3",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "UH-60A“黑鹰”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "1300961005ec3e6b44d087e54109bf66d65e2bf97260c179f60237d098ba1ac6",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_uh60a.mesh",
+          "asset": "gfx/entities/latiao_uh60a.asset",
+          "line": 6,
+          "designation": "UH-60A Black Hawk",
+          "name_zh": "UH-60A 黑鹰",
+          "reason": "美国陆军通用型黑鹰。",
+          "tentative": false,
+          "reference": "https://www.army.mil/article/137588/uhhh_60_black_hawk_helicopter"
+        }
+      ]
+    },
+    {
       "id": "8c8175749961d3f77cbb680feb781bebaac69fb6b83b542cf4982a11ead2ba31",
       "material": "9677a961d9c1fd2dd01333b94af92ab0bf56ecd5916a1872653d7d737db4a751",
       "role": "fighter_bomber",
@@ -7254,6 +8385,29 @@
           "line": 288,
           "designation": "Republic F-84",
           "reason": "采用战斗轰炸主类，区分标准与后掠翼型"
+        }
+      ]
+    },
+    {
+      "id": "8c89623f1c988cba7dae1fbcc71f8937a84554ee057d2beece2556dbff89516b",
+      "material": "42f673a54727f6576e00150b0f818db4092e0c1ff3fd433c6d987aeaf5d420a8",
+      "role": "medium_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "69式 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "07e7f8706202f19d4d1e1ba042a612329d999b215a0c5758dba9469fcd4caeba",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq69.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq69.asset",
+          "line": 1,
+          "designation": "Type 69",
+          "name_zh": "69式中型坦克",
+          "reason": "按中国早期中型坦克谱系归类，国际资料也常归入主战坦克。",
+          "tentative": false,
+          "reference": "https://www.thepaper.cn/newsDetail_forward_1748296?commTag=true",
+          "series_name": "Type 69"
         }
       ]
     },
@@ -7374,6 +8528,50 @@
       ]
     },
     {
+      "id": "8d3909716ab4f184ab8bbfa22cc25c01585a6d63000575d890dd4d7d886a5793",
+      "material": "d909064ce8b9d06f679408888ba19c7dab537b7d74107b0212c1de52e57c4615",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "99式 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "5a6c7ed5d093f4c94ae930ab42f0d1ec724e557850f2a9fff1262aab76bdcdd6",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq99.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq99.asset",
+          "line": 1,
+          "designation": "ZTZ-99",
+          "name_zh": "99式主战坦克",
+          "reason": "按99式基础型独立登记。",
+          "tentative": false,
+          "reference": "https://xgb.cqust.edu.cn/info/1203/3291.htm"
+        }
+      ]
+    },
+    {
+      "id": "8d97e0cb0ac9b2262cfd7320f2684187409936100af117379382e843f050aa38",
+      "material": "b2c2571aff917b649b76b2b9e8dc4166e7ce797161fa8058e7ffbe54347b739f",
+      "role": "light_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "VT-5 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "f53ade18dca8204d64cb0c9c794128bd9d9709a28d75ae5f85c523599ddb208b",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_vt5.mesh",
+          "asset": "gfx/entities/latiao_cn_vt5.asset",
+          "line": 1,
+          "designation": "VT-5",
+          "name_zh": "VT-5 轻型坦克",
+          "reason": "中国外贸轻坦，保留与15式分开的实体。",
+          "tentative": false,
+          "reference": "https://www.armyrecognition.com/military-products/army/main-battle-tanks/light-tanks/vt5-light-weight-main-battle-tank-technical-data-sheet-specifications-pictures-video-11711164"
+        }
+      ]
+    },
+    {
       "id": "8daba945d8832281624f8400d2c01fb27eceff481371e6c1654dbf4ac0616412",
       "material": "7d4600e8f421cdcc784bd46eeff13677fb4ab2c3501cb8d4bfb7fa1e678b7f71",
       "role": "medium_spg",
@@ -7476,6 +8674,29 @@
       ]
     },
     {
+      "id": "8ff28917d9179b7e57db312e3ee948a17ff95e5816ed33834559618fa9d23087",
+      "material": "b6006dbdaaf9a258cb96d431ba7e94a8d542e38571dc09a965096d0f1a8fd54a",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "9910 工程",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "562ad91e32ef020787e6639672ea29d8c299ba87a8f6fedc0548a0080ade9768",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq9910.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq9910.asset",
+          "line": 1,
+          "designation": "Project 9910",
+          "name_zh": "9910 工程",
+          "reason": "99式主战坦克前身，保留工程代号。",
+          "tentative": false,
+          "reference": "https://xgb.cqust.edu.cn/info/1203/3291.htm",
+          "series_name": "Project 9910"
+        }
+      ]
+    },
+    {
       "id": "9009a909192869602ac5681662e293a258c660a6ede06c7e78fced916dacd88f",
       "material": "560ec086252a98fc63952d2471b28e2a4e3c28b6c29e1ecb22349f924b2dac71",
       "role": "medium_tank",
@@ -7519,6 +8740,29 @@
           "line": 181,
           "designation": "Panzer IV",
           "reason": "芬兰注释及罗马尼亚车体分别指向四号中坦"
+        }
+      ]
+    },
+    {
+      "id": "90e95d2cdfbc18f7540e826b38550c427c9b8a2d73027d3d2d66b240a66f262e",
+      "material": "8b31cf95ded83d66ca6b941a73b194cce5ab376398b730c2ecf465af36edb43e",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "梅卡瓦Mk.I",
+          "country": "ISR",
+          "source_country": "GEN",
+          "context": "ce000c7200885a1436b4b0bdd9ac50bacdb5ed0757875ede100d13560d65c365",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mekava1.mesh",
+          "asset": "gfx/entities/latiao_cn_mekava1.asset",
+          "line": 1,
+          "designation": "Merkava Mk I",
+          "name_zh": "梅卡瓦 Mk.I",
+          "reason": "以色列第一代梅卡瓦主战坦克。",
+          "tentative": false,
+          "reference": "https://www.mod.gov.il/en/departments/merkava-and-armored-vehicles-directorate",
+          "series_name": "Merkava"
         }
       ]
     },
@@ -7574,6 +8818,29 @@
           "designation": "Bell AH-1 Cobra",
           "reason": "眼镜蛇攻击直升机族，各军种和改型分别保留",
           "reference": "https://www.1stmlg.marines.mil/Portals/123/fleetmarineforce%28fmf%29studyguide_1.pdf#page=150"
+        }
+      ]
+    },
+    {
+      "id": "91d022b9ebe65690aced3d496cb3bb9767fcf3cd66ff0caeef6bbeb827785c66",
+      "material": "48004ce1f4f3c07c3225032195d0ab03a827cbcb5258775f87b952ad88b3be38",
+      "role": "light_tactical",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "猛士 突击车",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "092ed2d8a1530bd094bb75c36ca4fd11ebb64dbeca08576026a14e617402dd05",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mengshi.mesh",
+          "asset": "gfx/entities/latiao_cn_mengshi.asset",
+          "line": 1,
+          "designation": "Mengshi",
+          "name_zh": "猛士突击车",
+          "reason": "东风猛士轻型战术车辆，未指定子型。",
+          "tentative": false,
+          "reference": "https://www.dfmc.com.cn/news/company/news_20221111_1146.html",
+          "series_name": "Mengshi"
         }
       ]
     },
@@ -7639,6 +8906,29 @@
           "line": 1953,
           "designation": "海军陆战队",
           "reason": "陆战营实体配步兵和武器挂点，迷彩图案不改变单位兵种"
+        }
+      ]
+    },
+    {
+      "id": "94412aab10b709487d7b5c7fd3028481b0c38c9b33717c10cf0627ee0d0a628e",
+      "material": "f6c6654d3d8dcb3dcf4e1a6748c087e6a0d15f6e1c0befe9bfbc0d98cc1f00ca",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "豹2A8 主战坦克",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "81df79d99b1982c79441b6a9ccd2149598f7206199bacb6324da5f51155cedbe",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_leopard2a8.mesh",
+          "asset": "gfx/entities/latiao_leopard2a8.asset",
+          "line": 1,
+          "designation": "Leopard 2A8",
+          "name_zh": "豹 2A8",
+          "reason": "德国豹2系列A8主战坦克。",
+          "tentative": false,
+          "reference": "https://knds.com/en/press-releases/bundeswehr-orders-additional-leopard-2-a8-main-battle-tanks",
+          "series_name": "Leopard 2"
         }
       ]
     },
@@ -7795,6 +9085,28 @@
       ]
     },
     {
+      "id": "98f603760e9c07d9cd72a0ca94cdaf0d9351a60ee8be875cd3c1554886f1e5cc",
+      "material": "4cabffa1e6e2bac19b7397b7fa572446919ebc72fe8dbaaf572434eca8a198a8",
+      "role": "wheeled_assault_gun",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "ZTL-11",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "7274dd3e6074084672ad183a1488332c073b459897fb2d7f6d5374b8fcf2f6ea",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztl11.mesh",
+          "asset": "gfx/entities/latiao_cn_ztl11.asset",
+          "line": 1,
+          "designation": "ZTL-11",
+          "name_zh": "ZTL-11 轮式装甲突击车",
+          "reason": "新华社定名11式轮式装甲突击车。",
+          "tentative": false,
+          "reference": "https://www.xinhuanet.com/politics/2015-09/05/c_1116464599.htm"
+        }
+      ]
+    },
+    {
       "id": "98f92994324b23eff9fa9488ee8adfcfeabf391c20ef98d9bc4ef8aa06717cc3",
       "material": "b13ce48995863746bb8f729d3ce1acc9d4cf9e60944bb4c87c024eba8f6953cf",
       "role": "wheeled_apc",
@@ -7827,6 +9139,29 @@
           "line": 83,
           "designation": "装甲汽车",
           "reason": "各国装甲汽车网格与实体一致，原兵种冲突保留"
+        }
+      ]
+    },
+    {
+      "id": "994bedf22cc4bbfb22256ae5a8a51c9ae267bd6ce8743c8bea4fca245ac00361",
+      "material": "d1f0d4fae7d9723d8aa7ca0cc7c01275e48eb2b3fa0d6cc149ce84fa9abc12d4",
+      "role": "armed_transport_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "米-35",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "ef0e04338d08a84125b5262ce3ea3dde7c51357374e08292d38089b37af6a5b3",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_mi35.mesh",
+          "asset": "gfx/entities/latiao_mi35.asset",
+          "line": 6,
+          "designation": "Mi-35",
+          "name_zh": "米-35",
+          "reason": "米-24出口系列，兼顾武装支援与运输。",
+          "tentative": false,
+          "reference": "https://roe.ru/pdfs/pdf_4678.pdf#page=1",
+          "series_name": "Mi-24"
         }
       ]
     },
@@ -7993,6 +9328,53 @@
           "line": 1,
           "designation": "MiG-31",
           "reason": "防空截击机体与用途一致"
+        }
+      ]
+    },
+    {
+      "id": "9d5aa9cf7a34bfbc50108e1385b0ef32d8dc7ade1770b4475a3ad2a2775a28f3",
+      "material": "c89acdbf6eaa997ed39b8c89a108551588aa06c375bb6c2cc11ba1833ff7791d",
+      "role": "ifv",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "KF41",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "bb04e71028f00b7c8126135f589a72052f923cc8c9acccfe8d38925ba87d56f7",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_kf41.mesh",
+          "asset": "gfx/entities/latiao_cn_kf41.asset",
+          "line": 1,
+          "designation": "Lynx KF41",
+          "name_zh": "KF41 山猫",
+          "reason": "德国莱茵金属履带式步兵战车。",
+          "tentative": false,
+          "reference": "https://www.rheinmetall.com/en/media/news-watch/news/2018/2018-04-17_the-rheinmetall-lynx",
+          "series_name": "KF41"
+        }
+      ]
+    },
+    {
+      "id": "9de4aef50c5f4397d76a7d8895e5ae55658798707b3604882419265e03d2b842",
+      "material": "6d6a809b846fa13d146a5bfaaaa0b7efc1ff99283409bec78341f7c08dbd7f99",
+      "role": "mlrs",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "M270",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "c9ae4a0c88eba02ac0be96aa33046aae206f5118662aa0e6e4479606608a2b70",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_m270.mesh",
+          "asset": "gfx/entities/latiao_cn_m270.asset",
+          "line": 1,
+          "designation": "M270 MLRS",
+          "name_zh": "M270 多管火箭炮",
+          "reason": "按项目载具名单与型号库登记为多管火箭炮车。",
+          "tentative": false,
+          "reference": "https://en.wikipedia.org/wiki/M270_Multiple_Launch_Rocket_System",
+          "series_name": "M270",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -8425,6 +9807,28 @@
       ]
     },
     {
+      "id": "a5301045ebeff205b314ac2fe33859a2036a52a34c74b4c78bfe7403b3af0246",
+      "material": "f975651d9178b28a81c3e963daf05e5d6c4ad8673aa9133c47c6352c93e3ae56",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AH-6C“小鸟”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "67b71cdc60e0dae76c1227198544f4c9ed90d61e9eb609901c12ab1c6d3c2aaf",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ah6c.mesh",
+          "asset": "gfx/entities/latiao_ah6c.asset",
+          "line": 6,
+          "designation": "AH-6C Little Bird",
+          "name_zh": "AH-6C 小鸟",
+          "reason": "AH系列轻型攻击型，区别于MH运输型。",
+          "tentative": false,
+          "reference": "https://www.thearmorylife.com/hughes-oh-6-cayuse/"
+        }
+      ]
+    },
+    {
       "id": "a55d684e234fc33d8bf6dcbb88d48448378d1e2511bef0bcb85774d3228cef73",
       "material": "8b26d2d44a82a21084487786bc07216c8e051370c0d0c3b8ac859e1397334fbb",
       "role": "transport_helicopter",
@@ -8537,6 +9941,51 @@
       ]
     },
     {
+      "id": "a6aae3cdf8a2ac8867ba9cd1399144c7cb15957ccc6dcce27a3b78945cbe45e8",
+      "material": "ae6bb651c965e477a134d76894ecbff9f08654dc3305b5773cbba7b11774c23a",
+      "role": "sp_howitzer",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "2S19自行榴弹炮",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "d43d5f7ffb151953f6b9bbcfb29d0c33c7d13adc9183dd77ee528ee3bcf630f6",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_2s19.mesh",
+          "asset": "gfx/entities/latiao_cn_2s19.asset",
+          "line": 1,
+          "designation": "2S19 Msta-S",
+          "name_zh": "2S19 姆斯塔-S",
+          "reason": "苏联研制的履带式自行榴弹炮。",
+          "tentative": false,
+          "reference": "https://man.fas.org/dod-101/sys/land/row/2s19.htm",
+          "series_name": "2S19"
+        }
+      ]
+    },
+    {
+      "id": "a6d39f67fd6259ebee89063ae4deff8fbe8aade78b50436d1a6a154a0b4ae8e4",
+      "material": "97772ff232af9e279655a2e4e89c3a6a877f9f415835a5e65fd620eabc3ebdc5",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AH-1Z“蝰蛇”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "159fb5e48b968219e207ff86ad58d9562b33b897e81132751f5967fe46f30d4a",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ah1z.mesh",
+          "asset": "gfx/entities/latiao_ah1z.asset",
+          "line": 6,
+          "designation": "AH-1Z Viper",
+          "name_zh": "AH-1Z 蝰蛇",
+          "reason": "贝尔双发攻击直升机。",
+          "tentative": false,
+          "reference": "https://www.bellflight.com/products/bell-ah-1z"
+        }
+      ]
+    },
+    {
       "id": "a74475dfcb7dd5ec1f973081466107a28da46f10d672297561f18c7a33f79687",
       "material": "fc83920862a76c561f0b2ff04fca81b097144365abac05d7c63d7bcda9064750",
       "role": "medium_tank",
@@ -8610,6 +10059,28 @@
       ]
     },
     {
+      "id": "a88b8a18438e237613908c6acb88a5508ce37263bac4fc6d21d58f76940f209b",
+      "material": "da48f69f343691a38e4d1d87d7ad1a4f5a9fe044185904e2f67caaa5db4e9f62",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "SA316“云雀”",
+          "country": "FRA",
+          "source_country": "GEN",
+          "context": "0d496206e80a88d4785c12ede447a69cb22516ea717b4c78effa5dd847541a36",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_sa316.mesh",
+          "asset": "gfx/entities/latiao_sa316.asset",
+          "line": 6,
+          "designation": "SA316 Alouette III",
+          "name_zh": "SA316 云雀 III",
+          "reason": "法国云雀三型轻型通用直升机。",
+          "tentative": false,
+          "reference": "https://www.caea.fr/avions/alouette-iii-2/"
+        }
+      ]
+    },
+    {
       "id": "a89098acc07f66cf8373f7c78fb5c50a21858bbc34125659744dbaf9f123e1d4",
       "material": "9b67cbb54209ee8fdb51ce9ee08e30b65e382b306a656428211a2e8af4c9681b",
       "role": "medium_tank",
@@ -8679,6 +10150,29 @@
           "line": 61028,
           "designation": "F-16 Fighting Falcon",
           "reason": "多用途战斗机体，A与C型分开存证"
+        }
+      ]
+    },
+    {
+      "id": "aa26545f89d810922dd3814a1a2816dea283a0b89ff541278d3317f2d6d957c9",
+      "material": "d9b2da01b07faf860d7128c1edca94bd392e6a877af63301760acd5be916488f",
+      "role": "medium_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "59式 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "f8a16c61e0d8237d05d3738b650ae123474edc3e0f240eb00d6fde9099b1e1f2",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq59.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq59.asset",
+          "line": 1,
+          "designation": "Type 59",
+          "name_zh": "59式中型坦克",
+          "reason": "采用中国国防部的中型坦克定名。",
+          "tentative": false,
+          "reference": "https://www.mod.gov.cn/gfbw/tp_214132/jskj/4827567_3.html",
+          "series_name": "Type 59"
         }
       ]
     },
@@ -8933,6 +10427,29 @@
       ]
     },
     {
+      "id": "ae75d523df9a0f05e98111af8f0ef743e2be348a224ac88a1b6a5399601df5b8",
+      "material": "8efaf6be9505e0d42da71ce905a1a1d875da7dd45f8565562b5f7442a15a4670",
+      "role": "sp_howitzer",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "PzH-2000",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "d77797e3df4647989db7344509a4df441045d7fdb1a3eabf06fda1010907f65b",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_pzh2000.mesh",
+          "asset": "gfx/entities/latiao_cn_pzh2000.asset",
+          "line": 1,
+          "designation": "PzH 2000",
+          "name_zh": "PzH 2000 自行榴弹炮",
+          "reason": "德国履带式装甲自行榴弹炮。",
+          "tentative": false,
+          "reference": "https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/landsysteme-bundeswehr/panzerhaubitze-2000",
+          "series_name": "PzH 2000"
+        }
+      ]
+    },
+    {
       "id": "aecaaf8606a489edf240fcb3d43469edef4458574b014c6a492a2778dd4308e6",
       "material": "bcc8b2fafb953c662e0d4a4eecf560f0869d3786de48eccf246f2d7b7c31d7cc",
       "role": "carrier_fighter",
@@ -9083,6 +10600,30 @@
       ]
     },
     {
+      "id": "b09d509349e984e0496815f7a6c21a7c84594599b48e089ffa5250821677d08c",
+      "material": "9429a5a3ce29b576ffb8d6824cf380f679b29194c321de35a93f217db57f51c6",
+      "role": "mlrs",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "TOS-1A",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "3ea7725e4c08b5f9a482354aeb8459a535b3708ab40f60680c0de61861944aad",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_tos1a.mesh",
+          "asset": "gfx/entities/latiao_cn_tos1a.asset",
+          "line": 1,
+          "designation": "TOS-1A",
+          "name_zh": "TOS-1A 自行火箭炮",
+          "reason": "按项目载具名单与型号库登记为多管火箭炮车。",
+          "tentative": false,
+          "reference": "https://en.wikipedia.org/wiki/TOS-1",
+          "series_name": "TOS-1",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "b0b6cfff05df9469acad8a57dd1b037433efa8f9405cb5ad9c6edbb9e5d44c3c",
       "material": "107afe977e2811565bc4f81b48813081fb27a60bf9788705f65976207d571117",
       "role": "wheeled_apc",
@@ -9133,6 +10674,29 @@
           "line": 7587,
           "designation": "主战坦克",
           "reason": "车体与现代装甲用途相符，保留不同国别、型号和档位"
+        }
+      ]
+    },
+    {
+      "id": "b2ad464c665505d4ba88d7ebedbbabeb3dab69d778a855916259c492f92dd921",
+      "material": "d10a9e3d322b2c8a4a40c9fbecc8f160d3dabcd4cf195f3d826e925dc4061597",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "直-20“神雕”",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "1dacbc0753c94c0dadcee672346dfc00cb2e7c2feaa72a26fd7e8d0c68efd580",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_wz20.mesh",
+          "asset": "gfx/entities/latiao_wz20.asset",
+          "line": 6,
+          "designation": "Z-20",
+          "name_zh": "直-20“神雕”",
+          "reason": "中国中型通用直升机。 中文昵称沿用项目名单。",
+          "tentative": false,
+          "reference": "https://eng.chinamil.com.cn/CHINA_209163/TopStories_209189/7950952.html",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -9617,6 +11181,29 @@
       ]
     },
     {
+      "id": "b8e54ba9838a9affb8fea40630a4b224a5861280a3f3267f17166691352981b4",
+      "material": "910b18357a4f8d24ff2123b5b6f2688735d80c49de5e4b60a438075a559ea8eb",
+      "role": "asw_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "“山猫”HAS.2",
+          "country": "ENG",
+          "source_country": "GEN",
+          "context": "3d2750ae604c1299a99e3ff01154763593a3a9a4da30c88c8889e0a2748200c3",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_lynx.mesh",
+          "asset": "gfx/entities/latiao_lynx.asset",
+          "line": 6,
+          "designation": "Lynx HAS.2",
+          "name_zh": "山猫 HAS.2",
+          "reason": "英国韦斯特兰海军反潜型。",
+          "tentative": false,
+          "reference": "https://helimuseum.com/heli.php?ident=lynxhas2",
+          "series_name": "Lynx"
+        }
+      ]
+    },
+    {
       "id": "b9633ae7366e46cfff9bc2d8ba6058b36320ba3fb0d0825e0eeb3d47e61486b3",
       "material": "71424cc1aef44af5096f0f78f7fbee4fc772f6e570d4486de425562851e1ddcb",
       "role": "light_tactical",
@@ -9686,6 +11273,30 @@
           "designation": "DANA vz. 77",
           "reason": "DANA轮式自行榴弹炮，平台用途优先于中型坦克火炮分支",
           "reference": "https://mocr.mo.gov.cz/en/armed-forces/equipment/ground-forces/branch-specific/self-propelled-gun-howitzer-152-mm-type-77-38051/"
+        }
+      ]
+    },
+    {
+      "id": "be369c5094b78afe01179ef6088726493e347282f04d73b1e22f26d3e8a5a84a",
+      "material": "3089ee19933471e85be96ccd32572d00091516cebd391b0feccf0ad211013fd9",
+      "role": "mlrs",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "M142“海马斯”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "297bf76ba6026f3f8faa541febe422733efbb970a57d307c50c4942d1b9f887f",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_m142.mesh",
+          "asset": "gfx/entities/latiao_cn_m142.asset",
+          "line": 1,
+          "designation": "M142 HIMARS",
+          "name_zh": "M142“海马斯”",
+          "reason": "按项目载具名单与型号库登记为多管火箭炮车。",
+          "tentative": false,
+          "reference": "https://en.wikipedia.org/wiki/M142_HIMARS",
+          "series_name": "M142",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -9774,6 +11385,28 @@
       ]
     },
     {
+      "id": "bf9bb705b3cf27c37066ab4974522ba344c2934f3d0e941e4c8d5e784599b551",
+      "material": "ffeea8680c714d242d723ee9711721ce8093004f844509d3596bebc681ec9cb7",
+      "role": "recon_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "OH-58D“基奥瓦”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "d20f6143659dc17d891b6c6c283c5143b81c2cf424e0da35417c8bac51705cad",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_oh58d.mesh",
+          "asset": "gfx/entities/latiao_oh58d.asset",
+          "line": 6,
+          "designation": "OH-58D Kiowa Warrior",
+          "name_zh": "OH-58D 基奥瓦勇士",
+          "reason": "美国陆军武装侦察直升机。",
+          "tentative": false,
+          "reference": "https://www.army.mil/article/137587/OH_58D_KIOWA_WARRIOR/"
+        }
+      ]
+    },
+    {
       "id": "bfc94407789160b32d4fd9179cbfe4276fd7e71afa1297ff1af97258b86681e9",
       "material": "5502b871ca81ccaf44dd3780e8de1b6bd3624b7d8f9be430c793f78adb0e8b77",
       "role": "medium_tank",
@@ -9788,6 +11421,30 @@
           "line": 248,
           "designation": "M4A1 Sherman",
           "reason": "坦克网格、装甲精灵和车体贴图相符，各国涂装独立"
+        }
+      ]
+    },
+    {
+      "id": "c022e8b0ffb7d5df5a29a794a2d23c818e8897eda793dcad15dfaa99c9c442e0",
+      "material": "c93034da229a8c8271781dab3592c2092ae2cd232d199703a4e1bf1e70003a96",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "豹2A7HU 主战坦克",
+          "country": "HUN",
+          "source_country": "GEN",
+          "context": "009e1fd95826a265cd1802753f1702a56c6d3a9cc0de40a3c14cc63732cf489f",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_leopard2a7hu.mesh",
+          "asset": "gfx/entities/latiao_leopard2a7hu.asset",
+          "line": 1,
+          "designation": "Leopard 2A7HU",
+          "name_zh": "豹 2A7HU",
+          "reason": "按名单单列匈牙利豹2A7HU，德国研制。项目国家与默认使用国登记 HUN，保留 Leopard 2 系列。",
+          "tentative": false,
+          "reference": "https://honvedelem.hu/hirek/ujabb-leopard-harckocsikkal-erosodik-a-magyar-honvedseg.html",
+          "series_name": "Leopard 2",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -9974,6 +11631,28 @@
       ]
     },
     {
+      "id": "c4434a7fd5ab76f3120ce3426e4bed5882a86893044c6a8f957c21e40fba2688",
+      "material": "8054b85282091f194f8092fbddea7ec802d542eaca0b7821ddb5c0718d122b30",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "直-10K",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "c27f51ac0a20d7d3508d09da448a6d3e38214f18b615a433c03eca3460402ac0",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_wz10k.mesh",
+          "asset": "gfx/entities/latiao_wz10k.asset",
+          "line": 6,
+          "designation": "Z-10K",
+          "name_zh": "直-10K",
+          "reason": "中国空军空降兵武装直升机。",
+          "tentative": false,
+          "reference": "https://www.mod.gov.cn/gfbw/tp_214132/jskj/4829013.html"
+        }
+      ]
+    },
+    {
       "id": "c4b4a85f6e43c72fb297705a4814ce731230a51f29599532d61f4cd69161de0a",
       "material": "fd4d4b48855e9b5600294dfd27cab5feff5e1d4c317083d6081138e27161804f",
       "role": "interceptor",
@@ -10019,6 +11698,28 @@
           "line": 340,
           "designation": "装甲汽车",
           "reason": "各国装甲汽车网格与实体一致，原兵种冲突保留"
+        }
+      ]
+    },
+    {
+      "id": "c6a8759610f0d432dd28aab2200f8f727e59712098968fa59f9b97f16f630224",
+      "material": "9aa9298cfe2ca5172219dfa8f7ad8b8e497df6a6f7d55ec3cc9b3f6659c5458c",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "米-28A“浩劫”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "56c3631b7ff2be6c7f575a5a58ce653aa872d15368c3429b460352abeece2170",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_mi28a.mesh",
+          "asset": "gfx/entities/latiao_mi28a.asset",
+          "line": 6,
+          "designation": "Mi-28A Havoc",
+          "name_zh": "米-28A 浩劫",
+          "reason": "米里专用攻击直升机。",
+          "tentative": false,
+          "reference": "https://www.armyrecognition.com/military-products/air/helicopters/attack-helicopters/mil-mi-28a-n-havoc"
         }
       ]
     },
@@ -10121,6 +11822,28 @@
       ]
     },
     {
+      "id": "c8292c67552d21ff1de7d55e45d6c07e7a7c29d72acaca0a25fc13465a480cb8",
+      "material": "1efdeb96ee48edf796fb84d401b87f84b99539a8bdcbf70914cf6d453947ed43",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "A129“猫鼬”",
+          "country": "ITA",
+          "source_country": "GEN",
+          "context": "facaf4a4e5c944f93fabad95918ea117222f4ee40afb865eeea2f4d6c9129022",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_a129.mesh",
+          "asset": "gfx/entities/latiao_a129.asset",
+          "line": 6,
+          "designation": "A129 Mangusta",
+          "name_zh": "A129 猫鼬",
+          "reason": "意大利研制的侦察护航与攻击直升机。",
+          "tentative": false,
+          "reference": "https://www.esercito.difesa.it/equipaggiamenti/aeromobili/aeromobili-ad-ala-rotante/elicottero-da-esplorazione-e-scorta-a-129-ees/80914.html"
+        }
+      ]
+    },
+    {
       "id": "c8559fa432376b986e532e36f4ccecdec77b51cecac9c370bf2446f0ce2dc547",
       "material": "eff31941b18eec677a970cc023b9fcf9b8fdc354ac178f52e9b114ca68c1d4f5",
       "role": "medium_tank",
@@ -10135,6 +11858,29 @@
           "line": 169,
           "designation": "中型坦克",
           "reason": "车体网格及原始中坦实体指向同类，保留国家和政治涂装"
+        }
+      ]
+    },
+    {
+      "id": "c8d441828693da38cb95becc9f36e0a589221d9f0b99dd1f5f09bf90dd15ce5b",
+      "material": "bc3059146dc3ea1dbb5425b626e2c9d893cea41520a824427b423833327a4183",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "豹2A4 主战坦克",
+          "country": "GER",
+          "source_country": "GEN",
+          "context": "fbf83b5ad310ede753555ddca40dca49374e5c3f3b5afbe4bec752dbd5c33e3a",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_leopard2a4.mesh",
+          "asset": "gfx/entities/latiao_leopard2a4.asset",
+          "line": 1,
+          "designation": "Leopard 2A4",
+          "name_zh": "豹 2A4",
+          "reason": "德国豹2系列A4主战坦克。",
+          "tentative": false,
+          "reference": "https://weaponsystems.net/system/827-Leopard%2B2A4",
+          "series_name": "Leopard 2"
         }
       ]
     },
@@ -10386,6 +12132,30 @@
       ]
     },
     {
+      "id": "cb92cf04021f513998018a4ac7fd297a6a51db5d3d4053c352efe485c2b8b389",
+      "material": "6eeaab23588bd1a8d50f444f01a7dcb7b9072f86a505e883017cde95e0f9125b",
+      "role": "sam_vehicle",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "近SAM",
+          "country": "JAP",
+          "source_country": "GEN",
+          "context": "747419aaa2155bdb2c7011c2b1b87bb1b343def9dc44bc11e558d9320d78ebb8",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_jinsam.mesh",
+          "asset": "gfx/entities/latiao_cn_jinsam.asset",
+          "line": 1,
+          "designation": "Type 93 surface-to-air missile",
+          "name_zh": "93式近程防空系统（近SAM）",
+          "reason": "按项目载具名单与型号库登记为地空导弹发射车。",
+          "tentative": false,
+          "reference": "https://en.wikipedia.org/wiki/Type_93_surface-to-air_missile",
+          "series_name": "Type 93",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "cc3b8b41df3795edb65ed61eae2a8b923636693982d85d7c711bb560b9802e05",
       "material": "24edd3be9301925b8823ea62195626f132b9792482b42a1e5bfa657cc8db0790",
       "role": "light_tank",
@@ -10563,6 +12333,50 @@
           "line": 681,
           "designation": "Patria AMV",
           "reason": "机械化装配与AMV通用车体一致，单列BMP3炮塔版本"
+        }
+      ]
+    },
+    {
+      "id": "cdd2aff95ee162e01ccefb451507787513eb00f6fbf1df341a97a595f3eb3bc9",
+      "material": "4794daf32ee46cb668253b114218e00e7e6eb5ea4e27f63425104d6ada00f48f",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "CSH-2“石茶隼”",
+          "country": "SAF",
+          "source_country": "GEN",
+          "context": "3836436243bf173652e24ebe6daa84d11bd2a1daa2a70e207deef3657d17006d",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_csh2.mesh",
+          "asset": "gfx/entities/latiao_csh2.asset",
+          "line": 6,
+          "designation": "CSH-2 Rooivalk",
+          "name_zh": "CSH-2 石茶隼",
+          "reason": "南非自主研制的攻击直升机。",
+          "tentative": false,
+          "reference": "https://man.fas.org/dod-101/sys/ac/row/rooivalk.htm"
+        }
+      ]
+    },
+    {
+      "id": "ceae9e220f0bb493ae157ca732c68fcdcc393a35ac75f17bfb1f79d0e44cce56",
+      "material": "a61a73c33473870e7598f6fac5e7c45473e1b08854db0eb255b34677931e6e30",
+      "role": "recon_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "RAH-66“科曼奇”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "4d4a071fb1ee600eb2f2a7f970803fd5e9d42d817e795ef0d889998bccc36316",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_rah66.mesh",
+          "asset": "gfx/entities/latiao_rah66.asset",
+          "line": 6,
+          "designation": "RAH-66 Comanche",
+          "name_zh": "RAH-66 科曼奇",
+          "reason": "美国武装侦察直升机项目。",
+          "tentative": false,
+          "reference": "https://asc.army.mil/docs/wsh2/1997-wsh.pdf#page=121"
         }
       ]
     },
@@ -10926,6 +12740,29 @@
       ]
     },
     {
+      "id": "d642970ce3ccb305d65f24fae86a21255f0f97d5ae95bbb71655d1a2c0156499",
+      "material": "7a9e0a2af75ec7b98dfaba5ba65cefaa8006fa8af564b1632e5d66bae50e9cdd",
+      "role": "tank_destroyer",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "87式自行反坦克炮",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "e132a91b92e68df9f3f5593515582f3c825c18729d8363822118c6f65c1691eb",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ptz87.mesh",
+          "asset": "gfx/entities/latiao_cn_ptz87.asset",
+          "line": 1,
+          "designation": "PTZ-87",
+          "name_zh": "87式自行反坦克炮",
+          "reason": "名单明确为中国87式自行反坦克炮，另列 PTL-02。按自行反坦克炮归坦克歼击车，PTZ-87 为素材代号，未指定口径。",
+          "tentative": false,
+          "reference": "https://zh.wikipedia.org/wiki/87%E5%BC%8F105%E6%AF%AB%E7%B1%B3%E8%BD%AE%E5%BC%8F%E7%AA%81%E5%87%BB%E7%82%AE",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
       "id": "d6600f1adba44ba7e292a69833c4b5c00be0c66e53666078e8ef7c31b03b5173",
       "material": "b31205c26bef964da449449d7baa653102ba98cd625eece53edb4d36e086109c",
       "role": "transport_helicopter",
@@ -11016,6 +12853,28 @@
       ]
     },
     {
+      "id": "d88149a9701d760e050bd529f574c6b4194e78905053595f500c55d2ea457641",
+      "material": "33c666a40a79c91c6dcdb1fc705e37387211cafb728dde169678956a87072380",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "UH-1“休伊”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "3c5a5d7c83d8936426094b45f00a35982915bec12098d919051d31dd15d55bdf",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_uh1.mesh",
+          "asset": "gfx/entities/latiao_uh1.asset",
+          "line": 6,
+          "designation": "UH-1 Huey",
+          "name_zh": "UH-1 休伊",
+          "reason": "美国贝尔通用直升机。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/UH-1_Iroquois_"
+        }
+      ]
+    },
+    {
       "id": "d8c3cf3a988ca7e3d513cf18cd598ed0eee71b6e45f4202745cb2cddd84d8f7d",
       "material": "34f19755deba8c2e8a32d65f6b3c3d2e0a81bebfc9529d5339fc087b3cdd9387",
       "role": "tank_destroyer",
@@ -11041,6 +12900,28 @@
           "line": 1,
           "designation": "PTZ-89",
           "reason": "原车型为自行反坦克炮，归坦克歼击用途"
+        }
+      ]
+    },
+    {
+      "id": "d91c23fb0f453f985f0c75252b7d349623d76d4de50fa91f9a4bf560b708be79",
+      "material": "166ff7e76bd212bde36872ad6218a5c1c1f0c8bda6531613cf08b75f1d46c47f",
+      "role": "heavy_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "M26“潘兴”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "80bef5e5ae9fdd14118a105552667ba3b73ab0ed422cbe789c25cfab4a2b1e22",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_m26.mesh",
+          "asset": "gfx/entities/latiao_cn_m26.asset",
+          "line": 1,
+          "designation": "M26 Pershing",
+          "name_zh": "M26 潘兴",
+          "reason": "按1945年定型时的重型坦克归类，战后改列中型。",
+          "tentative": false,
+          "reference": "https://www.moore.army.mil/armor/eARMOR/content/issues/1990/NOV_DEC/ArmorNovemberDecember1990web.pdf#page=46"
         }
       ]
     },
@@ -11305,6 +13186,28 @@
       ]
     },
     {
+      "id": "ddab61273128b1a1fbb356aa9ffc04fc471ed2a2727bf94e68449df14a7cf1c3",
+      "material": "8e301f3e0f1266dc9c7ef6c9766806b36422668e6e1af050c60f03709f448bd9",
+      "role": "attack_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "AH-1W“超级眼镜蛇”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "ef8a70772ba6bb00f91f99a39839030fc65336f4402fa97715642cd9db218ee8",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_ah1w.mesh",
+          "asset": "gfx/entities/latiao_ah1w.asset",
+          "line": 6,
+          "designation": "AH-1W Super Cobra",
+          "name_zh": "AH-1W 超级眼镜蛇",
+          "reason": "美海军陆战队双发攻击型。",
+          "tentative": false,
+          "reference": "https://www.marines.mil/Portals/1/Publications/MCTP%203-20B%20%28SECURED%29.pdf?ver=mDjQptNA-e3UsNWqIy5Cgw%3D%3D#page=170"
+        }
+      ]
+    },
+    {
       "id": "dde1827d5f9d2239bd967bcb1adcbaa511b160dea0a8c2a52e4828edb3784fa9",
       "material": "334221908b3c1ceaeadac6fe2e7735528674d640ab0e53213da992b785972400",
       "role": "medium_tank",
@@ -11373,6 +13276,52 @@
           "line": 36348,
           "designation": "Blackburn Buccaneer",
           "reason": "海军攻击机基础机体，不推断具体改型"
+        }
+      ]
+    },
+    {
+      "id": "df987122af62082807b8f7fb8125176c25c8d93a401a33bfe8b0f04ce45d8daa",
+      "material": "91d412e6336443d201ea1937d24b284cfc145ccba9971f962350c08324c78008",
+      "role": "utility_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "米-34“蜂鸟”",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "33dfafcd2a232c0ed32d6f27d6a8348aed68ba8a1da8a3683981ec167da95d0d",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_mi34.mesh",
+          "asset": "gfx/entities/latiao_mi34.asset",
+          "line": 6,
+          "designation": "Mi-34",
+          "name_zh": "米-34“蜂鸟”",
+          "reason": "轻型多用途和教练直升机，现有直升机目录归通用。 中文昵称沿用项目名单。",
+          "tentative": false,
+          "reference": "https://vertipedia.vtol.org/aircraft/getAircraft/aircraftID/488",
+          "review_source": "3861328072 项目载具名单"
+        }
+      ]
+    },
+    {
+      "id": "e0064b2215b08b28b5c4ea5d546a2857c321904976a6b302306d245d3b182c7f",
+      "material": "fd47e5f616cbca98ebd4a7538971a5e386b0e53a4a7235adc6a47622eb891a75",
+      "role": "transport_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "NH-90",
+          "country": "FRA",
+          "source_country": "GEN",
+          "context": "ddb123d2e3e05e44ecdf5e59a9502a9ef0dfd356347a98641bd7e0d1e17ca91f",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_nh90.mesh",
+          "asset": "gfx/entities/latiao_nh90.asset",
+          "line": 6,
+          "designation": "NH90",
+          "name_zh": "NH-90",
+          "reason": "名单列欧洲联合 NH-90。沿用项目运输直升机定位和单国索引 FRA，仅作编目，未指定 TTH、NFH 或使用国。",
+          "tentative": false,
+          "reference": "https://www.nhindustries.com/nh90-helicopter/nh90-tth-tactical-transport-helicopter/",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },
@@ -11618,6 +13567,28 @@
           "line": 267,
           "designation": "Ram",
           "reason": "加拿大中型坦克车体，排除防空代理"
+        }
+      ]
+    },
+    {
+      "id": "e351d021d065ee6a0e9af5bb59f8b7f1ce31299385b96fd8d6c3e39a18578db3",
+      "material": "0d8aff3e9a11484dc16b5a46c8bdd3d0de9b270587ad14b0c8dc504b6fc040b8",
+      "role": "light_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "15式 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "1a817afae91971104b6c5e3a533b733cf5151a1d5f25ede7dbe38ac6f310f947",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq15.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq15.asset",
+          "line": 1,
+          "designation": "ZTQ-15",
+          "name_zh": "15式轻型坦克",
+          "reason": "国防部定名轻型坦克，优先于原名称中的主战坦克。",
+          "tentative": false,
+          "reference": "https://www.mod.gov.cn/gfbw/xwfyr/lxjzhzt/2018njzh/2018n12y/4833068.html"
         }
       ]
     },
@@ -11977,6 +13948,28 @@
       ]
     },
     {
+      "id": "e7c2848f6fba61f9449d717d54c317d8247803c7448d43c6053285ad7ce02950",
+      "material": "294da05ad501b48d21bddbec5bc421eebb1b3d8b5c9f14dbca8f95f87852105e",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "T-80U",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "7b0bc9fabdbdccf289b0a32102636663eaa926faaaac29d56097199f9798b6a5",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_t80u.mesh",
+          "asset": "gfx/entities/latiao_cn_t80u.asset",
+          "line": 1,
+          "designation": "T-80U",
+          "name_zh": "T-80U",
+          "reason": "苏联T-80系列主战坦克。",
+          "tentative": false,
+          "reference": "https://weaponsystems.net/system/833-T-80U"
+        }
+      ]
+    },
+    {
       "id": "e7e8964cf4459617b762d08b30ef862eebbf35dc36a5249dbdf4fce36775720e",
       "material": "ef56714c33e11bfe0025ab5bf462b91c42a702aaa1bcf82043cf3d0b91c90e93",
       "role": "light_tank",
@@ -12248,6 +14241,29 @@
       ]
     },
     {
+      "id": "ee679e1cac3aeefcb17b81278c1632bd60d0e209fa9a3c4ea3be70e62c49bdbf",
+      "material": "6abd816611702bb4632d6b41d3618faa0bdb56a6c4f38c732230788bfe16276c",
+      "role": "recon_helicopter",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "川崎OH-1",
+          "country": "JAP",
+          "source_country": "GEN",
+          "context": "2cc048f17f72eb88d42a24dcd54cbef0378229efd5aed0a073769421c9e8a8b1",
+          "mesh": "gfx/models/units/helicopters/modern_vehicle_oh1.mesh",
+          "asset": "gfx/entities/latiao_oh1.asset",
+          "line": 6,
+          "designation": "Kawasaki OH-1",
+          "name_zh": "川崎 OH-1",
+          "reason": "日本国产观测侦察直升机。",
+          "tentative": false,
+          "reference": "https://www.mod.go.jp/atla/soubiseisaku/soubiseisakukaigishiryou/kentoukai01_shiryo04.pdf#page=8",
+          "series_name": "OH-1"
+        }
+      ]
+    },
+    {
       "id": "eea394324d2074266060f457a9dae9b8d630a1cb9fbf8aea27a8563be553ab57",
       "material": "732612c2b68fb881130f2e5c95e1ec514454db6cf9365276dcc56607691d214b",
       "role": "mbt",
@@ -12299,6 +14315,28 @@
           "designation": "UH-60A Black Hawk",
           "reason": "通用战术运输直升机采用通用主类",
           "reference": "https://www.army.mil/article/137588/uhhh_60_black_hawk_helicopter"
+        }
+      ]
+    },
+    {
+      "id": "efbfc82a4dd3c6b81bc13b81dc56d9311822447013559fda0f5be3fa24e224cb",
+      "material": "bece18e272766e32e2c7201958b1d3cd47764c83ba0d74a7b290300cd99b089b",
+      "role": "airborne_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "M551“谢里登”",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "aa2ac4495b6b4a3dea109a3cc6034d75859198e7c7afce29278aed3c78bd5553",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_m551.mesh",
+          "asset": "gfx/entities/latiao_cn_m551.asset",
+          "line": 1,
+          "designation": "M551 Sheridan",
+          "name_zh": "M551 谢里登",
+          "reason": "装甲侦察空降突击车辆，优先使用空降坦克细类。",
+          "tentative": false,
+          "reference": "https://home.army.mil/mccoy/8815/8093/7337/2019_EP_GUIDE.pdf#page=5"
         }
       ]
     },
@@ -12479,6 +14517,29 @@
       ]
     },
     {
+      "id": "f4f140251ce926e726bd2b17bcfb3f27dbe5be13b8fc74676f8bbca8fd86e33c",
+      "material": "3402f43b11a2d8e3a91bcf3b4fe529f2026ae15ea8f3d0ab6a1b22de1eaaf1b7",
+      "role": "medium_tank",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "79式 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "6230eaadb1e86eb4e622235e0481a5583d51ace848c47ea5b26686f61fc2284e",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_ztq79.mesh",
+          "asset": "gfx/entities/latiao_cn_ztq79.asset",
+          "line": 1,
+          "designation": "Type 79",
+          "name_zh": "79式中型坦克",
+          "reason": "按国内69-II改进型的中型坦克口径归类。",
+          "tentative": false,
+          "reference": "https://www.thepaper.cn/newsDetail_forward_1748296?commTag=true",
+          "series_name": "Type 79"
+        }
+      ]
+    },
+    {
       "id": "f6208ae38a5c9c6f34f4ee793c35aec1951f3cd21452da765b63cea19566be41",
       "material": "2a6a4bdc285cf6dfddddbfd4ea0a721cc6c08c17c97b41de83a0945347a656e0",
       "role": "amphibious_apc",
@@ -12493,6 +14554,28 @@
           "line": 1,
           "designation": "LVTP-7",
           "reason": "系列两栖履带登陆输送车，保留各国改型"
+        }
+      ]
+    },
+    {
+      "id": "f645c9166d52a4df64b692d2eceada16ccf3f363ed2362a6d523ce23498554f8",
+      "material": "373bc9aeb627a65e24a9b5b0b3f15e70431873c1544b5fd2415a8a4cbf2cf758",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "T-90",
+          "country": "SOV",
+          "source_country": "GEN",
+          "context": "c8dae5225a18a4590d461e75c4d59ca02f78570ba36c8b4e27ecbedd3872f494",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_t90.mesh",
+          "asset": "gfx/entities/latiao_cn_t90.asset",
+          "line": 1,
+          "designation": "T-90",
+          "name_zh": "T-90",
+          "reason": "俄罗斯主战坦克，沿用项目苏俄标签。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/T-90%20Russian%20Main%20Battle%20Tank%20%28MBT%29"
         }
       ]
     },
@@ -12558,6 +14641,28 @@
           "line": 1,
           "designation": "SH-60B Seahawk",
           "reason": "海鹰B型反潜机网格，舰载槽不改变定位"
+        }
+      ]
+    },
+    {
+      "id": "f77a15e441d68369747e313754a5f4704ffc130b9af55cdfdbfe3a6e64bc808b",
+      "material": "2586ad5bda2dc6b8abf3b17bd7334e4b9abf291d764deaf3fb72f880fa8cda46",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "MBT-3000 主战坦克",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "089050370fd29dbd4a9b49e568563ebc2d026d145e36aec936524796ca5069b7",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_mbt3000.mesh",
+          "asset": "gfx/entities/latiao_cn_mbt3000.asset",
+          "line": 1,
+          "designation": "MBT-3000",
+          "name_zh": "MBT-3000 主战坦克",
+          "reason": "中国外贸主战坦克，亦称VT-4。",
+          "tentative": false,
+          "reference": "https://odin.t2com.army.mil/WEG/Asset/54ecb36b485994e33784d87bd153415b"
         }
       ]
     },
@@ -12679,6 +14784,51 @@
           "line": 466,
           "designation": "装甲汽车",
           "reason": "各国装甲汽车网格与实体一致，原兵种冲突保留"
+        }
+      ]
+    },
+    {
+      "id": "fa94e0ffcd9ddb5a911a1c4504d6a7d37553ce27436398ed2f47c9d14ce70fd5",
+      "material": "49cdf554827b98a521d181a5c5919c6c1c4002e75df72f4260ff4b33d5bed07d",
+      "role": "mbt",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "维克斯MBT",
+          "country": "ENG",
+          "source_country": "GEN",
+          "context": "b7763d0ad5019b9fe0950ab34975105a6ec5f636cf2390e3f602c4d78f824aa4",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_vickers.mesh",
+          "asset": "gfx/entities/latiao_cn_vickers.asset",
+          "line": 1,
+          "designation": "Vickers MBT",
+          "name_zh": "维克斯主战坦克",
+          "reason": "按英国维克斯设计方归档。",
+          "tentative": false,
+          "reference": "https://www.militaryfactory.com/armor/detail.php?armor_id=208",
+          "series_name": "Vickers MBT"
+        }
+      ]
+    },
+    {
+      "id": "fa953e2c5a62b5ddb073127e50bf91af5bc7039b913b02a181725ff110732587",
+      "material": "b83c3d8ad8fce8c2fdc48892cfb5654ca1d644769d2d91684228b2041a97f8d5",
+      "role": "sp_howitzer",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "M109自行榴弹炮",
+          "country": "USA",
+          "source_country": "GEN",
+          "context": "90ba264e9bda77d1636dc8b2bc03012472228d10545da9a8bcdff4fb9bc8ba5a",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_m109.mesh",
+          "asset": "gfx/entities/latiao_cn_m109.asset",
+          "line": 1,
+          "designation": "M109",
+          "name_zh": "M109 自行榴弹炮",
+          "reason": "美国M109自行榴弹炮系列。",
+          "tentative": false,
+          "reference": "https://www.peogcs.army.mil/Portals/126/Documents/GCS-FactSheets.pdf#page=7"
         }
       ]
     },
@@ -12912,6 +15062,29 @@
           "line": 34,
           "designation": "North American F-86 Sabre",
           "reason": "实体写F87但日方主体网格明确为F86，保留原始拼写供追溯"
+        }
+      ]
+    },
+    {
+      "id": "fe557269a661d7d3cb9e36edbc731829dad6fef4ecfa1f9d52f74d9fd67512fe",
+      "material": "4f0a39687363625df2e85ddea2c79321a360eba3ada7ef80f662200b8708de95",
+      "role": "sp_howitzer",
+      "evidence": [
+        {
+          "source": "3861328072",
+          "entity": "PLZ-05A 自行榴弹炮",
+          "country": "PRC",
+          "source_country": "GEN",
+          "context": "64a363ebf210a8de7cf1ad417e408af34fca3ea445d9d28b223a6baea3827c2c",
+          "mesh": "gfx/models/units/tanks/modern_vehicle_cn_plz05a.mesh",
+          "asset": "gfx/entities/latiao_cn_plz05a.asset",
+          "line": 1,
+          "designation": "PLZ-05A",
+          "name_zh": "PLZ-05A 自行榴弹炮",
+          "reason": "名单将 PLZ-05A 与 PLZ-05 分列，人民网军博展品资料亦有 PLZ-05A 标注。沿用同系列自行榴弹炮定位。",
+          "tentative": false,
+          "reference": "https://pic.people.com.cn/n1/2017/0718/c1016-29412992-22.html",
+          "review_source": "3861328072 项目载具名单"
         }
       ]
     },

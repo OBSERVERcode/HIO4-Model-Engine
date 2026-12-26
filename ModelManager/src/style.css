@@ -12,3 +12,9 @@
 .hierarchy .series-group{margin-inline-start:20px}
 .hierarchy .series-heading{background:var(--colorNeutralBackground2);border-top:1px solid var(--colorNeutralStroke2)}
 .hierarchy .series-group .family-group{margin-inline-start:20px}
+
+.hierarchy .series-group[data-flat=true]{margin-inline-start:0}
+.tile-wrap:has(.tile-pick){position:relative}
+.tile-pick{position:absolute;top:9px;left:9px;width:17px;height:17px;cursor:pointer}
+.tile-wrap:has(.tile-pick) .tile-heading{padding-left:20px}
+.pending-family{cursor:default}

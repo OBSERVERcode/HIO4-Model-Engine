@@ -1,3 +1,4 @@
+import {documentFor} from './documents.mjs';
 import {lstatSync, readdirSync, rmdirSync, rmSync, existsSync, readFileSync, writeFileSync, renameSync} from 'node:fs';
 import {join, relative, resolve, dirname, basename} from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -54,7 +55,11 @@ export function projects(data, current) {
     writeFileSync(temp,content,'utf8');
     renameSync(temp,target);
   }
-  const list=()=>({fresh:[...fresh],items:[...names].map(([id,name])=>batches.has(id)?{id,name,kind:'batch',origin:batches.get(id)}:{id,name}),open,active});
+  const list=()=>({fresh:[...fresh],items:[...names].map(([id,name])=>{
+    if(batches.has(id))return {id,name,kind:'batch',origin:batches.get(id)};
+    const document=documentFor(path(id))?.path;
+    return document?{id,name,document}:{id,name};
+  }),open,active});
   function save(){
     if(active)atomic(current,relative(data,path(active)));
     else rmSync(current,{force:true});
